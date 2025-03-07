@@ -1,9 +1,9 @@
-#ECE 651 Spring 25 **Factory Simulator**
+# ECE 651 Spring 25 **Factory Simulator**
 
-##CI/CD Info:
-![pipeline](https://gitlab.oit.duke.edu/jl1355/ece651-sp25-group7-factorysimulator/badges/${CI_COMMIT_REF_NAME}/pipeline.svg)
-![coverage](https://gitlab.oit.duke.edu/jl1355/ece651-sp25-group7-factorysimulator/badges/${CI_COMMIT_REF_NAME}/coverage.svg?job=test)
+## CI/CD Info:
+[![Coverage](https://gitlab.oit.duke.edu/jl1355/ece651-sp25-group7-factorysimulator/badges/master/pipeline.svg)](https://gitlab.oit.duke.edu/jl1355/ece651-sp25-group7-factorysimulator/)
+[![Coverage](https://gitlab.oit.duke.edu/jl1355/ece651-sp25-group7-factorysimulator/badges/master/coverage.svg)](https://gitlab.oit.duke.edu/jl1355/ece651-sp25-group7-factorysimulator/)
 
 ## Coverage
-[Detailed coverage](https://jl1355.pages.oit.duke.edu/ece651-sp25-group7-factorysimulator/${CI_COMMIT_REF_NAME}/dashboard.html)
+[Detailed coverage](https://jl1355.pages.oit.duke.edu/ece651-sp25-group7-factorysimulator/master/dashboard.html)
 ======================================
