@@ -1,0 +1,56 @@
+before_script:
+  - hostname
+  - whoami
+  - pwd
+  - ls -la
+  - docker --version
+
+stages:
+   - build
+   - test
+   - coverage
+   - deploy
+   - test-deploy
+
+   
+build:
+  tags:
+     - ece651_factory_simulator
+  stage: build
+  script: docker build --build-arg LOCAL_USER_ID=`id -u`  --tag citest .
+
+test:
+  tags:
+     - ece651_factory_simulator
+  stage: test
+  script: scripts/run-tests-in-docker.sh
+  coverage: '/TOTAL.+?(\d+(?:\.\d+)?%)/'
+  artifacts:
+    paths:
+      - coverage
+      
+pages:
+ stage: coverage
+ tags:
+     - ece651_factory_simulator
+ dependencies:
+   - test
+ script:
+   - mv coverage public/
+ artifacts:
+   paths:
+     - public
+
+deploy:
+  tags:
+    - ece651_factory_simulator
+  stage: deploy
+  script: scripts/redeploy.sh
+  
+test-deploy:
+  tags:
+    - ece651_factory_simulator
+  stage: test-deploy
+  dependencies:
+    - deploy
+  script: ./scripts/test-deployment.sh
