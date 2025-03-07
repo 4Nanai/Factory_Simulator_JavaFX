@@ -10,3 +10,5 @@
 # Binary files should be left untouched
 *.jar           binary
 
+# These are not core codes
+*.el           linguist-vendored
