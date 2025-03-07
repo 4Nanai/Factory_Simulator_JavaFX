@@ -1,6 +1,6 @@
 FROM ubuntu:20.04
 
-MAINTAINER jl1355 "jl1355@duke.edu"
+MAINTAINER Drew Hilton "adhilton@ee.duke.edu"
 
 USER root
 
@@ -15,7 +15,7 @@ RUN apt-get update && apt-get -yq dist-upgrade \
      ca-certificates \
      git \
      unzip \
-     openjdk-21-jdk-headless \
+     openjdk-17-jdk-headless \
      emacs-nox
 
 RUN echo "en_US.UTF-8 UTF-8" > /etc/locale.gen && \

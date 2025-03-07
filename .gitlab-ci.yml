@@ -43,13 +43,13 @@ pages:
 
 deploy:
   tags:
-    - ece651_factory_simulator
+    - ece651
   stage: deploy
   script: scripts/redeploy.sh
   
 test-deploy:
   tags:
-    - ece651_factory_simulator
+    - ece651
   stage: test-deploy
   dependencies:
     - deploy
