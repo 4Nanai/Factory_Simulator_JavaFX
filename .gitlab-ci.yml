@@ -63,7 +63,6 @@ update_readme:
   script:
     - sed -ie "s#badges/.*\/coverage#badges/$CI_COMMIT_BRANCH/coverage#g" README.md
     - sed -ie "s#badges/.*\/pipeline#badges/$CI_COMMIT_BRANCH/pipeline#g" README.md
-    - sed -ie "s#factorysimulator/.*\/dashboard#factorysimulator/$CI_COMMIT_BRANCH/dashboard#g" README.md
     - git config user.email $GITLAB_USER_EMAIL
     - git config user.name $GITLAB_USER_NAME
     # add must be used on first run per runner, on subsequent runs error is caught
