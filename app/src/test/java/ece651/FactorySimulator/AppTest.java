@@ -4,6 +4,10 @@
 package ece651.FactorySimulator;
 
 import org.junit.jupiter.api.Test;
+
+import java.io.ByteArrayOutputStream;
+import java.io.PrintStream;
+
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
@@ -11,5 +15,13 @@ class AppTest {
     void appHasAGreeting() {
         App classUnderTest = new App();
         assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
+    }
+    @Test
+    void testMain() {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+
+        App.main(new String[0]);
+        assertEquals("Hello World!\n", outContent.toString());
     }
 }

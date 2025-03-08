@@ -9,6 +9,7 @@ stages:
    - build
    - test
    - coverage
+   - update_readme
    - deploy
    - test-deploy
 
@@ -54,3 +55,21 @@ test-deploy:
   dependencies:
     - deploy
   script: ./scripts/test-deployment.sh
+
+update_readme:
+  tags:
+    - ece651_factory_simulator
+  stage: update_readme
+  script:
+    - sed -ie "s#badges/.*\/coverage#badges/$CI_COMMIT_BRANCH/coverage#g" README.md
+    - sed -ie "s#badges/.*\/pipeline#badges/$CI_COMMIT_BRANCH/pipeline#g" README.md
+    - git config user.email $GITLAB_USER_EMAIL
+    - git config user.name $GITLAB_USER_NAME
+    # add must be used on first run per runner, on subsequent runs error is caught
+    - git remote add gitlab_origin git@gitlab.oit.duke.edu:jl1355/ece651-sp25-group7-factorysimulator.git || true
+    - git remote set-url gitlab_origin git@gitlab.oit.duke.edu:jl1355/ece651-sp25-group7-factorysimulator.git
+    - git add README.md
+    #  don't fail if no changes
+    - git commit -m "push back from pipeline - README.md" || true
+    # prevent triggering pipeline again
+    - git push gitlab_origin HEAD:$CI_COMMIT_BRANCH -o ci.skip || true
