@@ -7,3 +7,13 @@
 ## Coverage
 [Detailed coverage](https://jl1355.pages.oit.duke.edu/ece651-sp25-group7-factorysimulator/dashboard.html)
 ======================================
+
+## Development Environment
+- **Java Version**: 17
+- **Build Tool**: Gradle
+- **Testing Framework**: JUnit Jupiter
+- **Code Coverage**: Clover
+
+## Precautions
+- **Please do not push any code to the master branch directly.**
+- **Please do not use Text Blocks in test code.**
