@@ -1,6 +1,6 @@
 package ece651.FactorySimulator.TimeStamp;
 
-import ece651.FactorySimulator.Building;
+import ece651.FactorySimulator.Buildings.Building;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

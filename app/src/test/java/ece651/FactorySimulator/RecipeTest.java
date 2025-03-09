@@ -1,10 +1,43 @@
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Recipes.ProcessedRecipe;
+import ece651.FactorySimulator.Recipes.RawRecipe;
+import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Recipes.RecipeBuilder;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class RecipeTest {
+
+    @Test
+    void testReconstructRecipe() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
+        RecipeBuilder.build(data);
+        List<Recipe> allRecipes = data.getRecipes();
+        assertEquals(5, allRecipes.size());
+        for (Recipe recipe: allRecipes) {
+            if (Objects.equals(recipe.getOutput(), "door")) {
+                assertEquals(ProcessedRecipe.class, recipe.getClass());
+            }
+            if (Objects.equals(recipe.getOutput(), "handle")) {
+                assertEquals(ProcessedRecipe.class, recipe.getClass());
+            }
+            if (Objects.equals(recipe.getOutput(), "hinge")) {
+                assertEquals(ProcessedRecipe.class, recipe.getClass());
+            }
+            if (Objects.equals(recipe.getOutput(), "wood")) {
+                assertEquals(RawRecipe.class, recipe.getClass());
+            }
+            if (Objects.equals(recipe.getOutput(), "metal")) {
+                assertEquals(RawRecipe.class, recipe.getClass());
+            }
+        }
+    }
 
     @Test
     void testHashCode() {

@@ -1,10 +1,31 @@
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Types.Type;
+import ece651.FactorySimulator.Types.TypeBuilder;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class TypeTest {
+
+    @Test
+    void testReconstructType() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
+        List<Type> allTypes = data.getTypes();
+        for (Type type : allTypes) {
+            List<Recipe> allRecipe = type.getRecipes();
+            assertTrue(allRecipe.isEmpty());
+        }
+        TypeBuilder.build(data);
+        for (Type type : allTypes) {
+            List<Recipe> allRecipe = type.getRecipes();
+            assertFalse(allRecipe.isEmpty());
+        }
+    }
 
     @Test
     void testHashCode() {

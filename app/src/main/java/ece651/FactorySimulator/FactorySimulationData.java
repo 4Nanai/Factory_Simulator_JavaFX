@@ -1,6 +1,9 @@
 package ece651.FactorySimulator;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Types.Type;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,6 +21,17 @@ public class FactorySimulationData {
         this.buildings = new ArrayList<>();
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
+    }
+
+    // Getters
+    public List<Building> getBuildings() {
+        return buildings;
+    }
+    public List<Type> getTypes() {
+        return types;
+    }
+    public List<Recipe> getRecipes() {
+        return recipes;
     }
 
     @Override

@@ -31,14 +31,14 @@
     "sources" : [ ]
   } ],
   "types" : [ {
-    "name" : "door",
-    "recipes" : [ "door" ]
+    "recipes" : [ "door" ],
+    "name" : "door"
   }, {
-    "name" : "handle",
-    "recipes" : [ "handle" ]
+    "recipes" : [ "handle" ],
+    "name" : "handle"
   }, {
-    "name" : "hinge",
-    "recipes" : [ "hinge" ]
+    "recipes" : [ "hinge" ],
+    "name" : "hinge"
   } ],
   "recipes" : [ {
     "output" : "door",

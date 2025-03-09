@@ -24,8 +24,8 @@ class FactorySimulationDataTest {
     }
 
     // This method is used to read the JSON file and return the FactorySimulationData object
-    private static FactorySimulationData getSimulationData(String fileName) throws IOException {
-        FactorySimulationData data = null;
+    public static FactorySimulationData getSimulationData(String fileName) throws IOException {
+        FactorySimulationData data;
         StringBuilder json = new StringBuilder();
         try (FileReader fileReader = new FileReader(fileName)) {
             BufferedReader bufferedReader = new BufferedReader(fileReader);

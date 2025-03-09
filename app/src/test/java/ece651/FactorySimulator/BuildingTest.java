@@ -1,10 +1,43 @@
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.BuildingBuilder;
+import ece651.FactorySimulator.Buildings.Factory;
+import ece651.FactorySimulator.Buildings.Mine;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+import java.util.List;
+import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class BuildingTest {
+
+    @Test
+    void testReconstructBuilding() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
+        BuildingBuilder.build(data);
+        List<Building> buildings = data.getBuildings();
+        assertEquals(5, buildings.size());
+        for (Building building : buildings) {
+            if (Objects.equals(building.getName(), "D")) {
+                assertEquals(Factory.class, building.getClass());
+            }
+            if (Objects.equals(building.getName(), "Ha")) {
+                assertEquals(Factory.class, building.getClass());
+            }
+            if (Objects.equals(building.getName(), "Hi")) {
+                assertEquals(Factory.class, building.getClass());
+            }
+            if (Objects.equals(building.getName(), "W")) {
+                assertEquals(Mine.class, building.getClass());
+            }
+            if (Objects.equals(building.getName(), "M")) {
+                assertEquals(Mine.class, building.getClass());
+            }
+        }
+    }
 
     @Test
     void testHashCode() {
