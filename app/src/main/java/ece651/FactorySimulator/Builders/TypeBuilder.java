@@ -1,11 +1,12 @@
-package ece651.FactorySimulator.Types;
+package ece651.FactorySimulator.Builders;
 
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Types.Type;
 
 import java.util.List;
 
-public class TypeBuilder {
+public class TypeBuilder extends AbstractBuilder{
 
     /**
      * Builds the types by associating them with their corresponding recipes.
@@ -14,7 +15,8 @@ public class TypeBuilder {
      * @param data the FactorySimulationData containing the list of types and recipes
      * @throws IllegalArgumentException if a recipe name in a type is not found in the list of recipes
      */
-    public static void build(FactorySimulationData data) {
+    @Override
+    public void build(FactorySimulationData data) {
         List<Type> allTypes = data.getTypes();
         for (Type type : allTypes) {
             List<String> recipesName = type.getRecipesName();

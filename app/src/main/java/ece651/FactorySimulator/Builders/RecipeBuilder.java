@@ -1,10 +1,13 @@
-package ece651.FactorySimulator.Recipes;
+package ece651.FactorySimulator.Builders;
 
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Recipes.ProcessedRecipe;
+import ece651.FactorySimulator.Recipes.RawRecipe;
+import ece651.FactorySimulator.Recipes.Recipe;
 
 import java.util.List;
 
-public class RecipeBuilder {
+public class RecipeBuilder extends AbstractBuilder {
     /**
      * Builds the recipes based on their processed or raw state.
      * This method modifies the FactorySimulationData object.
@@ -12,7 +15,8 @@ public class RecipeBuilder {
      *
      * @param data the FactorySimulationData containing the list of recipes
      */
-    public static void build(FactorySimulationData data) {
+    @Override
+    public void build(FactorySimulationData data) {
         List<Recipe> allRecipes = data.getRecipes();
         int length = allRecipes.size();
         for (int i = length - 1; i >= 0; i--) {

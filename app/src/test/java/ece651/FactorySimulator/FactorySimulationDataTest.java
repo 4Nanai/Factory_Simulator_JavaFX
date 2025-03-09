@@ -6,7 +6,7 @@ import java.io.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class FactorySimulationDataTest {
+public class FactorySimulationDataTest {
     @Test
     void testCreateFactorySimulationData() throws IOException {
         FactorySimulationData data;

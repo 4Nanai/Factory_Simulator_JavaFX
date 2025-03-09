@@ -1,5 +1,8 @@
-package ece651.FactorySimulator.Buildings;
+package ece651.FactorySimulator.Builders;
 
+import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.Factory;
+import ece651.FactorySimulator.Buildings.Mine;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Types.Type;
@@ -10,14 +13,15 @@ import java.util.List;
  * This class is responsible for reconstructing the buildings.
  * The build method should be called after Recipe and Type are reconstructed.
  */
-public class BuildingBuilder {
+public class BuildingBuilder extends AbstractBuilder {
 
     /**
      * Reconstructs the buildings with the correct types.
      *
      * @param data the FactorySimulationData containing the list of buildings, types, and recipes
      */
-    public static void build(FactorySimulationData data) {
+    @Override
+    public void build(FactorySimulationData data) {
         List<Building> allBuildings = data.getBuildings();
         List<Type> allTypes = data.getTypes();
         List<Recipe> allRecipes = data.getRecipes();
@@ -49,7 +53,7 @@ public class BuildingBuilder {
                 Recipe mine = allRecipes.stream()
                                         .filter(r -> r.getOutput().equals(building.getMineName()))
                                         .findFirst()
-                                        .orElseThrow(() -> new IllegalArgumentException("" +
+                                        .orElseThrow(() -> new IllegalArgumentException(
                                                 "Mine not found when construct Buildings: " + building.getMineName()));
                 allBuildings.add(new Mine(building, mine));
             } else {

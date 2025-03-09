@@ -3,7 +3,7 @@ package ece651.FactorySimulator;
 import ece651.FactorySimulator.Recipes.ProcessedRecipe;
 import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
-import ece651.FactorySimulator.Recipes.RecipeBuilder;
+import ece651.FactorySimulator.Builders.RecipeBuilder;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -12,14 +12,19 @@ import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class RecipeTest {
+public class RecipeTest {
 
     @Test
     void testReconstructRecipe() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
-        RecipeBuilder.build(data);
+        RecipeBuilder rb = new RecipeBuilder();
+        rb.build(data);
         List<Recipe> allRecipes = data.getRecipes();
         assertEquals(5, allRecipes.size());
+        testRecipesUsingDoors1(allRecipes);
+    }
+
+    public static void testRecipesUsingDoors1(List<Recipe> allRecipes) {
         for (Recipe recipe: allRecipes) {
             if (Objects.equals(recipe.getOutput(), "door")) {
                 assertEquals(ProcessedRecipe.class, recipe.getClass());

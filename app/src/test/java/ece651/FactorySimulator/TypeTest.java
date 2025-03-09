@@ -2,7 +2,7 @@ package ece651.FactorySimulator;
 
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Types.Type;
-import ece651.FactorySimulator.Types.TypeBuilder;
+import ece651.FactorySimulator.Builders.TypeBuilder;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -10,7 +10,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class TypeTest {
+public class TypeTest {
 
     @Test
     void testReconstructType() throws IOException {
@@ -20,7 +20,13 @@ class TypeTest {
             List<Recipe> allRecipe = type.getRecipes();
             assertTrue(allRecipe.isEmpty());
         }
-        TypeBuilder.build(data);
+        TypeBuilder tb = new TypeBuilder();
+        tb.build(data);
+        testTypesUsingDoors1(allTypes);
+    }
+
+    public static void testTypesUsingDoors1(List<Type> allTypes) {
+        assertEquals(3, allTypes.size());
         for (Type type : allTypes) {
             List<Recipe> allRecipe = type.getRecipes();
             assertFalse(allRecipe.isEmpty());

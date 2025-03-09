@@ -1,7 +1,7 @@
 package ece651.FactorySimulator;
 
 import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Buildings.BuildingBuilder;
+import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.Mine;
 import org.junit.jupiter.api.Test;
@@ -12,14 +12,19 @@ import java.util.Objects;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class BuildingTest {
+public class BuildingTest {
 
     @Test
     void testReconstructBuilding() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
-        BuildingBuilder.build(data);
+        BuildingBuilder bb = new BuildingBuilder();
+        bb.build(data);
         List<Building> buildings = data.getBuildings();
         assertEquals(5, buildings.size());
+        testBuildingsUsingDoors1(buildings);
+    }
+
+    public static void testBuildingsUsingDoors1(List<Building> buildings) {
         for (Building building : buildings) {
             if (Objects.equals(building.getName(), "D")) {
                 assertEquals(Factory.class, building.getClass());
