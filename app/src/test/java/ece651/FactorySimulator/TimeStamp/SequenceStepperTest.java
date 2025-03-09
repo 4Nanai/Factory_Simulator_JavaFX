@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.TimeStamp;
 
+import ece651.FactorySimulator.Buildings.Building;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -15,7 +16,7 @@ class SequenceStepperTest {
     }
 
     @Test
-    void testObserver() {
+    void testMockObserver() {
         IStepable mockBuilding = mock(IStepable.class);
         SequenceStepper sequenceStepper = new SequenceStepper();
         sequenceStepper.attach(mockBuilding);
@@ -25,5 +26,14 @@ class SequenceStepperTest {
         sequenceStepper.detach(mockBuilding);
         sequenceStepper.stepAll(1);
         verify(mockBuilding, times(1)).step();
+    }
+
+    @Test
+    void testRealBuilding() {
+        Building building = new Building();
+        SequenceStepper sequenceStepper = new SequenceStepper();
+        sequenceStepper.attach(building);
+        sequenceStepper.stepAll(1);
+        assertEquals(1, building.stepCount);
     }
 }
