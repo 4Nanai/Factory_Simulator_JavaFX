@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 public class Type {
     @JsonProperty("name")
@@ -18,5 +19,19 @@ public class Type {
                 "\n   name='" + name + '\'' +
                 "\n   recipesName=" + recipesName +
                 "\n  }";
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Type type = (Type) o;
+        return Objects.equals(name, type.name) &&
+                Objects.equals(recipesName, type.recipesName) &&
+                Objects.equals(recipes, type.recipes);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(name, recipesName, recipes);
     }
 }

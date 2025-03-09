@@ -15,4 +15,14 @@ public class JsonUtility {
             return null;
         }
     }
+
+    // This method is used to convert an object to a JSON string.
+    public static String toJson(Object object) {
+        try {
+            return objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(object);
+        } catch (Exception e) {
+            System.err.println(e.getMessage());
+            return null;
+        }
+    }
 }

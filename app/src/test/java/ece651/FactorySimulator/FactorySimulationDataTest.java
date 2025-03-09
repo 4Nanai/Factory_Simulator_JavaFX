@@ -8,7 +8,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class FactorySimulationDataTest {
     @Test
-    void testCreateFactorySimulationData() {
+    void testCreateFactorySimulationData() throws IOException {
         FactorySimulationData data;
         String fileName = "src/test/resources/doors1.json";
         data = getSimulationData(fileName);
@@ -17,14 +17,14 @@ class FactorySimulationDataTest {
 
     @Test
     void testFileNotFound() {
-        FactorySimulationData data;
         String fileName = "src/test/resources/doors.json";
-        data = getSimulationData(fileName);
-        assertNull(data);
+        assertThrows(IOException.class, () -> {
+            getSimulationData(fileName);
+        });
     }
 
     // This method is used to read the JSON file and return the FactorySimulationData object
-    private static FactorySimulationData getSimulationData(String fileName) {
+    private static FactorySimulationData getSimulationData(String fileName) throws IOException {
         FactorySimulationData data = null;
         StringBuilder json = new StringBuilder();
         try (FileReader fileReader = new FileReader(fileName)) {
@@ -35,12 +35,13 @@ class FactorySimulationDataTest {
             data = JsonUtility.fromJson(json.toString(), FactorySimulationData.class);
         } catch (IOException e) {
             System.err.println("Could not read file");
+            throw e;
         }
         return data;
     }
 
     @Test
-    void testToString() {
+    void testToString() throws IOException {
         String fileName = "src/test/resources/doors1.json";
         FactorySimulationData data = getSimulationData(fileName);
         String expected = "FactorySimulationData{\n" +
@@ -116,5 +117,62 @@ class FactorySimulationDataTest {
                 "  }]\n" +
                 "}";
         assertEquals(expected, data.toString());
+    }
+
+    @Test
+    void testSaveFactorySimulationData() throws IOException {
+        FactorySimulationData data;
+        String inputFileName = "src/test/resources/doors1.json";
+        data = getSimulationData(inputFileName);
+        assertNotNull(data);
+        String json = JsonUtility.toJson(data);
+        assertNotNull(json);
+        String outputFileName = "src/test/resources/doors1_save.json";
+        saveJsonToFile(outputFileName, json);
+        FactorySimulationData savedData = getSimulationData(outputFileName);
+        assertEquals(savedData, data);
+    }
+
+    @Test
+    void testSaveJsonToFileIOException() {
+        // Create a file object pointing to a directory (not a file)
+        File directory = new File("src/test/resources");
+        // Use the directory path as the file name to trigger IOException
+        String directoryPath = directory.getAbsolutePath();
+        String json = "{\"key\":\"value\"}";
+        // Assert that IOException is thrown
+        assertThrows(IOException.class, () -> {
+            saveJsonToFile(directoryPath, json);
+        });
+    }
+
+    // This method is used to save the JSON string to a file
+    private void saveJsonToFile(String fileName, String json) throws IOException {
+        try (FileWriter fileWriter = new FileWriter(fileName)) {
+            fileWriter.write(json);
+        } catch (IOException e) {
+            System.err.println("Could not write to file");
+            throw e;
+        }
+    }
+
+    @Test
+    void testNotEquals() throws IOException {
+        String fileName = "src/test/resources/doors1.json";
+        FactorySimulationData data = getSimulationData(fileName);
+        String fileName2 = "src/test/resources/doors2.json";
+        FactorySimulationData data2 = getSimulationData(fileName2);
+        assertNotEquals(data, data2);
+    }
+
+    @Test
+    void testEquals() throws IOException {
+        String fileName = "src/test/resources/doors1.json";
+        FactorySimulationData data = getSimulationData(fileName);
+        FactorySimulationData data2 = getSimulationData(fileName);
+        Object obj = new Object();
+        assertEquals(data, data2);
+        assertEquals(data.hashCode(), data2.hashCode());
+        assertFalse(data.equals(obj));
     }
 }
