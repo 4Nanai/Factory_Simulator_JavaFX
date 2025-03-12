@@ -22,6 +22,8 @@ allprojects{
 }
 clover{
     compiler {
+        sourceCompatibility = 1.8
+        targetCompatibility = 1.8
         additionalArgs = "-g:lines,source,vars"
     }
     report {
