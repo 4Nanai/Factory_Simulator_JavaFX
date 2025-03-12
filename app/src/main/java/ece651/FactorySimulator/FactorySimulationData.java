@@ -1,15 +1,14 @@
 package ece651.FactorySimulator;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Types.Type;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class FactorySimulationData {
     @JsonProperty("buildings")
@@ -18,15 +17,27 @@ public class FactorySimulationData {
     private final List<Type> types;
     @JsonProperty("recipes")
     private final List<Recipe> recipes;
-
     @JsonProperty("requests")
     private final List<Request> requests;
+
+    @JsonIgnore
+    private final Map<String, Building> buildingMap;
+    @JsonIgnore
+    private final Map<String, Type> typeMap;
+    @JsonIgnore
+    private final Map<String, Recipe> recipeMap;
+    @JsonIgnore
+    private final Map<Integer, Request> requestMap;
 
     public FactorySimulationData() {
         this.buildings = new ArrayList<>();
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
+        this.buildingMap = new HashMap<>();
+        this.typeMap = new HashMap<>();
+        this.recipeMap = new HashMap<>();
+        this.requestMap = new HashMap<>();
     }
 
     // Getters
@@ -39,31 +50,29 @@ public class FactorySimulationData {
     public List<Recipe> getRecipes() {
         return recipes;
     }
-
-    public Building getExactBuilding(String name) {
-        return buildings.stream()
-                .filter(building -> building.getName().equals(name))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Try to get a non-existent Building"));
-    }
-
-    public Type getExactType(String name) {
-        return types.stream()
-                .filter(type -> type.getName().equals(name))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Try to get a non-existent Type"));
-    }
-
-    public Recipe getExactRecipe(String output) {
-        return recipes.stream()
-                .filter(recipe -> recipe.getOutput().equals(output))
-                .findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Try to get a non-existent Recipe"));
-    }
-
     @JsonGetter("requests")
     public List<Request> getRequests() {
         return requests;
+    }
+
+    public Building getExactBuilding(String name) {
+        if (buildingMap.containsKey(name)) return buildingMap.get(name);
+        throw new IllegalArgumentException("Try to get a non-existent Building");
+    }
+
+    public Type getExactType(String name) {
+        if (typeMap.containsKey(name)) return typeMap.get(name);
+        throw new IllegalArgumentException("Try to get a non-existent Type");
+    }
+
+    public Recipe getExactRecipe(String output) {
+        if (recipeMap.containsKey(output)) return recipeMap.get(output);
+        throw new IllegalArgumentException("Try to get a non-existent Recipe");
+    }
+
+    public Request getExactRequest(int uid) {
+        if (requestMap.containsKey(uid)) return requestMap.get(uid);
+        throw new IllegalArgumentException("Try to get a non-existent Request");
     }
 
     @Override
@@ -75,17 +84,35 @@ public class FactorySimulationData {
                 "\n}";
     }
 
+    @JsonIgnore
+    public Map<String, Building> getBuildingMap() {
+        return buildingMap;
+    }
+
+    @JsonIgnore
+    public Map<String, Type> getTypeMap() {
+        return typeMap;
+    }
+
+    @JsonIgnore
+    public Map<String, Recipe> getRecipeMap() {
+        return recipeMap;
+    }
+
+    @JsonIgnore
+    public Map<Integer, Request> getRequestMap() {
+        return requestMap;
+    }
+
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
-        FactorySimulationData that = (FactorySimulationData) o;
-        return Objects.equals(buildings, that.buildings) &&
-                Objects.equals(types, that.types) &&
-                Objects.equals(recipes, that.recipes);
+        FactorySimulationData data = (FactorySimulationData) o;
+        return Objects.equals(buildings, data.buildings) && Objects.equals(types, data.types) && Objects.equals(recipes, data.recipes) && Objects.equals(requests, data.requests) && Objects.equals(buildingMap, data.buildingMap) && Objects.equals(typeMap, data.typeMap) && Objects.equals(recipeMap, data.recipeMap) && Objects.equals(requestMap, data.requestMap);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(buildings, types, recipes);
+        return Objects.hash(buildings, types, recipes, requests, buildingMap, typeMap, recipeMap, requestMap);
     }
 }

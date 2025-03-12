@@ -14,7 +14,7 @@ public class TypeTest {
 
     @Test
     void testReconstructType() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
         List<Type> types = data.getTypes();
         List<Recipe> recipes = data.getRecipes();
         List<String> recipeName = new ArrayList<>();
@@ -36,6 +36,6 @@ public class TypeTest {
         assertEquals(type1, type2);
         assertEquals(type1.hashCode(), type2.hashCode());
         assertNotEquals(obj, type1);
-        assertFalse(type1.equals(obj));
+        assertNotEquals(type1, obj);
     }
 }

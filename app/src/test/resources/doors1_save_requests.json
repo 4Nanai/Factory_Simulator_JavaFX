@@ -75,11 +75,11 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 104,
+    "RequestUID" : 107,
     "creatTime" : 1,
     "type" : "Type",
     "source" : "Source",
     "target" : "Target",
-    "state" : "WAITING"
+    "status" : "PENDING"
   } ]
 }

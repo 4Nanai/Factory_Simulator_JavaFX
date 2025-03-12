@@ -16,8 +16,9 @@ public class Request {
     protected String sourceFactory;
     @JsonProperty("target")
     protected String targetFactory;
-    @JsonProperty("state")
-    protected RequestState state = RequestState.WAITING;
+    @JsonProperty("status")
+    protected RequestStatus status = RequestStatus.PENDING;
+
 
     public Request() {
     }
@@ -42,8 +43,8 @@ public class Request {
         return targetFactory;
     }
 
-    public RequestState getState() {
-        return state;
+    public RequestStatus getStatus() {
+        return status;
     }
 
     public String getType() {
@@ -62,18 +63,18 @@ public class Request {
                 ", type='" + type + '\'' +
                 ", sourceFactory='" + sourceFactory + '\'' +
                 ", targetFactory='" + targetFactory + '\'' +
-                ", state=" + state;
+                ", state=" + status;
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Request request = (Request) o;
-        return uid == request.uid && createTime == request.createTime && Objects.equals(type, request.type) && Objects.equals(sourceFactory, request.sourceFactory) && Objects.equals(targetFactory, request.targetFactory) && state == request.state;
+        return uid == request.uid && createTime == request.createTime && Objects.equals(type, request.type) && Objects.equals(sourceFactory, request.sourceFactory) && Objects.equals(targetFactory, request.targetFactory) && status == request.status;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(uid, createTime, type, sourceFactory, targetFactory, state);
+        return Objects.hash(uid, createTime, type, sourceFactory, targetFactory, status);
     }
 }

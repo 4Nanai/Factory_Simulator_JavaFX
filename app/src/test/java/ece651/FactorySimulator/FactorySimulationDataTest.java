@@ -1,5 +1,6 @@
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Requests.Request;
 import org.junit.jupiter.api.Test;
 
@@ -8,22 +9,23 @@ import java.io.*;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FactorySimulationDataTest {
+    public static final String doors1 = "src/test/resources/doors1.json";
+    public static final String doors2 = "src/test/resources/doors2.json";
     @Test
     void testCreateFactorySimulationData() throws IOException {
         FactorySimulationData data;
-        String fileName = "src/test/resources/doors1.json";
-        data = getSimulationData(fileName);
+        data = loadJsonToData(doors1);
         assertNotNull(data);
     }
 
     @Test
     void testFileNotFound() {
         String fileName = "src/test/resources/doors.json";
-        assertThrows(IOException.class, () -> getSimulationData(fileName));
+        assertThrows(IOException.class, () -> loadJsonToData(fileName));
     }
 
     // This method is only used in test to read the JSON file and return the FactorySimulationData object
-    public static FactorySimulationData getSimulationData(String fileName) throws IOException {
+    public static FactorySimulationData loadJsonToData(String fileName) throws IOException {
         FactorySimulationData data;
         StringBuilder json = new StringBuilder();
         try (FileReader fileReader = new FileReader(fileName)) {
@@ -41,8 +43,7 @@ public class FactorySimulationDataTest {
 
     @Test
     void testToString() throws IOException {
-        String fileName = "src/test/resources/doors1.json";
-        FactorySimulationData data = getSimulationData(fileName);
+        FactorySimulationData data = loadJsonToData(doors1);
         String expected = "FactorySimulationData{\n" +
                 " buildings=[\n" +
                 "  Building{\n" +
@@ -121,14 +122,13 @@ public class FactorySimulationDataTest {
     @Test
     void testSaveFactorySimulationData() throws IOException {
         FactorySimulationData data;
-        String inputFileName = "src/test/resources/doors1.json";
-        data = getSimulationData(inputFileName);
+        data = loadJsonToData(doors1);
         assertNotNull(data);
         String json = JsonUtility.toJson(data);
         assertNotNull(json);
         String outputFileName = "src/test/resources/doors1_save.json";
         saveJsonToFile(outputFileName, json);
-        FactorySimulationData savedData = getSimulationData(outputFileName);
+        FactorySimulationData savedData = loadJsonToData(outputFileName);
         assertEquals(savedData, data);
     }
 
@@ -144,7 +144,7 @@ public class FactorySimulationDataTest {
     }
 
     // This method is used to save the JSON string to a file
-    private void saveJsonToFile(String fileName, String json) throws IOException {
+    public static void saveJsonToFile(String fileName, String json) throws IOException {
         try (FileWriter fileWriter = new FileWriter(fileName)) {
             fileWriter.write(json);
         } catch (IOException e) {
@@ -155,34 +155,35 @@ public class FactorySimulationDataTest {
 
     @Test
     void testNotEquals() throws IOException {
-        String fileName = "src/test/resources/doors1.json";
-        FactorySimulationData data = getSimulationData(fileName);
+        FactorySimulationData data = loadJsonToData(doors1);
         String fileName2 = "src/test/resources/doors2.json";
-        FactorySimulationData data2 = getSimulationData(fileName2);
+        FactorySimulationData data2 = loadJsonToData(fileName2);
         assertNotEquals(data, data2);
     }
 
     @Test
     void testEquals() throws IOException {
-        String fileName = "src/test/resources/doors1.json";
-        FactorySimulationData data = getSimulationData(fileName);
-        FactorySimulationData data2 = getSimulationData(fileName);
+        FactorySimulationData data = loadJsonToData(doors1);
+        FactorySimulationData data2 = loadJsonToData(doors1);
         Object obj = new Object();
         assertEquals(data, data2);
         assertEquals(data.hashCode(), data2.hashCode());
-        assertFalse(data.equals(obj));
+        assertNotEquals(data, obj);
     }
 
     @Test
     void testRequestDeserialize() throws IOException {
-        String fileName = "src/test/resources/doors1.json";
-        String fileName1 = "src/test/resources/doors1_save_requests.json";
-        FactorySimulationData data = FactorySimulationDataTest.getSimulationData(fileName);
+        String filename = "src/test/resources/doors1_save_requests.json";
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(doors1);
         data.getRequests().add(new Request("Type", "Source", "Target"));
         String json = JsonUtility.toJson(data);
-        saveJsonToFile(fileName1, json);
-        FactorySimulationData data1 = FactorySimulationDataTest.getSimulationData(fileName1);
+        saveJsonToFile(filename, json);
+        FactorySimulationData data1 = FactorySimulationDataTest.loadJsonToData(filename);
         assertEquals(data.getRequests(), data1.getRequests());
+        assertThrows(IllegalArgumentException.class, () -> {
+            final DataBuilder abstractBuilder = new DataBuilder(data1);
+            abstractBuilder.build();
+        });
         assertEquals(data.getRequests().get(0).hashCode(), data1.getRequests().get(0).hashCode());
     }
 }

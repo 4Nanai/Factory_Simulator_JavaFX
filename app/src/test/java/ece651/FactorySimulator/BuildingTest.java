@@ -1,6 +1,6 @@
 package ece651.FactorySimulator;
 
-import ece651.FactorySimulator.Builders.AbstractBuilder;
+import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Buildings.Factory;
@@ -19,7 +19,7 @@ public class BuildingTest {
 
     @Test
     void testReconstructBuilding() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
         BuildingBuilder bb = new BuildingBuilder(data);
         bb.build();
         List<Building> buildings = data.getBuildings();
@@ -54,13 +54,13 @@ public class BuildingTest {
         Object obj = new Object();
         assertEquals(building1, building2);
         assertEquals(building1.hashCode(), building2.hashCode());
-        assertFalse(building1.equals(obj));
+        assertNotEquals(building1, obj);
     }
 
     @Test
     void testGetExact() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
-        AbstractBuilder ab = new AbstractBuilder(data);
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        DataBuilder ab = new DataBuilder(data);
         List<Building> buildings = data.getBuildings();
         for (Building building : buildings) {
             assertThrows(UnsupportedOperationException.class, building::getType);
@@ -69,6 +69,10 @@ public class BuildingTest {
 
         ab.build();
         buildings = data.getBuildings();
+        assertThrows(IllegalArgumentException.class, () -> data.getExactBuilding("A"));
+        assertThrows(IllegalArgumentException.class, () -> data.getExactRecipe("Key"));
+        assertThrows(IllegalArgumentException.class, () -> data.getExactType("bush"));
+        assertThrows(IllegalArgumentException.class, () -> data.getExactRequest(114514));
 
         List<Type> types = data.getTypes();
         List<Recipe> recipes = data.getRecipes();

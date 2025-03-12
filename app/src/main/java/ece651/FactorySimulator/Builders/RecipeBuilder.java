@@ -6,8 +6,9 @@ import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
 
 import java.util.List;
+import java.util.Map;
 
-public class RecipeBuilder extends AbstractBuilder {
+public class RecipeBuilder extends DataBuilder {
     public RecipeBuilder(FactorySimulationData data) {
         super(data);
     }
@@ -19,15 +20,20 @@ public class RecipeBuilder extends AbstractBuilder {
      */
     @Override
     public void build() {
-        List<Recipe> allRecipes = data.getRecipes();
-        int length = allRecipes.size();
+        List<Recipe> recipes = data.getRecipes();
+        Map<String, Recipe> recipeMap = data.getRecipeMap();
+        int length = recipes.size();
         for (int i = length - 1; i >= 0; i--) {
-            Recipe recipe = allRecipes.get(i);
-            allRecipes.remove(i);
+            Recipe recipe = recipes.get(i);
+            recipes.remove(i);
             if (recipe.isProcessed()) { // recipe has ingredients
-                allRecipes.add(new ProcessedRecipe(recipe, data));
+                ProcessedRecipe processedRecipe = new ProcessedRecipe(recipe, data);
+                recipes.add(processedRecipe);
+                recipeMap.put(processedRecipe.getOutput(), processedRecipe);
             } else if (recipe.isRaw()) { // recipe has no ingredient
-                allRecipes.add(new RawRecipe(recipe, data));
+                RawRecipe rawRecipe = new RawRecipe(recipe, data);
+                recipes.add(rawRecipe);
+                recipeMap.put(rawRecipe.getOutput(), rawRecipe);
             }
         }
     }

@@ -50,28 +50,30 @@ class RequestTest {
         assertEquals("Type", request.getType());
         assertEquals("Source", request.getSourceFactory());
         assertEquals("Target", request.getTargetFactory());
-        assertEquals(RequestState.WAITING, request.getState());
+        assertEquals(RequestStatus.PENDING, request.getStatus());
     }
 
     @Test
     void testUserRequest() {
         Request request = new UserRequest("Type", "Target");
+        Request request1 = new Request("Type", null, "Target");
         assertEquals("Type", request.getType());
         assertEquals("Target", request.getTargetFactory());
-        assertEquals(RequestState.WAITING, request.getState());
+        assertEquals(RequestStatus.PENDING, request.getStatus());
         assertNull(request.getSourceFactory());
+        assertNotEquals(request1, request);
     }
 
     @Test
     void testToString() {
         Request request = new Request("Type", "Source", "Target");
-        String expected = "[Request uid=" + request.getUid() + "]: createTime=" + request.getCreateTime() + ", type='Type', sourceFactory='Source', targetFactory='Target', state=WAITING";
+        String expected = "[Request uid=" + request.getUid() + "]: createTime=" + request.getCreateTime() + ", type='Type', sourceFactory='Source', targetFactory='Target', state=PENDING";
         assertEquals(expected, request.toString());
         SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.step();
         Request request1 = new Request("Type", "Source", "Target");
         assertNotEquals(request1, request);
-        expected = "[Request uid=" + (request.getUid() + 1) + "]: createTime=" + (request.getCreateTime() + 1) + ", type='Type', sourceFactory='Source', targetFactory='Target', state=WAITING";
+        expected = "[Request uid=" + (request.getUid() + 1) + "]: createTime=" + (request.getCreateTime() + 1) + ", type='Type', sourceFactory='Source', targetFactory='Target', state=PENDING";
         assertEquals(expected, request1.toString());
     }
 }

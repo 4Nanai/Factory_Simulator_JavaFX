@@ -8,11 +8,11 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.List;
 
-class AbstractBuilderTest {
+class DataBuilderTest {
     @Test
     void testBuild() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
-        AbstractBuilder ab = new AbstractBuilder(data);
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        DataBuilder ab = new DataBuilder(data);
         ab.build();
         List<Building> buildings = data.getBuildings();
         List<Recipe> recipes = data.getRecipes();

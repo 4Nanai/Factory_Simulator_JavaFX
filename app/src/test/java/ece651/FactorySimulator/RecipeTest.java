@@ -16,7 +16,7 @@ public class RecipeTest {
 
     @Test
     void testReconstructRecipe() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
         RecipeBuilder rb = new RecipeBuilder(data);
         rb.build();
         List<Recipe> allRecipes = data.getRecipes();
@@ -51,6 +51,6 @@ public class RecipeTest {
         Object obj = new Object();
         assertEquals(recipe1, recipe2);
         assertEquals(recipe1.hashCode(), recipe2.hashCode());
-        assertFalse(recipe1.equals(obj));
+        assertNotEquals(recipe1, obj);
     }
 }
