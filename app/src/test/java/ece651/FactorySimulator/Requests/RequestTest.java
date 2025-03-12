@@ -20,8 +20,7 @@ class RequestTest {
         for (int i = 0; i < numThreads; i++) {
             final int index = i;
             threads[i] = new Thread(() -> {
-                requests[index] = new Request(new Recipe(), new Building(), new Building()) {
-                };
+                requests[index] = new Request(new Recipe(), new Building(), new Building());
                 uids[index] = requests[index].getUid();
             });
         }
@@ -52,5 +51,13 @@ class RequestTest {
         assertEquals(new Recipe(), request.getRecipe());
         assertEquals(new Building(), request.getSource());
         assertEquals(new Building(), request.getDest());
+    }
+
+    @Test
+    void testUserRequest() {
+        Request request = new UserRequest(new Recipe(), new Building());
+        assertEquals(new Recipe(), request.getRecipe());
+        assertEquals(new Building(), request.getDest());
+        assertNull(request.getSource());
     }
 }

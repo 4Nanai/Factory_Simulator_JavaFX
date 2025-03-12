@@ -3,11 +3,11 @@ package ece651.FactorySimulator.Requests;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Recipes.Recipe;
 
-public abstract class Request {
-    private final int uid; // Unique Request id
-    private final Recipe recipe;
-    private final Building source;
-    private final Building dest;
+public class Request {
+    protected final int uid; // Unique Request id
+    protected final Recipe recipe;
+    protected final Building source;
+    protected final Building dest;
 
     public Request(Recipe recipe, Building source, Building dest) {
         uid = UidGenerator.getInstance().getUid();
