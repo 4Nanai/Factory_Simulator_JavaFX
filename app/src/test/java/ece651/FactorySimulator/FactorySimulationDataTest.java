@@ -1,5 +1,6 @@
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Requests.Request;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
@@ -170,5 +171,18 @@ public class FactorySimulationDataTest {
         assertEquals(data, data2);
         assertEquals(data.hashCode(), data2.hashCode());
         assertFalse(data.equals(obj));
+    }
+
+    @Test
+    void testRequestDeserialize() throws IOException {
+        String fileName = "src/test/resources/doors1.json";
+        String fileName1 = "src/test/resources/doors1_save_requests.json";
+        FactorySimulationData data = FactorySimulationDataTest.getSimulationData(fileName);
+        data.getRequests().add(new Request("Type", "Source", "Target"));
+        String json = JsonUtility.toJson(data);
+        saveJsonToFile(fileName1, json);
+        FactorySimulationData data1 = FactorySimulationDataTest.getSimulationData(fileName1);
+        assertEquals(data.getRequests(), data1.getRequests());
+        assertEquals(data.getRequests().get(0).hashCode(), data1.getRequests().get(0).hashCode());
     }
 }

@@ -73,5 +73,6 @@
     "output" : "metal",
     "ingredients" : { },
     "latency" : 1
-  } ]
+  } ],
+  "requests" : [ ]
 }

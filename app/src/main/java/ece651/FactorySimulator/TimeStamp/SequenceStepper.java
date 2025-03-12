@@ -8,15 +8,21 @@ import java.util.List;
  * It maintains a timestamp and allows stepping through all attached stepable objects.
  */
 public class SequenceStepper implements IStepable {
-    private int timeStamp;
-    private final List<IStepable> stepables;
+    private static SequenceStepper sequenceStepper;
+    private static int timeStamp = 0;
+    private final List<IStepable> stepables = new ArrayList<>();
 
     /**
      * Constructs a new SequenceStepper with an initial timestamp of 0 and an empty list of stepables.
      */
-    public SequenceStepper() {
-        this.timeStamp = 0;
-        this.stepables = new ArrayList<>();
+    private SequenceStepper() {
+    }
+
+    public static synchronized SequenceStepper getInstance() {
+        if (sequenceStepper == null) {
+            sequenceStepper = new SequenceStepper();
+        }
+        return sequenceStepper;
     }
 
     /**

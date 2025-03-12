@@ -1,8 +1,10 @@
 package ece651.FactorySimulator;
 
+import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Types.Type;
 
 import java.util.ArrayList;
@@ -17,10 +19,14 @@ public class FactorySimulationData {
     @JsonProperty("recipes")
     private final List<Recipe> recipes;
 
+    @JsonProperty("requests")
+    private final List<Request> requests;
+
     public FactorySimulationData() {
         this.buildings = new ArrayList<>();
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
+        this.requests = new ArrayList<>();
     }
 
     // Getters
@@ -53,6 +59,11 @@ public class FactorySimulationData {
                 .filter(recipe -> recipe.getOutput().equals(output))
                 .findFirst()
                 .orElseThrow(() -> new IllegalArgumentException("Try to get a non-existent Recipe"));
+    }
+
+    @JsonGetter("requests")
+    public List<Request> getRequests() {
+        return requests;
     }
 
     @Override

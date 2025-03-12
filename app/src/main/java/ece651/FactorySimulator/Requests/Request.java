@@ -1,34 +1,79 @@
 package ece651.FactorySimulator.Requests;
 
-import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Recipes.Recipe;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.TimeStamp.SequenceStepper;
+
+import java.util.Objects;
 
 public class Request {
-    protected final int uid; // Unique Request id
-    protected final Recipe recipe;
-    protected final Building source;
-    protected final Building dest;
+    @JsonProperty("RequestUID")
+    protected int uid; // Unique Request id
+    @JsonProperty("creatTime")
+    protected int createTime;
+    @JsonProperty("type")
+    protected String type;
+    @JsonProperty("source")
+    protected String sourceFactory;
+    @JsonProperty("target")
+    protected String targetFactory;
+    @JsonProperty("state")
+    protected RequestState state = RequestState.WAITING;
 
-    public Request(Recipe recipe, Building source, Building dest) {
-        uid = UidGenerator.getInstance().getUid();
-        this.recipe = recipe;
-        this.source = source;
-        this.dest = dest;
+    public Request() {
+    }
+
+    public Request(String type, String source, String target) {
+        this.uid = UidGenerator.getInstance().getUid();
+        this.createTime = SequenceStepper.getInstance().getTimeStamp();
+        this.type = type;
+        this.sourceFactory = source;
+        this.targetFactory = target;
     }
 
     public int getUid() {
         return uid;
     }
 
-    public Recipe getRecipe() {
-        return recipe;
+    public String getSourceFactory() {
+        return sourceFactory;
     }
 
-    public Building getSource() {
-        return source;
+    public String getTargetFactory() {
+        return targetFactory;
     }
 
-    public Building getDest() {
-        return dest;
+    public RequestState getState() {
+        return state;
+    }
+
+    public String getType() {
+        return type;
+    }
+
+    public int getCreateTime() {
+        return createTime;
+    }
+
+    @Override
+    public String toString() {
+        return "[Request " +
+                "uid=" + uid +
+                "]: createTime=" + createTime +
+                ", type='" + type + '\'' +
+                ", sourceFactory='" + sourceFactory + '\'' +
+                ", targetFactory='" + targetFactory + '\'' +
+                ", state=" + state;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Request request = (Request) o;
+        return uid == request.uid && createTime == request.createTime && Objects.equals(type, request.type) && Objects.equals(sourceFactory, request.sourceFactory) && Objects.equals(targetFactory, request.targetFactory) && state == request.state;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(uid, createTime, type, sourceFactory, targetFactory, state);
     }
 }

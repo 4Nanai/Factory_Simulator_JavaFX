@@ -9,16 +9,16 @@ import static org.mockito.Mockito.*;
 class SequenceStepperTest {
     @Test
     void testStep() {
-        SequenceStepper sequenceStepper = new SequenceStepper();
-        assertEquals(0, sequenceStepper.getTimeStamp());
+        SequenceStepper sequenceStepper = SequenceStepper.getInstance();
+        int currentTimeStamp = sequenceStepper.getTimeStamp();
         sequenceStepper.step();
-        assertEquals(1, sequenceStepper.getTimeStamp());
+        assertEquals(currentTimeStamp + 1, sequenceStepper.getTimeStamp());
     }
 
     @Test
     void testMockObserver() {
         IStepable mockBuilding = mock(IStepable.class);
-        SequenceStepper sequenceStepper = new SequenceStepper();
+        SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.attach(mockBuilding);
 
         sequenceStepper.stepAll(1);
@@ -31,7 +31,7 @@ class SequenceStepperTest {
     @Test
     void testRealBuilding() {
         Building building = new Building();
-        SequenceStepper sequenceStepper = new SequenceStepper();
+        SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.attach(building);
         sequenceStepper.stepAll(1);
         assertEquals(1, building.stepCount);
