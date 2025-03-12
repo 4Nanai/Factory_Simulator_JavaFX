@@ -2,7 +2,6 @@ package ece651.FactorySimulator.Types;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import ece651.FactorySimulator.Recipes.Recipe;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +13,8 @@ public class Type {
     @JsonProperty("recipes")
     private final List<String> recipesName = new ArrayList<>();
 
-    private final List<Recipe> recipes = new ArrayList<>();
+    public Type() {
+    }
 
     /**
      * Gets the name of the type.
@@ -33,15 +33,6 @@ public class Type {
     @JsonGetter("recipes")
     public List<String> getRecipesName() {
         return recipesName;
-    }
-
-    /**
-     * Gets the list of recipes.
-     *
-     * @return the list of recipes
-     */
-    public List<Recipe> getRecipes() {
-        return recipes;
     }
 
     /**
@@ -68,8 +59,7 @@ public class Type {
         if (o == null || getClass() != o.getClass()) return false;
         Type type = (Type) o;
         return Objects.equals(name, type.name) &&
-                Objects.equals(recipesName, type.recipesName) &&
-                Objects.equals(recipes, type.recipes);
+                Objects.equals(recipesName, type.recipesName);
     }
 
     /**
@@ -79,6 +69,6 @@ public class Type {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(name, recipesName, recipes);
+        return Objects.hash(name, recipesName);
     }
 }

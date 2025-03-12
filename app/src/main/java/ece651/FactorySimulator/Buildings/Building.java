@@ -1,8 +1,12 @@
 package ece651.FactorySimulator.Buildings;
 
+import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.TimeStamp.IStepable;
+import ece651.FactorySimulator.Types.Type;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -17,11 +21,10 @@ public class Building implements IStepable {
     private String mineName;
     @JsonProperty("sources")
     private final List<String> sourcesName = new ArrayList<>();
-
-    // There is a placeholders for the source building
-    // which will be set after all Factory and Mines are created
-    private final List<Building> sources = new ArrayList<>();
-
+    @JsonProperty("requestUID")
+    private final List<Integer> requestUID = new ArrayList<>();
+    @JsonIgnore
+    protected FactorySimulationData data = null;
     // This is a placeholder for the step count
     public int stepCount = 0;
 
@@ -36,11 +39,12 @@ public class Building implements IStepable {
      *
      * @param building the Building object to copy
      */
-    public Building(Building building) {
+    public Building(Building building, FactorySimulationData data) {
         this.name = building.name;
         this.typeName = building.typeName;
         this.mineName = building.mineName;
         this.sourcesName.addAll(building.sourcesName);
+        this.data = data;
     }
 
     /**
@@ -49,7 +53,7 @@ public class Building implements IStepable {
      * @return the name of the building
      */
     public String getName() {
-        return name;
+        return this.name;
     }
 
     /**
@@ -57,8 +61,19 @@ public class Building implements IStepable {
      *
      * @return the type name of the building
      */
+    @JsonGetter("type")
     public String getTypeName() {
-        return typeName;
+        return this.typeName;
+    }
+
+    public Type getType() {
+        if (data != null) {
+            return data.getExactType(this.typeName);
+        } else {
+            throw new UnsupportedOperationException(
+                    "Cannot call getType() on a Building that has not been rebuilt"
+            );
+        }
     }
 
     /**
@@ -66,8 +81,23 @@ public class Building implements IStepable {
      *
      * @return the mine name of the building
      */
+    @JsonGetter("mine")
     public String getMineName() {
-        return mineName;
+        return this.mineName;
+    }
+
+    public Recipe getMine() {
+        if (data != null) {
+            return data.getExactRecipe(this.mineName);
+        } else {
+            throw new UnsupportedOperationException(
+                    "Cannot call getMine() on a Building that has not been rebuilt"
+            );
+        }
+    }
+
+    public List<String> getSourcesName() {
+        return this.sourcesName;
     }
 
     /**
@@ -128,7 +158,7 @@ public class Building implements IStepable {
                 Objects.equals(typeName, building.typeName) &&
                 Objects.equals(mineName, building.mineName) &&
                 Objects.equals(sourcesName, building.sourcesName) &&
-                Objects.equals(sources, building.sources);
+                Objects.equals(requestUID, building.requestUID);
     }
 
     /**
@@ -138,6 +168,6 @@ public class Building implements IStepable {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(name, typeName, mineName, sourcesName, sources);
+        return Objects.hash(name, typeName, mineName, sourcesName, requestUID);
     }
 }

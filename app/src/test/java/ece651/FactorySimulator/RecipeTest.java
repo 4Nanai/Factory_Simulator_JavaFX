@@ -17,8 +17,8 @@ public class RecipeTest {
     @Test
     void testReconstructRecipe() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
-        RecipeBuilder rb = new RecipeBuilder();
-        rb.build(data);
+        RecipeBuilder rb = new RecipeBuilder(data);
+        rb.build();
         List<Recipe> allRecipes = data.getRecipes();
         assertEquals(5, allRecipes.size());
         testRecipesUsingDoors1(allRecipes);

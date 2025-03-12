@@ -1,44 +1,49 @@
 {
   "buildings" : [ {
     "stepCount" : 0,
-    "name" : "D",
     "type" : "door",
+    "name" : "D",
     "mine" : null,
-    "sources" : [ "W", "Hi", "Ha" ]
+    "sources" : [ "W", "Hi", "Ha" ],
+    "requestUID" : [ ]
   }, {
     "stepCount" : 0,
-    "name" : "Ha",
     "type" : "handle",
+    "name" : "Ha",
     "mine" : null,
-    "sources" : [ "M" ]
+    "sources" : [ "M" ],
+    "requestUID" : [ ]
   }, {
     "stepCount" : 0,
-    "name" : "Hi",
     "type" : "hinge",
+    "name" : "Hi",
     "mine" : null,
-    "sources" : [ "M" ]
+    "sources" : [ "M" ],
+    "requestUID" : [ ]
   }, {
     "stepCount" : 0,
+    "type" : null,
     "name" : "W",
-    "type" : null,
     "mine" : "wood",
-    "sources" : [ ]
+    "sources" : [ ],
+    "requestUID" : [ ]
   }, {
     "stepCount" : 0,
-    "name" : "M",
     "type" : null,
+    "name" : "M",
     "mine" : "metal",
-    "sources" : [ ]
+    "sources" : [ ],
+    "requestUID" : [ ]
   } ],
   "types" : [ {
-    "recipes" : [ "door" ],
-    "name" : "door"
+    "name" : "door",
+    "recipes" : [ "door" ]
   }, {
-    "recipes" : [ "handle" ],
-    "name" : "handle"
+    "name" : "handle",
+    "recipes" : [ "handle" ]
   }, {
-    "recipes" : [ "hinge" ],
-    "name" : "hinge"
+    "name" : "hinge",
+    "recipes" : [ "hinge" ]
   } ],
   "recipes" : [ {
     "output" : "door",

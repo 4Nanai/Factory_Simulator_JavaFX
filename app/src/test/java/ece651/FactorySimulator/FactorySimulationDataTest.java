@@ -18,12 +18,10 @@ public class FactorySimulationDataTest {
     @Test
     void testFileNotFound() {
         String fileName = "src/test/resources/doors.json";
-        assertThrows(IOException.class, () -> {
-            getSimulationData(fileName);
-        });
+        assertThrows(IOException.class, () -> getSimulationData(fileName));
     }
 
-    // This method is used to read the JSON file and return the FactorySimulationData object
+    // This method is only used in test to read the JSON file and return the FactorySimulationData object
     public static FactorySimulationData getSimulationData(String fileName) throws IOException {
         FactorySimulationData data;
         StringBuilder json = new StringBuilder();
@@ -141,9 +139,7 @@ public class FactorySimulationDataTest {
         String directoryPath = directory.getAbsolutePath();
         String json = "{\"key\":\"value\"}";
         // Assert that IOException is thrown
-        assertThrows(IOException.class, () -> {
-            saveJsonToFile(directoryPath, json);
-        });
+        assertThrows(IOException.class, () -> saveJsonToFile(directoryPath, json));
     }
 
     // This method is used to save the JSON string to a file

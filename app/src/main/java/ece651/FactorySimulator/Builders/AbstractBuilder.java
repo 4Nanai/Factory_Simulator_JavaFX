@@ -3,15 +3,15 @@ package ece651.FactorySimulator.Builders;
 import ece651.FactorySimulator.FactorySimulationData;
 
 public class AbstractBuilder {
-    public AbstractBuilder() {
+    protected final FactorySimulationData data;
+    public AbstractBuilder(FactorySimulationData data) {
+        this.data = data;
     }
 
-    public void build(FactorySimulationData data) {
-        RecipeBuilder recipeBuilder = new RecipeBuilder();
-        recipeBuilder.build(data);
-        TypeBuilder typeBuilder = new TypeBuilder();
-        typeBuilder.build(data);
-        BuildingBuilder buildingBuilder = new BuildingBuilder();
-        buildingBuilder.build(data);
+    public void build() {
+        RecipeBuilder recipeBuilder = new RecipeBuilder(data);
+        recipeBuilder.build();
+        BuildingBuilder buildingBuilder = new BuildingBuilder(data);
+        buildingBuilder.build();
     }
 }

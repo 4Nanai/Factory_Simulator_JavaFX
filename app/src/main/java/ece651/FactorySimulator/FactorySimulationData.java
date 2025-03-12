@@ -34,6 +34,27 @@ public class FactorySimulationData {
         return recipes;
     }
 
+    public Building getExactBuilding(String name) {
+        return buildings.stream()
+                .filter(building -> building.getName().equals(name))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Try to get a non-existent Building"));
+    }
+
+    public Type getExactType(String name) {
+        return types.stream()
+                .filter(type -> type.getName().equals(name))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Try to get a non-existent Type"));
+    }
+
+    public Recipe getExactRecipe(String output) {
+        return recipes.stream()
+                .filter(recipe -> recipe.getOutput().equals(output))
+                .findFirst()
+                .orElseThrow(() -> new IllegalArgumentException("Try to get a non-existent Recipe"));
+    }
+
     @Override
     public String toString() {
         return "FactorySimulationData{" +
