@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Requests;
 
+import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 
@@ -10,36 +11,40 @@ public class Request {
     protected int uid; // Unique Request id
     @JsonProperty("creatTime")
     protected int createTime;
-    @JsonProperty("type")
-    protected String type;
+    @JsonProperty("recipe")
+    protected String recipe; // Aka Recipe's output
     @JsonProperty("source")
     protected String sourceFactory;
     @JsonProperty("target")
     protected String targetFactory;
     @JsonProperty("status")
     protected RequestStatus status = RequestStatus.PENDING;
+    @JsonProperty("latency")
+    protected int latency = 0;
 
 
     public Request() {
     }
 
-    public Request(String type, String source, String target) {
+    public Request(String recipe, String source, String target, int latency) {
         this.uid = UidGenerator.getInstance().getUid();
         this.createTime = SequenceStepper.getInstance().getTimeStamp();
-        this.type = type;
+        this.recipe = recipe;
         this.sourceFactory = source;
         this.targetFactory = target;
+        this.latency = latency;
     }
 
     public int getUid() {
         return uid;
     }
 
-    public String getSourceFactory() {
+    @JsonGetter("source")
+    public String getSourceFactoryName() {
         return sourceFactory;
     }
-
-    public String getTargetFactory() {
+    @JsonGetter("target")
+    public String getTargetFactoryName() {
         return targetFactory;
     }
 
@@ -47,12 +52,25 @@ public class Request {
         return status;
     }
 
-    public String getType() {
-        return type;
+    public void setStatus(RequestStatus status) {
+        this.status = status;
+    }
+
+    @JsonGetter("recipe")
+    public String getRecipeName() {
+        return recipe;
     }
 
     public int getCreateTime() {
         return createTime;
+    }
+
+    /**
+     * Buildings call this method to work on request
+     * @return The latency required for production
+     */
+    public int processRequest() {
+        return --latency;
     }
 
     @Override
@@ -60,7 +78,7 @@ public class Request {
         return "[Request " +
                 "uid=" + uid +
                 "]: createTime=" + createTime +
-                ", type='" + type + '\'' +
+                ", recipe='" + recipe + '\'' +
                 ", sourceFactory='" + sourceFactory + '\'' +
                 ", targetFactory='" + targetFactory + '\'' +
                 ", state=" + status;
@@ -70,11 +88,11 @@ public class Request {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Request request = (Request) o;
-        return uid == request.uid && createTime == request.createTime && Objects.equals(type, request.type) && Objects.equals(sourceFactory, request.sourceFactory) && Objects.equals(targetFactory, request.targetFactory) && status == request.status;
+        return uid == request.uid && createTime == request.createTime && latency == request.latency && Objects.equals(recipe, request.recipe) && Objects.equals(sourceFactory, request.sourceFactory) && Objects.equals(targetFactory, request.targetFactory) && status == request.status;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(uid, createTime, type, sourceFactory, targetFactory, status);
+        return Objects.hash(uid, createTime, recipe, sourceFactory, targetFactory, status, latency);
     }
 }

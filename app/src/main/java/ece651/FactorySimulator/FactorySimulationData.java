@@ -1,5 +1,6 @@
 package ece651.FactorySimulator;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
@@ -12,12 +13,16 @@ import java.util.*;
 
 public class FactorySimulationData {
     @JsonProperty("buildings")
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Building> buildings;
     @JsonProperty("types")
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Type> types;
     @JsonProperty("recipes")
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Recipe> recipes;
     @JsonProperty("requests")
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
 
     @JsonIgnore
@@ -75,15 +80,6 @@ public class FactorySimulationData {
         throw new IllegalArgumentException("Try to get a non-existent Request");
     }
 
-    @Override
-    public String toString() {
-        return "FactorySimulationData{" +
-                "\n buildings=" + buildings +
-                "\n types=" + types +
-                "\n recipes=" + recipes +
-                "\n}";
-    }
-
     @JsonIgnore
     public Map<String, Building> getBuildingMap() {
         return buildingMap;
@@ -102,6 +98,24 @@ public class FactorySimulationData {
     @JsonIgnore
     public Map<Integer, Request> getRequestMap() {
         return requestMap;
+    }
+
+    @JsonIgnore
+    public void removeRequest(int uid) {
+        if (!requestMap.containsKey(uid)) throw new IllegalArgumentException("Try to delete a non-existent Request");
+        Request request = this.requestMap.remove(uid); // remove request from map
+        boolean status =this.requests.remove(request); // remove request from list
+        if (!status) throw new RuntimeException("Logic error: request in Map but not in List");
+    }
+
+    @Override
+    public String toString() {
+        return "FactorySimulationData{" +
+                "\n buildings=" + buildings +
+                "\n types=" + types +
+                "\n recipes=" + recipes +
+                "\n requests=" + requests +
+                "\n}";
     }
 
     @Override

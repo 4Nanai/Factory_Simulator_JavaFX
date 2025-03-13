@@ -33,7 +33,7 @@ class SequenceStepperTest {
         Building building = new Building();
         SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.attach(building);
-        sequenceStepper.step(1);
+        assertThrows(UnsupportedOperationException.class, () -> sequenceStepper.step(1));
         assertEquals(1, building.stepCount);
     }
 }

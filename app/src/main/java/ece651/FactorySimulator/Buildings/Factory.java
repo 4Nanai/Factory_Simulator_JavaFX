@@ -1,7 +1,8 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Recipes.Recipe;
+
+import java.util.List;
 
 public class Factory extends Building{
 
@@ -10,7 +11,7 @@ public class Factory extends Building{
     }
 
     @Override
-    public Recipe getMine() {
-        return null;
+    public List<String> getMineName() {
+        throw new UnsupportedOperationException("Call getMineName() on a Factory, which has no Mine");
     }
 }

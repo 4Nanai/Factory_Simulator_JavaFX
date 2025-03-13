@@ -5,7 +5,6 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.Mine;
-import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Types.Type;
 import org.junit.jupiter.api.Test;
 
@@ -69,7 +68,8 @@ public class BuildingTest {
         List<Building> buildings = data.getBuildings();
         for (Building building : buildings) {
             assertThrows(UnsupportedOperationException.class, building::getType);
-            assertThrows(UnsupportedOperationException.class, building::getMine);
+            assertThrows(UnsupportedOperationException.class, () -> building.getMine(""));
+            assertThrows(UnsupportedOperationException.class, () -> building.getRequest(0));
         }
 
         ab.build();
@@ -79,15 +79,27 @@ public class BuildingTest {
         assertThrows(IllegalArgumentException.class, () -> data.getExactType("bush"));
         assertThrows(IllegalArgumentException.class, () -> data.getExactRequest(114514));
 
+
         List<Type> types = data.getTypes();
-        List<Recipe> recipes = data.getRecipes();
         for (Building building : buildings) {
-            Type type = building.getType();
-            Recipe recipe = building.getMine();
+            Type type = null;
+            try {
+                type = building.getType();
+            } catch (UnsupportedOperationException ignored) {}
+            List<String> outputs = null;
+            try {
+                outputs = building.getMineName();
+            } catch (UnsupportedOperationException ignored) {}
+            assertFalse(type == null && outputs == null);
             if (type != null) assertTrue(types.contains(type));
-            if (recipe != null) assertTrue(recipes.contains(recipe));
+            if (outputs != null && !outputs.isEmpty()) {
+                for (String output : outputs) {
+                    assertDoesNotThrow(() -> data.getExactRecipe(output));
+                }
+            }
         }
         for (Building building : buildings) {
+            assertDoesNotThrow(() -> building.getMine("wood"));
             assertEquals(data.getExactBuilding(building.getName()), building);
             for (String s : building.getSourcesName()) {
                 assertTrue(buildings.contains(data.getExactBuilding(s)));

@@ -11,6 +11,8 @@ import static org.junit.jupiter.api.Assertions.*;
 public class FactorySimulationDataTest {
     public static final String doors1 = "src/test/resources/doors1.json";
     public static final String doors2 = "src/test/resources/doors2.json";
+    public static final String doors1_mine_test = "src/test/resources/doors1_mine_test.json";
+    public static final String doors1_save_requests = "src/test/resources/doors1_save_requests.json";
     @Test
     void testCreateFactorySimulationData() throws IOException {
         FactorySimulationData data;
@@ -33,7 +35,7 @@ public class FactorySimulationDataTest {
             while (bufferedReader.ready()) {
                 json.append(bufferedReader.readLine());
             }
-            data = JsonUtility.fromJson(json.toString(), FactorySimulationData.class);
+            data = JsonUtility.serialize(json.toString(), FactorySimulationData.class);
         } catch (IOException e) {
             System.err.println("Could not read file");
             throw e;
@@ -49,31 +51,31 @@ public class FactorySimulationDataTest {
                 "  Building{\n" +
                 "   name='D'\n" +
                 "   typeName='door'\n" +
-                "   mineName='null'\n" +
+                "   mineName='[]'\n" +
                 "   sourcesName=[W, Hi, Ha]\n" +
                 "  }, \n" +
                 "  Building{\n" +
                 "   name='Ha'\n" +
                 "   typeName='handle'\n" +
-                "   mineName='null'\n" +
+                "   mineName='[]'\n" +
                 "   sourcesName=[M]\n" +
                 "  }, \n" +
                 "  Building{\n" +
                 "   name='Hi'\n" +
                 "   typeName='hinge'\n" +
-                "   mineName='null'\n" +
+                "   mineName='[]'\n" +
                 "   sourcesName=[M]\n" +
                 "  }, \n" +
                 "  Building{\n" +
                 "   name='W'\n" +
                 "   typeName='null'\n" +
-                "   mineName='wood'\n" +
+                "   mineName='[wood]'\n" +
                 "   sourcesName=[]\n" +
                 "  }, \n" +
                 "  Building{\n" +
                 "   name='M'\n" +
                 "   typeName='null'\n" +
-                "   mineName='metal'\n" +
+                "   mineName='[metal]'\n" +
                 "   sourcesName=[]\n" +
                 "  }]\n" +
                 " types=[\n" +
@@ -115,6 +117,7 @@ public class FactorySimulationDataTest {
                 "   ingredients={}\n" +
                 "   latency=1\n" +
                 "  }]\n" +
+                " requests=[]\n" +
                 "}";
         assertEquals(expected, data.toString());
     }
@@ -124,7 +127,7 @@ public class FactorySimulationDataTest {
         FactorySimulationData data;
         data = loadJsonToData(doors1);
         assertNotNull(data);
-        String json = JsonUtility.toJson(data);
+        String json = JsonUtility.deserialize(data);
         assertNotNull(json);
         String outputFileName = "src/test/resources/doors1_save.json";
         saveJsonToFile(outputFileName, json);
@@ -156,8 +159,7 @@ public class FactorySimulationDataTest {
     @Test
     void testNotEquals() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
-        String fileName2 = "src/test/resources/doors2.json";
-        FactorySimulationData data2 = loadJsonToData(fileName2);
+        FactorySimulationData data2 = loadJsonToData(doors2);
         assertNotEquals(data, data2);
     }
 
@@ -173,17 +175,27 @@ public class FactorySimulationDataTest {
 
     @Test
     void testRequestDeserialize() throws IOException {
-        String filename = "src/test/resources/doors1_save_requests.json";
+
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(doors1);
-        data.getRequests().add(new Request("Type", "Source", "Target"));
-        String json = JsonUtility.toJson(data);
-        saveJsonToFile(filename, json);
-        FactorySimulationData data1 = FactorySimulationDataTest.loadJsonToData(filename);
+        data.getRequests().add(new Request("Type", "Source", "Target", 1));
+        String json = JsonUtility.deserialize(data);
+        saveJsonToFile(doors1_save_requests, json);
+        FactorySimulationData data1 = FactorySimulationDataTest.loadJsonToData(doors1_save_requests);
         assertEquals(data.getRequests(), data1.getRequests());
         assertThrows(IllegalArgumentException.class, () -> {
             final DataBuilder abstractBuilder = new DataBuilder(data1);
             abstractBuilder.build();
         });
         assertEquals(data.getRequests().get(0).hashCode(), data1.getRequests().get(0).hashCode());
+    }
+
+    @Test
+    void testRemoveInvalidRequest() throws IOException {
+        FactorySimulationData data = loadJsonToData(doors1);
+        DataBuilder dataBuilder = new DataBuilder(data);
+        assertThrows(IllegalArgumentException.class, () -> data.removeRequest(0));
+        Request req = new Request("test", "test", "test", 1);
+        data.getRequestMap().put(req.getUid(), req);
+        assertThrows(RuntimeException.class, () -> data.removeRequest(req.getUid()));
     }
 }

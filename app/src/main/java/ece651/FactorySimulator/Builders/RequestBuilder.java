@@ -19,11 +19,12 @@ public class RequestBuilder extends DataBuilder {
         Map<String, Building> buildingMap = data.getBuildingMap();
         Map<Integer, Request> requestMap = data.getRequestMap();
         for (Request request : requests) {
-            String target = request.getTargetFactory();
+            String target = request.getTargetFactoryName();
             if (!buildingMap.containsKey(target)) throw new IllegalArgumentException("Request build error: Target Building not exists");
-            if (request.getSourceFactory() != null) requestMap.put(request.getUid(), request);
+            else buildingMap.get(target).addPendingRequest(request.getUid());
+            if (request.getSourceFactoryName() != null) requestMap.put(request.getUid(), request);
             else requestMap.put(request.getUid(), new UserRequest(request));
-            // TODO: add request to Building's Request Queue
+
         }
     }
 }

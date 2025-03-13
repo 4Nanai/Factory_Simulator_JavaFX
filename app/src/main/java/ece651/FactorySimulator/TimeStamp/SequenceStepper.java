@@ -25,6 +25,10 @@ public class SequenceStepper implements IStepable {
         return sequenceStepper;
     }
 
+    /**
+     * Step all listener stepNum times
+     * @param stepNum step time
+     */
     @Override
     public void step(int stepNum) {
         for (int i = 0; i < stepNum; i++) {
@@ -60,8 +64,14 @@ public class SequenceStepper implements IStepable {
         stepables.add(stepable);
     }
 
+    public void attach(List<IStepable> stepable) {
+        stepables.addAll(stepable);
+    }
+
     /**
      * Detaches a stepable object from the list of stepables.
+     * Precondition: stepable should be in stepables
+     * Postcondition: remove stepable from stepables
      *
      * @param stepable the stepable object to detach
      */

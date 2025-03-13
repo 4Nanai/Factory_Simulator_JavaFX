@@ -1,33 +1,43 @@
 package ece651.FactorySimulator.Buildings;
 
+import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.TimeStamp.IStepable;
 import ece651.FactorySimulator.Types.Type;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Objects;
+import java.util.*;
 
 public class Building implements IStepable {
     @JsonProperty("name")
-    private String name;
+    protected String name;
     @JsonProperty("type")
-    private String typeName;
+    protected String typeName;
     @JsonProperty("mine")
-    private String mineName;
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    protected List<String> mineName = new ArrayList<>();
     @JsonProperty("sources")
-    private final List<String> sourcesName = new ArrayList<>();
-    @JsonProperty("requestUID")
-    private final List<Integer> requestUID = new ArrayList<>();
+    protected List<String> sourcesName = new ArrayList<>();
+    @JsonProperty("pending request")
+    protected final List<Integer> pendingRequest = new ArrayList<>();
+    @JsonProperty("waiting request")
+    protected final List<Integer> waitingRequest = new ArrayList<>();
+    @JsonProperty("working request")
+    protected final List<Integer> workingRequest = new ArrayList<>(1);
+    @JsonProperty("resources")
+    protected final Map<String, Integer> resources = new HashMap<>();
+    @JsonProperty("isBusy")
+    protected boolean isBusy = false;
     @JsonIgnore
     protected FactorySimulationData data = null;
     // This is a placeholder for the step count
     public int stepCount = 0;
 
+    // ********** Constructors ********* //
     /**
      * Default constructor.
      */
@@ -44,8 +54,11 @@ public class Building implements IStepable {
         this.typeName = building.typeName;
         this.mineName = building.mineName;
         this.sourcesName.addAll(building.sourcesName);
+        this.isBusy = building.isBusy;
         this.data = data;
     }
+
+    // ********** Getters and Setters ********* //
 
     /**
      * Gets the name of the building.
@@ -81,14 +94,14 @@ public class Building implements IStepable {
      *
      * @return the mine name of the building
      */
-    @JsonGetter("mine")
-    public String getMineName() {
+    @JsonIgnore
+    public List<String> getMineName() {
         return this.mineName;
     }
 
-    public Recipe getMine() {
+    public Recipe getMine(String name) {
         if (data != null) {
-            return data.getExactRecipe(this.mineName);
+            return data.getExactRecipe(name);
         } else {
             throw new UnsupportedOperationException(
                     "Cannot call getMine() on a Building that has not been rebuilt"
@@ -100,13 +113,43 @@ public class Building implements IStepable {
         return this.sourcesName;
     }
 
+    @JsonIgnore
+    public void addPendingRequest(int uid) {
+        this.pendingRequest.add(uid);
+    }
+
+    @JsonIgnore
+    public Request getRequest(int uid) {
+        if (data != null) {
+            return data.getExactRequest(uid);
+        } else {
+            throw new UnsupportedOperationException(
+                    "Cannot call getRequest() on a Building that has not been rebuilt"
+            );
+        }
+    }
+
     /**
-     * Increments the step count of the building.
+     * Adds a resource to the building's resources map.
+     *
+     * @param resourceName the name of the resource to add
+     */
+    public void addResource(String resourceName) {
+        resources.put(resourceName, resources.getOrDefault(resourceName, 0) + 1);
+    }
+
+    // ********** Other method ********* //
+
+    /**
+     * Not implemented for a basic Building class.
+     * See {@link Factory#step(int)} and {@link Mine#step(int)}.
      */
     @Override
-    public void step(int targetTimeStamp) {
+    public void step(int currentTime) {
         stepCount++;
-        System.out.println("Not yet implemented");
+        throw new UnsupportedOperationException(
+                "Not support to step a basic Building.\nYou may want to step Factory/Mine"
+        );
     }
 
     /**
@@ -116,7 +159,7 @@ public class Building implements IStepable {
      */
     @JsonIgnore
     public boolean isMine() {
-        return this.mineName != null;
+        return !this.mineName.isEmpty();
     }
 
     /**
@@ -158,7 +201,7 @@ public class Building implements IStepable {
                 Objects.equals(typeName, building.typeName) &&
                 Objects.equals(mineName, building.mineName) &&
                 Objects.equals(sourcesName, building.sourcesName) &&
-                Objects.equals(requestUID, building.requestUID);
+                Objects.equals(pendingRequest, building.pendingRequest);
     }
 
     /**
@@ -168,6 +211,6 @@ public class Building implements IStepable {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(name, typeName, mineName, sourcesName, requestUID);
+        return Objects.hash(name, typeName, mineName, sourcesName, pendingRequest);
     }
 }

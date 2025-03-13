@@ -17,16 +17,16 @@ class RequestBuilderTest {
         String fileName = "src/test/resources/doors1_save_valid_requests.json";
         DataBuilder dataBuilder = new DataBuilder(data);
         dataBuilder.build();
-        Request request = new UserRequest("door", "D");
-        Request request1 = new Request("hinge", "D", "Hi");
+        Request request = new UserRequest("door", "D", 1);
+        Request request1 = new Request("hinge", "D", "Hi", 1);
         data.getRequests().add(request);
         data.getRequests().add(request1);
-        String json = JsonUtility.toJson(data);
+        String json = JsonUtility.deserialize(data);
         FactorySimulationDataTest.saveJsonToFile(fileName, json);
         FactorySimulationData newData = FactorySimulationDataTest.loadJsonToData(fileName);
         DataBuilder dataBuilder1 = new DataBuilder(newData);
         assertDoesNotThrow(dataBuilder1::build);
-        // TODO: assertTrue(newData.getExactBuilding("D").getRequestQueue().contains(request));
+        assertDoesNotThrow(() -> newData.getExactBuilding("D").getRequest(request.getUid()));
         assertEquals(request, newData.getExactRequest(request.getUid()));
         assertEquals(request1, newData.getExactRequest(request1.getUid()));
     }

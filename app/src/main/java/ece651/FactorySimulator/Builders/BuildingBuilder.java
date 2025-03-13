@@ -40,8 +40,9 @@ public class BuildingBuilder extends DataBuilder {
                                              Map<String, Building> buildingMap,
                                              FactorySimulationData data) {
 
-        for (int i = buildings.size() - 1; i >= 0; i--) {
-            Building building = buildings.remove(i);
+        int size = buildings.size();
+        for (int i = 0; i < size; i++) {
+            Building building = buildings.remove(0);
             if (building.isFactory()) {
                 Factory factory = new Factory(building, data);
                 buildings.add(factory);

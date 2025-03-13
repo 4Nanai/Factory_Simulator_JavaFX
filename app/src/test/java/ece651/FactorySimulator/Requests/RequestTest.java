@@ -19,7 +19,7 @@ class RequestTest {
         for (int i = 0; i < numThreads; i++) {
             final int index = i;
             threads[i] = new Thread(() -> {
-                requests[index] = new Request("Type", "Source", "Target");
+                requests[index] = new Request("Type", "Source", "Target", 1);
                 uids[index] = requests[index].getUid();
             });
         }
@@ -45,35 +45,35 @@ class RequestTest {
 
     @Test
     void testGetters() {
-        Request request = new Request("Type", "Source", "Target") {
+        Request request = new Request("Recipe", "Source", "Target", 2) {
         };
-        assertEquals("Type", request.getType());
-        assertEquals("Source", request.getSourceFactory());
-        assertEquals("Target", request.getTargetFactory());
+        assertEquals("Recipe", request.getRecipeName());
+        assertEquals("Source", request.getSourceFactoryName());
+        assertEquals("Target", request.getTargetFactoryName());
         assertEquals(RequestStatus.PENDING, request.getStatus());
     }
 
     @Test
     void testUserRequest() {
-        Request request = new UserRequest("Type", "Target");
-        Request request1 = new Request("Type", null, "Target");
-        assertEquals("Type", request.getType());
-        assertEquals("Target", request.getTargetFactory());
+        Request request = new UserRequest("Recipe", "Target", 1);
+        Request request1 = new Request("Recipe", null, "Target", 2);
+        assertEquals("Recipe", request.getRecipeName());
+        assertEquals("Target", request.getTargetFactoryName());
         assertEquals(RequestStatus.PENDING, request.getStatus());
-        assertNull(request.getSourceFactory());
+        assertNull(request.getSourceFactoryName());
         assertNotEquals(request1, request);
     }
 
     @Test
     void testToString() {
-        Request request = new Request("Type", "Source", "Target");
-        String expected = "[Request uid=" + request.getUid() + "]: createTime=" + request.getCreateTime() + ", type='Type', sourceFactory='Source', targetFactory='Target', state=PENDING";
+        Request request = new Request("Recipe", "Source", "Target", 2);
+        String expected = "[Request uid=" + request.getUid() + "]: createTime=" + request.getCreateTime() + ", recipe='Recipe', sourceFactory='Source', targetFactory='Target', state=PENDING";
         assertEquals(expected, request.toString());
         SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.step(1);
-        Request request1 = new Request("Type", "Source", "Target");
+        Request request1 = new Request("Recipe", "Source", "Target", 2);
         assertNotEquals(request1, request);
-        expected = "[Request uid=" + (request.getUid() + 1) + "]: createTime=" + (request.getCreateTime() + 1) + ", type='Type', sourceFactory='Source', targetFactory='Target', state=PENDING";
+        expected = "[Request uid=" + (request.getUid() + 1) + "]: createTime=" + (request.getCreateTime() + 1) + ", recipe='Recipe', sourceFactory='Source', targetFactory='Target', state=PENDING";
         assertEquals(expected, request1.toString());
     }
 }

@@ -3,37 +3,57 @@
     "stepCount" : 0,
     "type" : "door",
     "name" : "D",
-    "mine" : null,
+    "mine" : [ ],
     "sources" : [ "W", "Hi", "Ha" ],
-    "requestUID" : [ ]
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   }, {
     "stepCount" : 0,
     "type" : "handle",
     "name" : "Ha",
-    "mine" : null,
+    "mine" : [ ],
     "sources" : [ "M" ],
-    "requestUID" : [ ]
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   }, {
     "stepCount" : 0,
     "type" : "hinge",
     "name" : "Hi",
-    "mine" : null,
+    "mine" : [ ],
     "sources" : [ "M" ],
-    "requestUID" : [ ]
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   }, {
     "stepCount" : 0,
     "type" : null,
     "name" : "W",
-    "mine" : "wood",
+    "mine" : [ "wood" ],
     "sources" : [ ],
-    "requestUID" : [ ]
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   }, {
     "stepCount" : 0,
     "type" : null,
     "name" : "M",
-    "mine" : "metal",
+    "mine" : [ "metal" ],
     "sources" : [ ],
-    "requestUID" : [ ]
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   } ],
   "types" : [ {
     "name" : "door",
@@ -75,11 +95,12 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 107,
-    "creatTime" : 1,
-    "type" : "Type",
+    "RequestUID" : 1,
+    "creatTime" : 0,
+    "recipe" : "Type",
     "source" : "Source",
     "target" : "Target",
-    "status" : "PENDING"
+    "status" : "PENDING",
+    "latency" : 1
   } ]
 }

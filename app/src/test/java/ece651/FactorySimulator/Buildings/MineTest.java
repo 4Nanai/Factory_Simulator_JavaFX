@@ -9,6 +9,7 @@ import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -33,15 +34,12 @@ class MineTest {
 
         // verify the result
         Building D = data.getExactBuilding("D");
-        assertTrue(D.resources.containsKey("wood"));
-        assertEquals(1, (int) D.resources.get("wood"));
-        assertFalse(data.getRequestMap().containsKey(request.getUid()));
-        assertFalse(data.getRequests().contains(request));
-        assertTrue(W.workingRequest.isEmpty());
-        assertTrue(W.pendingRequest.isEmpty());
-        assertTrue(W.waitingRequest.isEmpty());
-        String json = JsonUtility.deserialize(data);
 
+        assertFactoryGetResources(D, "wood", 1);
+        assertRequestAccomplished(data, request);
+        assertMineFinishAllOrder(W);
+
+        String json = JsonUtility.deserialize(data);
         FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test, json);
         FactorySimulationData mineTest = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_mine_test);
         DataBuilder db_test = new DataBuilder(mineTest);
@@ -49,4 +47,53 @@ class MineTest {
         assertEquals(data, mineTest);
     }
 
+    private static void assertFactoryGetResources(Building D, String resource, int num) {
+        assertTrue(D.resources.containsKey(resource));
+        assertEquals(num, (int) D.resources.get(resource));
+    }
+
+    private static void assertRequestAccomplished(FactorySimulationData data, Request request) {
+        assertFalse(data.getRequestMap().containsKey(request.getUid()));
+        assertFalse(data.getRequests().contains(request));
+    }
+
+    private static void assertMineFinishAllOrder(Building building) {
+        assertTrue(building.workingRequest.isEmpty());
+        assertTrue(building.pendingRequest.isEmpty());
+        assertTrue(building.waitingRequest.isEmpty());
+    }
+
+    @Test
+    void testMoreSteps() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        DataBuilder db = new DataBuilder(data);
+        Request request1 = new Request("wood", "D", "W", 3);
+        Request request2 = new Request("wood", "D", "W", 3);
+        Request request3 = new Request("metal", "Hi", "M", 3);
+        Request request4 = new Request("metal", "Ha", "M", 2);
+        data.getRequests().addAll(List.of(request1, request2, request3, request4));
+        db.build();
+        Building W = data.getExactBuilding("W");
+        Building M = data.getExactBuilding("M");
+        Building D = data.getExactBuilding("D");
+        Building Hi = data.getExactBuilding("Hi");
+        Building Ha = data.getExactBuilding("Ha");
+        SequenceStepper stepper = SequenceStepper.getInstance();
+        stepper.attach(List.of(W, M));
+        stepper.step(3);
+
+        // verify result
+        assertFactoryGetResources(Hi, "metal", 1); // request 3 completes
+        assertFactoryGetResources(D, "wood", 1); // request 1 completes
+        assertRequestAccomplished(data, request1);
+        assertRequestAccomplished(data, request3);
+        stepper.step(2);
+        assertFactoryGetResources(Ha, "metal", 1); // request 4 completes
+        assertRequestAccomplished(data, request4);
+        assertMineFinishAllOrder(M);
+        stepper.step(1);
+        assertFactoryGetResources(D, "wood", 2); // request 2 completes
+        assertRequestAccomplished(data, request2);
+        assertMineFinishAllOrder(W);
+    }
 }

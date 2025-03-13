@@ -13,7 +13,7 @@ public class Mine extends Building{
 
     @Override
     public Type getType() {
-        return null;
+        throw new UnsupportedOperationException("Call getType on a Mine, which has no Type");
     }
 
     /**
@@ -27,14 +27,7 @@ public class Mine extends Building{
             return;
         }
         // Mine is not busy
-        assert workingRequest.isEmpty(); // working request should be empty
-        int pendingListSize = pendingRequest.size();
-        for (int i = 0; i < pendingListSize; i++) {
-            Integer uid = pendingRequest.get(i);
-            getRequest(uid).setStatus(RequestStatus.READY); // set all pending request to READY status
-            waitingRequest.add(uid); // add all READY request to waitingRequest
-            pendingRequest.remove(uid); // remove all READY request from pendingRequest
-        }
+        handleRequestLists();
         if (!waitingRequest.isEmpty()) { // if waiting list is not empty
             int uid = waitingRequest.remove(0);
             workingRequest.add(uid); // add FIFO request to working list
@@ -43,11 +36,20 @@ public class Mine extends Building{
         }
     }
 
+    private void handleRequestLists() {
+        int pendingListSize = pendingRequest.size();
+        for (int i = 0; i < pendingListSize; i++) {
+            Integer uid = pendingRequest.get(0);
+            getRequest(uid).setStatus(RequestStatus.READY); // set all pending request to READY status
+            waitingRequest.add(uid); // add all READY request to waitingRequest
+            pendingRequest.remove(uid); // remove all READY request from pendingRequest
+        }
+    }
+
     private void processRequest() {
         Request request = getRequest(workingRequest.get(0));
         // Just used for debug: confirm Mines contains Recipe
         String recipeName = request.getRecipeName();
-        assert this.mineName.contains(recipeName);
 
         // Checking latency: if 0, remove request and deliver to source factory
         if (request.processRequest() == 0) {

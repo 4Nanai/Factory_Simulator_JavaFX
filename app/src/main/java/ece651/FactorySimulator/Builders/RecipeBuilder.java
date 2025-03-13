@@ -22,15 +22,14 @@ public class RecipeBuilder extends DataBuilder {
     public void build() {
         List<Recipe> recipes = data.getRecipes();
         Map<String, Recipe> recipeMap = data.getRecipeMap();
-        int length = recipes.size();
-        for (int i = length - 1; i >= 0; i--) {
-            Recipe recipe = recipes.get(i);
-            recipes.remove(i);
+        int size = recipes.size();
+        for (int i = 0; i < size; i++) {
+            Recipe recipe = recipes.remove(0);
             if (recipe.isProcessed()) { // recipe has ingredients
                 ProcessedRecipe processedRecipe = new ProcessedRecipe(recipe, data);
                 recipes.add(processedRecipe);
                 recipeMap.put(processedRecipe.getOutput(), processedRecipe);
-            } else if (recipe.isRaw()) { // recipe has no ingredient
+            } else { // if (recipe.isRaw()) { // recipe has no ingredient
                 RawRecipe rawRecipe = new RawRecipe(recipe, data);
                 recipes.add(rawRecipe);
                 recipeMap.put(rawRecipe.getOutput(), rawRecipe);
