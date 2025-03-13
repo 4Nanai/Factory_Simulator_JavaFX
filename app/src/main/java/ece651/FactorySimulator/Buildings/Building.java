@@ -104,7 +104,7 @@ public class Building implements IStepable {
      * Increments the step count of the building.
      */
     @Override
-    public void step() {
+    public void step(int targetTimeStamp) {
         stepCount++;
         System.out.println("Not yet implemented");
     }

@@ -30,18 +30,23 @@ public class BuildingTest {
     public static void testBuildingsUsingDoors1(List<Building> buildings) {
         for (Building building : buildings) {
             if (Objects.equals(building.getName(), "D")) {
+                assertTrue(building.isFactory());
                 assertEquals(Factory.class, building.getClass());
             }
             if (Objects.equals(building.getName(), "Ha")) {
+                assertTrue(building.isFactory());
                 assertEquals(Factory.class, building.getClass());
             }
             if (Objects.equals(building.getName(), "Hi")) {
+                assertTrue(building.isFactory());
                 assertEquals(Factory.class, building.getClass());
             }
             if (Objects.equals(building.getName(), "W")) {
+                assertTrue(building.isMine());
                 assertEquals(Mine.class, building.getClass());
             }
             if (Objects.equals(building.getName(), "M")) {
+                assertTrue(building.isMine());
                 assertEquals(Mine.class, building.getClass());
             }
         }

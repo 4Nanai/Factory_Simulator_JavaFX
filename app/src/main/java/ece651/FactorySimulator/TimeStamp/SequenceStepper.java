@@ -25,11 +25,20 @@ public class SequenceStepper implements IStepable {
         return sequenceStepper;
     }
 
+    @Override
+    public void step(int stepNum) {
+        for (int i = 0; i < stepNum; i++) {
+            step();
+            for (IStepable stepable : stepables) {
+                stepable.step(timeStamp);
+            }
+        }
+    }
+
     /**
      * Increments the timeStamp by one.
      */
-    @Override
-    public void step() {
+    private void step() {
         timeStamp++;
     }
 
@@ -58,19 +67,5 @@ public class SequenceStepper implements IStepable {
      */
     public void detach(IStepable stepable) {
         stepables.remove(stepable);
-    }
-
-    /**
-     * Steps through the specified number of steps, incrementing the timestamp and stepping through all attached stepables.
-     *
-     * @param steps the number of steps to perform
-     */
-    public void stepAll(int steps) {
-        for (int i = 0; i < steps; i++) {
-            step();
-            for (IStepable stepable : stepables) {
-                stepable.step();
-            }
-        }
     }
 }

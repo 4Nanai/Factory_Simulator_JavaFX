@@ -70,7 +70,7 @@ class RequestTest {
         String expected = "[Request uid=" + request.getUid() + "]: createTime=" + request.getCreateTime() + ", type='Type', sourceFactory='Source', targetFactory='Target', state=PENDING";
         assertEquals(expected, request.toString());
         SequenceStepper sequenceStepper = SequenceStepper.getInstance();
-        sequenceStepper.step();
+        sequenceStepper.step(1);
         Request request1 = new Request("Type", "Source", "Target");
         assertNotEquals(request1, request);
         expected = "[Request uid=" + (request.getUid() + 1) + "]: createTime=" + (request.getCreateTime() + 1) + ", type='Type', sourceFactory='Source', targetFactory='Target', state=PENDING";

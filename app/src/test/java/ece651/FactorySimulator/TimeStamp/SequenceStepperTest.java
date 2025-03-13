@@ -11,7 +11,7 @@ class SequenceStepperTest {
     void testStep() {
         SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         int currentTimeStamp = sequenceStepper.getTimeStamp();
-        sequenceStepper.step();
+        sequenceStepper.step(1);
         assertEquals(currentTimeStamp + 1, sequenceStepper.getTimeStamp());
     }
 
@@ -21,11 +21,11 @@ class SequenceStepperTest {
         SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.attach(mockBuilding);
 
-        sequenceStepper.stepAll(1);
-        verify(mockBuilding, times(1)).step();
+        sequenceStepper.step(1);
+        verify(mockBuilding, times(1)).step(anyInt());
         sequenceStepper.detach(mockBuilding);
-        sequenceStepper.stepAll(1);
-        verify(mockBuilding, times(1)).step();
+        sequenceStepper.step(1);
+        verify(mockBuilding, times(1)).step(anyInt());
     }
 
     @Test
@@ -33,7 +33,7 @@ class SequenceStepperTest {
         Building building = new Building();
         SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.attach(building);
-        sequenceStepper.stepAll(1);
+        sequenceStepper.step(1);
         assertEquals(1, building.stepCount);
     }
 }
