@@ -14,7 +14,6 @@ class RequestBuilderTest {
     @Test
     void testRequestBuilder() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
-        String fileName = "src/test/resources/doors1_save_valid_requests.json";
         DataBuilder dataBuilder = new DataBuilder(data);
         dataBuilder.build();
         Request request = new UserRequest("door", "D", 1);
@@ -22,8 +21,8 @@ class RequestBuilderTest {
         data.getRequests().add(request);
         data.getRequests().add(request1);
         String json = JsonUtility.serialize(data);
-        FactorySimulationDataTest.saveJsonToFile(fileName, json);
-        FactorySimulationData newData = FactorySimulationDataTest.loadJsonToData(fileName);
+        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_save_valid_requests, json);
+        FactorySimulationData newData = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_save_valid_requests);
         DataBuilder dataBuilder1 = new DataBuilder(newData);
         assertDoesNotThrow(dataBuilder1::build);
         assertDoesNotThrow(() -> newData.getExactBuilding("D").getRequest(request.getUid()));

@@ -110,12 +110,47 @@ public class FactorySimulationData {
 
     @Override
     public String toString() {
-        return "FactorySimulationData{" +
-                "\n buildings=" + buildings +
-                "\n types=" + types +
-                "\n recipes=" + recipes +
-                "\n requests=" + requests +
-                "\n}";
+        StringBuilder buildings = new StringBuilder();
+        buildings.append("\n[");
+        for (int i = 0; i < this.buildings.size(); i++) {
+            buildings.append("  ").append(this.buildings.get(i));
+            if (i < this.buildings.size() - 1) {
+                buildings.append(",\n");
+            }
+        }
+        buildings.append("\n]");
+
+        StringBuilder types = new StringBuilder();
+        types.append("\n[");
+        for (int i = 0; i < this.types.size(); i++) {
+            types.append("  ").append(this.types.get(i));
+            if (i < this.types.size() - 1) {
+                types.append(",\n");
+            }
+        }
+        types.append("\n]");
+        StringBuilder recipes = new StringBuilder();
+        recipes.append("\n[");
+        for (int i = 0; i < this.recipes.size(); i++) {
+            recipes.append("  ").append(this.recipes.get(i));
+            if (i < this.recipes.size() - 1) {
+                recipes.append(",\n");
+            }
+        }
+        recipes.append("\n]");
+        StringBuilder requests = new StringBuilder();
+        requests.append("\n[");
+        for (int i = 0; i < this.requests.size(); i++) {
+            requests.append("  ").append(this.requests.get(i));
+            if (i < this.requests.size() - 1) {
+                requests.append(",\n");
+            }
+        }
+        requests.append("\n]");
+        return "Buildings:" + buildings +
+                "\nTypes:" + types +
+                "\nRecipes:" + recipes +
+                "\nRequests:" + requests;
     }
 
     @Override

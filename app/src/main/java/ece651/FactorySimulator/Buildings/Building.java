@@ -205,7 +205,12 @@ public class Building implements IStepable {
         }
     }
 
-    protected void HandleReceivedRequests(RequestStatus status) {
+    /**
+     * Handles pending requests by setting their status and adding them to the waiting request list.
+     *
+     * @param status the status to set for the pending requests
+     */
+    protected void HandlePendingRequests(RequestStatus status) {
         // Handle incoming Requests
         int pendingSize = this.pendingRequest.size();
         for (int i = 0; i < pendingSize; i++) {
@@ -224,12 +229,7 @@ public class Building implements IStepable {
      */
     @Override
     public String toString() {
-        return "\n  Building{" +
-                "\n   name='" + name + '\'' +
-                "\n   typeName='" + typeName + '\'' +
-                "\n   mineName='" + mineName + '\'' +
-                "\n   sourcesName=" + sourcesName +
-                "\n  }";
+        return "Building \"" + name + "\" : " + (isBusy ? "Busy" : "Vacant");
     }
 
     @Override

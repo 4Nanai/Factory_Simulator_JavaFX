@@ -12,6 +12,7 @@ public class FactorySimulationDataTest {
     public static final String doors2 = "src/test/resources/doors2.json";
     public static final String doors1_mine_test_1 = "src/test/resources/doors1_mine_test_1.json";
     public static final String doors1_save_requests = "src/test/resources/doors1_save_requests.json";
+    public static final String doors1_save_valid_requests = "src/test/resources/doors1_save_valid_requests.json";
     public static final String doors1_mine_test_2 = "src/test/resources/doors1_mine_test_2.json";
     @Test
     void testCreateFactorySimulationData() throws IOException {
@@ -46,80 +47,51 @@ public class FactorySimulationDataTest {
     @Test
     void testToString() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
-        String expected = "FactorySimulationData{\n" +
-                " buildings=[\n" +
-                "  Building{\n" +
-                "   name='D'\n" +
-                "   typeName='door'\n" +
-                "   mineName='[]'\n" +
-                "   sourcesName=[W, Hi, Ha]\n" +
-                "  }, \n" +
-                "  Building{\n" +
-                "   name='Ha'\n" +
-                "   typeName='handle'\n" +
-                "   mineName='[]'\n" +
-                "   sourcesName=[M]\n" +
-                "  }, \n" +
-                "  Building{\n" +
-                "   name='Hi'\n" +
-                "   typeName='hinge'\n" +
-                "   mineName='[]'\n" +
-                "   sourcesName=[M]\n" +
-                "  }, \n" +
-                "  Building{\n" +
-                "   name='W'\n" +
-                "   typeName='null'\n" +
-                "   mineName='[wood]'\n" +
-                "   sourcesName=[]\n" +
-                "  }, \n" +
-                "  Building{\n" +
-                "   name='M'\n" +
-                "   typeName='null'\n" +
-                "   mineName='[metal]'\n" +
-                "   sourcesName=[]\n" +
-                "  }]\n" +
-                " types=[\n" +
-                "  type{\n" +
-                "   name='door'\n" +
-                "   recipesName=[door]\n" +
-                "  }, \n" +
-                "  type{\n" +
-                "   name='handle'\n" +
-                "   recipesName=[handle]\n" +
-                "  }, \n" +
-                "  type{\n" +
-                "   name='hinge'\n" +
-                "   recipesName=[hinge]\n" +
-                "  }]\n" +
-                " recipes=[\n" +
-                "  Recipe{\n" +
-                "   output='door'\n" +
-                "   ingredients={wood=1, handle=1, hinge=3}\n" +
-                "   latency=12\n" +
-                "  }, \n" +
-                "  Recipe{\n" +
-                "   output='handle'\n" +
-                "   ingredients={metal=1}\n" +
-                "   latency=5\n" +
-                "  }, \n" +
-                "  Recipe{\n" +
-                "   output='hinge'\n" +
-                "   ingredients={metal=1}\n" +
-                "   latency=1\n" +
-                "  }, \n" +
-                "  Recipe{\n" +
-                "   output='wood'\n" +
-                "   ingredients={}\n" +
-                "   latency=1\n" +
-                "  }, \n" +
-                "  Recipe{\n" +
-                "   output='metal'\n" +
-                "   ingredients={}\n" +
-                "   latency=1\n" +
-                "  }]\n" +
-                " requests=[]\n" +
-                "}";
+        String expected = "Buildings:\n" +
+                "[  Building \"D\" : Vacant,\n" +
+                "  Building \"Ha\" : Vacant,\n" +
+                "  Building \"Hi\" : Vacant,\n" +
+                "  Building \"W\" : Vacant,\n" +
+                "  Building \"M\" : Vacant\n" +
+                "]\n" +
+                "Types:\n" +
+                "[  type \"door\" : [door],\n" +
+                "  type \"handle\" : [handle],\n" +
+                "  type \"hinge\" : [hinge]\n" +
+                "]\n" +
+                "Recipes:\n" +
+                "[  Recipe\"door\" : [wood=1, handle=1, hinge=3],\n" +
+                "  Recipe\"handle\" : [metal=1],\n" +
+                "  Recipe\"hinge\" : [metal=1],\n" +
+                "  Recipe\"wood\" : Raw material,\n" +
+                "  Recipe\"metal\" : Raw material\n" +
+                "]\n" +
+                "Requests:\n" +
+                "[\n" +
+                "]";
         assertEquals(expected, data.toString());
+
+        FactorySimulationData data2 = loadJsonToData(doors1_mine_test_2);
+        String expected2 = "Buildings:\n" +
+                "[  Building \"D\" : Vacant,\n" +
+                "  Building \"Ha\" : Vacant,\n" +
+                "  Building \"Hi\" : Vacant,\n" +
+                "  Building \"W\" : Busy,\n" +
+                "  Building \"M\" : Busy\n" +
+                "]\n" +
+                "Types:\n" +
+                "[  type \"door\" : [door],\n" +
+                "  type \"handle\" : [handle],\n" +
+                "  type \"hinge\" : [hinge]\n" +
+                "]\n" +
+                "Recipes:\n" +
+                "[  Recipe\"door\" : [hinge=3, wood=1, handle=1],\n" +
+                "  Recipe\"handle\" : [metal=1],\n" +
+                "  Recipe\"hinge\" : [metal=1],\n" +
+                "  Recipe\"wood\" : Raw material,\n" +
+                "  Recipe\"metal\" : Raw material\n" +
+                "]\n";
+        assertTrue(data2.toString().contains(expected2));
     }
 
     @Test

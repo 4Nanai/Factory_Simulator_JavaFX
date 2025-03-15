@@ -75,13 +75,7 @@ public class Request {
 
     @Override
     public String toString() {
-        return "[Request " +
-                "uid=" + uid +
-                "]: createTime=" + createTime +
-                ", recipe='" + recipe + '\'' +
-                ", sourceFactory='" + sourceFactory + '\'' +
-                ", targetFactory='" + targetFactory + '\'' +
-                ", state=" + status;
+        return "Request " + uid + " : " + status + " (Created at " + createTime + ")";
     }
 
     @Override

@@ -20,12 +20,11 @@ class MineTest {
     void testStep() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
-        Request request = new Request("wood", "D", "W", 1);
-        data.getRequests().add(request);
         db.build();
 
         Building W = data.getExactBuilding("W");
-        W.addPendingRequest(request.getUid());
+        Request request = new Request("wood", "D", "W", 1);
+        addRequestToPendingList(data, request, W);
         // No need to add new Request Mine, build() will add it to target factory automatically
 
         // test simulation step
@@ -46,6 +45,12 @@ class MineTest {
         DataBuilder db_test = new DataBuilder(mineTest);
         db_test.build();
         assertEquals(data, mineTest);
+    }
+
+    protected static void addRequestToPendingList(FactorySimulationData data, Request request, Building target) {
+        data.getRequests().add(request);
+        data.getRequestMap().put(request.getUid(), request);
+        target.addPendingRequest(request.getUid());
     }
 
     private static void assertFactoryGetResources(Building D, String resource, int num) {
@@ -72,7 +77,6 @@ class MineTest {
         Request request2 = new Request("wood", "D", "W", 3);
         Request request3 = new Request("metal", "Hi", "M", 3);
         Request request4 = new Request("metal", "Ha", "M", 2);
-        data.getRequests().addAll(List.of(request1, request2, request3, request4));
         db.build();
         Building W = data.getExactBuilding("W");
         Building M = data.getExactBuilding("M");
@@ -81,10 +85,10 @@ class MineTest {
         Building Ha;
 
         // load request to target Mine
-        W.addPendingRequest(request1.getUid());
-        W.addPendingRequest(request2.getUid());
-        M.addPendingRequest(request3.getUid());
-        M.addPendingRequest(request4.getUid());
+        addRequestToPendingList(data, request1, W);
+        addRequestToPendingList(data, request2, W);
+        addRequestToPendingList(data, request3, M);
+        addRequestToPendingList(data, request4, M);
 
         SequenceStepper stepper = SequenceStepper.getInstance();
         stepper.attach(List.of(W, M));

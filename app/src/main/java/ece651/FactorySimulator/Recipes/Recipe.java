@@ -71,11 +71,20 @@ public class Recipe {
      */
     @Override
     public String toString() {
-        return "\n  Recipe{" +
-                "\n   output='" + output + '\'' +
-                "\n   ingredients=" + ingredients +
-                "\n   latency=" + latency +
-                "\n  }";
+        StringBuilder sb = new StringBuilder();
+        if (ingredients.isEmpty()) {
+            sb.append("Raw material");
+        } else {
+            sb.append("[");
+            for (Map.Entry<String, Integer> entry : ingredients.entrySet()) {
+                sb.append(entry.getKey()).append("=").append(entry.getValue());
+                if (entry != ingredients.entrySet().toArray()[ingredients.size() - 1]) {
+                    sb.append(", ");
+                }
+            }
+            sb.append("]");
+        }
+        return "Recipe\"" + output + "\" : " + sb;
     }
 
     /**

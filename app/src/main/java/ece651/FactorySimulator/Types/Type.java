@@ -42,10 +42,16 @@ public class Type {
      */
     @Override
     public String toString() {
-        return "\n  type{" +
-                "\n   name='" + name + '\'' +
-                "\n   recipesName=" + recipesName +
-                "\n  }";
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        for (int i = 0; i < recipesName.size(); i++) {
+            sb.append(recipesName.get(i));
+            if (i < recipesName.size() - 1) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return "type \"" + name + "\" : " + sb;
     }
 
     /**

@@ -67,13 +67,13 @@ class RequestTest {
     @Test
     void testToString() {
         Request request = new Request("Recipe", "Source", "Target", 2);
-        String expected = "[Request uid=" + request.getUid() + "]: createTime=" + request.getCreateTime() + ", recipe='Recipe', sourceFactory='Source', targetFactory='Target', state=PENDING";
+        String expected = "Request " + request.getUid() + " : " + request.getStatus() + " (Created at " + request.getCreateTime() + ")";
         assertEquals(expected, request.toString());
         SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.step(1);
         Request request1 = new Request("Recipe", "Source", "Target", 2);
         assertNotEquals(request1, request);
-        expected = "[Request uid=" + (request.getUid() + 1) + "]: createTime=" + (request.getCreateTime() + 1) + ", recipe='Recipe', sourceFactory='Source', targetFactory='Target', state=PENDING";
+        expected = "Request " + request1.getUid() + " : " + request1.getStatus() + " (Created at " + request1.getCreateTime() + ")";
         assertEquals(expected, request1.toString());
     }
 }

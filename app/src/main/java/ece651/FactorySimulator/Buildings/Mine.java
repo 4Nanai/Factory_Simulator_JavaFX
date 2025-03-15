@@ -26,7 +26,7 @@ public class Mine extends Building{
             return;
         }
         // Mine is not busy
-        HandleReceivedRequests(RequestStatus.READY); // Pull all requests and set the status to READY
+        HandlePendingRequests(RequestStatus.READY); // Pull all requests and set the status to READY
         if (!waitingRequest.isEmpty()) { // if waiting list is not empty
             selectRequest();
             this.isBusy = true; // set Mine status to busy
