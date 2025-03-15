@@ -39,7 +39,6 @@ public class BuildingBuilder extends DataBuilder {
     private static void reconstructBuildings(List<Building> buildings,
                                              Map<String, Building> buildingMap,
                                              FactorySimulationData data) {
-
         int size = buildings.size();
         for (int i = 0; i < size; i++) {
             Building building = buildings.remove(0);

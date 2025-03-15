@@ -5,6 +5,7 @@ import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
@@ -24,7 +25,7 @@ class MineTest {
         db.build();
 
         Building W = data.getExactBuilding("W");
-
+        W.addPendingRequest(request.getUid());
         // No need to add new Request Mine, build() will add it to target factory automatically
 
         // test simulation step
@@ -39,9 +40,9 @@ class MineTest {
         assertRequestAccomplished(data, request);
         assertMineFinishAllOrder(W);
 
-        String json = JsonUtility.deserialize(data);
-        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test, json);
-        FactorySimulationData mineTest = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_mine_test);
+        String json = JsonUtility.serialize(data);
+        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_1, json);
+        FactorySimulationData mineTest = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_mine_test_1);
         DataBuilder db_test = new DataBuilder(mineTest);
         db_test.build();
         assertEquals(data, mineTest);
@@ -75,25 +76,60 @@ class MineTest {
         db.build();
         Building W = data.getExactBuilding("W");
         Building M = data.getExactBuilding("M");
-        Building D = data.getExactBuilding("D");
-        Building Hi = data.getExactBuilding("Hi");
-        Building Ha = data.getExactBuilding("Ha");
+        Building D;
+        Building Hi;
+        Building Ha;
+
+        // load request to target Mine
+        W.addPendingRequest(request1.getUid());
+        W.addPendingRequest(request2.getUid());
+        M.addPendingRequest(request3.getUid());
+        M.addPendingRequest(request4.getUid());
+
         SequenceStepper stepper = SequenceStepper.getInstance();
         stepper.attach(List.of(W, M));
-        stepper.step(3);
+        stepper.step(1);
+
+        // verify pending list empty
+
+        assertTrue(W.pendingRequest.isEmpty());
+        assertTrue(M.pendingRequest.isEmpty());
+
+        stepper.step(1);
+        stepper.detach(List.of(W, M));
+        // verify save and load
+
+        String saveJson = JsonUtility.serialize(data);
+        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_2, saveJson);
+        FactorySimulationData loadedData = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_mine_test_2);
+        DataBuilder loadedDb = new DataBuilder(loadedData);
+        loadedDb.build();
+
+        W = loadedData.getExactBuilding("W");
+        M = loadedData.getExactBuilding("M");
+        D = loadedData.getExactBuilding("D");
+        Hi = loadedData.getExactBuilding("Hi");
+        Ha = loadedData.getExactBuilding("Ha");
+        assertEquals(data, loadedData);
+        stepper.attach(List.of(W, M));
+        stepper.step(1);
+
+        // verify order status
+        W.waitingRequest.forEach(uid -> assertEquals(RequestStatus.READY, data.getRequestMap().get(uid).getStatus()));
+        M.waitingRequest.forEach(uid -> assertEquals(RequestStatus.READY, data.getRequestMap().get(uid).getStatus()));
 
         // verify result
         assertFactoryGetResources(Hi, "metal", 1); // request 3 completes
         assertFactoryGetResources(D, "wood", 1); // request 1 completes
-        assertRequestAccomplished(data, request1);
-        assertRequestAccomplished(data, request3);
+        assertRequestAccomplished(loadedData, request1);
+        assertRequestAccomplished(loadedData, request3);
         stepper.step(2);
         assertFactoryGetResources(Ha, "metal", 1); // request 4 completes
-        assertRequestAccomplished(data, request4);
+        assertRequestAccomplished(loadedData, request4);
         assertMineFinishAllOrder(M);
         stepper.step(1);
         assertFactoryGetResources(D, "wood", 2); // request 2 completes
-        assertRequestAccomplished(data, request2);
+        assertRequestAccomplished(loadedData, request2);
         assertMineFinishAllOrder(W);
     }
 }

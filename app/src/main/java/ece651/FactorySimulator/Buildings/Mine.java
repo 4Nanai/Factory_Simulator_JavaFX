@@ -1,7 +1,6 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.Types.Type;
 
@@ -27,42 +26,17 @@ public class Mine extends Building{
             return;
         }
         // Mine is not busy
-        handleRequestLists();
+        HandleReceivedRequests(RequestStatus.READY); // Pull all requests and set the status to READY
         if (!waitingRequest.isEmpty()) { // if waiting list is not empty
-            int uid = waitingRequest.remove(0);
-            workingRequest.add(uid); // add FIFO request to working list
+            selectRequest();
             this.isBusy = true; // set Mine status to busy
             processRequest();
         }
     }
 
-    private void handleRequestLists() {
-        int pendingListSize = pendingRequest.size();
-        for (int i = 0; i < pendingListSize; i++) {
-            Integer uid = pendingRequest.get(0);
-            getRequest(uid).setStatus(RequestStatus.READY); // set all pending request to READY status
-            waitingRequest.add(uid); // add all READY request to waitingRequest
-            pendingRequest.remove(uid); // remove all READY request from pendingRequest
-        }
-    }
-
-    private void processRequest() {
-        Request request = getRequest(workingRequest.get(0));
-        // Just used for debug: confirm Mines contains Recipe
-        String recipeName = request.getRecipeName();
-
-        // Checking latency: if 0, remove request and deliver to source factory
-        if (request.processRequest() == 0) {
-            // remove Request from both Building and Simulation Data
-            workingRequest.remove((Integer) (request.getUid()));
-            data.removeRequest(request.getUid());
-
-            // deliver resource to source factory
-            Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
-            sourceFactory.addResource(recipeName);
-
-            // set Mine status to vacant
-            this.isBusy = false;
-        }
+    // Select request based on Policy (Currently using FIFO as Default)
+    private void selectRequest() {
+        int uid = waitingRequest.remove(0);
+        workingRequest.add(uid); // add FIFO request to working list
     }
 }

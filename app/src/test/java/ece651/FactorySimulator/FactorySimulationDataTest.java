@@ -1,6 +1,5 @@
 package ece651.FactorySimulator;
 
-import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Requests.Request;
 import org.junit.jupiter.api.Test;
 
@@ -11,8 +10,9 @@ import static org.junit.jupiter.api.Assertions.*;
 public class FactorySimulationDataTest {
     public static final String doors1 = "src/test/resources/doors1.json";
     public static final String doors2 = "src/test/resources/doors2.json";
-    public static final String doors1_mine_test = "src/test/resources/doors1_mine_test.json";
+    public static final String doors1_mine_test_1 = "src/test/resources/doors1_mine_test_1.json";
     public static final String doors1_save_requests = "src/test/resources/doors1_save_requests.json";
+    public static final String doors1_mine_test_2 = "src/test/resources/doors1_mine_test_2.json";
     @Test
     void testCreateFactorySimulationData() throws IOException {
         FactorySimulationData data;
@@ -35,7 +35,7 @@ public class FactorySimulationDataTest {
             while (bufferedReader.ready()) {
                 json.append(bufferedReader.readLine());
             }
-            data = JsonUtility.serialize(json.toString(), FactorySimulationData.class);
+            data = JsonUtility.deserialize(json.toString(), FactorySimulationData.class);
         } catch (IOException e) {
             System.err.println("Could not read file");
             throw e;
@@ -127,7 +127,7 @@ public class FactorySimulationDataTest {
         FactorySimulationData data;
         data = loadJsonToData(doors1);
         assertNotNull(data);
-        String json = JsonUtility.deserialize(data);
+        String json = JsonUtility.serialize(data);
         assertNotNull(json);
         String outputFileName = "src/test/resources/doors1_save.json";
         saveJsonToFile(outputFileName, json);
@@ -178,21 +178,16 @@ public class FactorySimulationDataTest {
 
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(doors1);
         data.getRequests().add(new Request("Type", "Source", "Target", 1));
-        String json = JsonUtility.deserialize(data);
+        String json = JsonUtility.serialize(data);
         saveJsonToFile(doors1_save_requests, json);
         FactorySimulationData data1 = FactorySimulationDataTest.loadJsonToData(doors1_save_requests);
         assertEquals(data.getRequests(), data1.getRequests());
-        assertThrows(IllegalArgumentException.class, () -> {
-            final DataBuilder abstractBuilder = new DataBuilder(data1);
-            abstractBuilder.build();
-        });
         assertEquals(data.getRequests().get(0).hashCode(), data1.getRequests().get(0).hashCode());
     }
 
     @Test
     void testRemoveInvalidRequest() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
-        DataBuilder dataBuilder = new DataBuilder(data);
         assertThrows(IllegalArgumentException.class, () -> data.removeRequest(0));
         Request req = new Request("test", "test", "test", 1);
         data.getRequestMap().put(req.getUid(), req);

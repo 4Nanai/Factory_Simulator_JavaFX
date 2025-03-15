@@ -78,4 +78,8 @@ public class SequenceStepper implements IStepable {
     public void detach(IStepable stepable) {
         stepables.remove(stepable);
     }
+
+    public void detach(List<IStepable> stepable) {
+        stepables.removeAll(stepable);
+    }
 }

@@ -6,14 +6,14 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class JsonUtilityTest {
     @Test
-    void testInvalidSerialize() {
+    void testInvalidDeserialize() {
         String json = "{\"name\":}"; // invalid JSON
-        assertNull(JsonUtility.serialize(json, FactorySimulationData.class));
+        assertNull(JsonUtility.deserialize(json, FactorySimulationData.class));
     }
 
     @Test
-    void testInvalidDeserialize() {
+    void testInvalidSerialize() {
         Object invalidObject = new Object(); // invalid object
-        assertNull(JsonUtility.deserialize(invalidObject));
+        assertNull(JsonUtility.serialize(invalidObject));
     }
 }

@@ -7,7 +7,7 @@ public class JsonUtility {
     private static final ObjectMapper objectMapper = new ObjectMapper();
 
     // This method is used to convert a JSON string to an object of a given class.
-    public static <T> T serialize(String json, Class<T> tClass) {
+    public static <T> T deserialize(String json, Class<T> tClass) {
         try {
             return objectMapper.readValue(json, tClass);
         } catch (Exception e) {
@@ -17,7 +17,7 @@ public class JsonUtility {
     }
 
     // This method is used to convert an object to a JSON string.
-    public static String deserialize(Object object) {
+    public static String serialize(Object object) {
         try {
             return objectMapper.writerWithDefaultPrettyPrinter().writeValueAsString(object);
         } catch (Exception e) {

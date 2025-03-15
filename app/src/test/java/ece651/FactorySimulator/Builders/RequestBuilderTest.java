@@ -21,7 +21,7 @@ class RequestBuilderTest {
         Request request1 = new Request("hinge", "D", "Hi", 1);
         data.getRequests().add(request);
         data.getRequests().add(request1);
-        String json = JsonUtility.deserialize(data);
+        String json = JsonUtility.serialize(data);
         FactorySimulationDataTest.saveJsonToFile(fileName, json);
         FactorySimulationData newData = FactorySimulationDataTest.loadJsonToData(fileName);
         DataBuilder dataBuilder1 = new DataBuilder(newData);

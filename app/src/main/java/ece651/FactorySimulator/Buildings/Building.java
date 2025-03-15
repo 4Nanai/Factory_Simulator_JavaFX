@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.TimeStamp.IStepable;
 import ece651.FactorySimulator.Types.Type;
 
@@ -23,13 +24,13 @@ public class Building implements IStepable {
     @JsonProperty("sources")
     protected List<String> sourcesName = new ArrayList<>();
     @JsonProperty("pending request")
-    protected final List<Integer> pendingRequest = new ArrayList<>();
+    protected List<Integer> pendingRequest = new ArrayList<>();
     @JsonProperty("waiting request")
-    protected final List<Integer> waitingRequest = new ArrayList<>();
+    protected List<Integer> waitingRequest = new ArrayList<>();
     @JsonProperty("working request")
-    protected final List<Integer> workingRequest = new ArrayList<>(1);
+    protected List<Integer> workingRequest = new ArrayList<>(1);
     @JsonProperty("resources")
-    protected final Map<String, Integer> resources = new HashMap<>();
+    protected Map<String, Integer> resources = new HashMap<>();
     @JsonProperty("isBusy")
     protected boolean isBusy = false;
     @JsonIgnore
@@ -54,6 +55,10 @@ public class Building implements IStepable {
         this.typeName = building.typeName;
         this.mineName = building.mineName;
         this.sourcesName.addAll(building.sourcesName);
+        this.pendingRequest = building.pendingRequest;
+        this.waitingRequest = building.waitingRequest;
+        this.workingRequest = building.workingRequest;
+        this.resources = building.resources;
         this.isBusy = building.isBusy;
         this.data = data;
     }
@@ -138,20 +143,6 @@ public class Building implements IStepable {
         resources.put(resourceName, resources.getOrDefault(resourceName, 0) + 1);
     }
 
-    // ********** Other method ********* //
-
-    /**
-     * Not implemented for a basic Building class.
-     * See {@link Factory#step(int)} and {@link Mine#step(int)}.
-     */
-    @Override
-    public void step(int currentTime) {
-        stepCount++;
-        throw new UnsupportedOperationException(
-                "Not support to step a basic Building.\nYou may want to step Factory/Mine"
-        );
-    }
-
     /**
      * Checks if the building is a mine.
      *
@@ -172,6 +163,60 @@ public class Building implements IStepable {
         return this.typeName != null;
     }
 
+    // ********** Core logic ********* //
+
+    /**
+     * Not implemented for a basic Building class.
+     *
+     * @param currentTime the current time (deprecated)
+     */
+    @Override
+    public void step(int currentTime) {
+        stepCount++;
+        throw new UnsupportedOperationException(
+                "Not support to step a basic Building.\nYou may want to step Factory/Mine"
+        );
+    }
+
+    /**
+     * Processes the request for the building.
+     * This method processed the first request in the workingRequest list.
+     * It checks the latency of the request and if it is 0,
+     * it removes the request from the workingRequest list and
+     * delivers the resource to the source factory.
+     */
+    protected void processRequest() {
+        Request request = getRequest(workingRequest.get(0));
+        // Just used for debug: confirm Mines contains Recipe
+        String recipeName = request.getRecipeName();
+
+        // Checking latency: if 0, remove request and deliver to source factory
+        if (request.processRequest() == 0) {
+            // remove Request from both Building and Simulation Data
+            workingRequest.remove((Integer) (request.getUid()));
+            data.removeRequest(request.getUid());
+
+            // deliver resource to source factory
+            Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
+            sourceFactory.addResource(recipeName);
+
+            // set Mine status to vacant
+            this.isBusy = false;
+        }
+    }
+
+    protected void HandleReceivedRequests(RequestStatus status) {
+        // Handle incoming Requests
+        int pendingSize = this.pendingRequest.size();
+        for (int i = 0; i < pendingSize; i++) {
+            // Remove the first element from pendingRequest and set its status
+            Request request = getRequest(this.pendingRequest.remove(0));
+            request.setStatus(status);
+            // Add the request to the waitingRequest list
+            waitingRequest.add(request.getUid());
+        }
+    }
+
     /**
      * Returns a string representation of the building.
      *
@@ -187,30 +232,15 @@ public class Building implements IStepable {
                 "\n  }";
     }
 
-    /**
-     * Checks if this building is equal to another object.
-     *
-     * @param o the object to compare with
-     * @return true if this building is equal to the other object, false otherwise
-     */
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Building building = (Building) o;
-        return Objects.equals(name, building.name) &&
-                Objects.equals(typeName, building.typeName) &&
-                Objects.equals(mineName, building.mineName) &&
-                Objects.equals(sourcesName, building.sourcesName) &&
-                Objects.equals(pendingRequest, building.pendingRequest);
+        return isBusy == building.isBusy && stepCount == building.stepCount && Objects.equals(name, building.name) && Objects.equals(typeName, building.typeName) && Objects.equals(mineName, building.mineName) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources);
     }
 
-    /**
-     * Returns the hash code of this building.
-     *
-     * @return the hash code of this building
-     */
     @Override
     public int hashCode() {
-        return Objects.hash(name, typeName, mineName, sourcesName, pendingRequest);
+        return Objects.hash(name, typeName, mineName, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, data, stepCount);
     }
 }
