@@ -1,11 +1,11 @@
 package ece651.FactorySimulator.TimeStamp;
 
 /**
- * The IStepable interface should be implemented by any class
+ * The ISteppable interface should be implemented by any class
  * whose instances are intended to be stepped.
  * The class that implements this interface must define the step method.
  */
-public interface IStepable {
+public interface ISteppable {
     /**
      * Performs a single step operation.
      */

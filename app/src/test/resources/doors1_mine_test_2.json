@@ -39,8 +39,8 @@
     "mine" : [ "wood" ],
     "sources" : [ ],
     "pending request" : [ ],
-    "waiting request" : [ 111 ],
-    "working request" : [ 110 ],
+    "waiting request" : [ 6 ],
+    "working request" : [ 5 ],
     "resources" : { },
     "isBusy" : true
   }, {
@@ -50,8 +50,8 @@
     "mine" : [ "metal" ],
     "sources" : [ ],
     "pending request" : [ ],
-    "waiting request" : [ 113 ],
-    "working request" : [ 112 ],
+    "waiting request" : [ 8 ],
+    "working request" : [ 7 ],
     "resources" : { },
     "isBusy" : true
   } ],
@@ -95,36 +95,39 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 110,
-    "creatTime" : 2,
+    "RequestUID" : 5,
+    "createTime" : 0,
     "recipe" : "wood",
     "source" : "D",
     "target" : "W",
     "status" : "READY",
     "latency" : 1
   }, {
-    "RequestUID" : 111,
-    "creatTime" : 2,
+    "RequestUID" : 6,
+    "createTime" : 0,
     "recipe" : "wood",
     "source" : "D",
     "target" : "W",
     "status" : "READY",
     "latency" : 3
   }, {
-    "RequestUID" : 112,
-    "creatTime" : 2,
+    "RequestUID" : 7,
+    "createTime" : 0,
     "recipe" : "metal",
     "source" : "Hi",
     "target" : "M",
     "status" : "READY",
     "latency" : 1
   }, {
-    "RequestUID" : 113,
-    "creatTime" : 2,
+    "RequestUID" : 8,
+    "createTime" : 0,
     "recipe" : "metal",
     "source" : "Ha",
     "target" : "M",
     "status" : "READY",
     "latency" : 2
-  } ]
+  } ],
+  "sequenceStepper" : {
+    "timestamp" : 2
+  }
 }

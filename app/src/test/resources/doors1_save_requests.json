@@ -96,11 +96,14 @@
   } ],
   "requests" : [ {
     "RequestUID" : 1,
-    "creatTime" : 0,
+    "createTime" : 0,
     "recipe" : "Type",
     "source" : "Source",
     "target" : "Target",
     "status" : "PENDING",
     "latency" : 1
-  } ]
+  } ],
+  "sequenceStepper" : {
+    "timestamp" : 0
+  }
 }

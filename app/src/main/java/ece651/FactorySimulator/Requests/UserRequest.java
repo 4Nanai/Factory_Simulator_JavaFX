@@ -1,8 +1,8 @@
 package ece651.FactorySimulator.Requests;
 
-public class UserRequest extends Request{
-    public UserRequest(String recipe, String target, int latency) {
-        super(recipe, null, target, latency);
+public class UserRequest extends Request {
+    public UserRequest(int timestamp, String recipe, String target, int latency) {
+        super(timestamp, recipe, null, target, latency);
     }
 
     public UserRequest(Request request) {

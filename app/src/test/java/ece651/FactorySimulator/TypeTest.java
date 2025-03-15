@@ -11,6 +11,15 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class TypeTest {
+    @Test
+    void testToString() {
+        List<String> recipesName = new ArrayList<>();
+        recipesName.add("recipe1");
+        recipesName.add("recipe2");
+        Type type = new Type("TestType", recipesName);
+        String expected = "type \"TestType\" : [recipe1, recipe2]";
+        assertEquals(expected, type.toString());
+    }
 
     @Test
     void testReconstructType() throws IOException {

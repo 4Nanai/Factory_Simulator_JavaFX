@@ -1,49 +1,38 @@
 package ece651.FactorySimulator.TimeStamp;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The SequenceStepper class implements the IStepable interface and manages a list of stepable objects.
+ * The SequenceStepper class manages a list of stepable objects.
  * It maintains a timestamp and allows stepping through all attached stepable objects.
  */
-public class SequenceStepper implements IStepable {
-    private static SequenceStepper sequenceStepper;
-    private static int timeStamp = 0;
-    private final List<IStepable> stepables = new ArrayList<>();
+public class SequenceStepper {
+    @JsonProperty("timestamp")
+    private int timestamp;
+
+    @JsonIgnore
+    private final List<ISteppable> steppables;
 
     /**
      * Constructs a new SequenceStepper with an initial timestamp of 0 and an empty list of stepables.
      */
-    private SequenceStepper() {
+    public SequenceStepper() {
+        timestamp = 0;
+        steppables = new ArrayList<>();
     }
-
-    public static synchronized SequenceStepper getInstance() {
-        if (sequenceStepper == null) {
-            sequenceStepper = new SequenceStepper();
-        }
-        return sequenceStepper;
-    }
-
+    
     /**
-     * Step all listener stepNum times
-     * @param stepNum step time
+     * Step all listener one time ahead.
      */
-    @Override
-    public void step(int stepNum) {
-        for (int i = 0; i < stepNum; i++) {
-            step();
-            for (IStepable stepable : stepables) {
-                stepable.step(timeStamp);
-            }
+    public void step() {
+        ++timestamp;
+        for (ISteppable stepable : steppables) {
+            stepable.step(timestamp);
         }
-    }
-
-    /**
-     * Increments the timeStamp by one.
-     */
-    private void step() {
-        timeStamp++;
     }
 
     /**
@@ -51,8 +40,8 @@ public class SequenceStepper implements IStepable {
      *
      * @return the current timestamp
      */
-    public int getTimeStamp() {
-        return timeStamp;
+    public int getTimestamp() {
+        return timestamp;
     }
 
     /**
@@ -60,12 +49,12 @@ public class SequenceStepper implements IStepable {
      *
      * @param stepable the stepable object to attach
      */
-    public void attach(IStepable stepable) {
-        stepables.add(stepable);
+    public void attach(ISteppable stepable) {
+        steppables.add(stepable);
     }
 
-    public void attach(List<IStepable> stepable) {
-        stepables.addAll(stepable);
+    public void attach(List<ISteppable> stepable) {
+        steppables.addAll(stepable);
     }
 
     /**
@@ -75,11 +64,11 @@ public class SequenceStepper implements IStepable {
      *
      * @param stepable the stepable object to detach
      */
-    public void detach(IStepable stepable) {
-        stepables.remove(stepable);
+    public void detach(ISteppable stepable) {
+        steppables.remove(stepable);
     }
 
-    public void detach(List<IStepable> stepable) {
-        stepables.removeAll(stepable);
+    public void detach(List<ISteppable> stepable) {
+        steppables.removeAll(stepable);
     }
 }

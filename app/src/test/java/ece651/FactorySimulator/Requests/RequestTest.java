@@ -19,7 +19,7 @@ class RequestTest {
         for (int i = 0; i < numThreads; i++) {
             final int index = i;
             threads[i] = new Thread(() -> {
-                requests[index] = new Request("Type", "Source", "Target", 1);
+                requests[index] = new Request(0,"Type", "Source", "Target", 1);
                 uids[index] = requests[index].getUid();
             });
         }
@@ -31,9 +31,7 @@ class RequestTest {
         for (Thread thread : threads) {
             try {
                 thread.join();
-            } catch (InterruptedException e) {
-                System.err.println(e.getMessage());
-            }
+            } catch (InterruptedException e) {}
         }
 
         HashSet<Integer> set = new HashSet<>();
@@ -45,8 +43,9 @@ class RequestTest {
 
     @Test
     void testGetters() {
-        Request request = new Request("Recipe", "Source", "Target", 2) {
+        Request request = new Request(0, "Recipe", "Source", "Target", 2) {
         };
+        assertEquals(0, request.getCreateTime());
         assertEquals("Recipe", request.getRecipeName());
         assertEquals("Source", request.getSourceFactoryName());
         assertEquals("Target", request.getTargetFactoryName());
@@ -55,8 +54,8 @@ class RequestTest {
 
     @Test
     void testUserRequest() {
-        Request request = new UserRequest("Recipe", "Target", 1);
-        Request request1 = new Request("Recipe", null, "Target", 2);
+        Request request = new UserRequest(0, "Recipe", "Target", 1);
+        Request request1 = new Request(0, "Recipe", null, "Target", 2);
         assertEquals("Recipe", request.getRecipeName());
         assertEquals("Target", request.getTargetFactoryName());
         assertEquals(RequestStatus.PENDING, request.getStatus());
@@ -66,12 +65,11 @@ class RequestTest {
 
     @Test
     void testToString() {
-        Request request = new Request("Recipe", "Source", "Target", 2);
+
+        Request request = new Request(114514, "Recipe", "Source", "Target", 2);
         String expected = "Request " + request.getUid() + " : " + request.getStatus() + " (Created at " + request.getCreateTime() + ")";
         assertEquals(expected, request.toString());
-        SequenceStepper sequenceStepper = SequenceStepper.getInstance();
-        sequenceStepper.step(1);
-        Request request1 = new Request("Recipe", "Source", "Target", 2);
+        Request request1 = new Request(1919810, "Recipe", "Source", "Target", 2);
         assertNotEquals(request1, request);
         expected = "Request " + request1.getUid() + " : " + request1.getStatus() + " (Created at " + request1.getCreateTime() + ")";
         assertEquals(expected, request1.toString());

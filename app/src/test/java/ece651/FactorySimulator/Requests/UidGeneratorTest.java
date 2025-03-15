@@ -27,9 +27,7 @@ class UidGeneratorTest {
         for (Thread thread : threads) {
             try {
                 thread.join();
-            } catch (InterruptedException e) {
-                System.err.println(e.getMessage());
-            }
+            } catch (InterruptedException e) {}
         }
 
         HashSet<Integer> set = new HashSet<>();

@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import ece651.FactorySimulator.Types.Type;
 
 import java.util.*;
@@ -25,6 +26,9 @@ public class FactorySimulationData {
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
 
+    @JsonProperty("sequenceStepper")
+    private final SequenceStepper sequenceStepper;
+
     @JsonIgnore
     private final Map<String, Building> buildingMap;
     @JsonIgnore
@@ -39,6 +43,7 @@ public class FactorySimulationData {
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
+        this.sequenceStepper = new SequenceStepper();
         this.buildingMap = new HashMap<>();
         this.typeMap = new HashMap<>();
         this.recipeMap = new HashMap<>();
@@ -58,6 +63,10 @@ public class FactorySimulationData {
     @JsonGetter("requests")
     public List<Request> getRequests() {
         return requests;
+    }
+
+    public SequenceStepper getSequenceStepper() {
+        return sequenceStepper;
     }
 
     public Building getExactBuilding(String name) {

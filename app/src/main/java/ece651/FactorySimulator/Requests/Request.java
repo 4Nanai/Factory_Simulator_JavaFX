@@ -9,7 +9,7 @@ import java.util.Objects;
 public class Request {
     @JsonProperty("RequestUID")
     protected int uid; // Unique Request id
-    @JsonProperty("creatTime")
+    @JsonProperty("createTime")
     protected int createTime;
     @JsonProperty("recipe")
     protected String recipe; // Aka Recipe's output
@@ -26,9 +26,9 @@ public class Request {
     public Request() {
     }
 
-    public Request(String recipe, String source, String target, int latency) {
+    public Request(int timestamp, String recipe, String source, String target, int latency) {
         this.uid = UidGenerator.getInstance().getUid();
-        this.createTime = SequenceStepper.getInstance().getTimeStamp();
+        this.createTime = timestamp;
         this.recipe = recipe;
         this.sourceFactory = source;
         this.targetFactory = target;
