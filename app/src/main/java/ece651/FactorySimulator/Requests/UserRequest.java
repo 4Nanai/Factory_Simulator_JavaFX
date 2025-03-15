@@ -1,15 +1,22 @@
 package ece651.FactorySimulator.Requests;
 
-import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Recipes.Recipe;
-
 public class UserRequest extends Request{
-    public UserRequest(Recipe recipe, Building dest) {
-        super(recipe, null, dest);
+    public UserRequest(String recipe, String target, int latency) {
+        super(recipe, null, target, latency);
+    }
+
+    public UserRequest(Request request) {
+        this.uid = request.uid;
+        this.createTime = request.createTime;
+        this.recipe = request.recipe;
+        this.sourceFactory = request.sourceFactory;
+        this.targetFactory = request.targetFactory;
+        this.status = request.status;
+        this.latency = request.latency;
     }
 
     @Override
-    public Building getSource() {
+    public String getSourceFactoryName() {
         return null;
     }
 }

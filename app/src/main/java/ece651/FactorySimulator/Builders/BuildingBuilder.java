@@ -4,60 +4,52 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.Mine;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Recipes.Recipe;
-import ece651.FactorySimulator.Types.Type;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * This class is responsible for reconstructing the buildings.
- * The build method should be called after Recipe and Type are reconstructed.
+ * The build method should be called after Recipe are reconstructed.
  */
-public class BuildingBuilder extends AbstractBuilder {
+public class BuildingBuilder extends DataBuilder {
+
+    public BuildingBuilder(FactorySimulationData data) {
+        super(data);
+    }
 
     /**
      * Reconstructs the buildings with the correct types.
-     *
-     * @param data the FactorySimulationData containing the list of buildings, types, and recipes
      */
     @Override
-    public void build(FactorySimulationData data) {
-        List<Building> allBuildings = data.getBuildings();
-        List<Type> allTypes = data.getTypes();
-        List<Recipe> allRecipes = data.getRecipes();
-        // Reconstruct buildings with correct types
-        reconstructBuildings(allBuildings, allTypes, allRecipes);
+    public void build() {
+        List<Building> buildings = data.getBuildings();
+        Map<String, Building> buildingMap = data.getBuildingMap();
+        // Reconstruct buildings with FactorySimulationData
+        reconstructBuildings(buildings, buildingMap, data);
     }
 
     /**
      * Reconstructs the buildings by associating them with their corresponding types or recipes.
      *
-     * @param allBuildings the list of all buildings
-     * @param allTypes the list of all types
-     * @param allRecipes the list of all recipes
+     * @param buildings the list of all buildings
+     * @param data the FactorySimulationData contains all data
      * @throws IllegalArgumentException if a type or recipe is not found for a building
      */
-    private static void reconstructBuildings(List<Building> allBuildings,
-                                             List<Type> allTypes,
-                                             List<Recipe> allRecipes) {
-        for (int i = allBuildings.size() - 1; i >= 0; i--) {
-            Building building = allBuildings.remove(i);
+    private static void reconstructBuildings(List<Building> buildings,
+                                             Map<String, Building> buildingMap,
+                                             FactorySimulationData data) {
+        int size = buildings.size();
+        for (int i = 0; i < size; i++) {
+            Building building = buildings.remove(0);
             if (building.isFactory()) {
-                Type type = allTypes.stream()
-                                    .filter(t -> t.getName().equals(building.getTypeName()))
-                                    .findFirst()
-                                    .orElseThrow(() -> new IllegalArgumentException(
-                                            "Type not found when construct Buildings: " + building.getTypeName()));
-                allBuildings.add(new Factory(building, type));
-            } else if (building.isMine()) {
-                Recipe mine = allRecipes.stream()
-                                        .filter(r -> r.getOutput().equals(building.getMineName()))
-                                        .findFirst()
-                                        .orElseThrow(() -> new IllegalArgumentException(
-                                                "Mine not found when construct Buildings: " + building.getMineName()));
-                allBuildings.add(new Mine(building, mine));
-            } else {
-                throw new IllegalArgumentException("Incorrect building type: " + building);
+                Factory factory = new Factory(building, data);
+                buildings.add(factory);
+                buildingMap.put(factory.getName(), factory);
+            } else { // if (building.isMine()) {
+                Mine mine = new Mine(building, data);
+                buildings.add(mine);
+                buildingMap.put(mine.getName(), mine);
             }
         }
     }

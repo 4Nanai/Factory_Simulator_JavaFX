@@ -9,31 +9,31 @@ import static org.mockito.Mockito.*;
 class SequenceStepperTest {
     @Test
     void testStep() {
-        SequenceStepper sequenceStepper = new SequenceStepper();
-        assertEquals(0, sequenceStepper.getTimeStamp());
-        sequenceStepper.step();
-        assertEquals(1, sequenceStepper.getTimeStamp());
+        SequenceStepper sequenceStepper = SequenceStepper.getInstance();
+        int currentTimeStamp = sequenceStepper.getTimeStamp();
+        sequenceStepper.step(1);
+        assertEquals(currentTimeStamp + 1, sequenceStepper.getTimeStamp());
     }
 
     @Test
     void testMockObserver() {
         IStepable mockBuilding = mock(IStepable.class);
-        SequenceStepper sequenceStepper = new SequenceStepper();
+        SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.attach(mockBuilding);
 
-        sequenceStepper.stepAll(1);
-        verify(mockBuilding, times(1)).step();
+        sequenceStepper.step(1);
+        verify(mockBuilding, times(1)).step(anyInt());
         sequenceStepper.detach(mockBuilding);
-        sequenceStepper.stepAll(1);
-        verify(mockBuilding, times(1)).step();
+        sequenceStepper.step(1);
+        verify(mockBuilding, times(1)).step(anyInt());
     }
 
     @Test
     void testRealBuilding() {
         Building building = new Building();
-        SequenceStepper sequenceStepper = new SequenceStepper();
+        SequenceStepper sequenceStepper = SequenceStepper.getInstance();
         sequenceStepper.attach(building);
-        sequenceStepper.stepAll(1);
+        assertThrows(UnsupportedOperationException.class, () -> sequenceStepper.step(1));
         assertEquals(1, building.stepCount);
     }
 }

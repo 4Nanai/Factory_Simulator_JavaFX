@@ -1,7 +1,6 @@
 package ece651.FactorySimulator.Requests;
 
-import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
@@ -20,7 +19,7 @@ class RequestTest {
         for (int i = 0; i < numThreads; i++) {
             final int index = i;
             threads[i] = new Thread(() -> {
-                requests[index] = new Request(new Recipe(), new Building(), new Building());
+                requests[index] = new Request("Type", "Source", "Target", 1);
                 uids[index] = requests[index].getUid();
             });
         }
@@ -46,18 +45,35 @@ class RequestTest {
 
     @Test
     void testGetters() {
-        Request request = new Request(new Recipe(), new Building(), new Building()) {
+        Request request = new Request("Recipe", "Source", "Target", 2) {
         };
-        assertEquals(new Recipe(), request.getRecipe());
-        assertEquals(new Building(), request.getSource());
-        assertEquals(new Building(), request.getDest());
+        assertEquals("Recipe", request.getRecipeName());
+        assertEquals("Source", request.getSourceFactoryName());
+        assertEquals("Target", request.getTargetFactoryName());
+        assertEquals(RequestStatus.PENDING, request.getStatus());
     }
 
     @Test
     void testUserRequest() {
-        Request request = new UserRequest(new Recipe(), new Building());
-        assertEquals(new Recipe(), request.getRecipe());
-        assertEquals(new Building(), request.getDest());
-        assertNull(request.getSource());
+        Request request = new UserRequest("Recipe", "Target", 1);
+        Request request1 = new Request("Recipe", null, "Target", 2);
+        assertEquals("Recipe", request.getRecipeName());
+        assertEquals("Target", request.getTargetFactoryName());
+        assertEquals(RequestStatus.PENDING, request.getStatus());
+        assertNull(request.getSourceFactoryName());
+        assertNotEquals(request1, request);
+    }
+
+    @Test
+    void testToString() {
+        Request request = new Request("Recipe", "Source", "Target", 2);
+        String expected = "Request " + request.getUid() + " : " + request.getStatus() + " (Created at " + request.getCreateTime() + ")";
+        assertEquals(expected, request.toString());
+        SequenceStepper sequenceStepper = SequenceStepper.getInstance();
+        sequenceStepper.step(1);
+        Request request1 = new Request("Recipe", "Source", "Target", 2);
+        assertNotEquals(request1, request);
+        expected = "Request " + request1.getUid() + " : " + request1.getStatus() + " (Created at " + request1.getCreateTime() + ")";
+        assertEquals(expected, request1.toString());
     }
 }

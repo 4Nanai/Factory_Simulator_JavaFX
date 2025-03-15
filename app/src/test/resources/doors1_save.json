@@ -1,44 +1,69 @@
 {
   "buildings" : [ {
     "stepCount" : 0,
-    "name" : "D",
     "type" : "door",
-    "mine" : null,
-    "sources" : [ "W", "Hi", "Ha" ]
+    "name" : "D",
+    "mine" : [ ],
+    "sources" : [ "W", "Hi", "Ha" ],
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   }, {
     "stepCount" : 0,
-    "name" : "Ha",
     "type" : "handle",
-    "mine" : null,
-    "sources" : [ "M" ]
+    "name" : "Ha",
+    "mine" : [ ],
+    "sources" : [ "M" ],
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   }, {
     "stepCount" : 0,
-    "name" : "Hi",
     "type" : "hinge",
-    "mine" : null,
-    "sources" : [ "M" ]
+    "name" : "Hi",
+    "mine" : [ ],
+    "sources" : [ "M" ],
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   }, {
     "stepCount" : 0,
+    "type" : null,
     "name" : "W",
-    "type" : null,
-    "mine" : "wood",
-    "sources" : [ ]
+    "mine" : [ "wood" ],
+    "sources" : [ ],
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   }, {
     "stepCount" : 0,
-    "name" : "M",
     "type" : null,
-    "mine" : "metal",
-    "sources" : [ ]
+    "name" : "M",
+    "mine" : [ "metal" ],
+    "sources" : [ ],
+    "pending request" : [ ],
+    "waiting request" : [ ],
+    "working request" : [ ],
+    "resources" : { },
+    "isBusy" : false
   } ],
   "types" : [ {
-    "recipes" : [ "door" ],
-    "name" : "door"
+    "name" : "door",
+    "recipes" : [ "door" ]
   }, {
-    "recipes" : [ "handle" ],
-    "name" : "handle"
+    "name" : "handle",
+    "recipes" : [ "handle" ]
   }, {
-    "recipes" : [ "hinge" ],
-    "name" : "hinge"
+    "name" : "hinge",
+    "recipes" : [ "hinge" ]
   } ],
   "recipes" : [ {
     "output" : "door",
@@ -68,5 +93,6 @@
     "output" : "metal",
     "ingredients" : { },
     "latency" : 1
-  } ]
+  } ],
+  "requests" : [ ]
 }

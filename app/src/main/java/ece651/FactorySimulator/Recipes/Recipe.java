@@ -2,6 +2,7 @@ package ece651.FactorySimulator.Recipes;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.FactorySimulationData;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -14,7 +15,8 @@ public class Recipe {
     private final Map<String, Integer> ingredients = new HashMap<>();
     @JsonProperty("latency")
     private int latency;
-
+    @JsonIgnore
+    protected FactorySimulationData data = null;
     /**
      * Default constructor.
      */
@@ -26,10 +28,11 @@ public class Recipe {
      *
      * @param recipe the Recipe object to copy
      */
-    public Recipe(Recipe recipe) {
+    public Recipe(Recipe recipe, FactorySimulationData data) {
         this.output = recipe.output;
         this.ingredients.putAll(recipe.ingredients);
         this.latency = recipe.latency;
+        this.data = data;
     }
 
     /**
@@ -68,11 +71,20 @@ public class Recipe {
      */
     @Override
     public String toString() {
-        return "\n  Recipe{" +
-                "\n   output='" + output + '\'' +
-                "\n   ingredients=" + ingredients +
-                "\n   latency=" + latency +
-                "\n  }";
+        StringBuilder sb = new StringBuilder();
+        if (ingredients.isEmpty()) {
+            sb.append("Raw material");
+        } else {
+            sb.append("[");
+            for (Map.Entry<String, Integer> entry : ingredients.entrySet()) {
+                sb.append(entry.getKey()).append("=").append(entry.getValue());
+                if (entry != ingredients.entrySet().toArray()[ingredients.size() - 1]) {
+                    sb.append(", ");
+                }
+            }
+            sb.append("]");
+        }
+        return "Recipe\"" + output + "\" : " + sb;
     }
 
     /**

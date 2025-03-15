@@ -9,5 +9,5 @@ public interface IStepable {
     /**
      * Performs a single step operation.
      */
-    void step();
+    void step(int currentTime);
 }

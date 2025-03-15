@@ -8,22 +8,41 @@ import java.util.List;
  * It maintains a timestamp and allows stepping through all attached stepable objects.
  */
 public class SequenceStepper implements IStepable {
-    private int timeStamp;
-    private final List<IStepable> stepables;
+    private static SequenceStepper sequenceStepper;
+    private static int timeStamp = 0;
+    private final List<IStepable> stepables = new ArrayList<>();
 
     /**
      * Constructs a new SequenceStepper with an initial timestamp of 0 and an empty list of stepables.
      */
-    public SequenceStepper() {
-        this.timeStamp = 0;
-        this.stepables = new ArrayList<>();
+    private SequenceStepper() {
+    }
+
+    public static synchronized SequenceStepper getInstance() {
+        if (sequenceStepper == null) {
+            sequenceStepper = new SequenceStepper();
+        }
+        return sequenceStepper;
+    }
+
+    /**
+     * Step all listener stepNum times
+     * @param stepNum step time
+     */
+    @Override
+    public void step(int stepNum) {
+        for (int i = 0; i < stepNum; i++) {
+            step();
+            for (IStepable stepable : stepables) {
+                stepable.step(timeStamp);
+            }
+        }
     }
 
     /**
      * Increments the timeStamp by one.
      */
-    @Override
-    public void step() {
+    private void step() {
         timeStamp++;
     }
 
@@ -45,8 +64,14 @@ public class SequenceStepper implements IStepable {
         stepables.add(stepable);
     }
 
+    public void attach(List<IStepable> stepable) {
+        stepables.addAll(stepable);
+    }
+
     /**
      * Detaches a stepable object from the list of stepables.
+     * Precondition: stepable should be in stepables
+     * Postcondition: remove stepable from stepables
      *
      * @param stepable the stepable object to detach
      */
@@ -54,17 +79,7 @@ public class SequenceStepper implements IStepable {
         stepables.remove(stepable);
     }
 
-    /**
-     * Steps through the specified number of steps, incrementing the timestamp and stepping through all attached stepables.
-     *
-     * @param steps the number of steps to perform
-     */
-    public void stepAll(int steps) {
-        for (int i = 0; i < steps; i++) {
-            step();
-            for (IStepable stepable : stepables) {
-                stepable.step();
-            }
-        }
+    public void detach(List<IStepable> stepable) {
+        stepables.removeAll(stepable);
     }
 }

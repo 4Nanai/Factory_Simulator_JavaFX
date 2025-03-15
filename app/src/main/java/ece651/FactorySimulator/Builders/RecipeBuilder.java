@@ -6,26 +6,33 @@ import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
 
 import java.util.List;
+import java.util.Map;
 
-public class RecipeBuilder extends AbstractBuilder {
+public class RecipeBuilder extends DataBuilder {
+    public RecipeBuilder(FactorySimulationData data) {
+        super(data);
+    }
+
     /**
      * Builds the recipes based on their processed or raw state.
      * This method modifies the FactorySimulationData object.
      * This method should be call first before building Type & Building.
-     *
-     * @param data the FactorySimulationData containing the list of recipes
      */
     @Override
-    public void build(FactorySimulationData data) {
-        List<Recipe> allRecipes = data.getRecipes();
-        int length = allRecipes.size();
-        for (int i = length - 1; i >= 0; i--) {
-            Recipe recipe = allRecipes.get(i);
-            allRecipes.remove(i);
+    public void build() {
+        List<Recipe> recipes = data.getRecipes();
+        Map<String, Recipe> recipeMap = data.getRecipeMap();
+        int size = recipes.size();
+        for (int i = 0; i < size; i++) {
+            Recipe recipe = recipes.remove(0);
             if (recipe.isProcessed()) { // recipe has ingredients
-                allRecipes.add(new ProcessedRecipe(recipe));
-            } else if (recipe.isRaw()) { // recipe has no ingredient
-                allRecipes.add(new RawRecipe(recipe));
+                ProcessedRecipe processedRecipe = new ProcessedRecipe(recipe, data);
+                recipes.add(processedRecipe);
+                recipeMap.put(processedRecipe.getOutput(), processedRecipe);
+            } else { // if (recipe.isRaw()) { // recipe has no ingredient
+                RawRecipe rawRecipe = new RawRecipe(recipe, data);
+                recipes.add(rawRecipe);
+                recipeMap.put(rawRecipe.getOutput(), rawRecipe);
             }
         }
     }

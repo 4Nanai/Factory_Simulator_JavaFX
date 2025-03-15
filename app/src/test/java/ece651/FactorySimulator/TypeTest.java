@@ -2,10 +2,10 @@ package ece651.FactorySimulator;
 
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Types.Type;
-import ece651.FactorySimulator.Builders.TypeBuilder;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -14,22 +14,17 @@ public class TypeTest {
 
     @Test
     void testReconstructType() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.getSimulationData("src/test/resources/doors1.json");
-        List<Type> allTypes = data.getTypes();
-        for (Type type : allTypes) {
-            List<Recipe> allRecipe = type.getRecipes();
-            assertTrue(allRecipe.isEmpty());
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        List<Type> types = data.getTypes();
+        List<Recipe> recipes = data.getRecipes();
+        List<String> recipeName = new ArrayList<>();
+        for (Recipe recipe : recipes) {
+            recipeName.add(recipe.getOutput());
         }
-        TypeBuilder tb = new TypeBuilder();
-        tb.build(data);
-        testTypesUsingDoors1(allTypes);
-    }
-
-    public static void testTypesUsingDoors1(List<Type> allTypes) {
-        assertEquals(3, allTypes.size());
-        for (Type type : allTypes) {
-            List<Recipe> allRecipe = type.getRecipes();
-            assertFalse(allRecipe.isEmpty());
+        for (Type type : types) {
+            for (String recipe : type.getRecipesName()) {
+                assertTrue(recipeName.contains(recipe));
+            }
         }
     }
 
@@ -41,6 +36,6 @@ public class TypeTest {
         assertEquals(type1, type2);
         assertEquals(type1.hashCode(), type2.hashCode());
         assertNotEquals(obj, type1);
-        assertFalse(type1.equals(obj));
+        assertNotEquals(type1, obj);
     }
 }

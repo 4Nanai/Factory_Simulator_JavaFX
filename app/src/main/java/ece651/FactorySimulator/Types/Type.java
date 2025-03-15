@@ -2,7 +2,6 @@ package ece651.FactorySimulator.Types;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import ece651.FactorySimulator.Recipes.Recipe;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -14,7 +13,8 @@ public class Type {
     @JsonProperty("recipes")
     private final List<String> recipesName = new ArrayList<>();
 
-    private final List<Recipe> recipes = new ArrayList<>();
+    public Type() {
+    }
 
     /**
      * Gets the name of the type.
@@ -36,25 +36,22 @@ public class Type {
     }
 
     /**
-     * Gets the list of recipes.
-     *
-     * @return the list of recipes
-     */
-    public List<Recipe> getRecipes() {
-        return recipes;
-    }
-
-    /**
      * Returns a string representation of the type.
      *
      * @return a string representation of the type
      */
     @Override
     public String toString() {
-        return "\n  type{" +
-                "\n   name='" + name + '\'' +
-                "\n   recipesName=" + recipesName +
-                "\n  }";
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+        for (int i = 0; i < recipesName.size(); i++) {
+            sb.append(recipesName.get(i));
+            if (i < recipesName.size() - 1) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return "type \"" + name + "\" : " + sb;
     }
 
     /**
@@ -68,8 +65,7 @@ public class Type {
         if (o == null || getClass() != o.getClass()) return false;
         Type type = (Type) o;
         return Objects.equals(name, type.name) &&
-                Objects.equals(recipesName, type.recipesName) &&
-                Objects.equals(recipes, type.recipes);
+                Objects.equals(recipesName, type.recipesName);
     }
 
     /**
@@ -79,6 +75,6 @@ public class Type {
      */
     @Override
     public int hashCode() {
-        return Objects.hash(name, recipesName, recipes);
+        return Objects.hash(name, recipesName);
     }
 }
