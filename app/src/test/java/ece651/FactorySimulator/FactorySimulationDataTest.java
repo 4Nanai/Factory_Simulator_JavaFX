@@ -149,7 +149,7 @@ public class FactorySimulationDataTest {
     void testRequestDeserialize() throws IOException {
 
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(doors1);
-        data.getRequests().add(new Request("Type", "Source", "Target", 1));
+        data.getRequests().add(new Request(data.getSequenceStepper().getTimestamp(), "Type", "Source", "Target", 1));
         String json = JsonUtility.serialize(data);
         saveJsonToFile(doors1_save_requests, json);
         FactorySimulationData data1 = FactorySimulationDataTest.loadJsonToData(doors1_save_requests);
@@ -161,7 +161,7 @@ public class FactorySimulationDataTest {
     void testRemoveInvalidRequest() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
         assertThrows(IllegalArgumentException.class, () -> data.removeRequest(0));
-        Request req = new Request("test", "test", "test", 1);
+        Request req = new Request(data.getSequenceStepper().getTimestamp(),"test", "test", "test", 1);
         data.getRequestMap().put(req.getUid(), req);
         assertThrows(RuntimeException.class, () -> data.removeRequest(req.getUid()));
     }

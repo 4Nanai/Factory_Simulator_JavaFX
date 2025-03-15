@@ -23,14 +23,14 @@ class MineTest {
         db.build();
 
         Building W = data.getExactBuilding("W");
-        Request request = new Request("wood", "D", "W", 1);
+        Request request = new Request(data.getSequenceStepper().getTimestamp(),"wood", "D", "W", 1);
         addRequestToPendingList(data, request, W);
         // No need to add new Request Mine, build() will add it to target factory automatically
 
         // test simulation step
-        SequenceStepper stepper = SequenceStepper.getInstance();
+        SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(W);
-        stepper.step(1);
+        stepper.step();
 
         // verify the result
         Building D = data.getExactBuilding("D");
@@ -73,10 +73,10 @@ class MineTest {
     void testMoreSteps() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
-        Request request1 = new Request("wood", "D", "W", 3);
-        Request request2 = new Request("wood", "D", "W", 3);
-        Request request3 = new Request("metal", "Hi", "M", 3);
-        Request request4 = new Request("metal", "Ha", "M", 2);
+        Request request1 = new Request(data.getSequenceStepper().getTimestamp(),"wood", "D", "W", 3);
+        Request request2 = new Request(data.getSequenceStepper().getTimestamp(),"wood", "D", "W", 3);
+        Request request3 = new Request(data.getSequenceStepper().getTimestamp(),"metal", "Hi", "M", 3);
+        Request request4 = new Request(data.getSequenceStepper().getTimestamp(),"metal", "Ha", "M", 2);
         db.build();
         Building W = data.getExactBuilding("W");
         Building M = data.getExactBuilding("M");
@@ -90,16 +90,16 @@ class MineTest {
         addRequestToPendingList(data, request3, M);
         addRequestToPendingList(data, request4, M);
 
-        SequenceStepper stepper = SequenceStepper.getInstance();
+        SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(List.of(W, M));
-        stepper.step(1);
+        stepper.step();
 
         // verify pending list empty
 
         assertTrue(W.pendingRequest.isEmpty());
         assertTrue(M.pendingRequest.isEmpty());
 
-        stepper.step(1);
+        stepper.step();
         stepper.detach(List.of(W, M));
         // verify save and load
 
@@ -116,7 +116,7 @@ class MineTest {
         Ha = loadedData.getExactBuilding("Ha");
         assertEquals(data, loadedData);
         stepper.attach(List.of(W, M));
-        stepper.step(1);
+        stepper.step();
 
         // verify order status
         W.waitingRequest.forEach(uid -> assertEquals(RequestStatus.READY, data.getRequestMap().get(uid).getStatus()));
@@ -127,11 +127,12 @@ class MineTest {
         assertFactoryGetResources(D, "wood", 1); // request 1 completes
         assertRequestAccomplished(loadedData, request1);
         assertRequestAccomplished(loadedData, request3);
-        stepper.step(2);
+        stepper.step();
+        stepper.step();
         assertFactoryGetResources(Ha, "metal", 1); // request 4 completes
         assertRequestAccomplished(loadedData, request4);
         assertMineFinishAllOrder(M);
-        stepper.step(1);
+        stepper.step();
         assertFactoryGetResources(D, "wood", 2); // request 2 completes
         assertRequestAccomplished(loadedData, request2);
         assertMineFinishAllOrder(W);

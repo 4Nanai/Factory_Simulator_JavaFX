@@ -96,5 +96,8 @@
     "ingredients" : { },
     "latency" : 1
   } ],
-  "requests" : [ ]
+  "requests" : [ ],
+  "sequenceStepper" : {
+    "timestamp" : 1
+  }
 }

@@ -22,13 +22,13 @@ class FactoryTest {
         DataBuilder db = new DataBuilder(data);
         db.build();
         // Create a new Request
-        Request request = new UserRequest("door", "D", 2);
+        Request request = new UserRequest(data.getSequenceStepper().getTimestamp(),"door", "D", 2);
         Building D = data.getExactBuilding("D");
         addRequestToPendingList(data, request, D);
 
-        SequenceStepper stepper = SequenceStepper.getInstance();
+        SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
-        stepper.step(1);
+        stepper.step();
 
         // Verify the result
         assertEquals(0, D.workingRequest.size());

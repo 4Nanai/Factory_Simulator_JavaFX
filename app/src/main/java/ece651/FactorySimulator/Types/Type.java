@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Types;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import javax.swing.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
@@ -14,6 +15,11 @@ public class Type {
     private final List<String> recipesName = new ArrayList<>();
 
     public Type() {
+    }
+
+    public Type(String name, List<String> recipesName) {
+        this.name = name;
+        this.recipesName.addAll(recipesName);
     }
 
     /**

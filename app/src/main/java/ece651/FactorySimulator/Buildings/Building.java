@@ -8,12 +8,12 @@ import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
-import ece651.FactorySimulator.TimeStamp.IStepable;
+import ece651.FactorySimulator.TimeStamp.ISteppable;
 import ece651.FactorySimulator.Types.Type;
 
 import java.util.*;
 
-public class Building implements IStepable {
+public class Building implements ISteppable {
     @JsonProperty("name")
     protected String name;
     @JsonProperty("type")
