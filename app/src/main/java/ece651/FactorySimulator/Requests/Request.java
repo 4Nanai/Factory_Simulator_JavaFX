@@ -27,7 +27,7 @@ public class Request {
     }
 
     /**
-     * Constructor for Request
+     * Constructor for Request using FactorySimulationData
      * @param recipe name of the recipe
      * @param source name of the source factory
      * @param target name of the target factory
@@ -35,8 +35,21 @@ public class Request {
      * @param data FactorySimulationData object to get UID and timestamp
      */
     public Request(String recipe, String source, String target, int latency, FactorySimulationData data) {
-        this.uid = data.getUidGenerator().getUid();
-        this.createTime = data.getSequenceStepper().getTimestamp();
+        this(recipe, source, target, latency, data.getUidGenerator().getUid(), data.getSequenceStepper().getTimestamp());
+    }
+
+    /**
+     * Constructor for Request using parameters
+     * @param recipe name of the recipe
+     * @param source name of the source factory
+     * @param target name of the target factory
+     * @param latency latency required for production
+     * @param uid unique request id
+     * @param createTime timestamp of request creation
+     */
+    public Request(String recipe, String source, String target, int latency, int uid, int createTime) {
+        this.uid = uid;
+        this.createTime = createTime;
         this.recipe = recipe;
         this.sourceFactory = source;
         this.targetFactory = target;
