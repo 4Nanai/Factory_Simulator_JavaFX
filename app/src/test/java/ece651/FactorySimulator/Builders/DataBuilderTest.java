@@ -2,6 +2,7 @@ package ece651.FactorySimulator.Builders;
 
 import ece651.FactorySimulator.*;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.BuildingTest;
 import ece651.FactorySimulator.Recipes.Recipe;
 import org.junit.jupiter.api.Test;
 

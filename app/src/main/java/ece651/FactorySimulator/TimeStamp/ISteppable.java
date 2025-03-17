@@ -6,8 +6,9 @@ package ece651.FactorySimulator.TimeStamp;
  * The class that implements this interface must define the step method.
  */
 public interface ISteppable {
-    /**
-     * Performs a single step operation.
-     */
-    void step(int currentTime);
+
+    void handlePendingRequest();
+
+    void workWork(int globalTime);
+
 }

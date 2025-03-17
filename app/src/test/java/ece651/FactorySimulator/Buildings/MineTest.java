@@ -14,9 +14,10 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MineTest {
+public class MineTest {
 
     @Test
+//    @Disabled
     void testStep() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
@@ -47,7 +48,7 @@ class MineTest {
         assertEquals(data, mineTest);
     }
 
-    protected static void addRequestToPendingList(FactorySimulationData data, Request request, Building target) {
+    public static void addRequestToPendingList(FactorySimulationData data, Request request, Building target) {
         data.getRequests().add(request);
         data.getRequestMap().put(request.getUid(), request);
         target.addPendingRequest(request.getUid());
@@ -70,6 +71,7 @@ class MineTest {
     }
 
     @Test
+//    @Disabled
     void testMoreSteps() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);

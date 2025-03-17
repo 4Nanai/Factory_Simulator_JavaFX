@@ -1,6 +1,5 @@
 package ece651.FactorySimulator.TimeStamp;
 
-import ece651.FactorySimulator.Buildings.Building;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -29,17 +28,9 @@ class SequenceStepperTest {
         sequenceStepper.attach(mockBuilding);
 
         sequenceStepper.step();
-        verify(mockBuilding, times(1)).step(anyInt());
+        verify(mockBuilding, times(1)).handlePendingRequest();
         sequenceStepper.detach(mockBuilding);
         sequenceStepper.step();
-        verify(mockBuilding, times(1)).step(anyInt());
-    }
-
-    @Test
-    void testRealBuilding() {
-        Building building = new Building();
-        sequenceStepper.attach(building);
-        assertThrows(UnsupportedOperationException.class, () -> sequenceStepper.step());
-        assertEquals(1, building.stepCount);
+        verify(mockBuilding, times(1)).handlePendingRequest();
     }
 }

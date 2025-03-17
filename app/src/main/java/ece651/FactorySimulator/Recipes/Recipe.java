@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.FactorySimulationData;
 
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 
@@ -42,6 +43,20 @@ public class Recipe {
      */
     public String getOutput() {
         return output;
+    }
+
+    @JsonIgnore
+    public List<String> getIngredients() {
+        return List.copyOf(ingredients.keySet());
+    }
+
+    @JsonIgnore
+    public int getIngredientAmount(String ingredient) {
+        return ingredients.getOrDefault(ingredient, 0);
+    }
+
+    public int getLatency() {
+        return latency;
     }
 
     /**

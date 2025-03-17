@@ -1,10 +1,12 @@
-package ece651.FactorySimulator;
+package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Builders.DataBuilder;
-import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
-import ece651.FactorySimulator.Buildings.Factory;
-import ece651.FactorySimulator.Buildings.Mine;
+import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.FactorySimulationDataTest;
+import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import ece651.FactorySimulator.Types.Type;
 import org.junit.jupiter.api.Test;
 
@@ -12,6 +14,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
 
+import static ece651.FactorySimulator.Buildings.MineTest.addRequestToPendingList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BuildingTest {
@@ -108,7 +111,47 @@ public class BuildingTest {
     }
 
     @Test
-    void testSimpleStep() {
+    void testSimpleStep() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        // Create a new Request
+        Request request = new UserRequest("door", "D", 5, data);
+        Building D = data.getExactBuilding("D");
+        Building Hi = data.getExactBuilding("Hi");
+        Building Ha = data.getExactBuilding("Ha");
+        Building W = data.getExactBuilding("W");
+        Building M = data.getExactBuilding("M");
 
+        addRequestToPendingList(data, request, D);
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+
+        assertBuildingQueueStatus(D,1, 0, 0);
+
+        stepper.step();
+
+        // Verify the result
+        assertEquals(1, D.resources.get("wood"));
+
+        assertBuildingQueueStatus(Hi, 0, 3, 0);
+        assertEquals(1, Hi.resources.get("metal"));
+
+        assertBuildingQueueStatus(Ha, 0, 1, 0);
+
+        assertBuildingQueueStatus(W, 0, 0, 0);
+
+        assertBuildingQueueStatus(M, 0, 2, 1);
+    }
+
+    private static void assertBuildingQueueStatus(Building D, int pending, int waiting, int working) {
+        assertEquals(working, D.workingRequest.size());
+        assertEquals(pending, D.pendingRequest.size());
+        assertEquals(waiting, D.waitingRequest.size());
+        if (!D.workingRequest.isEmpty()) {
+            assertTrue(D.isBusy);
+        } else {
+            assertFalse(D.isBusy);
+        }
     }
 }

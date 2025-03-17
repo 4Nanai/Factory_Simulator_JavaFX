@@ -1,6 +1,5 @@
 {
   "buildings" : [ {
-    "stepCount" : 0,
     "type" : "door",
     "name" : "D",
     "mine" : [ ],
@@ -9,9 +8,9 @@
     "waiting request" : [ ],
     "working request" : [ ],
     "resources" : { },
-    "isBusy" : false
+    "isBusy" : false,
+    "currentTime" : 0
   }, {
-    "stepCount" : 0,
     "type" : "handle",
     "name" : "Ha",
     "mine" : [ ],
@@ -20,9 +19,9 @@
     "waiting request" : [ ],
     "working request" : [ ],
     "resources" : { },
-    "isBusy" : false
+    "isBusy" : false,
+    "currentTime" : 0
   }, {
-    "stepCount" : 0,
     "type" : "hinge",
     "name" : "Hi",
     "mine" : [ ],
@@ -31,9 +30,9 @@
     "waiting request" : [ ],
     "working request" : [ ],
     "resources" : { },
-    "isBusy" : false
+    "isBusy" : false,
+    "currentTime" : 0
   }, {
-    "stepCount" : 0,
     "type" : null,
     "name" : "W",
     "mine" : [ "wood" ],
@@ -42,9 +41,9 @@
     "waiting request" : [ ],
     "working request" : [ ],
     "resources" : { },
-    "isBusy" : false
+    "isBusy" : false,
+    "currentTime" : 0
   }, {
-    "stepCount" : 0,
     "type" : null,
     "name" : "M",
     "mine" : [ "metal" ],
@@ -53,7 +52,8 @@
     "waiting request" : [ ],
     "working request" : [ ],
     "resources" : { },
-    "isBusy" : false
+    "isBusy" : false,
+    "currentTime" : 0
   } ],
   "types" : [ {
     "name" : "door",
