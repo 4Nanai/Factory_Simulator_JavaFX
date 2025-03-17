@@ -95,7 +95,7 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 2,
+    "RequestUID" : 0,
     "createTime" : 0,
     "recipe" : "door",
     "source" : null,
@@ -103,7 +103,7 @@
     "status" : "PENDING",
     "latency" : 1
   }, {
-    "RequestUID" : 3,
+    "RequestUID" : 1,
     "createTime" : 0,
     "recipe" : "hinge",
     "source" : "D",
@@ -113,5 +113,8 @@
   } ],
   "sequenceStepper" : {
     "timestamp" : 0
+  },
+  "uidGenerator" : {
+    "uid" : 2
   }
 }

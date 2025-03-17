@@ -1,27 +1,23 @@
 package ece651.FactorySimulator.Requests;
 
-// Singleton
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
+/**
+ * UidGenerator class to generate unique IDs for requests.
+ * This class is injected into the FactorySimulationData class.
+ */
 public class UidGenerator {
-    // Single instance of UidGenerator
-    private static UidGenerator instance;
-    private static int uid = 0;
+    // Unique ID for each request
+    @JsonProperty("uid")
+    private int uid = 0;
 
-    // Private constructor to prevent instantiation
-    private UidGenerator() {
+    // Constructor
+    public UidGenerator() {
     }
 
-    /**
-     * Gets the single instance of UidGenerator.
-     *
-     * @return the single instance of UidGenerator
-     */
-    public static synchronized UidGenerator getInstance() {
-        if (instance == null) {
-            instance = new UidGenerator();
-        }
-        return instance;
-    }
-
+    // Method to get a unique ID
+    @JsonIgnore
     public synchronized int getUid() {
         return uid++;
     }

@@ -39,8 +39,8 @@
     "mine" : [ "wood" ],
     "sources" : [ ],
     "pending request" : [ ],
-    "waiting request" : [ 6 ],
-    "working request" : [ 5 ],
+    "waiting request" : [ 1 ],
+    "working request" : [ 0 ],
     "resources" : { },
     "isBusy" : true
   }, {
@@ -50,8 +50,8 @@
     "mine" : [ "metal" ],
     "sources" : [ ],
     "pending request" : [ ],
-    "waiting request" : [ 8 ],
-    "working request" : [ 7 ],
+    "waiting request" : [ 3 ],
+    "working request" : [ 2 ],
     "resources" : { },
     "isBusy" : true
   } ],
@@ -95,7 +95,7 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 5,
+    "RequestUID" : 0,
     "createTime" : 0,
     "recipe" : "wood",
     "source" : "D",
@@ -103,7 +103,7 @@
     "status" : "READY",
     "latency" : 1
   }, {
-    "RequestUID" : 6,
+    "RequestUID" : 1,
     "createTime" : 0,
     "recipe" : "wood",
     "source" : "D",
@@ -111,7 +111,7 @@
     "status" : "READY",
     "latency" : 3
   }, {
-    "RequestUID" : 7,
+    "RequestUID" : 2,
     "createTime" : 0,
     "recipe" : "metal",
     "source" : "Hi",
@@ -119,7 +119,7 @@
     "status" : "READY",
     "latency" : 1
   }, {
-    "RequestUID" : 8,
+    "RequestUID" : 3,
     "createTime" : 0,
     "recipe" : "metal",
     "source" : "Ha",
@@ -129,5 +129,8 @@
   } ],
   "sequenceStepper" : {
     "timestamp" : 2
+  },
+  "uidGenerator" : {
+    "uid" : 4
   }
 }

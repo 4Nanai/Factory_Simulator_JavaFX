@@ -2,7 +2,7 @@ package ece651.FactorySimulator.Requests;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import ece651.FactorySimulator.TimeStamp.SequenceStepper;
+import ece651.FactorySimulator.FactorySimulationData;
 
 import java.util.Objects;
 
@@ -26,9 +26,17 @@ public class Request {
     public Request() {
     }
 
-    public Request(int timestamp, String recipe, String source, String target, int latency) {
-        this.uid = UidGenerator.getInstance().getUid();
-        this.createTime = timestamp;
+    /**
+     * Constructor for Request
+     * @param recipe name of the recipe
+     * @param source name of the source factory
+     * @param target name of the target factory
+     * @param latency latency required for production
+     * @param data FactorySimulationData object to get UID and timestamp
+     */
+    public Request(String recipe, String source, String target, int latency, FactorySimulationData data) {
+        this.uid = data.getUidGenerator().getUid();
+        this.createTime = data.getSequenceStepper().getTimestamp();
         this.recipe = recipe;
         this.sourceFactory = source;
         this.targetFactory = target;

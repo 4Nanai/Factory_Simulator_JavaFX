@@ -95,7 +95,7 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 1,
+    "RequestUID" : 0,
     "createTime" : 0,
     "recipe" : "Type",
     "source" : "Source",
@@ -105,5 +105,8 @@
   } ],
   "sequenceStepper" : {
     "timestamp" : 0
+  },
+  "uidGenerator" : {
+    "uid" : 1
   }
 }

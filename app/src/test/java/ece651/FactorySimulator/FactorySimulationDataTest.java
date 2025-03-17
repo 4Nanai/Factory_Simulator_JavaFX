@@ -10,6 +10,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class FactorySimulationDataTest {
     public static final String doors1 = "src/test/resources/doors1.json";
     public static final String doors2 = "src/test/resources/doors2.json";
+    public static final String doors1_save = "src/test/resources/doors1_save.json";
     public static final String doors1_mine_test_1 = "src/test/resources/doors1_mine_test_1.json";
     public static final String doors1_save_requests = "src/test/resources/doors1_save_requests.json";
     public static final String doors1_save_valid_requests = "src/test/resources/doors1_save_valid_requests.json";
@@ -101,9 +102,8 @@ public class FactorySimulationDataTest {
         assertNotNull(data);
         String json = JsonUtility.serialize(data);
         assertNotNull(json);
-        String outputFileName = "src/test/resources/doors1_save.json";
-        saveJsonToFile(outputFileName, json);
-        FactorySimulationData savedData = loadJsonToData(outputFileName);
+        saveJsonToFile(doors1_save, json);
+        FactorySimulationData savedData = loadJsonToData(doors1_save);
         assertEquals(savedData, data);
     }
 
@@ -149,7 +149,7 @@ public class FactorySimulationDataTest {
     void testRequestDeserialize() throws IOException {
 
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(doors1);
-        data.getRequests().add(new Request(data.getSequenceStepper().getTimestamp(), "Type", "Source", "Target", 1));
+        data.getRequests().add(new Request("Type", "Source", "Target", 1, data));
         String json = JsonUtility.serialize(data);
         saveJsonToFile(doors1_save_requests, json);
         FactorySimulationData data1 = FactorySimulationDataTest.loadJsonToData(doors1_save_requests);
@@ -161,7 +161,7 @@ public class FactorySimulationDataTest {
     void testRemoveInvalidRequest() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
         assertThrows(IllegalArgumentException.class, () -> data.removeRequest(0));
-        Request req = new Request(data.getSequenceStepper().getTimestamp(),"test", "test", "test", 1);
+        Request req = new Request("test", "test", "test", 1, data);
         data.getRequestMap().put(req.getUid(), req);
         assertThrows(RuntimeException.class, () -> data.removeRequest(req.getUid()));
     }

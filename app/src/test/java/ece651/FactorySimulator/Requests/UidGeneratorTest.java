@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Requests;
 
+import ece651.FactorySimulator.FactorySimulationData;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
@@ -7,7 +8,8 @@ import java.util.HashSet;
 import static org.junit.jupiter.api.Assertions.*;
 
 class UidGeneratorTest {
-    UidGenerator uidGenerator = UidGenerator.getInstance();
+    FactorySimulationData data = new FactorySimulationData();
+    UidGenerator uidGenerator = data.getUidGenerator();
 
     @Test
     void testUniqueID() {
@@ -27,7 +29,7 @@ class UidGeneratorTest {
         for (Thread thread : threads) {
             try {
                 thread.join();
-            } catch (InterruptedException e) {}
+            } catch (InterruptedException ignored) {}
         }
 
         HashSet<Integer> set = new HashSet<>();
