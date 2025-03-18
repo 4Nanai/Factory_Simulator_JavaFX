@@ -24,7 +24,13 @@ public class SequenceStepper {
         timestamp = 0;
         steppables = new ArrayList<>();
     }
-    
+
+    public void stepTo(int target) {
+        while (timestamp < target) {
+            step();
+        }
+    }
+
     /**
      * Step all listener one time ahead.
      */

@@ -68,9 +68,9 @@
   "recipes" : [ {
     "output" : "door",
     "ingredients" : {
-      "hinge" : 3,
       "wood" : 1,
-      "handle" : 1
+      "handle" : 1,
+      "hinge" : 3
     },
     "latency" : 12
   }, {
@@ -100,7 +100,7 @@
     "recipe" : "wood",
     "source" : "D",
     "target" : "W",
-    "status" : "READY",
+    "status" : "WORKING",
     "latency" : 1
   }, {
     "RequestUID" : 1,
@@ -116,7 +116,7 @@
     "recipe" : "metal",
     "source" : "Hi",
     "target" : "M",
-    "status" : "READY",
+    "status" : "WORKING",
     "latency" : 1
   }, {
     "RequestUID" : 3,

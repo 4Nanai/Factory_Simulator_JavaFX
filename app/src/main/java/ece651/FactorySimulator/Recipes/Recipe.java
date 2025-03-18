@@ -4,16 +4,13 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.FactorySimulationData;
 
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Objects;
+import java.util.*;
 
 public class Recipe {
     @JsonProperty("output")
     private String output;
     @JsonProperty("ingredients")
-    private final Map<String, Integer> ingredients = new HashMap<>();
+    private final Map<String, Integer> ingredients = new LinkedHashMap<>();
     @JsonProperty("latency")
     private int latency;
     @JsonIgnore

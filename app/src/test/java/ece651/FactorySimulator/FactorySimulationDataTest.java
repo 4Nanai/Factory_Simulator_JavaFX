@@ -86,13 +86,19 @@ public class FactorySimulationDataTest {
                 "  type \"hinge\" : [hinge]\n" +
                 "]\n" +
                 "Recipes:\n" +
-                "[  Recipe\"door\" : [hinge=3, wood=1, handle=1],\n" +
+                "[  Recipe\"door\" : [wood=1, handle=1, hinge=3],\n" +
                 "  Recipe\"handle\" : [metal=1],\n" +
                 "  Recipe\"hinge\" : [metal=1],\n" +
                 "  Recipe\"wood\" : Raw material,\n" +
                 "  Recipe\"metal\" : Raw material\n" +
-                "]\n";
-        assertTrue(data2.toString().contains(expected2));
+                "]\n" +
+                "Requests:\n" +
+                "[  Request 0 : WORKING (Created at 0),\n" +
+                "  Request 1 : READY (Created at 0),\n" +
+                "  Request 2 : WORKING (Created at 0),\n" +
+                "  Request 3 : READY (Created at 0)\n" +
+                "]";
+        assertEquals(expected2, data2.toString());
     }
 
     @Test

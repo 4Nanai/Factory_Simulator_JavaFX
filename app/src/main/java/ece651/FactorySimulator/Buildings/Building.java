@@ -10,6 +10,7 @@ import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
+import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 import ece651.FactorySimulator.Types.Type;
 
@@ -182,11 +183,24 @@ public class Building implements ISteppable {
     @Override
     public void workWork(int globalTime) {
         if (isBusy) {
-            processRequest(globalTime);
+            // work on the current request
+            processRequest(getRequest(workingRequest.get(0)), globalTime);
             return;
         }
+
+        // Check if there are any requests in the waiting list
+        if (waitingRequest.isEmpty()) {
+            currentTime = globalTime;
+            return;
+        }
+
         // Building is not busy
-        // Recursively call workWork until the downstream buildings are finished
+
+        Request request = selectRequest();
+        // Check if the request is ready to be processed
+        if (checkRequestReady(request)) processRequest(request, globalTime);
+
+        // Recursively call workWork until one step is done
         for (String sourceName : sourcesName) {
             Building source = data.getExactBuilding(sourceName);
             if (source != null) {
@@ -195,17 +209,31 @@ public class Building implements ISteppable {
                 throw new IllegalArgumentException("Source building not found: " + sourceName);
             }
         }
+
+        currentTime = globalTime;
+    }
+
+    protected boolean checkRequestReady(Request request) {
+        if (request.getStatus() != RequestStatus.READY) return false;
+        // Remove request from waiting list
+        waitingRequest.remove((Integer) (request.getUid()));
+        // Add request to working list
+        workingRequest.add(request.getUid());
+        // Set the building status to busy
+        this.isBusy = true;
+        return true;
     }
 
     /**
      * Processes the request for the building.
-     * This method processed the first request in the workingRequest list.
      * It checks the latency of the request and if it is 0,
      * it removes the request from the workingRequest list and
      * delivers the resource to the source factory.
      */
-    protected void processRequest(int globalTime) {
-        Request request = getRequest(workingRequest.get(0));
+    protected void processRequest(Request request, int globalTime) {
+        // Set the request status to WORKING
+        request.setStatus(RequestStatus.WORKING);
+
         // Just used for debug: confirm Mines contains Recipe
         String recipeName = request.getRecipeName();
 
@@ -217,14 +245,48 @@ public class Building implements ISteppable {
                 workingRequest.remove((Integer) (request.getUid()));
                 data.removeRequest(request.getUid());
 
+                // set Mine status to vacant
+                this.isBusy = false;
+
+                // check if is UserRequest
+                if (request instanceof UserRequest) {
+                    System.out.println("[ingredient delivered]: " + request.getRecipeName() + " to User from " + this.name + " on cycle " + globalTime);
+                    return;
+                }
+
                 // deliver resource to source factory
                 Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
                 sourceFactory.addResource(recipeName);
-
-                // set Mine status to vacant
-                this.isBusy = false;
             }
         }
+    }
+
+    /**
+     * Selects a request from the waiting list based on the Request selection policy.
+     * The selected request is removed from the waiting list and added to the working request list.
+     */
+    protected Request selectRequest() {
+        // Traverse to check and update Request state if resources are available
+        for (int uid : waitingRequest) {
+            Request request = getRequest(uid);
+            Recipe recipe = data.getExactRecipe(request.getRecipeName());
+            boolean canProcess = true;
+            for (String ingredient : recipe.getIngredients()) {
+                int requiredAmount = recipe.getIngredientAmount(ingredient);
+                if (resources.getOrDefault(ingredient, 0) < requiredAmount) {
+                    canProcess = false;
+                    break;
+                }
+            }
+            if (canProcess) {
+                for (String ingredient : recipe.getIngredients()) {
+                    int requiredAmount = recipe.getIngredientAmount(ingredient);
+                    resources.put(ingredient, resources.get(ingredient) - requiredAmount);
+                }
+                request.setStatus(RequestStatus.READY);
+            }
+        }
+        return getRequest(waitingRequest.get(0));
     }
 
     /**

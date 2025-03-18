@@ -22,21 +22,17 @@ public class Mine extends Building{
     @Override
     public void workWork(int globalTime) {
         if (isBusy) {
-            processRequest(globalTime);
+            // work on the current request
+            processRequest(getRequest(workingRequest.get(0)), globalTime);
             return;
         }
         // Mine is not busy
         if (!waitingRequest.isEmpty()) { // if waiting list is not empty
-            selectRequest();
             this.isBusy = true; // set Mine status to busy
-            processRequest(globalTime);
+            Request request = selectRequest();
+            if (!checkRequestReady(request)) return;
+            processRequest(request, globalTime); // process the request
         }
-    }
-
-    // Select request based on Policy (Currently using FIFO as Default)
-    private void selectRequest() {
-        int uid = waitingRequest.remove(0);
-        workingRequest.add(uid); // add FIFO request to working list
     }
 
     @Override
@@ -50,5 +46,10 @@ public class Mine extends Building{
             // Add the request to the waitingRequest list
             waitingRequest.add(request.getUid());
         }
+    }
+
+    @Override
+    protected Request selectRequest() {
+        return getRequest(waitingRequest.get(0));
     }
 }

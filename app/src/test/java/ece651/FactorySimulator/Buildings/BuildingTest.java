@@ -135,13 +135,36 @@ public class BuildingTest {
         assertEquals(1, D.resources.get("wood"));
 
         assertBuildingQueueStatus(Hi, 0, 3, 0);
-        assertEquals(1, Hi.resources.get("metal"));
 
-        assertBuildingQueueStatus(Ha, 0, 1, 0);
+        assertBuildingQueueStatus(Ha, 0, 0, 1);
 
         assertBuildingQueueStatus(W, 0, 0, 0);
 
         assertBuildingQueueStatus(M, 0, 2, 1);
+
+
+    }
+
+    @Test
+    void testWholeSimulation() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        Request request = new UserRequest("door", "D", 1, data);
+        Building D = data.getExactBuilding("D");
+        Building Hi = data.getExactBuilding("Hi");
+        Building Ha = data.getExactBuilding("Ha");
+        Building W = data.getExactBuilding("W");
+        Building M = data.getExactBuilding("M");
+        addRequestToPendingList(data, request, D);
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+        stepper.stepTo(5);
+        // Verify the result
+        assertBuildingQueueStatus(D, 0, 1, 0);
+        assertEquals(3, D.resources.get("hinge"));
+        stepper.stepTo(6);
+        assertBuildingQueueStatus(D, 0, 0, 0);
     }
 
     private static void assertBuildingQueueStatus(Building D, int pending, int waiting, int working) {
@@ -154,4 +177,5 @@ public class BuildingTest {
             assertFalse(D.isBusy);
         }
     }
+
 }
