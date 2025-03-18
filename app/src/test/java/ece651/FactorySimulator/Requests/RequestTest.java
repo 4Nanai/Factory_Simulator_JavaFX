@@ -1,6 +1,6 @@
 package ece651.FactorySimulator.Requests;
 
-import ece651.FactorySimulator.TimeStamp.SequenceStepper;
+import ece651.FactorySimulator.FactorySimulationData;
 import org.junit.jupiter.api.Test;
 
 import java.util.HashSet;
@@ -8,6 +8,8 @@ import java.util.HashSet;
 import static org.junit.jupiter.api.Assertions.*;
 
 class RequestTest {
+    FactorySimulationData data = new FactorySimulationData();
+
     @Test
 //    @Disabled
     void testUniqueRequestID() {
@@ -19,7 +21,7 @@ class RequestTest {
         for (int i = 0; i < numThreads; i++) {
             final int index = i;
             threads[i] = new Thread(() -> {
-                requests[index] = new Request(0,"Type", "Source", "Target", 1);
+                requests[index] = new Request("Type", "Source", "Target", 1, data);
                 uids[index] = requests[index].getUid();
             });
         }
@@ -31,7 +33,7 @@ class RequestTest {
         for (Thread thread : threads) {
             try {
                 thread.join();
-            } catch (InterruptedException e) {}
+            } catch (InterruptedException ignored) {}
         }
 
         HashSet<Integer> set = new HashSet<>();
@@ -43,7 +45,7 @@ class RequestTest {
 
     @Test
     void testGetters() {
-        Request request = new Request(0, "Recipe", "Source", "Target", 2) {
+        Request request = new Request("Recipe", "Source", "Target", 2, data) {
         };
         assertEquals(0, request.getCreateTime());
         assertEquals("Recipe", request.getRecipeName());
@@ -54,8 +56,8 @@ class RequestTest {
 
     @Test
     void testUserRequest() {
-        Request request = new UserRequest(0, "Recipe", "Target", 1);
-        Request request1 = new Request(0, "Recipe", null, "Target", 2);
+        Request request = new UserRequest("Recipe", "Target", 1, data);
+        Request request1 = new Request("Recipe", null, "Target", 2, data);
         assertEquals("Recipe", request.getRecipeName());
         assertEquals("Target", request.getTargetFactoryName());
         assertEquals(RequestStatus.PENDING, request.getStatus());
@@ -66,10 +68,10 @@ class RequestTest {
     @Test
     void testToString() {
 
-        Request request = new Request(114514, "Recipe", "Source", "Target", 2);
+        Request request = new Request("Recipe", "Source", "Target", 2, data);
         String expected = "Request " + request.getUid() + " : " + request.getStatus() + " (Created at " + request.getCreateTime() + ")";
         assertEquals(expected, request.toString());
-        Request request1 = new Request(1919810, "Recipe", "Source", "Target", 2);
+        Request request1 = new Request("Recipe", "Source", "Target", 2 ,data);
         assertNotEquals(request1, request);
         expected = "Request " + request1.getUid() + " : " + request1.getStatus() + " (Created at " + request1.getCreateTime() + ")";
         assertEquals(expected, request1.toString());

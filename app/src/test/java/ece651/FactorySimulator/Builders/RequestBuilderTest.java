@@ -16,8 +16,8 @@ class RequestBuilderTest {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder dataBuilder = new DataBuilder(data);
         dataBuilder.build();
-        Request request = new UserRequest(data.getSequenceStepper().getTimestamp(), "door", "D", 1);
-        Request request1 = new Request(data.getSequenceStepper().getTimestamp(),"hinge", "D", "Hi", 1);
+        Request request = new UserRequest("door", "D", 1, data);
+        Request request1 = new Request("hinge", "D", "Hi", 1, data);
         data.getRequests().add(request);
         data.getRequests().add(request1);
         String json = JsonUtility.serialize(data);

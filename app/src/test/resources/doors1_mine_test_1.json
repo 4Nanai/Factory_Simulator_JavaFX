@@ -99,5 +99,8 @@
   "requests" : [ ],
   "sequenceStepper" : {
     "timestamp" : 1
+  },
+  "uidGenerator" : {
+    "uid" : 1
   }
 }

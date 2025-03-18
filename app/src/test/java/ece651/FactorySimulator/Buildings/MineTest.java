@@ -23,7 +23,7 @@ class MineTest {
         db.build();
 
         Building W = data.getExactBuilding("W");
-        Request request = new Request(data.getSequenceStepper().getTimestamp(),"wood", "D", "W", 1);
+        Request request = new Request("wood", "D", "W", 1, data);
         addRequestToPendingList(data, request, W);
         // No need to add new Request Mine, build() will add it to target factory automatically
 
@@ -73,10 +73,10 @@ class MineTest {
     void testMoreSteps() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
-        Request request1 = new Request(data.getSequenceStepper().getTimestamp(),"wood", "D", "W", 3);
-        Request request2 = new Request(data.getSequenceStepper().getTimestamp(),"wood", "D", "W", 3);
-        Request request3 = new Request(data.getSequenceStepper().getTimestamp(),"metal", "Hi", "M", 3);
-        Request request4 = new Request(data.getSequenceStepper().getTimestamp(),"metal", "Ha", "M", 2);
+        Request request1 = new Request("wood", "D", "W", 3, data);
+        Request request2 = new Request("wood", "D", "W", 3, data);
+        Request request3 = new Request("metal", "Hi", "M", 3, data);
+        Request request4 = new Request("metal", "Ha", "M", 2, data);
         db.build();
         Building W = data.getExactBuilding("W");
         Building M = data.getExactBuilding("M");

@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.UidGenerator;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import ece651.FactorySimulator.Types.Type;
 
@@ -29,6 +30,9 @@ public class FactorySimulationData {
     @JsonProperty("sequenceStepper")
     private final SequenceStepper sequenceStepper;
 
+    @JsonProperty("uidGenerator")
+    private final UidGenerator uidGenerator;
+
     @JsonIgnore
     private final Map<String, Building> buildingMap;
     @JsonIgnore
@@ -44,6 +48,7 @@ public class FactorySimulationData {
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
         this.sequenceStepper = new SequenceStepper();
+        this.uidGenerator = new UidGenerator();
         this.buildingMap = new HashMap<>();
         this.typeMap = new HashMap<>();
         this.recipeMap = new HashMap<>();
@@ -107,6 +112,11 @@ public class FactorySimulationData {
     @JsonIgnore
     public Map<Integer, Request> getRequestMap() {
         return requestMap;
+    }
+
+    @JsonIgnore
+    public UidGenerator getUidGenerator() {
+        return uidGenerator;
     }
 
     @JsonIgnore
