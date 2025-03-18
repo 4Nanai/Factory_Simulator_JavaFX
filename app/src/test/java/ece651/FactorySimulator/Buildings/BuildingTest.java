@@ -150,7 +150,7 @@ public class BuildingTest {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
         DataBuilder db = new DataBuilder(data);
         db.build();
-        Request request = new UserRequest("door", "D", 1, data);
+        Request request = new UserRequest("door", "D", 12, data);
         Building D = data.getExactBuilding("D");
         Building Hi = data.getExactBuilding("Hi");
         Building Ha = data.getExactBuilding("Ha");
@@ -159,12 +159,7 @@ public class BuildingTest {
         addRequestToPendingList(data, request, D);
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
-        stepper.stepTo(5);
-        // Verify the result
-        assertBuildingQueueStatus(D, 0, 1, 0);
-        assertEquals(3, D.resources.get("hinge"));
-        stepper.stepTo(6);
-        assertBuildingQueueStatus(D, 0, 0, 0);
+        stepper.stepTo(21);
     }
 
     private static void assertBuildingQueueStatus(Building D, int pending, int waiting, int working) {

@@ -185,6 +185,7 @@ public class Building implements ISteppable {
         if (isBusy) {
             // work on the current request
             processRequest(getRequest(workingRequest.get(0)), globalTime);
+            workDownstream(globalTime);
             return;
         }
 
@@ -200,6 +201,12 @@ public class Building implements ISteppable {
         // Check if the request is ready to be processed
         if (checkRequestReady(request)) processRequest(request, globalTime);
 
+        workDownstream(globalTime);
+
+        currentTime = globalTime;
+    }
+
+    private void workDownstream(int globalTime) {
         // Recursively call workWork until one step is done
         for (String sourceName : sourcesName) {
             Building source = data.getExactBuilding(sourceName);
@@ -209,8 +216,6 @@ public class Building implements ISteppable {
                 throw new IllegalArgumentException("Source building not found: " + sourceName);
             }
         }
-
-        currentTime = globalTime;
     }
 
     protected boolean checkRequestReady(Request request) {
@@ -257,6 +262,7 @@ public class Building implements ISteppable {
                 // deliver resource to source factory
                 Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
                 sourceFactory.addResource(recipeName);
+                System.out.println("[ingredient delivered]: " + request.getRecipeName() + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
             }
         }
     }
