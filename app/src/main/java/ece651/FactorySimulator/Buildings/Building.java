@@ -179,39 +179,44 @@ public class Building implements ISteppable {
 
     // ********** Core logic ********* //
 
-
+    /**
+     * Processes the requests in the building.
+     * If the building is busy, it processes the current request and checks upstream buildings.
+     * If the building is not busy, it checks if there are any requests in the waiting list.
+     * If there are, it selects a request.
+     * If the request is ready, it processes it.
+     */
     @Override
-    public void workWork(int globalTime) {
+    public void workWork() {
+        int globalTime = data.getSequenceStepper().getTimestamp();
         if (isBusy) {
             // work on the current request
             processRequest(getRequest(workingRequest.get(0)), globalTime);
-            workDownstream(globalTime);
+            workUpstream();
             return;
         }
 
+        // Building is not busy
         // Check if there are any requests in the waiting list
         if (waitingRequest.isEmpty()) {
             currentTime = globalTime;
             return;
         }
 
-        // Building is not busy
-
         Request request = selectRequest();
         // Check if the request is ready to be processed
         if (checkRequestReady(request)) processRequest(request, globalTime);
 
-        workDownstream(globalTime);
-
+        workUpstream();
         currentTime = globalTime;
     }
 
-    private void workDownstream(int globalTime) {
+    protected void workUpstream() {
         // Recursively call workWork until one step is done
         for (String sourceName : sourcesName) {
             Building source = data.getExactBuilding(sourceName);
             if (source != null) {
-                source.workWork(globalTime);
+                source.workWork();
             } else {
                 throw new IllegalArgumentException("Source building not found: " + sourceName);
             }
@@ -224,6 +229,8 @@ public class Building implements ISteppable {
         waitingRequest.remove((Integer) (request.getUid()));
         // Add request to working list
         workingRequest.add(request.getUid());
+        // Set the request status to working
+        request.setStatus(RequestStatus.WORKING);
         // Set the building status to busy
         this.isBusy = true;
         return true;
@@ -236,35 +243,63 @@ public class Building implements ISteppable {
      * delivers the resource to the source factory.
      */
     protected void processRequest(Request request, int globalTime) {
-        // Set the request status to WORKING
-        request.setStatus(RequestStatus.WORKING);
-
-        // Just used for debug: confirm Mines contains Recipe
-        String recipeName = request.getRecipeName();
-
+        // Check if the factory has already worked in this cycle
         if (currentTime < globalTime) {
-            currentTime++;
+            currentTime = globalTime;
             // Checking latency: if 0, remove request and deliver to source factory
-            if (request.processRequest() == 0) {
-                // remove Request from both Building and Simulation Data
-                workingRequest.remove((Integer) (request.getUid()));
-                data.removeRequest(request.getUid());
-
-                // set Mine status to vacant
-                this.isBusy = false;
-
-                // check if is UserRequest
-                if (request instanceof UserRequest) {
-                    System.out.println("[ingredient delivered]: " + request.getRecipeName() + " to User from " + this.name + " on cycle " + globalTime);
-                    return;
-                }
-
-                // deliver resource to source factory
-                Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
-                sourceFactory.addResource(recipeName);
-                System.out.println("[ingredient delivered]: " + request.getRecipeName() + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
-            }
+            request.processRequest();
         }
+    }
+
+    protected void deliverUpstream() {
+        // Recursively call deliverResource until one step is done
+        for (String sourceName : sourcesName) {
+            Building source = data.getExactBuilding(sourceName);
+            if (source == null) {
+                throw new IllegalArgumentException("Source building not found: " + sourceName);
+            }
+            source.deliverResource();
+        }
+    }
+
+    @Override
+    public void deliverResource() {
+        deliverUpstream();
+        // Get global time
+        int globalTime = data.getSequenceStepper().getTimestamp();
+        // Check if the workingRequest list is empty
+        // If it is empty, return
+        if (workingRequest.isEmpty()) {
+            return;
+        }
+
+        // Get the working request from the workingRequest list
+        int requestUid = workingRequest.get(0);
+        Request request = getRequest(requestUid);
+
+        if (request.getStatus() == RequestStatus.COMPLETED) {
+            // remove Request from both Building and Simulation Data
+            workingRequest.remove((Integer) (request.getUid()));
+            data.removeRequest(request.getUid());
+
+            // set Mine status to vacant
+            this.isBusy = false;
+
+            // Get the recipe name from the request
+            String recipeName = request.getRecipeName();
+
+            // check if is UserRequest
+            if (request instanceof UserRequest) {
+                System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + globalTime);
+                return;
+            }
+
+            // deliver resource to source factory
+            Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
+            sourceFactory.addResource(recipeName);
+            System.out.println("[ingredient delivered]: " + recipeName + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
+        }
+
     }
 
     /**
@@ -313,8 +348,11 @@ public class Building implements ISteppable {
     }
 
     /**
-     * Selects a source for the request.
-     * Currently, it always chooses the input source with the fewest requests in its queue.
+     * Distributes requests to the target building based on the recipe of the request.
+     * It finds the source building for each ingredient and creates new requests for them.
+     * Currently, it has verbosity level 1.
+     *
+     * @param request the request to distribute
      */
     protected void distributeRequests(Request request) {
         // Get the recipe of the request
@@ -330,6 +368,8 @@ public class Building implements ISteppable {
                 data.getRequestMap().put(newRequest.getUid(), newRequest);
                 // Add the new request to the target building
                 target.addPendingRequest(newRequest.getUid());
+                // Print out the request assignment
+                System.out.println("[ingredient assignment]: " + ingredient + " assigned to " + target.name + " to deliver to " + this.name);
                 // Add the request to the waitingRequest list
                 target.handlePendingRequest();
             }

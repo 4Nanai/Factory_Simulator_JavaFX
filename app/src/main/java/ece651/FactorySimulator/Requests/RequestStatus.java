@@ -11,5 +11,5 @@ package ece651.FactorySimulator.Requests;
  * </ul>
  */
 public enum RequestStatus {
-    PENDING, WAITING, READY, WORKING
+    PENDING, WAITING, READY, WORKING, COMPLETED
 }

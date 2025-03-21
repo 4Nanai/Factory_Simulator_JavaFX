@@ -9,6 +9,7 @@ public interface ISteppable {
 
     void handlePendingRequest();
 
-    void workWork(int globalTime);
+    void workWork();
 
+    void deliverResource();
 }
