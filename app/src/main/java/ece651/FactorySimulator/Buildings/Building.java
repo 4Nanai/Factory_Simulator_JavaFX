@@ -192,7 +192,7 @@ public class Building implements ISteppable {
         if (isBusy) {
             // work on the current request
             processRequest(getRequest(workingRequest.get(0)), globalTime);
-            workUpstream();
+            callUpstreamToWork();
             return;
         }
 
@@ -207,22 +207,32 @@ public class Building implements ISteppable {
         // Check if the request is ready to be processed
         if (checkRequestReady(request)) processRequest(request, globalTime);
 
-        workUpstream();
+        callUpstreamToWork();
         currentTime = globalTime;
     }
 
-    protected void workUpstream() {
+    /**
+     * Recursively calls workWork on upstream buildings to process requests.
+     */
+    protected void callUpstreamToWork() {
         // Recursively call workWork until one step is done
         for (String sourceName : sourcesName) {
             Building source = data.getExactBuilding(sourceName);
-            if (source != null) {
-                source.workWork();
-            } else {
-                throw new IllegalArgumentException("Source building not found: " + sourceName);
-            }
+            source.workWork();
         }
     }
 
+    /**
+     * Checks if the request is ready to be processed.
+     * <p>
+     * It checks if the request status is READY.
+     * If it is, it removes the request from the waiting list,
+     * adds it to the working list,
+     * sets the request status to WORKING,
+     * and sets the building status to busy.
+     * @param request the request to check
+     * @return true if the request is ready, false otherwise
+     */
     protected boolean checkRequestReady(Request request) {
         if (request.getStatus() != RequestStatus.READY) return false;
         // Remove request from waiting list
@@ -238,9 +248,12 @@ public class Building implements ISteppable {
 
     /**
      * Processes the request for the building.
-     * It checks the latency of the request and if it is 0,
-     * it removes the request from the workingRequest list and
-     * delivers the resource to the source factory.
+     * <p>
+     * It checks if the factory has already worked in this cycle.
+     * If not, it will process the request and set the current time.
+     *
+     * @param request the request to process
+     * @param globalTime the global time of the simulation
      */
     protected void processRequest(Request request, int globalTime) {
         // Check if the factory has already worked in this cycle
@@ -251,20 +264,30 @@ public class Building implements ISteppable {
         }
     }
 
-    protected void deliverUpstream() {
+    /**
+     * Recursively calls deliverResource on upstream buildings to deliver resources.
+     */
+    protected void callUpstreamToDeliverResources() {
         // Recursively call deliverResource until one step is done
         for (String sourceName : sourcesName) {
             Building source = data.getExactBuilding(sourceName);
-            if (source == null) {
-                throw new IllegalArgumentException("Source building not found: " + sourceName);
-            }
             source.deliverResource();
         }
     }
 
+    /**
+     * Delivers resources to the source factory.
+     * <p>
+     * First calls the upstream to deliver resources.
+     * Then checks if request is completed.
+     * If it is, remove the request from the workingRequest list and data.
+     * Deliver the resource to the source factory.
+     * Finally, set the mine status to vacant.
+     *
+     */
     @Override
     public void deliverResource() {
-        deliverUpstream();
+        callUpstreamToDeliverResources();
         // Get global time
         int globalTime = data.getSequenceStepper().getTimestamp();
         // Check if the workingRequest list is empty
@@ -341,7 +364,7 @@ public class Building implements ISteppable {
             Request request = getRequest(this.pendingRequest.remove(0));
             request.setStatus(RequestStatus.WAITING);
             // Distribute new requests to the target building
-            distributeRequests(request);
+            distributeRequestsToUpstream(request);
             // Add the request to the waitingRequest list
             waitingRequest.add(request.getUid());
         }
@@ -354,7 +377,7 @@ public class Building implements ISteppable {
      *
      * @param request the request to distribute
      */
-    protected void distributeRequests(Request request) {
+    protected void distributeRequestsToUpstream(Request request) {
         // Get the recipe of the request
         Recipe recipe = data.getExactRecipe(request.getRecipeName());
         // Get the list of ingredients
@@ -383,10 +406,16 @@ public class Building implements ISteppable {
      * @return the source building for the ingredient
      */
     private Building findSource(String ingredient) {
+        // Get the recipe of the ingredient
         List<Building> sources = new ArrayList<>();
         Recipe ingredientRecipe = data.getExactRecipe(ingredient);
+
+        // Get the list of source buildings
         for (String string : sourcesName) {
             Building source = data.getExactBuilding(string);
+            // Check if the source is a factory or a mine
+            // If it is a factory, check if the recipe is a processed recipe
+            // If it is a mine, check if the recipe is a raw recipe
             if (source instanceof Factory &&
                     ingredientRecipe instanceof ProcessedRecipe &&
                     source.getType().getRecipesName().contains(ingredient)) {
@@ -397,9 +426,12 @@ public class Building implements ISteppable {
                 sources.add(source);
             }
         }
+        // If no source is found, throw an exception
         if (sources.isEmpty()) {
             throw new IllegalArgumentException("No source found for ingredient: " + ingredient);
         }
+
+        // Apply the source selection policy to choose a source building
         return applySourcePolicy(sources);
     }
 

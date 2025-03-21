@@ -33,7 +33,7 @@ public class Mine extends Building{
         if (!waitingRequest.isEmpty()) { // if waiting list is not empty
             this.isBusy = true; // set Mine status to busy
             Request request = selectRequest();
-            if (!checkRequestReady(request)) return;
+            checkRequestReady(request);
             processRequest(request, globalTime); // process the request
         }
     }
@@ -57,12 +57,17 @@ public class Mine extends Building{
     }
 
     @Override
-    protected void workUpstream() {
+    protected void callUpstreamToWork() {
         // No upstream work for Mine
     }
 
     @Override
-    protected void deliverUpstream() {
+    protected void callUpstreamToDeliverResources() {
         // No upstream delivery for Mine
+    }
+
+    @Override
+    protected void distributeRequestsToUpstream(Request request) {
+        // No distribution for Mine
     }
 }

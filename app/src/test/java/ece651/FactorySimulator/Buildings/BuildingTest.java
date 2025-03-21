@@ -136,11 +136,11 @@ public class BuildingTest {
 
         assertBuildingQueueStatus(Hi, 0, 3, 0);
 
-        assertBuildingQueueStatus(Ha, 0, 0, 1);
+        assertBuildingQueueStatus(Ha, 0, 1, 0);
 
         assertBuildingQueueStatus(W, 0, 0, 0);
 
-        assertBuildingQueueStatus(M, 0, 2, 1);
+        assertBuildingQueueStatus(M, 0, 3, 0);
 
 
     }
@@ -152,10 +152,6 @@ public class BuildingTest {
         db.build();
         Request request = new UserRequest("door", "D", 12, data);
         Building D = data.getExactBuilding("D");
-        Building Hi = data.getExactBuilding("Hi");
-        Building Ha = data.getExactBuilding("Ha");
-        Building W = data.getExactBuilding("W");
-        Building M = data.getExactBuilding("M");
         addRequestToPendingList(data, request, D);
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
@@ -173,4 +169,29 @@ public class BuildingTest {
         }
     }
 
+    @Test
+    void testInvalidSource() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        Building D = data.getExactBuilding("D");
+        Request request = new UserRequest("door", "D", 5, data);
+        addRequestToPendingList(data, request, D);
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+        assertThrows(IllegalArgumentException.class, stepper::step);
+    }
+
+    @Test
+    void testCannotFindSource() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_cannot_find_source);
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        Building D = data.getExactBuilding("D");
+        Request request = new UserRequest("door", "D", 5, data);
+        addRequestToPendingList(data, request, D);
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+        assertThrows(IllegalArgumentException.class, stepper::step);
+    }
 }

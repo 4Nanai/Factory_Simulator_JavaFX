@@ -15,6 +15,8 @@ public class FactorySimulationDataTest {
     public static final String doors1_save_requests = "src/test/resources/doors1_save_requests.json";
     public static final String doors1_save_valid_requests = "src/test/resources/doors1_save_valid_requests.json";
     public static final String doors1_mine_test_2 = "src/test/resources/doors1_mine_test_2.json";
+    public static final String doors1_non_exist_source = "src/test/resources/doors1_non_exist_source.json";
+    public static final String doors1_cannot_find_source = "src/test/resources/doors1_cannot_find_source.json";
     @Test
     void testCreateFactorySimulationData() throws IOException {
         FactorySimulationData data;
