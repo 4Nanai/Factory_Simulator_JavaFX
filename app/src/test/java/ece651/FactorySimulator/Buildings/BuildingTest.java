@@ -20,6 +20,32 @@ import static org.junit.jupiter.api.Assertions.*;
 public class BuildingTest {
 
     @Test
+    void testDoors1Simulation() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        Request request = new UserRequest("door", "D", 12, data);
+        Building D = data.getExactBuilding("D");
+        addRequestToPendingList(data, request, D);
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+        stepper.stepTo(21);
+    }
+
+    @Test
+    void testDoors2Simulation() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors2);
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        Request request = new UserRequest("door", "D", 12, data);
+        Building D = data.getExactBuilding("D");
+        addRequestToPendingList(data, request, D);
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+        stepper.stepTo(21);
+    }
+
+    @Test
     void testReconstructBuilding() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
         BuildingBuilder bb = new BuildingBuilder(data);
@@ -143,19 +169,6 @@ public class BuildingTest {
         assertBuildingQueueStatus(M, 0, 3, 0);
 
 
-    }
-
-    @Test
-    void testWholeSimulation() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
-        DataBuilder db = new DataBuilder(data);
-        db.build();
-        Request request = new UserRequest("door", "D", 12, data);
-        Building D = data.getExactBuilding("D");
-        addRequestToPendingList(data, request, D);
-        SequenceStepper stepper = data.getSequenceStepper();
-        stepper.attach(D);
-        stepper.stepTo(21);
     }
 
     private static void assertBuildingQueueStatus(Building D, int pending, int waiting, int working) {
