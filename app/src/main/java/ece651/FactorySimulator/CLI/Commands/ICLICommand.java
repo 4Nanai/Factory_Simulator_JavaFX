@@ -4,5 +4,5 @@ import ece651.FactorySimulator.FactorySimulationData;
 
 public interface ICLICommand {
     String getKeyword();
-    void execute(String line, FactorySimulationData data);
+    void execute(String[] args, FactorySimulationData data);
 }

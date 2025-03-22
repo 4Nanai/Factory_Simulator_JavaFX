@@ -37,15 +37,22 @@ public class StreamCLI {
 
         while(true) {
             out.print(data.getSequenceStepper().getTimestamp() + ">");
+
             String line = scanner.nextLine().trim();
             if(line.isEmpty()) {
                 continue;
             }
-            String command = line.split(" ")[0];
+
+            String[] parts = line.split("\\s+");
+            String command = parts[0];
             if(commands.containsKey(command)) {
                 ICLICommand cmd = commands.get(command);
+
+                String[] args = new String[parts.length - 1];
+                System.arraycopy(parts, 1, args, 0, parts.length - 1);
+
                 try {
-                    cmd.execute(line, data);
+                    cmd.execute(args, data);
                 }
                 catch (Exception e) {
                     out.println(cmd.getKeyword() + ": " + e.getMessage());
