@@ -3,6 +3,7 @@ package ece651.FactorySimulator.CLI.Commands;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class StepCommand implements ICLICommand {
@@ -15,7 +16,7 @@ public class StepCommand implements ICLICommand {
 
     @Override
     public void execute(String line, FactorySimulationData state) {
-        var matcher = pattern.matcher(line);
+        Matcher matcher = pattern.matcher(line);
         if (!matcher.matches()) {
             throw new IllegalArgumentException("Syntax error: step <steps> (1 <= steps <= Integer.MAX_VALUE)");
         }

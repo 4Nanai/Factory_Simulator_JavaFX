@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
 
+import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 public class RequestCommand implements ICLICommand {
@@ -16,7 +17,7 @@ public class RequestCommand implements ICLICommand {
 
     @Override
     public void execute(String line, FactorySimulationData state) {
-        var matcher = pattern.matcher(line);
+        Matcher matcher = pattern.matcher(line);
         if (!matcher.matches()) {
             throw new IllegalArgumentException("Syntax error: request '<item>' from '<building>'");
         }
