@@ -3,9 +3,6 @@ package ece651.FactorySimulator.CLI.Commands;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
-
 public class StepCommand implements ICLICommand {
     @Override
     public String getKeyword() {
@@ -26,10 +23,10 @@ public class StepCommand implements ICLICommand {
 
         SequenceStepper sequenceStepper = data.getSequenceStepper();
         for (int i = 0; i < steps; i++) {
-            sequenceStepper.step();
             if(!data.hasAnyRequests()) {
                 break;
             }
+            sequenceStepper.step();
         }
     }
 }
