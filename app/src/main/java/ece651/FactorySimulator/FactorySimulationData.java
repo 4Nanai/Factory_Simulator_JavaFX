@@ -127,6 +127,11 @@ public class FactorySimulationData {
         if (!status) throw new RuntimeException("Logic error: request in Map but not in List");
     }
 
+    @JsonIgnore
+    public boolean hasAnyRequests() {
+        return !requests.isEmpty();
+    }
+
     @Override
     public String toString() {
         StringBuilder buildings = new StringBuilder();
