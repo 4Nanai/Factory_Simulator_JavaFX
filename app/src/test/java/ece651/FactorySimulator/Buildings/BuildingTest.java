@@ -14,7 +14,7 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
 
-import static ece651.FactorySimulator.Buildings.MineTest.addRequestToPendingList;
+import static ece651.FactorySimulator.Requests.RequestTest.addRequestToPendingList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BuildingTest {

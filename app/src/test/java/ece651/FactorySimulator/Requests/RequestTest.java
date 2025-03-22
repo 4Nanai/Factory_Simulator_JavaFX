@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Requests;
 
+import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.FactorySimulationData;
 import org.junit.jupiter.api.Test;
 
@@ -7,8 +8,14 @@ import java.util.HashSet;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class RequestTest {
+public class RequestTest {
     FactorySimulationData data = new FactorySimulationData();
+
+    public static void addRequestToPendingList(FactorySimulationData data, Request request, Building target) {
+        data.getRequests().add(request);
+        data.getRequestMap().put(request.getUid(), request);
+        target.addPendingRequest(request.getUid());
+    }
 
     @Test
 //    @Disabled

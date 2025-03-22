@@ -12,6 +12,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.List;
 
+import static ece651.FactorySimulator.Requests.RequestTest.addRequestToPendingList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MineTest {
@@ -48,11 +49,6 @@ public class MineTest {
         assertEquals(data, mineTest);
     }
 
-    public static void addRequestToPendingList(FactorySimulationData data, Request request, Building target) {
-        data.getRequests().add(request);
-        data.getRequestMap().put(request.getUid(), request);
-        target.addPendingRequest(request.getUid());
-    }
 
     private static void assertFactoryGetResources(Building D, String resource, int num) {
         assertTrue(D.resources.containsKey(resource));

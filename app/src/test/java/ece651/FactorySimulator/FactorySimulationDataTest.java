@@ -1,10 +1,15 @@
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Builders.DataBuilder;
+import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
 
+import static ece651.FactorySimulator.Requests.RequestTest.addRequestToPendingList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FactorySimulationDataTest {
@@ -180,5 +185,20 @@ public class FactorySimulationDataTest {
         assertFalse(data.hasAnyRequests());
         data.getRequests().add(new Request("Type", "Source", "Target", 1, data));
         assertTrue(data.hasAnyRequests());
+    }
+
+    @Test
+    void testSimulationHasFinishedWithStep() throws IOException {
+        FactorySimulationData data = loadJsonToData(doors1);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
+        Building D = data.getExactBuilding("D");
+        assertFalse(data.hasAnyRequests());
+        addRequestToPendingList(data, new UserRequest("door", "D", 12, data), D);
+        assertTrue(data.hasAnyRequests());
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+        stepper.stepTo(18);
+        assertFalse(data.hasAnyRequests());
     }
 }
