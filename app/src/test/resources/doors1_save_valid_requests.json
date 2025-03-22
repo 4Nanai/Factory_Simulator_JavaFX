@@ -4,56 +4,56 @@
     "name" : "D",
     "mine" : [ ],
     "sources" : [ "W", "Hi", "Ha" ],
-    "pending request" : [ ],
-    "waiting request" : [ ],
-    "working request" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
     "resources" : { },
-    "isBusy" : false,
-    "currentTime" : 0
+    "is_busy" : false,
+    "current_time" : 0
   }, {
     "type" : "handle",
     "name" : "Ha",
     "mine" : [ ],
     "sources" : [ "M" ],
-    "pending request" : [ ],
-    "waiting request" : [ ],
-    "working request" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
     "resources" : { },
-    "isBusy" : false,
-    "currentTime" : 0
+    "is_busy" : false,
+    "current_time" : 0
   }, {
     "type" : "hinge",
     "name" : "Hi",
     "mine" : [ ],
     "sources" : [ "M" ],
-    "pending request" : [ ],
-    "waiting request" : [ ],
-    "working request" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
     "resources" : { },
-    "isBusy" : false,
-    "currentTime" : 0
+    "is_busy" : false,
+    "current_time" : 0
   }, {
     "type" : null,
     "name" : "W",
     "mine" : [ "wood" ],
     "sources" : [ ],
-    "pending request" : [ ],
-    "waiting request" : [ ],
-    "working request" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
     "resources" : { },
-    "isBusy" : false,
-    "currentTime" : 0
+    "is_busy" : false,
+    "current_time" : 0
   }, {
     "type" : null,
     "name" : "M",
     "mine" : [ "metal" ],
     "sources" : [ ],
-    "pending request" : [ ],
-    "waiting request" : [ ],
-    "working request" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
     "resources" : { },
-    "isBusy" : false,
-    "currentTime" : 0
+    "is_busy" : false,
+    "current_time" : 0
   } ],
   "types" : [ {
     "name" : "door",
@@ -111,10 +111,10 @@
     "status" : "PENDING",
     "latency" : 1
   } ],
-  "sequenceStepper" : {
+  "sequence_stepper" : {
     "timestamp" : 0
   },
-  "uidGenerator" : {
+  "uid_generator" : {
     "uid" : 2
   }
 }
