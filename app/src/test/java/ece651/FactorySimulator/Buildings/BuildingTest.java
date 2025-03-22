@@ -19,6 +19,11 @@ import static org.junit.jupiter.api.Assertions.*;
 
 public class BuildingTest {
 
+    /**
+     * Test the doors1.json simulation
+     * Using qlen policy for the source selection
+     * Using FIFO policy for the request selection
+     */
     @Test
     void testDoors1Simulation() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
@@ -32,6 +37,11 @@ public class BuildingTest {
         stepper.stepTo(21);
     }
 
+    /**
+     * Test the doors2.json simulation
+     * Using qlen policy for the source selection
+     * Using FIFO policy for the request selection
+     */
     @Test
     void testDoors2Simulation() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors2);

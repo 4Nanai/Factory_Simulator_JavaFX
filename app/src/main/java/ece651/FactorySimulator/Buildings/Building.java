@@ -18,27 +18,52 @@ import java.util.*;
 
 public class Building implements ISteppable {
     @JsonProperty("name")
+    // The name of the building
     protected String name;
+
     @JsonProperty("type")
+    // The type of the building
     protected String typeName;
+
     @JsonProperty("mine")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    // The name of the mine
     protected List<String> mineName = new ArrayList<>();
+
     @JsonProperty("sources")
+    // The name of the sources
     protected List<String> sourcesName = new ArrayList<>();
+
     @JsonProperty("pending request")
+    // The list of pending requests
     protected List<Integer> pendingRequest = new ArrayList<>();
+
     @JsonProperty("waiting request")
+    // The list of waiting requests
     protected List<Integer> waitingRequest = new ArrayList<>();
+
     @JsonProperty("working request")
+    // The list of working requests
     protected List<Integer> workingRequest = new ArrayList<>(1);
+
     @JsonProperty("resources")
+    // The map of resources
     protected Map<String, Integer> resources = new HashMap<>();
+
     @JsonProperty("isBusy")
+    // The status of the building
     protected boolean isBusy = false;
+
     @JsonProperty("currentTime")
+    // The current time of the building
     protected int currentTime = 0;
+
     @JsonIgnore
+    // List of upstream buildings chosen by current policy
+    protected List<Building> upstream;
+
+    @JsonIgnore
+    // The factory simulation data
     protected FactorySimulationData data = null;
 
     // ********** Constructors ********* //
@@ -122,11 +147,20 @@ public class Building implements ISteppable {
         return this.sourcesName;
     }
 
+    /**
+     * Add a request uid to the pending request list.
+     * @param uid the uid of the request to add
+     */
     @JsonIgnore
     public void addPendingRequest(int uid) {
         this.pendingRequest.add(uid);
     }
 
+    /**
+     * Get the exact request from the data.
+     * @param uid the uid of the request to get
+     * @return the request
+     */
     @JsonIgnore
     public Request getRequest(int uid) {
         if (data != null) {
@@ -216,9 +250,8 @@ public class Building implements ISteppable {
      */
     protected void callUpstreamToWork() {
         // Recursively call workWork until one step is done
-        for (String sourceName : sourcesName) {
-            Building source = data.getExactBuilding(sourceName);
-            source.workWork();
+        for (Building building : upstream) {
+            building.workWork();
         }
     }
 
@@ -269,9 +302,8 @@ public class Building implements ISteppable {
      */
     protected void callUpstreamToDeliverResources() {
         // Recursively call deliverResource until one step is done
-        for (String sourceName : sourcesName) {
-            Building source = data.getExactBuilding(sourceName);
-            source.deliverResource();
+        for (Building building : upstream) {
+            building.deliverResource();
         }
     }
 
@@ -378,12 +410,15 @@ public class Building implements ISteppable {
      * @param request the request to distribute
      */
     protected void distributeRequestsToUpstream(Request request) {
+        // Initialize the upstream list
+        this.upstream = new ArrayList<>();
         // Get the recipe of the request
         Recipe recipe = data.getExactRecipe(request.getRecipeName());
         // Get the list of ingredients
         List<String> ingredients = recipe.getIngredients();
         for (String ingredient : ingredients) {
             Building target = findSource(ingredient);
+            upstream.add(target);
             for (int i = 0; i < recipe.getIngredientAmount(ingredient); i++) {
                 Request newRequest = new Request(ingredient, this.name, target.getName(), data.getExactRecipe(ingredient).getLatency(), data);
                 // Add the new request to the data
