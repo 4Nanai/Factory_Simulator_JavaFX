@@ -15,7 +15,7 @@ public class StepCommand implements ICLICommand {
     }
 
     @Override
-    public void execute(String line, FactorySimulationData state) {
+    public void execute(String line, FactorySimulationData data) {
         Matcher matcher = pattern.matcher(line);
         if (!matcher.matches()) {
             throw new IllegalArgumentException("Syntax error: step <steps> (1 <= steps <= Integer.MAX_VALUE)");
@@ -26,6 +26,12 @@ public class StepCommand implements ICLICommand {
             throw new IllegalArgumentException("Argument error: steps must be between 1 and Integer.MAX_VALUE");
         }
 
-        SequenceStepper.getInstance().step((int)steps);
+        SequenceStepper sequenceStepper = data.getSequenceStepper();
+        for (int i = 0; i < steps; i++) {
+            sequenceStepper.step();
+            if(!data.hasAnyRequests()) {
+                break;
+            }
+        }
     }
 }

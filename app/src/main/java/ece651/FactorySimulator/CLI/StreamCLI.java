@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.CLI;
 
+import ece651.FactorySimulator.CLI.Commands.FinishCommand;
 import ece651.FactorySimulator.CLI.Commands.ICLICommand;
 import ece651.FactorySimulator.CLI.Commands.RequestCommand;
 import ece651.FactorySimulator.CLI.Commands.StepCommand;
@@ -18,8 +19,7 @@ public class StreamCLI {
 
     private final Map<String, ICLICommand> commands;
 
-    private final FactorySimulationData state;
-    private boolean stop;
+    private final FactorySimulationData data;
 
     private void loadCommands() {
         RequestCommand requestCommand = new RequestCommand();
@@ -27,12 +27,16 @@ public class StreamCLI {
 
         StepCommand stepCommand = new StepCommand();
         commands.put(stepCommand.getKeyword(), stepCommand);
+
+        FinishCommand finishCommand = new FinishCommand();
+        commands.put(finishCommand.getKeyword(), finishCommand);
     }
 
     public void run() {
         Scanner scanner = new Scanner(in);
-        while(!stop) {
-            out.print(SequenceStepper.getInstance().getTimeStamp() + ">");
+
+        while(true) {
+            out.print(data.getSequenceStepper().getTimestamp() + ">");
             String line = scanner.nextLine().trim();
             if(line.isEmpty()) {
                 continue;
@@ -41,10 +45,17 @@ public class StreamCLI {
             if(commands.containsKey(command)) {
                 ICLICommand cmd = commands.get(command);
                 try {
-                    cmd.execute(line, state);
+                    cmd.execute(line, data);
                 }
                 catch (Exception e) {
                     out.println(cmd.getKeyword() + ": " + e.getMessage());
+                }
+
+                // Collect events and output them
+
+                if(!data.hasAnyRequests()) {
+                    out.println("Simulation completed at time-step " + data.getSequenceStepper().getTimestamp());
+                    break;
                 }
             } else {
                 out.println("Command not found: " + command);
@@ -52,16 +63,11 @@ public class StreamCLI {
         }
     }
 
-    public void stop() {
-        stop = true;
-    }
-
-    public StreamCLI(InputStream in, PrintStream out, FactorySimulationData state) {
+    public StreamCLI(InputStream in, PrintStream out, FactorySimulationData data) {
         this.in = in;
         this.out = out;
-        this.state = state;
+        this.data = data;
         this.commands = new HashMap<>();
-        this.stop = false;
         loadCommands();
     }
 }
