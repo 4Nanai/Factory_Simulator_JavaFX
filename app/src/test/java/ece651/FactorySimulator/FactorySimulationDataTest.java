@@ -173,4 +173,12 @@ public class FactorySimulationDataTest {
         data.getRequestMap().put(req.getUid(), req);
         assertThrows(RuntimeException.class, () -> data.removeRequest(req.getUid()));
     }
+
+    @Test
+    void testSimulationHasFinished() throws IOException {
+        FactorySimulationData data = loadJsonToData(doors1);
+        assertFalse(data.hasAnyRequests());
+        data.getRequests().add(new Request("Type", "Source", "Target", 1, data));
+        assertTrue(data.hasAnyRequests());
+    }
 }
