@@ -97,10 +97,10 @@
     "latency" : 1
   } ],
   "requests" : [ ],
-  "sequenceStepper" : {
+  "sequence_stepper" : {
     "timestamp" : 1
   },
-  "uidGenerator" : {
+  "uid_generator" : {
     "uid" : 1
   }
 }

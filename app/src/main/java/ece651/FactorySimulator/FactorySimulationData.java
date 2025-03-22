@@ -27,10 +27,10 @@ public class FactorySimulationData {
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
 
-    @JsonProperty("sequenceStepper")
+    @JsonProperty("sequence_stepper")
     private final SequenceStepper sequenceStepper;
 
-    @JsonProperty("uidGenerator")
+    @JsonProperty("uid_generator")
     private final UidGenerator uidGenerator;
 
     @JsonIgnore
@@ -123,7 +123,7 @@ public class FactorySimulationData {
     public void removeRequest(int uid) {
         if (!requestMap.containsKey(uid)) throw new IllegalArgumentException("Try to delete a non-existent Request");
         Request request = this.requestMap.remove(uid); // remove request from map
-        boolean status =this.requests.remove(request); // remove request from list
+        boolean status = this.requests.remove(request); // remove request from list
         if (!status) throw new RuntimeException("Logic error: request in Map but not in List");
     }
 

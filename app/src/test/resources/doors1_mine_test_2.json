@@ -127,10 +127,10 @@
     "status" : "READY",
     "latency" : 2
   } ],
-  "sequenceStepper" : {
+  "sequence_stepper" : {
     "timestamp" : 2
   },
-  "uidGenerator" : {
+  "uid_generator" : {
     "uid" : 4
   }
 }

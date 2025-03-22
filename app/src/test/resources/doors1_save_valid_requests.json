@@ -111,10 +111,10 @@
     "status" : "PENDING",
     "latency" : 1
   } ],
-  "sequenceStepper" : {
+  "sequence_stepper" : {
     "timestamp" : 0
   },
-  "uidGenerator" : {
+  "uid_generator" : {
     "uid" : 2
   }
 }
