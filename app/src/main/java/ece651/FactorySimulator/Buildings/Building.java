@@ -34,15 +34,15 @@ public class Building implements ISteppable {
     // The name of the sources
     protected List<String> sourcesName = new ArrayList<>();
 
-    @JsonProperty("pending request")
+    @JsonProperty("pending_request")
     // The list of pending requests
     protected List<Integer> pendingRequest = new ArrayList<>();
 
-    @JsonProperty("waiting request")
+    @JsonProperty("waiting_request")
     // The list of waiting requests
     protected List<Integer> waitingRequest = new ArrayList<>();
 
-    @JsonProperty("working request")
+    @JsonProperty("working_request")
     // The list of working requests
     protected List<Integer> workingRequest = new ArrayList<>(1);
 
@@ -50,11 +50,11 @@ public class Building implements ISteppable {
     // The map of resources
     protected Map<String, Integer> resources = new HashMap<>();
 
-    @JsonProperty("isBusy")
+    @JsonProperty("is_busy")
     // The status of the building
     protected boolean isBusy = false;
 
-    @JsonProperty("currentTime")
+    @JsonProperty("current_time")
     // The current time of the building
     protected int currentTime = 0;
 

@@ -4,56 +4,56 @@
     "name" : "D",
     "mine" : [ ],
     "sources" : [ "W", "Hi", "Ha" ],
-    "pending request" : [ ],
-    "waiting request" : [ ],
-    "working request" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
     "resources" : { },
-    "isBusy" : false,
-    "currentTime" : 0
+    "is_busy" : false,
+    "current_time" : 0
   }, {
     "type" : "handle",
     "name" : "Ha",
     "mine" : [ ],
     "sources" : [ "M" ],
-    "pending request" : [ ],
-    "waiting request" : [ ],
-    "working request" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
     "resources" : { },
-    "isBusy" : false,
-    "currentTime" : 0
+    "is_busy" : false,
+    "current_time" : 0
   }, {
     "type" : "hinge",
     "name" : "Hi",
     "mine" : [ ],
     "sources" : [ "M" ],
-    "pending request" : [ ],
-    "waiting request" : [ ],
-    "working request" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
     "resources" : { },
-    "isBusy" : false,
-    "currentTime" : 0
+    "is_busy" : false,
+    "current_time" : 0
   }, {
     "type" : null,
     "name" : "W",
     "mine" : [ "wood" ],
     "sources" : [ ],
-    "pending request" : [ ],
-    "waiting request" : [ 1 ],
-    "working request" : [ 0 ],
+    "pending_request" : [ ],
+    "waiting_request" : [ 1 ],
+    "working_request" : [ 0 ],
     "resources" : { },
-    "isBusy" : true,
-    "currentTime" : 2
+    "is_busy" : true,
+    "current_time" : 2
   }, {
     "type" : null,
     "name" : "M",
     "mine" : [ "metal" ],
     "sources" : [ ],
-    "pending request" : [ ],
-    "waiting request" : [ 3 ],
-    "working request" : [ 2 ],
+    "pending_request" : [ ],
+    "waiting_request" : [ 3 ],
+    "working_request" : [ 2 ],
     "resources" : { },
-    "isBusy" : true,
-    "currentTime" : 2
+    "is_busy" : true,
+    "current_time" : 2
   } ],
   "types" : [ {
     "name" : "door",
