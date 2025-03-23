@@ -3,6 +3,8 @@ package ece651.FactorySimulator.CLI.Commands;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.Types.Type;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -22,14 +24,20 @@ public class RequestCommand implements ICLICommand {
             throw new IllegalArgumentException("Syntax error: request '<item>' from <building>");
         }
 
-        String itemName = args[0].substring(1, args[0].length() - 1);
-        Recipe recipe = data.getExactRecipe(itemName); // throws exception if not found
+        String recipeName = args[0].substring(1, args[0].length() - 1);
 
         String buildingName = args[2].substring(1, args[2].length() - 1);
-        Building building = data.getExactBuilding(buildingName); // throws exception if not found
+        Building building = data.getExactBuilding(buildingName); // propagates exception if not found
 
-        // TODO: Check if building can produce the item
+        // Check if the building can handle the corresponding recipe
+        Type buildingType = data.getExactType(building.getTypeName());
+        if(!buildingType.hasRecipe(recipeName)) {
+            throw new IllegalArgumentException("Building " + buildingName + " cannot handle recipe " + recipeName);
+        }
 
-        // TODO: Make building handle the request
+        // Add the request to the building
+        Recipe recipe = data.getExactRecipe(recipeName);
+        UserRequest request = new UserRequest(recipeName, buildingName, recipe.getLatency(), data);
+        data.addRequestToPendingList(request);
     }
 }
