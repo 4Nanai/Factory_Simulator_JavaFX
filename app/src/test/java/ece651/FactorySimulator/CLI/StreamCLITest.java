@@ -53,8 +53,10 @@ class StreamCLITest {
         String expectedOutput1 = "0>5>13>Simulation completed at time-step 18\n";
         String input2 = "step 5\nstep 8\nfinish\n";
         String expectedOutput2 = "0>5>13>Simulation completed at time-step 18\n";
-        String input3 = "step 5\nstep 8\nstep 4\nfinish\n";
-        String expectedOutput3 = "0>5>13>17>Simulation completed at time-step 18\n";
+        String input3= "step 5\nstep 8\nfinish\n";
+        String expectedOutput3 = "0>5>13>Simulation completed at time-step 18\n";
+        String input4 = "step 5\nstep 8\nstep 4\nstep 999\n";
+        String expectedOutput4 = "0>5>13>17>Simulation completed at time-step 18\n";
 
         Consumer<FactorySimulationData> hook = (data) -> {
             Request request = new UserRequest("door", "D", 12, data);
@@ -64,6 +66,7 @@ class StreamCLITest {
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input1, expectedOutput1, hook);
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input2, expectedOutput2, hook);
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input3, expectedOutput3, hook);
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input4, expectedOutput4, hook);
     }
 
 
