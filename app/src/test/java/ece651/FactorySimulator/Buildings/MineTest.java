@@ -98,7 +98,6 @@ public class MineTest {
         assertTrue(M.pendingRequest.isEmpty());
 
         stepper.step();
-        stepper.detach(List.of(W, M));
         // verify save and load
 
         String saveJson = JsonUtility.serialize(data);
@@ -114,7 +113,6 @@ public class MineTest {
         Ha = loadedData.getExactBuilding("Ha");
         assertEquals(data, loadedData);
         stepper = loadedData.getSequenceStepper();
-        stepper.attach(List.of(W, M));
         stepper.step();
 
         // verify order status

@@ -16,14 +16,13 @@ public class RequestBuilder extends DataBuilder {
     public void build() {
         List<Request> requests = data.getRequests();
         Map<Integer, Request> requestMap = data.getRequestMap();
-        for (Request request : requests) {
-            Request requestObject;
+        for (int i = 0; i < requests.size(); i++) {
+            Request request = requests.get(i);
             if (request.getSourceFactoryName() == null) {
-                requestObject = new UserRequest(request);
-            } else {
-                requestObject = request;
+                request = new UserRequest(request);
+                requests.set(i, request);
             }
-            requestMap.put(requestObject.getUid(), requestObject);
+            requestMap.put(request.getUid(), request);
         }
     }
 }

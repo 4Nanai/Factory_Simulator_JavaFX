@@ -20,6 +20,7 @@ public class FactorySimulationDataTest {
     public static final String doors1_mine_test_2 = "src/test/resources/doors1_mine_test_2.json";
     public static final String doors1_non_exist_source = "src/test/resources/doors1_non_exist_source.json";
     public static final String doors1_cannot_find_source = "src/test/resources/doors1_cannot_find_source.json";
+    public static final String doors1_single_request_simulation_save = "src/test/resources/doors1_single_request_simulation_save.json";
     @Test
     void testCreateFactorySimulationData() throws IOException {
         FactorySimulationData data;
@@ -110,12 +111,20 @@ public class FactorySimulationDataTest {
     void testSaveFactorySimulationData() throws IOException {
         FactorySimulationData data;
         data = loadJsonToData(doors1);
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        SequenceStepper stepper = data.getSequenceStepper();
+        Building D = data.getExactBuilding("D");
+        Request request = new UserRequest("door", "D", 12, data);
+        addRequestToPendingList(data, request, D);
         assertNotNull(data);
         String json = JsonUtility.serialize(data);
         assertNotNull(json);
         saveJsonToFile(doors1_save, json);
         FactorySimulationData savedData = loadJsonToData(doors1_save);
-        assertEquals(savedData, data);
+        DataBuilder db2 = new DataBuilder(savedData);
+        db2.build();
+        assertEquals(data, savedData);
     }
 
     @Test

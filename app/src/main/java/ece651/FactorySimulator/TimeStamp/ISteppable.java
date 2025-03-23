@@ -7,6 +7,8 @@ package ece651.FactorySimulator.TimeStamp;
  */
 public interface ISteppable {
 
+    String getName();
+
     void handlePendingRequest();
 
     void workWork();

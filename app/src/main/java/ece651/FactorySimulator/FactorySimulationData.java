@@ -1,7 +1,6 @@
 package ece651.FactorySimulator;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
@@ -13,6 +12,12 @@ import ece651.FactorySimulator.Types.Type;
 
 import java.util.*;
 
+/**
+ * FactorySimulationData is a class that holds all the data for the factory simulation.
+ * It contains lists of buildings, types, recipes, and requests, as well as maps for quick access to these objects.
+ * It also contains a sequence stepper and a UID generator for managing the simulation.
+ * It can be serialized and deserialized to and from JSON format which supports saving and loading simulation.
+ */
 public class FactorySimulationData {
     @JsonProperty("buildings")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
@@ -56,59 +61,72 @@ public class FactorySimulationData {
     }
 
     // Getters
+    // Get list of buildings
     public List<Building> getBuildings() {
         return buildings;
     }
+
+    // Get list of types
     public List<Type> getTypes() {
         return types;
     }
+
+    // Get list of recipes
     public List<Recipe> getRecipes() {
         return recipes;
     }
-    @JsonGetter("requests")
+
+    // Get list of requests
     public List<Request> getRequests() {
         return requests;
     }
 
+    // Get sequence stepper
     public SequenceStepper getSequenceStepper() {
         return sequenceStepper;
     }
 
+    // Get uid generator
+    public UidGenerator getUidGenerator() {
+        return uidGenerator;
+    }
+
+    // Get building by name
     public Building getExactBuilding(String name) {
         if (buildingMap.containsKey(name)) return buildingMap.get(name);
         throw new IllegalArgumentException("Try to get a non-existent Building");
     }
-
+    // Get type by name
     public Type getExactType(String name) {
         if (typeMap.containsKey(name)) return typeMap.get(name);
         throw new IllegalArgumentException("Try to get a non-existent Type");
     }
-
+    // Get recipe by output
     public Recipe getExactRecipe(String output) {
         if (recipeMap.containsKey(output)) return recipeMap.get(output);
         throw new IllegalArgumentException("Try to get a non-existent Recipe");
     }
-
+    // Get request by uid
     public Request getExactRequest(int uid) {
         if (requestMap.containsKey(uid)) return requestMap.get(uid);
         throw new IllegalArgumentException("Try to get a non-existent Request");
     }
-
+    // Get building Map
     @JsonIgnore
     public Map<String, Building> getBuildingMap() {
         return buildingMap;
     }
-
+    // Get type Map
     @JsonIgnore
     public Map<String, Type> getTypeMap() {
         return typeMap;
     }
-
+    // Get recipe Map
     @JsonIgnore
     public Map<String, Recipe> getRecipeMap() {
         return recipeMap;
     }
-
+    // Get request Map
     @JsonIgnore
     public Map<Integer, Request> getRequestMap() {
         return requestMap;
@@ -127,6 +145,7 @@ public class FactorySimulationData {
         targetFactory.addPendingRequest(request.getUid());
     }
 
+    // Remove request by uid
     @JsonIgnore
     public void removeRequest(int uid) {
         if (!requestMap.containsKey(uid)) throw new IllegalArgumentException("Try to delete a non-existent Request");
@@ -189,11 +208,11 @@ public class FactorySimulationData {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         FactorySimulationData data = (FactorySimulationData) o;
-        return Objects.equals(buildings, data.buildings) && Objects.equals(types, data.types) && Objects.equals(recipes, data.recipes) && Objects.equals(requests, data.requests) && Objects.equals(buildingMap, data.buildingMap) && Objects.equals(typeMap, data.typeMap) && Objects.equals(recipeMap, data.recipeMap) && Objects.equals(requestMap, data.requestMap);
+        return Objects.equals(buildings, data.buildings) && Objects.equals(types, data.types) && Objects.equals(recipes, data.recipes) && Objects.equals(requests, data.requests) && Objects.equals(sequenceStepper, data.sequenceStepper) && Objects.equals(uidGenerator, data.uidGenerator) && Objects.equals(buildingMap, data.buildingMap) && Objects.equals(typeMap, data.typeMap) && Objects.equals(recipeMap, data.recipeMap) && Objects.equals(requestMap, data.requestMap);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(buildings, types, recipes, requests, buildingMap, typeMap, recipeMap, requestMap);
+        return Objects.hash(buildings, types, recipes, requests, sequenceStepper, uidGenerator, buildingMap, typeMap, recipeMap, requestMap);
     }
 }

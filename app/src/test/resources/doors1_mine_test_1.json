@@ -11,7 +11,8 @@
       "wood" : 1
     },
     "is_busy" : false,
-    "current_time" : 0
+    "current_time" : 0,
+    "upstream_factories" : [ ]
   }, {
     "type" : "handle",
     "name" : "Ha",
@@ -22,7 +23,8 @@
     "working_request" : [ ],
     "resources" : { },
     "is_busy" : false,
-    "current_time" : 0
+    "current_time" : 0,
+    "upstream_factories" : [ ]
   }, {
     "type" : "hinge",
     "name" : "Hi",
@@ -33,7 +35,8 @@
     "working_request" : [ ],
     "resources" : { },
     "is_busy" : false,
-    "current_time" : 0
+    "current_time" : 0,
+    "upstream_factories" : [ ]
   }, {
     "type" : null,
     "name" : "W",
@@ -44,7 +47,8 @@
     "working_request" : [ ],
     "resources" : { },
     "is_busy" : false,
-    "current_time" : 1
+    "current_time" : 1,
+    "upstream_factories" : [ ]
   }, {
     "type" : null,
     "name" : "M",
@@ -55,7 +59,8 @@
     "working_request" : [ ],
     "resources" : { },
     "is_busy" : false,
-    "current_time" : 0
+    "current_time" : 0,
+    "upstream_factories" : [ ]
   } ],
   "types" : [ {
     "name" : "door",
@@ -98,7 +103,8 @@
   } ],
   "requests" : [ ],
   "sequence_stepper" : {
-    "timestamp" : 1
+    "timestamp" : 1,
+    "observers" : [ "W" ]
   },
   "uid_generator" : {
     "uid" : 1

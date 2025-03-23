@@ -38,4 +38,20 @@ class UidGeneratorTest {
             set.add(uids[i]);
         }
     }
+
+    @Test
+    void testEquals() {
+        UidGenerator uidGenerator1 = new UidGenerator();
+        UidGenerator uidGenerator2 = new UidGenerator();
+        assertEquals(uidGenerator1, uidGenerator2);
+
+        uidGenerator1.getUid();
+        assertNotEquals(uidGenerator1, uidGenerator2);
+
+        uidGenerator2.getUid();
+        assertEquals(uidGenerator1, uidGenerator2);
+
+        assertFalse(uidGenerator1.equals(null));
+        assertFalse(uidGenerator1.equals(new Object()));
+    }
 }

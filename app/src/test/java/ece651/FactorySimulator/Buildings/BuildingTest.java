@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
+import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
@@ -33,6 +34,27 @@ public class BuildingTest {
         Building D = data.getExactBuilding("D");
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
+        stepper.stepTo(21);
+    }
+
+    @Test
+    void testDoors1SimulationWithSaveAndLoad() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        Request request = new UserRequest("door", "D", 12, data);
+        Building D = data.getExactBuilding("D");
+        addRequestToPendingList(data, request, D);
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+        stepper.stepTo(4);
+        String json = JsonUtility.serialize(data);
+        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_single_request_simulation_save, json);
+        FactorySimulationData data_test = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_single_request_simulation_save);
+        DataBuilder db_test = new DataBuilder(data_test);
+        db_test.build();
+        assertEquals(data, data_test);
+        stepper = data_test.getSequenceStepper();
         stepper.stepTo(21);
     }
 
@@ -215,5 +237,16 @@ public class BuildingTest {
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
         assertThrows(IllegalArgumentException.class, stepper::step);
+    }
+
+    @Test
+    void testNoUserRequestStep() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        Building D = data.getExactBuilding("D");
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+        assertDoesNotThrow(() -> stepper.stepTo(10));
     }
 }

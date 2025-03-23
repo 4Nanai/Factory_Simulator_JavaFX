@@ -58,9 +58,9 @@ public class Building implements ISteppable {
     // The current time of the building
     protected int currentTime = 0;
 
-    @JsonIgnore
-    // List of upstream buildings chosen by current policy
-    protected List<Building> upstream;
+    @JsonProperty("upstream_factories")
+    // List of upstream building names chosen by current policy
+    protected List<String> upstream = new ArrayList<>();
 
     @JsonIgnore
     // The factory simulation data
@@ -89,6 +89,7 @@ public class Building implements ISteppable {
         this.resources = building.resources;
         this.isBusy = building.isBusy;
         this.currentTime = building.currentTime;
+        this.upstream = building.upstream;
         this.data = data;
     }
 
@@ -250,7 +251,8 @@ public class Building implements ISteppable {
      */
     protected void callUpstreamToWork() {
         // Recursively call workWork until one step is done
-        for (Building building : upstream) {
+        for (String name : upstream) {
+            Building building = data.getExactBuilding(name);
             building.workWork();
         }
     }
@@ -301,8 +303,12 @@ public class Building implements ISteppable {
      * Recursively calls deliverResource on upstream buildings to deliver resources.
      */
     protected void callUpstreamToDeliverResources() {
+        if (upstream.isEmpty()) {
+            return;
+        }
         // Recursively call deliverResource until one step is done
-        for (Building building : upstream) {
+        for (String name : upstream) {
+            Building building = data.getExactBuilding(name);
             building.deliverResource();
         }
     }
@@ -410,15 +416,17 @@ public class Building implements ISteppable {
      * @param request the request to distribute
      */
     protected void distributeRequestsToUpstream(Request request) {
-        // Initialize the upstream list
+        // Refresh the upstream list
         this.upstream = new ArrayList<>();
         // Get the recipe of the request
         Recipe recipe = data.getExactRecipe(request.getRecipeName());
         // Get the list of ingredients
         List<String> ingredients = recipe.getIngredients();
         for (String ingredient : ingredients) {
+            // Get the source building for the ingredient
             Building target = findSource(ingredient);
-            upstream.add(target);
+            // Record the upstream building
+            upstream.add(target.name);
             for (int i = 0; i < recipe.getIngredientAmount(ingredient); i++) {
                 Request newRequest = new Request(ingredient, this.name, target.getName(), data.getExactRecipe(ingredient).getLatency(), data);
                 data.addRequestToPendingList(newRequest);
