@@ -47,6 +47,25 @@ class StreamCLITest {
                 });
     }
 
+    @Test
+    void testFinishTimingEquality() throws IOException {
+        String input1 = "step 5\nstep 8\nstep 5\n";
+        String expectedOutput1 = "0>5>13>Simulation completed at time-step 18\n";
+        String input2 = "step 5\nstep 8\nfinish\n";
+        String expectedOutput2 = "0>5>13>Simulation completed at time-step 18\n";
+        String input3 = "step 5\nstep 8\nstep 4\nfinish\n";
+        String expectedOutput3 = "0>5>13>17>Simulation completed at time-step 18\n";
+
+        Consumer<FactorySimulationData> hook = (data) -> {
+            Request request = new UserRequest("door", "D", 12, data);
+            data.addRequestToPendingList(request);
+            data.getSequenceStepper().attach(data.getExactBuilding(request.getTargetFactoryName()));
+        };
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input1, expectedOutput1, hook);
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input2, expectedOutput2, hook);
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input3, expectedOutput3, hook);
+    }
+
 
     @Test
     void testRunStepAndFinish() throws IOException {
