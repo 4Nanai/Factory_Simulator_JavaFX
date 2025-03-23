@@ -47,12 +47,12 @@ public class StreamCLI {
             String command = parts[0];
             if(commands.containsKey(command)) {
                 ICLICommand cmd = commands.get(command);
-
                 String[] args = new String[parts.length - 1];
                 System.arraycopy(parts, 1, args, 0, parts.length - 1);
 
+                boolean checkFinish = false;
                 try {
-                    cmd.execute(args, data);
+                    checkFinish = cmd.execute(args, data);
                 }
                 catch (Exception e) {
                     out.println(cmd.getKeyword() + ": " + e.getMessage());
@@ -60,7 +60,7 @@ public class StreamCLI {
 
                 // Collect events and output them
 
-                if(!data.hasAnyRequests()) {
+                if(checkFinish && !data.hasAnyRequests()) {
                     out.println("Simulation completed at time-step " + data.getSequenceStepper().getTimestamp());
                     break;
                 }

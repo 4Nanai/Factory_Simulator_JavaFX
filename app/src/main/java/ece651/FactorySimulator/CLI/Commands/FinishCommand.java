@@ -13,7 +13,7 @@ public class FinishCommand implements ICLICommand {
     }
 
     @Override
-    public void execute(String[] args, FactorySimulationData data) {
+    public boolean execute(String[] args, FactorySimulationData data) {
         if(args.length != 0) {
             throw new IllegalArgumentException("Syntax error: finish (no arguments)");
         }
@@ -22,5 +22,7 @@ public class FinishCommand implements ICLICommand {
         while(data.hasAnyRequests()) {
             sequenceStepper.step();
         }
+
+        return true;
     }
 }

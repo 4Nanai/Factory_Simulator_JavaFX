@@ -16,12 +16,12 @@ public class RequestCommand implements ICLICommand {
     }
 
     @Override
-    public void execute(String[] args, FactorySimulationData data) {
+    public boolean execute(String[] args, FactorySimulationData data) {
         if(args.length != 3
                 || !args[1].equals("from")
                 || !(args[0].matches("'.+'") && args[2].matches("'.+'"))
         ) {
-            throw new IllegalArgumentException("Syntax error: request '<item>' from <building>");
+            throw new IllegalArgumentException("Syntax error: request '<item>' from '<building>'");
         }
 
         String recipeName = args[0].substring(1, args[0].length() - 1);
@@ -39,5 +39,7 @@ public class RequestCommand implements ICLICommand {
         Recipe recipe = data.getExactRecipe(recipeName);
         UserRequest request = new UserRequest(recipeName, buildingName, recipe.getLatency(), data);
         data.addRequestToPendingList(request);
+
+        return false;
     }
 }
