@@ -1,6 +1,6 @@
 package ece651.FactorySimulator.Events.CLI;
 
-import ece651.FactorySimulator.Events.Abstraction.IngredientAssignmentEvent;
+import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
 
 public class CLIIngredientAssignmentEvent extends IngredientAssignmentEvent<String> {
     public CLIIngredientAssignmentEvent(String recipe, String sourceBuilding, String targetBuilding) {

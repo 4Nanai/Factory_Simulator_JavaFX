@@ -1,7 +1,7 @@
 package ece651.FactorySimulator.Events;
 
-import ece651.FactorySimulator.Events.Abstraction.EventBase;
+import ece651.FactorySimulator.Events.Core.EventBase;
 
-public interface IEventConsumer<T> {
-    void consume(EventBase<T> event);
+public interface IEventConsumer {
+    void consume(EventBase event);
 }

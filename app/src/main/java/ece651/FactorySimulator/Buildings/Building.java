@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Events.IEventConsumer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.ProcessedRecipe;
 import ece651.FactorySimulator.Recipes.RawRecipe;
@@ -16,7 +17,7 @@ import ece651.FactorySimulator.Types.Type;
 
 import java.util.*;
 
-public class Building implements ISteppable {
+public class Building<T> implements ISteppable {
     @JsonProperty("name")
     // The name of the building
     protected String name;

@@ -1,11 +1,11 @@
-package ece651.FactorySimulator.Events.Abstraction;
+package ece651.FactorySimulator.Events.Core;
 
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 import ece651.FactorySimulator.Requests.Request;
 
 import java.util.Map;
 
-public class RecipeSelectionEvent implements IVerbosityLimited {
+public class RecipeSelectionEvent extends EventBase implements IVerbosityLimited {
     private final String factoryName;
     private final String policyName;
     private final int timestamp;

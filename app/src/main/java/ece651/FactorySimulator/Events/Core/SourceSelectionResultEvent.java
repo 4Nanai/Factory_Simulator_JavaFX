@@ -1,10 +1,10 @@
-package ece651.FactorySimulator.Events.Abstraction;
+package ece651.FactorySimulator.Events.Core;
 
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
 import java.util.Map;
 
-public class SourceSelectionResultEvent implements IVerbosityLimited {
+public class SourceSelectionResultEvent extends EventBase implements IVerbosityLimited {
     private final String buildingName;
     private final String recipeName;
     private final int ingredientIndex;

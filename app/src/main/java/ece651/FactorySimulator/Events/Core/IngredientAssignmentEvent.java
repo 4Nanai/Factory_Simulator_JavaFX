@@ -1,8 +1,8 @@
-package ece651.FactorySimulator.Events.Abstraction;
+package ece651.FactorySimulator.Events.Core;
 
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
-public abstract class IngredientAssignmentEvent<T> extends EventBase<T> implements IVerbosityLimited {
+public class IngredientAssignmentEvent extends EventBase implements IVerbosityLimited {
     private final String recipe;
     private final String sourceBuilding;
     private final String targetBuilding;

@@ -1,8 +1,8 @@
-package ece651.FactorySimulator.Events.Abstraction;
+package ece651.FactorySimulator.Events.Core;
 
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
-public class SourceSelectionHeaderEvent implements IVerbosityLimited {
+public class SourceSelectionHeaderEvent extends EventBase implements IVerbosityLimited {
     private final String buildingName;
     private final String policyName;
     private final String recipeName;
