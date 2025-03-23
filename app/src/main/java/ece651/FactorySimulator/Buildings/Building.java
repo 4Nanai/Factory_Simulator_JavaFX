@@ -421,11 +421,7 @@ public class Building implements ISteppable {
             upstream.add(target);
             for (int i = 0; i < recipe.getIngredientAmount(ingredient); i++) {
                 Request newRequest = new Request(ingredient, this.name, target.getName(), data.getExactRecipe(ingredient).getLatency(), data);
-                // Add the new request to the data
-                data.getRequests().add(newRequest);
-                data.getRequestMap().put(newRequest.getUid(), newRequest);
-                // Add the new request to the target building
-                target.addPendingRequest(newRequest.getUid());
+                data.addRequestToPendingList(newRequest);
                 // Print out the request assignment
                 System.out.println("[ingredient assignment]: " + ingredient + " assigned to " + target.name + " to deliver to " + this.name);
                 // Add the request to the waitingRequest list
