@@ -43,7 +43,7 @@ public class StreamCLI {
                 continue;
             }
 
-            String[] parts = line.split("\\s+");
+            String[] parts = line.split(" +");
             String command = parts[0];
             if(commands.containsKey(command)) {
                 ICLICommand cmd = commands.get(command);
