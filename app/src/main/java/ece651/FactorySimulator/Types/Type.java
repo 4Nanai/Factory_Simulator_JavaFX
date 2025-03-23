@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Types;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import javax.swing.*;
@@ -39,6 +40,16 @@ public class Type {
     @JsonGetter("recipes")
     public List<String> getRecipesName() {
         return recipesName;
+    }
+
+    /**
+     * Checks if the type has a recipe.
+     * @param recipeName is the name of the recipe
+     * @return true if the type has the recipe, false otherwise
+     */
+    @JsonIgnore
+    public boolean hasRecipe(String recipeName) {
+        return recipesName.contains(recipeName);
     }
 
     /**

@@ -1,10 +1,13 @@
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Builders.DataBuilder;
+import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FactorySimulationDataTest {
@@ -15,6 +18,8 @@ public class FactorySimulationDataTest {
     public static final String doors1_save_requests = "src/test/resources/doors1_save_requests.json";
     public static final String doors1_save_valid_requests = "src/test/resources/doors1_save_valid_requests.json";
     public static final String doors1_mine_test_2 = "src/test/resources/doors1_mine_test_2.json";
+    public static final String doors1_non_exist_source = "src/test/resources/doors1_non_exist_source.json";
+    public static final String doors1_cannot_find_source = "src/test/resources/doors1_cannot_find_source.json";
     @Test
     void testCreateFactorySimulationData() throws IOException {
         FactorySimulationData data;
@@ -86,13 +91,19 @@ public class FactorySimulationDataTest {
                 "  type \"hinge\" : [hinge]\n" +
                 "]\n" +
                 "Recipes:\n" +
-                "[  Recipe\"door\" : [hinge=3, wood=1, handle=1],\n" +
+                "[  Recipe\"door\" : [wood=1, handle=1, hinge=3],\n" +
                 "  Recipe\"handle\" : [metal=1],\n" +
                 "  Recipe\"hinge\" : [metal=1],\n" +
                 "  Recipe\"wood\" : Raw material,\n" +
                 "  Recipe\"metal\" : Raw material\n" +
-                "]\n";
-        assertTrue(data2.toString().contains(expected2));
+                "]\n" +
+                "Requests:\n" +
+                "[  Request 0 : WORKING (Created at 0),\n" +
+                "  Request 1 : READY (Created at 0),\n" +
+                "  Request 2 : WORKING (Created at 0),\n" +
+                "  Request 3 : READY (Created at 0)\n" +
+                "]";
+        assertEquals(expected2, data2.toString());
     }
 
     @Test
@@ -164,5 +175,28 @@ public class FactorySimulationDataTest {
         Request req = new Request("test", "test", "test", 1, data);
         data.getRequestMap().put(req.getUid(), req);
         assertThrows(RuntimeException.class, () -> data.removeRequest(req.getUid()));
+    }
+
+    @Test
+    void testSimulationHasFinished() throws IOException {
+        FactorySimulationData data = loadJsonToData(doors1);
+        assertFalse(data.hasAnyRequests());
+        data.getRequests().add(new Request("Type", "Source", "Target", 1, data));
+        assertTrue(data.hasAnyRequests());
+    }
+
+    @Test
+    void testSimulationHasFinishedWithStep() throws IOException {
+        FactorySimulationData data = loadJsonToData(doors1);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
+        assertFalse(data.hasAnyRequests());
+        data.addRequestToPendingList(new UserRequest("door", "D", 12, data));
+        Building D = data.getExactBuilding("D");
+        assertTrue(data.hasAnyRequests());
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(D);
+        stepper.stepTo(18);
+        assertFalse(data.hasAnyRequests());
     }
 }

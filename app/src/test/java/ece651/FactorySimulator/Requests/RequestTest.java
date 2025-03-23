@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Requests;
 
+import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.FactorySimulationData;
 import org.junit.jupiter.api.Test;
 
@@ -7,7 +8,7 @@ import java.util.HashSet;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class RequestTest {
+public class RequestTest {
     FactorySimulationData data = new FactorySimulationData();
 
     @Test

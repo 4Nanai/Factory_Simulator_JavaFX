@@ -88,10 +88,12 @@ public class Request {
 
     /**
      * Buildings call this method to work on request
-     * @return The latency required for production
      */
-    public int processRequest() {
-        return --latency;
+    public void processRequest() {
+        this.latency--;
+        if (this.latency == 0) {
+            status = RequestStatus.COMPLETED;
+        }
     }
 
     @Override

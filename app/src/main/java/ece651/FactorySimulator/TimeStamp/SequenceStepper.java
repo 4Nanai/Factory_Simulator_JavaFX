@@ -24,14 +24,26 @@ public class SequenceStepper {
         timestamp = 0;
         steppables = new ArrayList<>();
     }
-    
+
+    public void stepTo(int target) {
+        while (timestamp < target) {
+            step();
+        }
+    }
+
     /**
      * Step all listener one time ahead.
      */
     public void step() {
         ++timestamp;
-        for (ISteppable stepable : steppables) {
-            stepable.step(timestamp);
+        for (ISteppable steppable : steppables) {
+            steppable.handlePendingRequest();
+        }
+        for (ISteppable steppable : steppables) {
+            steppable.workWork();
+        }
+        for (ISteppable steppable : steppables) {
+            steppable.deliverResource();
         }
     }
 
@@ -47,14 +59,14 @@ public class SequenceStepper {
     /**
      * Attaches a new stepable object to the list of stepables.
      *
-     * @param stepable the stepable object to attach
+     * @param steppable the stepable object to attach
      */
-    public void attach(ISteppable stepable) {
-        steppables.add(stepable);
+    public void attach(ISteppable steppable) {
+        steppables.add(steppable);
     }
 
-    public void attach(List<ISteppable> stepable) {
-        steppables.addAll(stepable);
+    public void attach(List<ISteppable> steppable) {
+        steppables.addAll(steppable);
     }
 
     /**

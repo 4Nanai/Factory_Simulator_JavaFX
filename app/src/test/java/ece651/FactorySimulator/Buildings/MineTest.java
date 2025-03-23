@@ -14,18 +14,20 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class MineTest {
+public class MineTest {
 
     @Test
+//    @Disabled
     void testStep() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
         DataBuilder db = new DataBuilder(data);
         db.build();
 
-        Building W = data.getExactBuilding("W");
         Request request = new Request("wood", "D", "W", 1, data);
-        addRequestToPendingList(data, request, W);
+        data.addRequestToPendingList(request);
         // No need to add new Request Mine, build() will add it to target factory automatically
+
+        Building W = data.getExactBuilding("W");
 
         // test simulation step
         SequenceStepper stepper = data.getSequenceStepper();
@@ -47,11 +49,6 @@ class MineTest {
         assertEquals(data, mineTest);
     }
 
-    protected static void addRequestToPendingList(FactorySimulationData data, Request request, Building target) {
-        data.getRequests().add(request);
-        data.getRequestMap().put(request.getUid(), request);
-        target.addPendingRequest(request.getUid());
-    }
 
     private static void assertFactoryGetResources(Building D, String resource, int num) {
         assertTrue(D.resources.containsKey(resource));
@@ -70,6 +67,7 @@ class MineTest {
     }
 
     @Test
+//    @Disabled
     void testMoreSteps() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
@@ -85,10 +83,10 @@ class MineTest {
         Building Ha;
 
         // load request to target Mine
-        addRequestToPendingList(data, request1, W);
-        addRequestToPendingList(data, request2, W);
-        addRequestToPendingList(data, request3, M);
-        addRequestToPendingList(data, request4, M);
+        data.addRequestToPendingList(request1);
+        data.addRequestToPendingList(request2);
+        data.addRequestToPendingList(request3);
+        data.addRequestToPendingList(request4);
 
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(List.of(W, M));
@@ -115,6 +113,7 @@ class MineTest {
         Hi = loadedData.getExactBuilding("Hi");
         Ha = loadedData.getExactBuilding("Ha");
         assertEquals(data, loadedData);
+        stepper = loadedData.getSequenceStepper();
         stepper.attach(List.of(W, M));
         stepper.step();
 
@@ -135,6 +134,33 @@ class MineTest {
         stepper.step();
         assertFactoryGetResources(D, "wood", 2); // request 2 completes
         assertRequestAccomplished(loadedData, request2);
+        assertMineFinishAllOrder(W);
+    }
+
+    @Test
+    void testMineRecursionBehavior() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+
+        Building W = data.getExactBuilding("W");
+        Request request = new Request("wood", "D", "W", 1, data);
+        data.addRequestToPendingList(request);
+
+        assertDoesNotThrow(W::callUpstreamToWork);
+        assertDoesNotThrow(W::callUpstreamToDeliverResources);
+        assertDoesNotThrow(() -> W.distributeRequestsToUpstream(request));
+
+        // test simulation step
+        SequenceStepper stepper = data.getSequenceStepper();
+        stepper.attach(W);
+        stepper.step();
+
+        // verify the result
+        Building D = data.getExactBuilding("D");
+
+        assertFactoryGetResources(D, "wood", 1);
+        assertRequestAccomplished(data, request);
         assertMineFinishAllOrder(W);
     }
 }

@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static ece651.FactorySimulator.Buildings.MineTest.addRequestToPendingList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class FactoryTest {
@@ -23,8 +22,9 @@ class FactoryTest {
         db.build();
         // Create a new Request
         Request request = new UserRequest("door", "D", 2, data);
+        data.addRequestToPendingList(request);
+
         Building D = data.getExactBuilding("D");
-        addRequestToPendingList(data, request, D);
 
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);

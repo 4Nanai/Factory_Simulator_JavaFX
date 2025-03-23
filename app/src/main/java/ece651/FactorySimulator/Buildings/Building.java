@@ -5,9 +5,12 @@ import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Recipes.ProcessedRecipe;
+import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
+import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 import ece651.FactorySimulator.Types.Type;
 
@@ -15,28 +18,53 @@ import java.util.*;
 
 public class Building implements ISteppable {
     @JsonProperty("name")
+    // The name of the building
     protected String name;
+
     @JsonProperty("type")
+    // The type of the building
     protected String typeName;
+
     @JsonProperty("mine")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    // The name of the mine
     protected List<String> mineName = new ArrayList<>();
+
     @JsonProperty("sources")
+    // The name of the sources
     protected List<String> sourcesName = new ArrayList<>();
-    @JsonProperty("pending request")
+
+    @JsonProperty("pending_request")
+    // The list of pending requests
     protected List<Integer> pendingRequest = new ArrayList<>();
-    @JsonProperty("waiting request")
+
+    @JsonProperty("waiting_request")
+    // The list of waiting requests
     protected List<Integer> waitingRequest = new ArrayList<>();
-    @JsonProperty("working request")
+
+    @JsonProperty("working_request")
+    // The list of working requests
     protected List<Integer> workingRequest = new ArrayList<>(1);
+
     @JsonProperty("resources")
+    // The map of resources
     protected Map<String, Integer> resources = new HashMap<>();
-    @JsonProperty("isBusy")
+
+    @JsonProperty("is_busy")
+    // The status of the building
     protected boolean isBusy = false;
+
+    @JsonProperty("current_time")
+    // The current time of the building
+    protected int currentTime = 0;
+
     @JsonIgnore
+    // List of upstream buildings chosen by current policy
+    protected List<Building> upstream;
+
+    @JsonIgnore
+    // The factory simulation data
     protected FactorySimulationData data = null;
-    // This is a placeholder for the step count
-    public int stepCount = 0;
 
     // ********** Constructors ********* //
     /**
@@ -60,6 +88,7 @@ public class Building implements ISteppable {
         this.workingRequest = building.workingRequest;
         this.resources = building.resources;
         this.isBusy = building.isBusy;
+        this.currentTime = building.currentTime;
         this.data = data;
     }
 
@@ -118,11 +147,20 @@ public class Building implements ISteppable {
         return this.sourcesName;
     }
 
+    /**
+     * Add a request uid to the pending request list.
+     * @param uid the uid of the request to add
+     */
     @JsonIgnore
     public void addPendingRequest(int uid) {
         this.pendingRequest.add(uid);
     }
 
+    /**
+     * Get the exact request from the data.
+     * @param uid the uid of the request to get
+     * @return the request
+     */
     @JsonIgnore
     public Request getRequest(int uid) {
         if (data != null) {
@@ -141,6 +179,16 @@ public class Building implements ISteppable {
      */
     public void addResource(String resourceName) {
         resources.put(resourceName, resources.getOrDefault(resourceName, 0) + 1);
+    }
+
+    /**
+     * Gets the length of the waiting queue.
+     *
+     * @return the length of the waiting queue
+     */
+    @JsonIgnore
+    public int getWaitingQueueSize() {
+        return this.waitingRequest.size();
     }
 
     /**
@@ -166,61 +214,278 @@ public class Building implements ISteppable {
     // ********** Core logic ********* //
 
     /**
-     * Not implemented for a basic Building class.
-     *
-     * @param currentTime the current time (deprecated)
+     * Processes the requests in the building.
+     * If the building is busy, it processes the current request and checks upstream buildings.
+     * If the building is not busy, it checks if there are any requests in the waiting list.
+     * If there are, it selects a request.
+     * If the request is ready, it processes it.
      */
     @Override
-    public void step(int currentTime) {
-        stepCount++;
-        throw new UnsupportedOperationException(
-                "Not support to step a basic Building.\nYou may want to step Factory/Mine"
-        );
+    public void workWork() {
+        int globalTime = data.getSequenceStepper().getTimestamp();
+        if (isBusy) {
+            // work on the current request
+            processRequest(getRequest(workingRequest.get(0)), globalTime);
+            callUpstreamToWork();
+            return;
+        }
+
+        // Building is not busy
+        // Check if there are any requests in the waiting list
+        if (waitingRequest.isEmpty()) {
+            currentTime = globalTime;
+            return;
+        }
+
+        Request request = selectRequest();
+        // Check if the request is ready to be processed
+        if (checkRequestReady(request)) processRequest(request, globalTime);
+
+        callUpstreamToWork();
+        currentTime = globalTime;
     }
 
     /**
-     * Processes the request for the building.
-     * This method processed the first request in the workingRequest list.
-     * It checks the latency of the request and if it is 0,
-     * it removes the request from the workingRequest list and
-     * delivers the resource to the source factory.
+     * Recursively calls workWork on upstream buildings to process requests.
      */
-    protected void processRequest() {
-        Request request = getRequest(workingRequest.get(0));
-        // Just used for debug: confirm Mines contains Recipe
-        String recipeName = request.getRecipeName();
-
-        // Checking latency: if 0, remove request and deliver to source factory
-        if (request.processRequest() == 0) {
-            // remove Request from both Building and Simulation Data
-            workingRequest.remove((Integer) (request.getUid()));
-            data.removeRequest(request.getUid());
-
-            // deliver resource to source factory
-            Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
-            sourceFactory.addResource(recipeName);
-
-            // set Mine status to vacant
-            this.isBusy = false;
+    protected void callUpstreamToWork() {
+        // Recursively call workWork until one step is done
+        for (Building building : upstream) {
+            building.workWork();
         }
     }
 
     /**
-     * Handles pending requests by setting their status and adding them to the waiting request list.
-     *
-     * @param status the status to set for the pending requests
+     * Checks if the request is ready to be processed.
+     * <p>
+     * It checks if the request status is READY.
+     * If it is, it removes the request from the waiting list,
+     * adds it to the working list,
+     * sets the request status to WORKING,
+     * and sets the building status to busy.
+     * @param request the request to check
+     * @return true if the request is ready, false otherwise
      */
-    protected void HandlePendingRequests(RequestStatus status) {
+    protected boolean checkRequestReady(Request request) {
+        if (request.getStatus() != RequestStatus.READY) return false;
+        // Remove request from waiting list
+        waitingRequest.remove((Integer) (request.getUid()));
+        // Add request to working list
+        workingRequest.add(request.getUid());
+        // Set the request status to working
+        request.setStatus(RequestStatus.WORKING);
+        // Set the building status to busy
+        this.isBusy = true;
+        return true;
+    }
+
+    /**
+     * Processes the request for the building.
+     * <p>
+     * It checks if the factory has already worked in this cycle.
+     * If not, it will process the request and set the current time.
+     *
+     * @param request the request to process
+     * @param globalTime the global time of the simulation
+     */
+    protected void processRequest(Request request, int globalTime) {
+        // Check if the factory has already worked in this cycle
+        if (currentTime < globalTime) {
+            currentTime = globalTime;
+            // Checking latency: if 0, remove request and deliver to source factory
+            request.processRequest();
+        }
+    }
+
+    /**
+     * Recursively calls deliverResource on upstream buildings to deliver resources.
+     */
+    protected void callUpstreamToDeliverResources() {
+        // Recursively call deliverResource until one step is done
+        for (Building building : upstream) {
+            building.deliverResource();
+        }
+    }
+
+    /**
+     * Delivers resources to the source factory.
+     * <p>
+     * First calls the upstream to deliver resources.
+     * Then checks if request is completed.
+     * If it is, remove the request from the workingRequest list and data.
+     * Deliver the resource to the source factory.
+     * Finally, set the mine status to vacant.
+     *
+     */
+    @Override
+    public void deliverResource() {
+        callUpstreamToDeliverResources();
+        // Get global time
+        int globalTime = data.getSequenceStepper().getTimestamp();
+        // Check if the workingRequest list is empty
+        // If it is empty, return
+        if (workingRequest.isEmpty()) {
+            return;
+        }
+
+        // Get the working request from the workingRequest list
+        int requestUid = workingRequest.get(0);
+        Request request = getRequest(requestUid);
+
+        if (request.getStatus() == RequestStatus.COMPLETED) {
+            // remove Request from both Building and Simulation Data
+            workingRequest.remove((Integer) (request.getUid()));
+            data.removeRequest(request.getUid());
+
+            // set Mine status to vacant
+            this.isBusy = false;
+
+            // Get the recipe name from the request
+            String recipeName = request.getRecipeName();
+
+            // check if is UserRequest
+            if (request instanceof UserRequest) {
+                System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + globalTime);
+                return;
+            }
+
+            // deliver resource to source factory
+            Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
+            sourceFactory.addResource(recipeName);
+            System.out.println("[ingredient delivered]: " + recipeName + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
+        }
+
+    }
+
+    /**
+     * Selects a request from the waiting list based on the Request selection policy.
+     * The selected request is removed from the waiting list and added to the working request list.
+     */
+    protected Request selectRequest() {
+        // Traverse to check and update Request state if resources are available
+        for (int uid : waitingRequest) {
+            Request request = getRequest(uid);
+            Recipe recipe = data.getExactRecipe(request.getRecipeName());
+            boolean canProcess = true;
+            for (String ingredient : recipe.getIngredients()) {
+                int requiredAmount = recipe.getIngredientAmount(ingredient);
+                if (resources.getOrDefault(ingredient, 0) < requiredAmount) {
+                    canProcess = false;
+                    break;
+                }
+            }
+            if (canProcess) {
+                for (String ingredient : recipe.getIngredients()) {
+                    int requiredAmount = recipe.getIngredientAmount(ingredient);
+                    resources.put(ingredient, resources.get(ingredient) - requiredAmount);
+                }
+                request.setStatus(RequestStatus.READY);
+            }
+        }
+        return getRequest(waitingRequest.get(0));
+    }
+
+    /**
+     * Handles pending requests by setting their status and adding them to the waiting request list.
+     */
+    public void handlePendingRequest() {
         // Handle incoming Requests
         int pendingSize = this.pendingRequest.size();
         for (int i = 0; i < pendingSize; i++) {
             // Remove the first element from pendingRequest and set its status
             Request request = getRequest(this.pendingRequest.remove(0));
-            request.setStatus(status);
+            request.setStatus(RequestStatus.WAITING);
+            // Distribute new requests to the target building
+            distributeRequestsToUpstream(request);
             // Add the request to the waitingRequest list
             waitingRequest.add(request.getUid());
         }
     }
+
+    /**
+     * Distributes requests to the target building based on the recipe of the request.
+     * It finds the source building for each ingredient and creates new requests for them.
+     * Currently, it has verbosity level 1.
+     *
+     * @param request the request to distribute
+     */
+    protected void distributeRequestsToUpstream(Request request) {
+        // Initialize the upstream list
+        this.upstream = new ArrayList<>();
+        // Get the recipe of the request
+        Recipe recipe = data.getExactRecipe(request.getRecipeName());
+        // Get the list of ingredients
+        List<String> ingredients = recipe.getIngredients();
+        for (String ingredient : ingredients) {
+            Building target = findSource(ingredient);
+            upstream.add(target);
+            for (int i = 0; i < recipe.getIngredientAmount(ingredient); i++) {
+                Request newRequest = new Request(ingredient, this.name, target.getName(), data.getExactRecipe(ingredient).getLatency(), data);
+                data.addRequestToPendingList(newRequest);
+                // Print out the request assignment
+                System.out.println("[ingredient assignment]: " + ingredient + " assigned to " + target.name + " to deliver to " + this.name);
+                // Add the request to the waitingRequest list
+                target.handlePendingRequest();
+            }
+        }
+    }
+
+    /**
+     * Finds the source building for the given ingredient.
+     *
+     * @param ingredient the name of the ingredient
+     * @return the source building for the ingredient
+     */
+    private Building findSource(String ingredient) {
+        // Get the recipe of the ingredient
+        List<Building> sources = new ArrayList<>();
+        Recipe ingredientRecipe = data.getExactRecipe(ingredient);
+
+        // Get the list of source buildings
+        for (String string : sourcesName) {
+            Building source = data.getExactBuilding(string);
+            // Check if the source is a factory or a mine
+            // If it is a factory, check if the recipe is a processed recipe
+            // If it is a mine, check if the recipe is a raw recipe
+            if (source instanceof Factory &&
+                    ingredientRecipe instanceof ProcessedRecipe &&
+                    source.getType().getRecipesName().contains(ingredient)) {
+                sources.add(source);
+            } else if (source instanceof Mine &&
+                    ingredientRecipe instanceof RawRecipe &&
+                    source.getMineName().contains(ingredient)) {
+                sources.add(source);
+            }
+        }
+        // If no source is found, throw an exception
+        if (sources.isEmpty()) {
+            throw new IllegalArgumentException("No source found for ingredient: " + ingredient);
+        }
+
+        // Apply the source selection policy to choose a source building
+        return applySourcePolicy(sources);
+    }
+
+    /**
+     * Applies the source selection policy to choose a source building.
+     * Currently, it selects the source with the fewest requests in its queue.
+     *
+     * @param sources the list of source buildings
+     * @return the selected source building
+     */
+    private static Building applySourcePolicy(List<Building> sources) {
+        // Find the source with the fewest requests in its queue
+        int minQueueSize = Integer.MAX_VALUE;
+        Building selectedSource = null;
+        for (Building source : sources) {
+            if (source.getWaitingQueueSize() < minQueueSize) {
+                minQueueSize = source.getWaitingQueueSize();
+                selectedSource = source;
+            }
+        }
+        return selectedSource;
+    }
+
 
     /**
      * Returns a string representation of the building.
@@ -236,11 +501,11 @@ public class Building implements ISteppable {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Building building = (Building) o;
-        return isBusy == building.isBusy && stepCount == building.stepCount && Objects.equals(name, building.name) && Objects.equals(typeName, building.typeName) && Objects.equals(mineName, building.mineName) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources);
+        return isBusy == building.isBusy && Objects.equals(name, building.name) && Objects.equals(typeName, building.typeName) && Objects.equals(mineName, building.mineName) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, typeName, mineName, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, data, stepCount);
+        return Objects.hash(name, typeName, mineName, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, data);
     }
 }
