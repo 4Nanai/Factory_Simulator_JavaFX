@@ -8,8 +8,6 @@ import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
-
-import static ece651.FactorySimulator.Requests.RequestTest.addRequestToPendingList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class FactorySimulationDataTest {
@@ -192,9 +190,9 @@ public class FactorySimulationDataTest {
         FactorySimulationData data = loadJsonToData(doors1);
         DataBuilder builder = new DataBuilder(data);
         builder.build();
-        Building D = data.getExactBuilding("D");
         assertFalse(data.hasAnyRequests());
-        addRequestToPendingList(data, new UserRequest("door", "D", 12, data), D);
+        data.addRequestToPendingList(new UserRequest("door", "D", 12, data));
+        Building D = data.getExactBuilding("D");
         assertTrue(data.hasAnyRequests());
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);

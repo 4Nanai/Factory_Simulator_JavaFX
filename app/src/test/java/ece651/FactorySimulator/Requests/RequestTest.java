@@ -11,12 +11,6 @@ import static org.junit.jupiter.api.Assertions.*;
 public class RequestTest {
     FactorySimulationData data = new FactorySimulationData();
 
-    public static void addRequestToPendingList(FactorySimulationData data, Request request, Building target) {
-        data.getRequests().add(request);
-        data.getRequestMap().put(request.getUid(), request);
-        target.addPendingRequest(request.getUid());
-    }
-
     @Test
 //    @Disabled
     void testUniqueRequestID() {

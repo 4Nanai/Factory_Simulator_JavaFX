@@ -14,7 +14,6 @@ import java.io.IOException;
 import java.util.List;
 import java.util.Objects;
 
-import static ece651.FactorySimulator.Requests.RequestTest.addRequestToPendingList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BuildingTest {
@@ -30,8 +29,8 @@ public class BuildingTest {
         DataBuilder db = new DataBuilder(data);
         db.build();
         Request request = new UserRequest("door", "D", 12, data);
+        data.addRequestToPendingList(request);
         Building D = data.getExactBuilding("D");
-        addRequestToPendingList(data, request, D);
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
         stepper.stepTo(21);
@@ -48,8 +47,8 @@ public class BuildingTest {
         DataBuilder db = new DataBuilder(data);
         db.build();
         Request request = new UserRequest("door", "D", 12, data);
+        data.addRequestToPendingList(request);
         Building D = data.getExactBuilding("D");
-        addRequestToPendingList(data, request, D);
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
         stepper.stepTo(21);
@@ -159,7 +158,7 @@ public class BuildingTest {
         Building W = data.getExactBuilding("W");
         Building M = data.getExactBuilding("M");
 
-        addRequestToPendingList(data, request, D);
+        data.addRequestToPendingList(request);
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
 
@@ -197,9 +196,9 @@ public class BuildingTest {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
         DataBuilder db = new DataBuilder(data);
         db.build();
-        Building D = data.getExactBuilding("D");
         Request request = new UserRequest("door", "D", 5, data);
-        addRequestToPendingList(data, request, D);
+        data.addRequestToPendingList(request);
+        Building D = data.getExactBuilding("D");
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
         assertThrows(IllegalArgumentException.class, stepper::step);
@@ -210,9 +209,9 @@ public class BuildingTest {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_cannot_find_source);
         DataBuilder db = new DataBuilder(data);
         db.build();
-        Building D = data.getExactBuilding("D");
         Request request = new UserRequest("door", "D", 5, data);
-        addRequestToPendingList(data, request, D);
+        data.addRequestToPendingList(request);
+        Building D = data.getExactBuilding("D");
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
         assertThrows(IllegalArgumentException.class, stepper::step);

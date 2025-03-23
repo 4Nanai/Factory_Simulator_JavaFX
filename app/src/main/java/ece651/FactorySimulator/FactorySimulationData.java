@@ -120,6 +120,14 @@ public class FactorySimulationData {
     }
 
     @JsonIgnore
+    public void addRequestToPendingList(Request request) {
+        Building targetFactory = this.getExactBuilding(request.getTargetFactoryName());
+        this.requests.add(request);
+        this.requestMap.put(request.getUid(), request);
+        targetFactory.addPendingRequest(request.getUid());
+    }
+
+    @JsonIgnore
     public void removeRequest(int uid) {
         if (!requestMap.containsKey(uid)) throw new IllegalArgumentException("Try to delete a non-existent Request");
         Request request = this.requestMap.remove(uid); // remove request from map

@@ -12,7 +12,6 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 import java.util.List;
 
-import static ece651.FactorySimulator.Requests.RequestTest.addRequestToPendingList;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MineTest {
@@ -24,10 +23,11 @@ public class MineTest {
         DataBuilder db = new DataBuilder(data);
         db.build();
 
-        Building W = data.getExactBuilding("W");
         Request request = new Request("wood", "D", "W", 1, data);
-        addRequestToPendingList(data, request, W);
+        data.addRequestToPendingList(request);
         // No need to add new Request Mine, build() will add it to target factory automatically
+
+        Building W = data.getExactBuilding("W");
 
         // test simulation step
         SequenceStepper stepper = data.getSequenceStepper();
@@ -83,10 +83,10 @@ public class MineTest {
         Building Ha;
 
         // load request to target Mine
-        addRequestToPendingList(data, request1, W);
-        addRequestToPendingList(data, request2, W);
-        addRequestToPendingList(data, request3, M);
-        addRequestToPendingList(data, request4, M);
+        data.addRequestToPendingList(request1);
+        data.addRequestToPendingList(request2);
+        data.addRequestToPendingList(request3);
+        data.addRequestToPendingList(request4);
 
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(List.of(W, M));
@@ -145,7 +145,7 @@ public class MineTest {
 
         Building W = data.getExactBuilding("W");
         Request request = new Request("wood", "D", "W", 1, data);
-        addRequestToPendingList(data, request, W);
+        data.addRequestToPendingList(request);
 
         assertDoesNotThrow(W::callUpstreamToWork);
         assertDoesNotThrow(W::callUpstreamToDeliverResources);

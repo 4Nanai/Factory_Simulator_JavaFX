@@ -10,7 +10,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.*;
 
-import static ece651.FactorySimulator.Requests.RequestTest.addRequestToPendingList;
 import static org.junit.jupiter.api.Assertions.*;
 
 class StreamCLITest {
@@ -26,9 +25,9 @@ class StreamCLITest {
         db.build();
 
         Request request = new UserRequest("door", "D", 12, data);
-        Building D = data.getExactBuilding("D");
-        addRequestToPendingList(data, request, D);
-        data.getSequenceStepper().attach(D);
+        data.addRequestToPendingList(request);
+
+        data.getSequenceStepper().attach(data.getExactBuilding(request.getTargetFactoryName()));
 
         StreamCLI cli = new StreamCLI(is, ps, data);
         cli.run();
