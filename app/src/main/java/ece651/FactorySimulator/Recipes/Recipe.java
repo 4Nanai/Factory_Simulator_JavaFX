@@ -56,6 +56,11 @@ public class Recipe {
         return latency;
     }
 
+    @JsonIgnore
+    public Map<String, Integer> getIngredientsMap() {
+        return Map.copyOf(ingredients);
+    }
+
     /**
      * Checks if the recipe needs ingredients to be processed.
      *
