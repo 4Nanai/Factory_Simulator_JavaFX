@@ -44,7 +44,7 @@ public class BuildingTest {
         db.build();
         Request request = new UserRequest("door", "D", 12, data);
         Building D = data.getExactBuilding("D");
-        addRequestToPendingList(data, request, D);
+        data.addRequestToPendingList(request);
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
         stepper.stepTo(4);

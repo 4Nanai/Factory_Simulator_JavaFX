@@ -133,11 +133,6 @@ public class FactorySimulationData {
     }
 
     @JsonIgnore
-    public UidGenerator getUidGenerator() {
-        return uidGenerator;
-    }
-
-    @JsonIgnore
     public void addRequestToPendingList(Request request) {
         Building targetFactory = this.getExactBuilding(request.getTargetFactoryName());
         this.requests.add(request);

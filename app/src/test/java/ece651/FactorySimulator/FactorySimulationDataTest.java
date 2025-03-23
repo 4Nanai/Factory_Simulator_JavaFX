@@ -113,10 +113,8 @@ public class FactorySimulationDataTest {
         data = loadJsonToData(doors1);
         DataBuilder db = new DataBuilder(data);
         db.build();
-        SequenceStepper stepper = data.getSequenceStepper();
-        Building D = data.getExactBuilding("D");
         Request request = new UserRequest("door", "D", 12, data);
-        addRequestToPendingList(data, request, D);
+        data.addRequestToPendingList(request);
         assertNotNull(data);
         String json = JsonUtility.serialize(data);
         assertNotNull(json);
