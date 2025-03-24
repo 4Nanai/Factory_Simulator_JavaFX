@@ -100,8 +100,8 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 0,
-    "createTime" : 0,
+    "uid" : 0,
+    "create_time" : 0,
     "recipe" : "wood",
     "source" : "D",
     "target" : "W",
@@ -109,8 +109,8 @@
     "latency" : 1,
     "awaiting_ingredients" : { }
   }, {
-    "RequestUID" : 1,
-    "createTime" : 0,
+    "uid" : 1,
+    "create_time" : 0,
     "recipe" : "wood",
     "source" : "D",
     "target" : "W",
@@ -118,8 +118,8 @@
     "latency" : 3,
     "awaiting_ingredients" : { }
   }, {
-    "RequestUID" : 2,
-    "createTime" : 0,
+    "uid" : 2,
+    "create_time" : 0,
     "recipe" : "metal",
     "source" : "Hi",
     "target" : "M",
@@ -127,8 +127,8 @@
     "latency" : 1,
     "awaiting_ingredients" : { }
   }, {
-    "RequestUID" : 3,
-    "createTime" : 0,
+    "uid" : 3,
+    "create_time" : 0,
     "recipe" : "metal",
     "source" : "Ha",
     "target" : "M",
