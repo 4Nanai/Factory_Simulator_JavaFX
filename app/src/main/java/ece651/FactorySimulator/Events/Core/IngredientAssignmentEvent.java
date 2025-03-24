@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Events.Core;
 
+import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
 public class IngredientAssignmentEvent extends EventBase implements IVerbosityLimited {

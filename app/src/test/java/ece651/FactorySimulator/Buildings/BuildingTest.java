@@ -2,11 +2,13 @@ package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.TestUtility;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import ece651.FactorySimulator.Types.Type;
 import org.junit.jupiter.api.Test;
@@ -26,9 +28,7 @@ public class BuildingTest {
      */
     @Test
     void testDoors1Simulation() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
-        DataBuilder db = new DataBuilder(data);
-        db.build();
+        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, new EventQueue());
         Request request = new UserRequest("door", "D", 12, data);
         data.addRequestToPendingList(request);
         Building D = data.getExactBuilding("D");
@@ -39,9 +39,7 @@ public class BuildingTest {
 
     @Test
     void testDoors1SimulationWithSaveAndLoad() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
-        DataBuilder db = new DataBuilder(data);
-        db.build();
+        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, new EventQueue());
         Request request = new UserRequest("door", "D", 12, data);
         Building D = data.getExactBuilding("D");
         data.addRequestToPendingList(request);
@@ -78,7 +76,7 @@ public class BuildingTest {
     @Test
     void testReconstructBuilding() throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
-        BuildingBuilder bb = new BuildingBuilder(data);
+        BuildingBuilder bb = new BuildingBuilder(data, new EventQueue());
         bb.build();
         List<Building> buildings = data.getBuildings();
         assertEquals(5, buildings.size());
@@ -168,9 +166,7 @@ public class BuildingTest {
 
     @Test
     void testSimpleStep() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
-        DataBuilder db = new DataBuilder(data);
-        db.build();
+        FactorySimulationData data = TestUtility.getBuiltData("src/test/resources/doors1.json", new EventQueue());
         // Create a new Request
         Request request = new UserRequest("door", "D", 5, data);
         Building D = data.getExactBuilding("D");
@@ -227,9 +223,7 @@ public class BuildingTest {
 
     @Test
     void testCannotFindSource() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_cannot_find_source);
-        DataBuilder db = new DataBuilder(data);
-        db.build();
+        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1_cannot_find_source, new EventQueue());
         Request request = new UserRequest("door", "D", 5, data);
         data.addRequestToPendingList(request);
         Building D = data.getExactBuilding("D");

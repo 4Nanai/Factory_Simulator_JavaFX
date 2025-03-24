@@ -100,21 +100,21 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 0,
-    "createTime" : 0,
+    "uid" : 0,
+    "create_time" : 0,
     "recipe" : "door",
     "source" : null,
     "target" : "D",
     "status" : "PENDING",
     "latency" : 1,
     "awaiting_ingredients" : {
+      "wood" : 1,
       "handle" : 1,
-      "hinge" : 3,
-      "wood" : 1
+      "hinge" : 3
     }
   }, {
-    "RequestUID" : 1,
-    "createTime" : 0,
+    "uid" : 1,
+    "create_time" : 0,
     "recipe" : "hinge",
     "source" : "D",
     "target" : "Hi",
