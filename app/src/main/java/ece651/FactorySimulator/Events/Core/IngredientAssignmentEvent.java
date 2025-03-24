@@ -29,4 +29,13 @@ public class IngredientAssignmentEvent extends EventBase implements IVerbosityLi
     public int getVerbosity() {
         return 1;
     }
+
+    @Override
+    public String toString() {
+        return "IngredientAssignmentEvent{" +
+                "recipe='" + recipe + '\'' +
+                ", sourceBuilding='" + sourceBuilding + '\'' +
+                ", targetBuilding='" + targetBuilding + '\'' +
+                '}';
+    }
 }

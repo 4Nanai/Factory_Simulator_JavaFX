@@ -367,10 +367,10 @@ public class Building implements ISteppable {
             // deliver resource to source factory
             Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
             sourceFactory.addResource(recipeName);
-            System.out.println("[ingredient delivered]: " + recipeName + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
+//            System.out.println("[ingredient delivered]: " + recipeName + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
 
             // publish ingredient delivered event
-            IngredientDeliveredEvent event = new IngredientDeliveredEvent(recipeName, this.name, request.getSourceFactoryName(), globalTime, sourceFactory.getReadyRequests());
+            postIngredientDeliveredEvent(recipeName, globalTime, sourceFactory);
         }
 
     }
@@ -476,7 +476,7 @@ public class Building implements ISteppable {
                 // publish ingredient assignment event
                 postIngredientAssignmentEvent(ingredient, target.getName());
                 // For debugging purposes print the ingredient assignment
-                System.out.println("[ingredient assigned]: " + ingredient + " to " + target.getName() + " from " + this.name);
+//                System.out.println("[ingredient assigned]: " + ingredient + " to " + target.getName() + " from " + this.name);
                 // Add the request to the waitingRequest list
                 target.handlePendingRequest();
             }
@@ -558,6 +558,18 @@ public class Building implements ISteppable {
 
     private void postIngredientAssignmentEvent(String ingredient, String targetName) {
         postEvent(new IngredientAssignmentEvent(ingredient, this.name, targetName));
+    }
+
+    /**
+     * Posts an ingredient delivered event to the event queue.
+     *
+     * @param recipeName the name of the recipe
+     * @param globalTime the global time of the simulation
+     * @param sourceFactory the source factory that delivered the ingredient
+     */
+    private void postIngredientDeliveredEvent(String recipeName, int globalTime, Building sourceFactory) {
+        IngredientDeliveredEvent event = new IngredientDeliveredEvent(recipeName, this.name, sourceFactory.getName(), globalTime, sourceFactory.getReadyRequests());
+        postEvent(event);
     }
 
     /**

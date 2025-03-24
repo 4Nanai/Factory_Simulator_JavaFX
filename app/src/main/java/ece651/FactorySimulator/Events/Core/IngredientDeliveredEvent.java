@@ -43,4 +43,15 @@ public class IngredientDeliveredEvent extends EventBase implements IVerbosityLim
     public int getVerbosity() {
         return 1;
     }
+
+    @Override
+    public String toString() {
+        return "IngredientDeliveredEvent{" +
+                "ingredientName='" + ingredientName + '\'' +
+                ", sourceBuildingName='" + sourceBuildingName + '\'' +
+                ", targetBuildingName='" + targetBuildingName + '\'' +
+                ", timestamp=" + timestamp +
+                ", readyRecipes=" + readyRecipes +
+                '}';
+    }
 }

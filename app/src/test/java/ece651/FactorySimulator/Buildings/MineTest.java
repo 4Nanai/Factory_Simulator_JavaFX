@@ -1,11 +1,12 @@
 package ece651.FactorySimulator.Buildings;
 
-import ece651.FactorySimulator.Builders.DataBuilder;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
+import ece651.FactorySimulator.TestUtility;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
@@ -19,9 +20,7 @@ public class MineTest {
     @Test
 //    @Disabled
     void testStep() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
-        DataBuilder db = new DataBuilder(data);
-        db.build();
+        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, new EventQueue());
 
         Request request = new Request("wood", "D", "W", 1, data);
         data.addRequestToPendingList(request);
@@ -43,9 +42,7 @@ public class MineTest {
 
         String json = JsonUtility.serialize(data);
         FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_1, json);
-        FactorySimulationData mineTest = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_mine_test_1);
-        DataBuilder db_test = new DataBuilder(mineTest);
-        db_test.build();
+        FactorySimulationData mineTest = TestUtility.getBuiltData(FactorySimulationDataTest.doors1_mine_test_1, new EventQueue());
         assertEquals(data, mineTest);
     }
 
@@ -69,9 +66,8 @@ public class MineTest {
     @Test
 //    @Disabled
     void testMoreSteps() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
-        DataBuilder db = new DataBuilder(data);
-        db.build();
+        EventQueue eventQueue = new EventQueue();
+        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, eventQueue);
         Request request1 = new Request("wood", "D", "W", 3, data);
         Request request2 = new Request("wood", "D", "W", 3, data);
         Request request3 = new Request("metal", "Hi", "M", 3, data);
@@ -102,9 +98,7 @@ public class MineTest {
 
         String saveJson = JsonUtility.serialize(data);
         FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_2, saveJson);
-        FactorySimulationData loadedData = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_mine_test_2);
-        DataBuilder loadedDb = new DataBuilder(loadedData);
-        loadedDb.build();
+        FactorySimulationData loadedData = TestUtility.getBuiltData(FactorySimulationDataTest.doors1_mine_test_2, eventQueue);
 
         W = loadedData.getExactBuilding("W");
         M = loadedData.getExactBuilding("M");
@@ -137,9 +131,7 @@ public class MineTest {
 
     @Test
     void testMineRecursionBehavior() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
-        DataBuilder db = new DataBuilder(data);
-        db.build();
+        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, new EventQueue());
 
         Building W = data.getExactBuilding("W");
         Request request = new Request("wood", "D", "W", 1, data);
