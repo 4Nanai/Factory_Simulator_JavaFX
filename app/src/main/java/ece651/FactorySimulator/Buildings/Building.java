@@ -17,7 +17,7 @@ import ece651.FactorySimulator.Types.Type;
 
 import java.util.*;
 
-public class Building<T> implements ISteppable {
+public class Building implements ISteppable {
     @JsonProperty("name")
     // The name of the building
     protected String name;

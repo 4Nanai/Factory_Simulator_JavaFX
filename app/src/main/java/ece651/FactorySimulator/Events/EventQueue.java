@@ -5,23 +5,21 @@ import ece651.FactorySimulator.Events.Core.EventBase;
 import java.util.LinkedList;
 import java.util.Queue;
 
-public class EventQueue implements IEventConsumer {
+public class EventQueue implements IEventProducer, IEventConsumer {
     private final Queue<EventBase> queue = new LinkedList<>();
 
-    public void enqueue(EventBase event) {
-        queue.add(event);
+    @Override
+    public boolean any() {
+        return !queue.isEmpty();
     }
 
-    public void clear() {
-        queue.clear();
-    }
-
-    public EventBase dequeue() {
+    @Override
+    public EventBase get() {
         return queue.poll();
     }
 
     @Override
-    public void consume(EventBase event) {
-        enqueue(event);
+    public void post(EventBase event) {
+        queue.add(event);
     }
 }
