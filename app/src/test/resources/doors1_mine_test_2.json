@@ -100,32 +100,32 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 0,
-    "createTime" : 0,
+    "uid" : 0,
+    "create_time" : 0,
     "recipe" : "wood",
     "source" : "D",
     "target" : "W",
     "status" : "WORKING",
     "latency" : 1
   }, {
-    "RequestUID" : 1,
-    "createTime" : 0,
+    "uid" : 1,
+    "create_time" : 0,
     "recipe" : "wood",
     "source" : "D",
     "target" : "W",
     "status" : "READY",
     "latency" : 3
   }, {
-    "RequestUID" : 2,
-    "createTime" : 0,
+    "uid" : 2,
+    "create_time" : 0,
     "recipe" : "metal",
     "source" : "Hi",
     "target" : "M",
     "status" : "WORKING",
     "latency" : 1
   }, {
-    "RequestUID" : 3,
-    "createTime" : 0,
+    "uid" : 3,
+    "create_time" : 0,
     "recipe" : "metal",
     "source" : "Ha",
     "target" : "M",

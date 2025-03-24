@@ -7,9 +7,9 @@ import ece651.FactorySimulator.FactorySimulationData;
 import java.util.Objects;
 
 public class Request {
-    @JsonProperty("RequestUID")
+    @JsonProperty("uid")
     protected int uid; // Unique Request id
-    @JsonProperty("createTime")
+    @JsonProperty("create_time")
     protected int createTime;
     @JsonProperty("recipe")
     protected String recipe; // Aka Recipe's output
