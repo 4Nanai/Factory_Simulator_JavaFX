@@ -2,6 +2,7 @@ package ece651.FactorySimulator;
 
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
@@ -200,8 +201,8 @@ public class FactorySimulationDataTest {
     @Test
     void testSimulationHasFinishedWithStep() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
-        DataBuilder builder = new DataBuilder(data);
-        builder.build();
+        EventQueue eventQueue = new EventQueue();
+        TestUtility.buildData(data, eventQueue);
         assertFalse(data.hasAnyRequests());
         data.addRequestToPendingList(new UserRequest("door", "D", 12, data));
         Building D = data.getExactBuilding("D");

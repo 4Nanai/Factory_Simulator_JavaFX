@@ -49,9 +49,9 @@ public class BuildingTest {
         stepper.attach(D);
         stepper.stepTo(4);
         data.saveJsonToFile(FactorySimulationDataTest.doors1_single_request_simulation_save);
-        FactorySimulationData data_test = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_single_request_simulation_save);
-        DataBuilder db_test = new DataBuilder(data_test);
-        db_test.build();
+        FactorySimulationData data_test = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_single_request_simulation_save);
+        EventQueue eventQueue_test = new EventQueue();
+        TestUtility.buildData(data_test, eventQueue_test);
         assertEquals(data, data_test);
         stepper = data_test.getSequenceStepper();
         stepper.stepTo(21);
@@ -65,8 +65,8 @@ public class BuildingTest {
     @Test
     void testDoors2Simulation() throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors2);
-        DataBuilder db = new DataBuilder(data);
-        db.build();
+        EventQueue eventQueue = new EventQueue();
+        TestUtility.buildData(data, eventQueue);
         Request request = new UserRequest("door", "D", 12, data);
         data.addRequestToPendingList(request);
         Building D = data.getExactBuilding("D");
