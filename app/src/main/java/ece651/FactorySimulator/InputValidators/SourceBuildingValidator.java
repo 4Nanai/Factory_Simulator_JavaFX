@@ -14,7 +14,7 @@ public class SourceBuildingValidator extends InputValidator {
         for (Building building : data.getBuildings()) {
             for (String source : building.getSourcesName()) {
                 if (!data.getBuildingMap().containsKey(source)) {
-                    return "Error: The source " + source + "is not defined in the buildings section";
+                    return "Error: The source " + source + " is not defined in the buildings section";
                 }
             }
         }
