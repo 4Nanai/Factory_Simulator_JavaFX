@@ -58,7 +58,7 @@ public class Recipe {
 
     @JsonIgnore
     public Map<String, Integer> getIngredientsMap() {
-        return Map.copyOf(ingredients);
+        return new LinkedHashMap<>(ingredients);
     }
 
     /**
