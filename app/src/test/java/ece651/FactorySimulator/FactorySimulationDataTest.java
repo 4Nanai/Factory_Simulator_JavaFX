@@ -165,9 +165,10 @@ public class FactorySimulationDataTest {
 
     @Test
     void testRequestDeserialize() throws IOException {
-
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(doors1);
-        data.getRequests().add(new Request("Type", "Source", "Target", 1, data));
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
+        data.getRequests().add(new Request("door", "Source", "Target", 1, data));
         String json = JsonUtility.serialize(data);
         saveJsonToFile(doors1_save_requests, json);
         FactorySimulationData data1 = FactorySimulationDataTest.loadJsonToData(doors1_save_requests);
@@ -178,8 +179,10 @@ public class FactorySimulationDataTest {
     @Test
     void testRemoveInvalidRequest() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
         assertThrows(IllegalArgumentException.class, () -> data.removeRequest(0));
-        Request req = new Request("test", "test", "test", 1, data);
+        Request req = new Request("door", "test", "test", 1, data);
         data.getRequestMap().put(req.getUid(), req);
         assertThrows(RuntimeException.class, () -> data.removeRequest(req.getUid()));
     }
@@ -187,8 +190,10 @@ public class FactorySimulationDataTest {
     @Test
     void testSimulationHasFinished() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
         assertFalse(data.hasAnyRequests());
-        data.getRequests().add(new Request("Type", "Source", "Target", 1, data));
+        data.getRequests().add(new Request("door", "Source", "Target", 1, data));
         assertTrue(data.hasAnyRequests());
     }
 

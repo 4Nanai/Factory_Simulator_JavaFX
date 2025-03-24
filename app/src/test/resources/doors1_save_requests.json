@@ -102,11 +102,16 @@
   "requests" : [ {
     "RequestUID" : 0,
     "createTime" : 0,
-    "recipe" : "Type",
+    "recipe" : "door",
     "source" : "Source",
     "target" : "Target",
     "status" : "PENDING",
-    "latency" : 1
+    "latency" : 1,
+    "awaiting_ingredients" : {
+      "handle" : 1,
+      "wood" : 1,
+      "hinge" : 3
+    }
   } ],
   "sequence_stepper" : {
     "timestamp" : 0,

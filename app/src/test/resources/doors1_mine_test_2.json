@@ -106,7 +106,8 @@
     "source" : "D",
     "target" : "W",
     "status" : "WORKING",
-    "latency" : 1
+    "latency" : 1,
+    "awaiting_ingredients" : { }
   }, {
     "RequestUID" : 1,
     "createTime" : 0,
@@ -114,7 +115,8 @@
     "source" : "D",
     "target" : "W",
     "status" : "READY",
-    "latency" : 3
+    "latency" : 3,
+    "awaiting_ingredients" : { }
   }, {
     "RequestUID" : 2,
     "createTime" : 0,
@@ -122,7 +124,8 @@
     "source" : "Hi",
     "target" : "M",
     "status" : "WORKING",
-    "latency" : 1
+    "latency" : 1,
+    "awaiting_ingredients" : { }
   }, {
     "RequestUID" : 3,
     "createTime" : 0,
@@ -130,7 +133,8 @@
     "source" : "Ha",
     "target" : "M",
     "status" : "READY",
-    "latency" : 2
+    "latency" : 2,
+    "awaiting_ingredients" : { }
   } ],
   "sequence_stepper" : {
     "timestamp" : 2,

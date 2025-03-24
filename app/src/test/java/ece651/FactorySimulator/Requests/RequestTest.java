@@ -1,19 +1,28 @@
 package ece651.FactorySimulator.Requests;
 
-import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.FactorySimulationDataTest;
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.util.HashSet;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 public class RequestTest {
-    FactorySimulationData data = new FactorySimulationData();
+
+    FactorySimulationData initialData() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
+        return data;
+    }
 
     @Test
 //    @Disabled
-    void testUniqueRequestID() {
+    void testUniqueRequestID() throws IOException {
+        FactorySimulationData data = initialData();
         int numThreads = 100;
         Thread[] threads = new Thread[numThreads];
         Request[] requests = new Request[numThreads];
@@ -22,7 +31,7 @@ public class RequestTest {
         for (int i = 0; i < numThreads; i++) {
             final int index = i;
             threads[i] = new Thread(() -> {
-                requests[index] = new Request("Type", "Source", "Target", 1, data);
+                requests[index] = new Request("door", "Source", "Target", 1, data);
                 uids[index] = requests[index].getUid();
             });
         }
@@ -45,21 +54,23 @@ public class RequestTest {
     }
 
     @Test
-    void testGetters() {
-        Request request = new Request("Recipe", "Source", "Target", 2, data) {
+    void testGetters() throws IOException {
+        FactorySimulationData data = initialData();
+        Request request = new Request("door", "Source", "Target", 2, data) {
         };
         assertEquals(0, request.getCreateTime());
-        assertEquals("Recipe", request.getRecipeName());
+        assertEquals("door", request.getRecipeName());
         assertEquals("Source", request.getSourceFactoryName());
         assertEquals("Target", request.getTargetFactoryName());
         assertEquals(RequestStatus.PENDING, request.getStatus());
     }
 
     @Test
-    void testUserRequest() {
-        Request request = new UserRequest("Recipe", "Target", 1, data);
-        Request request1 = new Request("Recipe", null, "Target", 2, data);
-        assertEquals("Recipe", request.getRecipeName());
+    void testUserRequest() throws IOException {
+        FactorySimulationData data = initialData();
+        Request request = new UserRequest("door", "Target", 1, data);
+        Request request1 = new Request("door", null, "Target", 2, data);
+        assertEquals("door", request.getRecipeName());
         assertEquals("Target", request.getTargetFactoryName());
         assertEquals(RequestStatus.PENDING, request.getStatus());
         assertNull(request.getSourceFactoryName());
@@ -67,14 +78,22 @@ public class RequestTest {
     }
 
     @Test
-    void testToString() {
-
-        Request request = new Request("Recipe", "Source", "Target", 2, data);
+    void testToString() throws IOException {
+        FactorySimulationData data = initialData();
+        Request request = new Request("door", "Source", "Target", 2, data);
         String expected = "Request " + request.getUid() + " : " + request.getStatus() + " (Created at " + request.getCreateTime() + ")";
         assertEquals(expected, request.toString());
-        Request request1 = new Request("Recipe", "Source", "Target", 2 ,data);
+        Request request1 = new Request("door", "Source", "Target", 2 ,data);
         assertNotEquals(request1, request);
         expected = "Request " + request1.getUid() + " : " + request1.getStatus() + " (Created at " + request1.getCreateTime() + ")";
         assertEquals(expected, request1.toString());
+    }
+
+    @Test
+    void testInvalidRecipe() throws IOException {
+        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
+        assertThrows(IllegalArgumentException.class, () -> new Request("InvalidRecipe", "Source", "Target", 2, data));
     }
 }

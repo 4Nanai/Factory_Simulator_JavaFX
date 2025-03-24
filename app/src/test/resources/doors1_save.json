@@ -106,7 +106,12 @@
     "source" : null,
     "target" : "D",
     "status" : "PENDING",
-    "latency" : 12
+    "latency" : 12,
+    "awaiting_ingredients" : {
+      "handle" : 1,
+      "wood" : 1,
+      "hinge" : 3
+    }
   } ],
   "sequence_stepper" : {
     "timestamp" : 0,
