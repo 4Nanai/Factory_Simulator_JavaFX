@@ -1,6 +1,5 @@
 package ece651.FactorySimulator.Buildings;
 
-import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
@@ -21,7 +20,7 @@ class FactoryTest {
     void testSimpleStep() throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
         EventQueue eventQueue = new EventQueue();
-        TestUtility.buildDate(data, eventQueue);
+        TestUtility.buildData(data, eventQueue);
         // Create a new Request
         Request request = new UserRequest("door", "D", 2, data);
         data.addRequestToPendingList(request);

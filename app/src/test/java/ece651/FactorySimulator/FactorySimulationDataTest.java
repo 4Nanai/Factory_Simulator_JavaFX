@@ -202,7 +202,7 @@ public class FactorySimulationDataTest {
     void testSimulationHasFinishedWithStep() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
         EventQueue eventQueue = new EventQueue();
-        TestUtility.buildDate(data, eventQueue);
+        TestUtility.buildData(data, eventQueue);
         assertFalse(data.hasAnyRequests());
         data.addRequestToPendingList(new UserRequest("door", "D", 12, data));
         Building D = data.getExactBuilding("D");

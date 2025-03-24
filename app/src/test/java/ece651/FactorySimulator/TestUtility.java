@@ -6,7 +6,7 @@ import ece651.FactorySimulator.Events.IEventProducer;
 import java.io.IOException;
 
 public class TestUtility {
-    public static FactorySimulationData initialData(String fileName, IEventProducer eventProducer) throws IOException {
+    public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(fileName);
         DataBuilder db = new DataBuilder(data);
         db.setEventProducer(eventProducer);
@@ -14,7 +14,7 @@ public class TestUtility {
         return data;
     }
 
-    public static void buildDate(FactorySimulationData data, IEventProducer eventProducer) {
+    public static void buildData(FactorySimulationData data, IEventProducer eventProducer) {
         DataBuilder db = new DataBuilder(data);
         db.setEventProducer(eventProducer);
         db.build();

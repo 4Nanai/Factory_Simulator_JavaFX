@@ -34,7 +34,7 @@ public class Mine extends Building{
         if (!waitingRequest.isEmpty()) { // if waiting list is not empty
             this.isBusy = true; // set Mine status to busy
             Request request = selectRequest();
-            checkRequestReady(request);
+            checkRequestValid(request);
             processRequest(request, globalTime); // process the request
         }
     }
@@ -68,7 +68,7 @@ public class Mine extends Building{
     }
 
     @Override
-    protected void distributeRequestsToUpstream(Request request) {
+    protected void ingredientAssignment(Request request) {
         // No distribution for Mine
     }
 }

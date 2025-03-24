@@ -147,7 +147,7 @@ public class MineTest {
 
         assertDoesNotThrow(W::callUpstreamToWork);
         assertDoesNotThrow(W::callUpstreamToDeliverResources);
-        assertDoesNotThrow(() -> W.distributeRequestsToUpstream(request));
+        assertDoesNotThrow(() -> W.ingredientAssignment(request));
 
         // test simulation step
         SequenceStepper stepper = data.getSequenceStepper();
