@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Events.Core;
 
+import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
 public class SourceSelectionHeaderEvent extends EventBase implements IVerbosityLimited {
@@ -34,5 +35,10 @@ public class SourceSelectionHeaderEvent extends EventBase implements IVerbosityL
     @Override
     public int getVerbosity() {
         return 2;
+    }
+
+    @Override
+    public void accept (IEventVisitor visitor) {
+        visitor.visit(this);
     }
 }

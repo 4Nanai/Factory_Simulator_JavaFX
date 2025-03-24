@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Events.Core;
 
+import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 import ece651.FactorySimulator.Requests.Request;
 
@@ -43,5 +44,10 @@ public class RecipeSelectionEvent extends EventBase implements IVerbosityLimited
     @Override
     public int getVerbosity() {
         return 2;
+    }
+
+    @Override
+    public void accept (IEventVisitor visitor) {
+        visitor.visit(this);
     }
 }

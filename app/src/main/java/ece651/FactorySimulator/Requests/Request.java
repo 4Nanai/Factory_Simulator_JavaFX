@@ -79,6 +79,10 @@ public class Request {
         return createTime;
     }
 
+    public Map<String, Integer> getAwaitingIngredients() {
+        return awaitingIngredients;
+    }
+
     /**
      * Buildings call this method to work on request
      */

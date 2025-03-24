@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Events.Core;
 
+import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
 import java.util.Map;
@@ -42,5 +43,21 @@ public class IngredientDeliveredEvent extends EventBase implements IVerbosityLim
     @Override
     public int getVerbosity() {
         return 1;
+    }
+
+    @Override
+    public String toString() {
+        return "IngredientDeliveredEvent{" +
+                "ingredientName='" + ingredientName + '\'' +
+                ", sourceBuildingName='" + sourceBuildingName + '\'' +
+                ", targetBuildingName='" + targetBuildingName + '\'' +
+                ", timestamp=" + timestamp +
+                ", readyRecipes=" + readyRecipes +
+                '}';
+    }
+
+    @Override
+    public void accept (IEventVisitor visitor) {
+        visitor.visit(this);
     }
 }

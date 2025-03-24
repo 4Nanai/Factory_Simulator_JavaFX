@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Events.Core;
 
+import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
 public class IngredientAssignmentEvent extends EventBase implements IVerbosityLimited {
@@ -28,5 +29,19 @@ public class IngredientAssignmentEvent extends EventBase implements IVerbosityLi
     @Override
     public int getVerbosity() {
         return 1;
+    }
+
+    @Override
+    public String toString() {
+        return "IngredientAssignmentEvent{" +
+                "recipe='" + recipe + '\'' +
+                ", sourceBuilding='" + sourceBuilding + '\'' +
+                ", targetBuilding='" + targetBuilding + '\'' +
+                '}';
+    }
+
+    @Override
+    public void accept (IEventVisitor visitor) {
+        visitor.visit(this);
     }
 }
