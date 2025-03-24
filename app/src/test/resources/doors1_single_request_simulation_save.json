@@ -107,24 +107,24 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 0,
-    "createTime" : 0,
+    "uid" : 0,
+    "create_time" : 0,
     "recipe" : "door",
     "source" : null,
     "target" : "D",
     "status" : "WAITING",
     "latency" : 12
   }, {
-    "RequestUID" : 2,
-    "createTime" : 1,
+    "uid" : 2,
+    "create_time" : 1,
     "recipe" : "handle",
     "source" : "D",
     "target" : "Ha",
     "status" : "WORKING",
     "latency" : 2
   }, {
-    "RequestUID" : 8,
-    "createTime" : 1,
+    "uid" : 8,
+    "create_time" : 1,
     "recipe" : "hinge",
     "source" : "D",
     "target" : "Hi",
