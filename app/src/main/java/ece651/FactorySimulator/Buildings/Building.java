@@ -67,6 +67,10 @@ public class Building implements ISteppable {
     // The factory simulation data
     protected FactorySimulationData data = null;
 
+    @JsonIgnore
+    // The event consumer
+    protected IEventConsumer eventConsumer = null;
+
     // ********** Constructors ********* //
     /**
      * Default constructor.
@@ -79,7 +83,7 @@ public class Building implements ISteppable {
      *
      * @param building the Building object to copy
      */
-    public Building(Building building, FactorySimulationData data) {
+    public Building(Building building, FactorySimulationData data, IEventConsumer eventConsumer) {
         this.name = building.name;
         this.typeName = building.typeName;
         this.mineName = building.mineName;
@@ -92,6 +96,7 @@ public class Building implements ISteppable {
         this.currentTime = building.currentTime;
         this.upstream = building.upstream;
         this.data = data;
+        this.eventConsumer = eventConsumer;
     }
 
     // ********** Getters and Setters ********* //

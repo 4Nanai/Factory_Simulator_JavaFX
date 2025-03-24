@@ -1,13 +1,14 @@
 package ece651.FactorySimulator.Buildings;
 
+import ece651.FactorySimulator.Events.IEventConsumer;
 import ece651.FactorySimulator.FactorySimulationData;
 
 import java.util.List;
 
 public class Factory extends Building{
 
-    public Factory(Building building, FactorySimulationData data) {
-        super(building, data);
+    public Factory(Building building, FactorySimulationData data, IEventConsumer eventConsumer) {
+        super(building, data, eventConsumer);
     }
 
     @Override
