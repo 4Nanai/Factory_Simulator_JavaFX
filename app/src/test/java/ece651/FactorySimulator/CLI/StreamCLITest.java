@@ -2,6 +2,7 @@ package ece651.FactorySimulator.CLI;
 
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.Requests.Request;
@@ -22,6 +23,8 @@ class StreamCLITest {
 
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(filePath);
         DataBuilder db = new DataBuilder(data);
+        EventQueue eventQueue = new EventQueue();
+        db.setEventProducer(eventQueue);
         db.build();
 
         hook.accept(data);

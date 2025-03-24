@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.Mine;
 import ece651.FactorySimulator.Events.IEventConsumer;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 
 import java.util.List;
@@ -14,10 +15,10 @@ import java.util.Map;
  * The build method should be called after Recipe are reconstructed.
  */
 public class BuildingBuilder extends DataBuilder {
-    private final IEventConsumer eventConsumer;
-    public BuildingBuilder(FactorySimulationData data, IEventConsumer eventConsumer) {
+    private final IEventProducer eventProducer;
+    public BuildingBuilder(FactorySimulationData data, IEventProducer eventProducer) {
         super(data);
-        this.eventConsumer = eventConsumer;
+        this.eventProducer = eventProducer;
     }
 
     /**
@@ -28,7 +29,7 @@ public class BuildingBuilder extends DataBuilder {
         List<Building> buildings = data.getBuildings();
         Map<String, Building> buildingMap = data.getBuildingMap();
         // Reconstruct buildings with FactorySimulationData
-        reconstructBuildings(buildings, buildingMap, data, eventConsumer);
+        reconstructBuildings(buildings, buildingMap, data, eventProducer);
     }
 
     /**
@@ -41,16 +42,16 @@ public class BuildingBuilder extends DataBuilder {
     private static void reconstructBuildings(List<Building> buildings,
                                              Map<String, Building> buildingMap,
                                              FactorySimulationData data,
-                                             IEventConsumer eventConsumer) {
+                                             IEventProducer eventProducer) {
         int size = buildings.size();
         for (int i = 0; i < size; i++) {
             Building building = buildings.remove(0);
             if (building.isFactory()) {
-                Factory factory = new Factory(building, data, eventConsumer);
+                Factory factory = new Factory(building, data, eventProducer);
                 buildings.add(factory);
                 buildingMap.put(factory.getName(), factory);
             } else { // if (building.isMine()) {
-                Mine mine = new Mine(building, data, eventConsumer);
+                Mine mine = new Mine(building, data, eventProducer);
                 buildings.add(mine);
                 buildingMap.put(mine.getName(), mine);
             }

@@ -4,7 +4,10 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Events.Core.EventBase;
+import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
 import ece651.FactorySimulator.Events.IEventConsumer;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.ProcessedRecipe;
 import ece651.FactorySimulator.Recipes.RawRecipe;
@@ -68,8 +71,8 @@ public class Building implements ISteppable {
     protected FactorySimulationData data = null;
 
     @JsonIgnore
-    // The event consumer
-    protected IEventConsumer eventConsumer = null;
+    // The event producer
+    protected IEventProducer eventProducer = null;
 
     // ********** Constructors ********* //
     /**
@@ -83,7 +86,7 @@ public class Building implements ISteppable {
      *
      * @param building the Building object to copy
      */
-    public Building(Building building, FactorySimulationData data, IEventConsumer eventConsumer) {
+    public Building(Building building, FactorySimulationData data, IEventProducer eventProducer) {
         this.name = building.name;
         this.typeName = building.typeName;
         this.mineName = building.mineName;
@@ -96,7 +99,7 @@ public class Building implements ISteppable {
         this.currentTime = building.currentTime;
         this.upstream = building.upstream;
         this.data = data;
-        this.eventConsumer = eventConsumer;
+        this.eventProducer = eventProducer;
     }
 
     // ********** Getters and Setters ********* //
@@ -436,8 +439,10 @@ public class Building implements ISteppable {
             for (int i = 0; i < recipe.getIngredientAmount(ingredient); i++) {
                 Request newRequest = new Request(ingredient, this.name, target.getName(), data.getExactRecipe(ingredient).getLatency(), data);
                 data.addRequestToPendingList(newRequest);
-                // Print out the request assignment
-                System.out.println("[ingredient assignment]: " + ingredient + " assigned to " + target.name + " to deliver to " + this.name);
+                // publish ingredient assignment event
+                produceEvent(new IngredientAssignmentEvent(ingredient, this.name, target.getName()));
+                // For debugging purposes print the ingredient assignment
+                System.out.println("[ingredient assigned]: " + ingredient + " to " + target.getName() + " from " + this.name);
                 // Add the request to the waitingRequest list
                 target.handlePendingRequest();
             }
@@ -498,6 +503,10 @@ public class Building implements ISteppable {
             }
         }
         return selectedSource;
+    }
+
+    private void produceEvent(EventBase event) {
+        this.eventProducer.post(event);
     }
 
 

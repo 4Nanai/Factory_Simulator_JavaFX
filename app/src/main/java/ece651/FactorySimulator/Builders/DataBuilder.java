@@ -1,19 +1,28 @@
 package ece651.FactorySimulator.Builders;
 
 import ece651.FactorySimulator.Events.IEventConsumer;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 
 public class DataBuilder {
     protected final FactorySimulationData data;
-    protected final IEventConsumer eventConsumer;
+    protected IEventProducer eventProducer = null;
     /**
      * Constructor for DataBuilder.
      *
      * @param data the FactorySimulationData contains all data
      */
-    public DataBuilder(FactorySimulationData data, IEventConsumer eventConsumer) {
+    public DataBuilder(FactorySimulationData data) {
         this.data = data;
-        this.eventConsumer = eventConsumer;
+    }
+
+    /**
+     * Sets the event consumer.
+     *
+     * @param eventProducer the event producer to be build
+     */
+    public void setEventProducer(IEventProducer eventProducer) {
+        this.eventProducer = eventProducer;
     }
 
     /**
@@ -24,7 +33,7 @@ public class DataBuilder {
         recipeBuilder.build();
         TypeBuilder typeBuilder = new TypeBuilder(data);
         typeBuilder.build();
-        BuildingBuilder buildingBuilder = new BuildingBuilder(data, eventConsumer);
+        BuildingBuilder buildingBuilder = new BuildingBuilder(data, eventProducer);
         buildingBuilder.build();
         RequestBuilder requestBuilder = new RequestBuilder(data);
         requestBuilder.build();

@@ -1,8 +1,16 @@
 package ece651.FactorySimulator.Builders;
 
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.Core.EventBase;
+import ece651.FactorySimulator.Events.Core.RecipeSelectionEvent;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
+import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.RequestTest;
+import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.TestUtility;
+import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -19,5 +27,19 @@ class BuildingBuilderTest {
         db.build();
         Building currentBuilding = data.getBuildings().get(0);
         assertEquals(originalBuilding.getName(), currentBuilding.getName());
+    }
+
+    @Test
+    void testEventProducerInjection() throws IOException {
+        EventQueue eventQueue = new EventQueue();
+        assertFalse(eventQueue.any());
+        FactorySimulationData data = TestUtility.initialData(FactorySimulationDataTest.doors1, eventQueue);
+        Request request = new UserRequest("door", "D", 12, data);
+        data.addRequestToPendingList(request);
+        SequenceStepper stepper = data.getSequenceStepper();
+        Building D = data.getExactBuilding("D");
+        stepper.attach(D);
+        stepper.step();
+        assertTrue(eventQueue.any());
     }
 }

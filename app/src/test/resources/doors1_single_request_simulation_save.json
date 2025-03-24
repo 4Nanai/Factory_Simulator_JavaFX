@@ -115,8 +115,8 @@
     "status" : "WAITING",
     "latency" : 12,
     "awaiting_ingredients" : {
-      "handle" : 1,
       "wood" : 1,
+      "handle" : 1,
       "hinge" : 3
     }
   }, {

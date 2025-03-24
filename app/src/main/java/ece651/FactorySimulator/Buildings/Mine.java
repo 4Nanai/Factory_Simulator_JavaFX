@@ -1,6 +1,6 @@
 package ece651.FactorySimulator.Buildings;
 
-import ece651.FactorySimulator.Events.IEventConsumer;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
@@ -8,8 +8,8 @@ import ece651.FactorySimulator.Types.Type;
 
 public class Mine extends Building{
 
-    public Mine(Building building, FactorySimulationData data, IEventConsumer eventConsumer) {
-        super(building, data, eventConsumer);
+    public Mine(Building building, FactorySimulationData data, IEventProducer eventProducer) {
+        super(building, data, eventProducer);
     }
 
     @Override
