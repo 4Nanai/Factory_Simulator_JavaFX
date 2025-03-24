@@ -16,7 +16,7 @@ public class RecipeTest {
 
     @Test
     void testReconstructRecipe() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
         RecipeBuilder rb = new RecipeBuilder(data);
         rb.build();
         List<Recipe> allRecipes = data.getRecipes();

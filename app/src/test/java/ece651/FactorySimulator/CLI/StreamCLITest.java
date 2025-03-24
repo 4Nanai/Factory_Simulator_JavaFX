@@ -20,7 +20,7 @@ class StreamCLITest {
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         PrintStream ps = new PrintStream(os);
 
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(filePath);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(filePath);
         DataBuilder db = new DataBuilder(data);
         db.build();
 

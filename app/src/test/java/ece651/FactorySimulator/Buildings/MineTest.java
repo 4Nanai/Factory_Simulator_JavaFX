@@ -19,7 +19,7 @@ public class MineTest {
     @Test
 //    @Disabled
     void testStep() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
         DataBuilder db = new DataBuilder(data);
         db.build();
 
@@ -41,9 +41,8 @@ public class MineTest {
         assertRequestAccomplished(data, request);
         assertMineFinishAllOrder(W);
 
-        String json = JsonUtility.serialize(data);
-        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_1, json);
-        FactorySimulationData mineTest = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_mine_test_1);
+        data.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_1);
+        FactorySimulationData mineTest = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_mine_test_1);
         DataBuilder db_test = new DataBuilder(mineTest);
         db_test.build();
         assertEquals(data, mineTest);
@@ -69,7 +68,7 @@ public class MineTest {
     @Test
 //    @Disabled
     void testMoreSteps() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
         db.build();
         Request request1 = new Request("wood", "D", "W", 3, data);
@@ -100,9 +99,8 @@ public class MineTest {
         stepper.step();
         // verify save and load
 
-        String saveJson = JsonUtility.serialize(data);
-        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_2, saveJson);
-        FactorySimulationData loadedData = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_mine_test_2);
+        data.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_2);
+        FactorySimulationData loadedData = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_mine_test_2);
         DataBuilder loadedDb = new DataBuilder(loadedData);
         loadedDb.build();
 
@@ -137,7 +135,7 @@ public class MineTest {
 
     @Test
     void testMineRecursionBehavior() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
         db.build();
 

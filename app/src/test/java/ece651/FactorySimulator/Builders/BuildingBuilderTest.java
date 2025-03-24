@@ -13,7 +13,7 @@ class BuildingBuilderTest {
 
     @Test
     void testBuild() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
         Building originalBuilding = data.getBuildings().get(0);
         DataBuilder db = new DataBuilder(data);
         db.build();

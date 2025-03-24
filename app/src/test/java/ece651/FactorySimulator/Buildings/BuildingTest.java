@@ -26,7 +26,7 @@ public class BuildingTest {
      */
     @Test
     void testDoors1Simulation() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
         db.build();
         Request request = new UserRequest("door", "D", 12, data);
@@ -39,7 +39,7 @@ public class BuildingTest {
 
     @Test
     void testDoors1SimulationWithSaveAndLoad() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
         db.build();
         Request request = new UserRequest("door", "D", 12, data);
@@ -48,9 +48,8 @@ public class BuildingTest {
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
         stepper.stepTo(4);
-        String json = JsonUtility.serialize(data);
-        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_single_request_simulation_save, json);
-        FactorySimulationData data_test = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_single_request_simulation_save);
+        data.saveJsonToFile(FactorySimulationDataTest.doors1_single_request_simulation_save);
+        FactorySimulationData data_test = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_single_request_simulation_save);
         DataBuilder db_test = new DataBuilder(data_test);
         db_test.build();
         assertEquals(data, data_test);
@@ -65,7 +64,7 @@ public class BuildingTest {
      */
     @Test
     void testDoors2Simulation() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors2);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors2);
         DataBuilder db = new DataBuilder(data);
         db.build();
         Request request = new UserRequest("door", "D", 12, data);
@@ -78,7 +77,7 @@ public class BuildingTest {
 
     @Test
     void testReconstructBuilding() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
         BuildingBuilder bb = new BuildingBuilder(data);
         bb.build();
         List<Building> buildings = data.getBuildings();
@@ -123,7 +122,7 @@ public class BuildingTest {
 
     @Test
     void testGetExact() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
         DataBuilder ab = new DataBuilder(data);
         List<Building> buildings = data.getBuildings();
         for (Building building : buildings) {
@@ -169,7 +168,7 @@ public class BuildingTest {
 
     @Test
     void testSimpleStep() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
         DataBuilder db = new DataBuilder(data);
         db.build();
         // Create a new Request
@@ -215,7 +214,7 @@ public class BuildingTest {
 
     @Test
     void testInvalidSource() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
         DataBuilder db = new DataBuilder(data);
         db.build();
         Request request = new UserRequest("door", "D", 5, data);
@@ -228,7 +227,7 @@ public class BuildingTest {
 
     @Test
     void testCannotFindSource() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_cannot_find_source);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_cannot_find_source);
         DataBuilder db = new DataBuilder(data);
         db.build();
         Request request = new UserRequest("door", "D", 5, data);
@@ -241,7 +240,7 @@ public class BuildingTest {
 
     @Test
     void testNoUserRequestStep() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
         db.build();
         Building D = data.getExactBuilding("D");

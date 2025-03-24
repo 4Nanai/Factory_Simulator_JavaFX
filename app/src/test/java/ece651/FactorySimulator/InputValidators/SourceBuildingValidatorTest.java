@@ -6,15 +6,14 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static ece651.FactorySimulator.FactorySimulationDataTest.loadJsonToData;
 import static org.junit.jupiter.api.Assertions.*;
 
 class SourceBuildingValidatorTest {
 
     @Test
     void checkMyRule() throws IOException {
-        FactorySimulationData invalidBuilding = loadJsonToData("src/test/resources/ValidatorJsonFiles/doors1_invalid_building.json");
-        FactorySimulationData validBuilding = loadJsonToData("src/test/resources/doors1.json");
+        FactorySimulationData invalidBuilding = FactorySimulationData.loadJsonToData("src/test/resources/ValidatorJsonFiles/doors1_invalid_building.json");
+        FactorySimulationData validBuilding = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
 
         SourceBuildingValidator sbv = new SourceBuildingValidator(null);
         BuildingBuilder bb = new BuildingBuilder(invalidBuilding);
