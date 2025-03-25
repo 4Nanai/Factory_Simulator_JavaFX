@@ -4,10 +4,16 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Events.Core.EventBase;
+import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
+import ece651.FactorySimulator.Events.Core.IngredientDeliveredEvent;
+import ece651.FactorySimulator.Events.Core.RecipeSelectionEvent;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.ProcessedRecipe;
 import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Requests.RequestRecorder;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.Requests.UserRequest;
@@ -66,6 +72,10 @@ public class Building implements ISteppable {
     // The factory simulation data
     protected FactorySimulationData data = null;
 
+    @JsonIgnore
+    // The event producer
+    protected IEventProducer eventQueue = null;
+
     // ********** Constructors ********* //
     /**
      * Default constructor.
@@ -78,7 +88,7 @@ public class Building implements ISteppable {
      *
      * @param building the Building object to copy
      */
-    public Building(Building building, FactorySimulationData data) {
+    public Building(Building building, FactorySimulationData data, IEventProducer eventQueue) {
         this.name = building.name;
         this.typeName = building.typeName;
         this.mineName = building.mineName;
@@ -91,6 +101,7 @@ public class Building implements ISteppable {
         this.currentTime = building.currentTime;
         this.upstream = building.upstream;
         this.data = data;
+        this.eventQueue = eventQueue;
     }
 
     // ********** Getters and Setters ********* //
@@ -214,182 +225,7 @@ public class Building implements ISteppable {
 
     // ********** Core logic ********* //
 
-    /**
-     * Processes the requests in the building.
-     * If the building is busy, it processes the current request and checks upstream buildings.
-     * If the building is not busy, it checks if there are any requests in the waiting list.
-     * If there are, it selects a request.
-     * If the request is ready, it processes it.
-     */
-    @Override
-    public void workWork() {
-        int globalTime = data.getSequenceStepper().getTimestamp();
-        if (isBusy) {
-            // work on the current request
-            processRequest(getRequest(workingRequest.get(0)), globalTime);
-            callUpstreamToWork();
-            return;
-        }
-
-        // Building is not busy
-        // Check if there are any requests in the waiting list
-        if (waitingRequest.isEmpty()) {
-            currentTime = globalTime;
-            return;
-        }
-
-        Request request = selectRequest();
-        // Check if the request is ready to be processed
-        if (checkRequestReady(request)) processRequest(request, globalTime);
-
-        callUpstreamToWork();
-        currentTime = globalTime;
-    }
-
-    /**
-     * Recursively calls workWork on upstream buildings to process requests.
-     */
-    protected void callUpstreamToWork() {
-        // Recursively call workWork until one step is done
-        for (String name : upstream) {
-            Building building = data.getExactBuilding(name);
-            building.workWork();
-        }
-    }
-
-    /**
-     * Checks if the request is ready to be processed.
-     * <p>
-     * It checks if the request status is READY.
-     * If it is, it removes the request from the waiting list,
-     * adds it to the working list,
-     * sets the request status to WORKING,
-     * and sets the building status to busy.
-     * @param request the request to check
-     * @return true if the request is ready, false otherwise
-     */
-    protected boolean checkRequestReady(Request request) {
-        if (request.getStatus() != RequestStatus.READY) return false;
-        // Remove request from waiting list
-        waitingRequest.remove((Integer) (request.getUid()));
-        // Add request to working list
-        workingRequest.add(request.getUid());
-        // Set the request status to working
-        request.setStatus(RequestStatus.WORKING);
-        // Set the building status to busy
-        this.isBusy = true;
-        return true;
-    }
-
-    /**
-     * Processes the request for the building.
-     * <p>
-     * It checks if the factory has already worked in this cycle.
-     * If not, it will process the request and set the current time.
-     *
-     * @param request the request to process
-     * @param globalTime the global time of the simulation
-     */
-    protected void processRequest(Request request, int globalTime) {
-        // Check if the factory has already worked in this cycle
-        if (currentTime < globalTime) {
-            currentTime = globalTime;
-            // Checking latency: if 0, remove request and deliver to source factory
-            request.processRequest();
-        }
-    }
-
-    /**
-     * Recursively calls deliverResource on upstream buildings to deliver resources.
-     */
-    protected void callUpstreamToDeliverResources() {
-        if (upstream.isEmpty()) {
-            return;
-        }
-        // Recursively call deliverResource until one step is done
-        for (String name : upstream) {
-            Building building = data.getExactBuilding(name);
-            building.deliverResource();
-        }
-    }
-
-    /**
-     * Delivers resources to the source factory.
-     * <p>
-     * First calls the upstream to deliver resources.
-     * Then checks if request is completed.
-     * If it is, remove the request from the workingRequest list and data.
-     * Deliver the resource to the source factory.
-     * Finally, set the mine status to vacant.
-     *
-     */
-    @Override
-    public void deliverResource() {
-        callUpstreamToDeliverResources();
-        // Get global time
-        int globalTime = data.getSequenceStepper().getTimestamp();
-        // Check if the workingRequest list is empty
-        // If it is empty, return
-        if (workingRequest.isEmpty()) {
-            return;
-        }
-
-        // Get the working request from the workingRequest list
-        int requestUid = workingRequest.get(0);
-        Request request = getRequest(requestUid);
-
-        if (request.getStatus() == RequestStatus.COMPLETED) {
-            // remove Request from both Building and Simulation Data
-            workingRequest.remove((Integer) (request.getUid()));
-            data.removeRequest(request.getUid());
-
-            // set Mine status to vacant
-            this.isBusy = false;
-
-            // Get the recipe name from the request
-            String recipeName = request.getRecipeName();
-
-            // check if is UserRequest
-            if (request instanceof UserRequest) {
-                System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + globalTime);
-                return;
-            }
-
-            // deliver resource to source factory
-            Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
-            sourceFactory.addResource(recipeName);
-            System.out.println("[ingredient delivered]: " + recipeName + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
-        }
-
-    }
-
-    /**
-     * Selects a request from the waiting list based on the Request selection policy.
-     * The selected request is removed from the waiting list and added to the working request list.
-     */
-    protected Request selectRequest() {
-        // Traverse to check and update Request state if resources are available
-        for (int uid : waitingRequest) {
-            Request request = getRequest(uid);
-            Recipe recipe = data.getExactRecipe(request.getRecipeName());
-            boolean canProcess = true;
-            for (String ingredient : recipe.getIngredients()) {
-                int requiredAmount = recipe.getIngredientAmount(ingredient);
-                if (resources.getOrDefault(ingredient, 0) < requiredAmount) {
-                    canProcess = false;
-                    break;
-                }
-            }
-            if (canProcess) {
-                for (String ingredient : recipe.getIngredients()) {
-                    int requiredAmount = recipe.getIngredientAmount(ingredient);
-                    resources.put(ingredient, resources.get(ingredient) - requiredAmount);
-                }
-                request.setStatus(RequestStatus.READY);
-            }
-        }
-        return getRequest(waitingRequest.get(0));
-    }
+    // ********** Start of Requests Assignment Logic ********* //
 
     /**
      * Handles pending requests by setting their status and adding them to the waiting request list.
@@ -402,7 +238,7 @@ public class Building implements ISteppable {
             Request request = getRequest(this.pendingRequest.remove(0));
             request.setStatus(RequestStatus.WAITING);
             // Distribute new requests to the target building
-            distributeRequestsToUpstream(request);
+            ingredientAssignment(request);
             // Add the request to the waitingRequest list
             waitingRequest.add(request.getUid());
         }
@@ -415,7 +251,7 @@ public class Building implements ISteppable {
      *
      * @param request the request to distribute
      */
-    protected void distributeRequestsToUpstream(Request request) {
+    protected void ingredientAssignment(Request request) {
         // Refresh the upstream list
         this.upstream = new ArrayList<>();
         // Get the recipe of the request
@@ -430,8 +266,10 @@ public class Building implements ISteppable {
             for (int i = 0; i < recipe.getIngredientAmount(ingredient); i++) {
                 Request newRequest = new Request(ingredient, this.name, target.getName(), data.getExactRecipe(ingredient).getLatency(), data);
                 data.addRequestToPendingList(newRequest);
-                // Print out the request assignment
-                System.out.println("[ingredient assignment]: " + ingredient + " assigned to " + target.name + " to deliver to " + this.name);
+                // publish ingredient assignment event
+                postIngredientAssignmentEvent(ingredient, target.getName());
+                // For debugging purposes print the ingredient assignment
+//                System.out.println("[ingredient assigned]: " + ingredient + " to " + target.getName() + " from " + this.name);
                 // Add the request to the waitingRequest list
                 target.handlePendingRequest();
             }
@@ -494,6 +332,301 @@ public class Building implements ISteppable {
         return selectedSource;
     }
 
+    // ********** End of Requests Assignment ********* //
+
+
+
+    // ********** Start of Working Logic ********* //
+    /**
+     * Processes the requests in the building.
+     * If the building is busy, it processes the current request and checks upstream buildings.
+     * If the building is not busy, it checks if there are any requests in the waiting list.
+     * If there are, it selects a request.
+     * If the request is ready, it processes it.
+     */
+    @Override
+    public void workWork() {
+        int globalTime = data.getSequenceStepper().getTimestamp();
+        if (isBusy) {
+            // work on the current request
+            processRequest(getRequest(workingRequest.get(0)), globalTime);
+            callUpstreamToWork();
+            return;
+        }
+
+        // Building is not busy
+        // Check if there are any requests in the waiting list
+        if (waitingRequest.isEmpty()) {
+            currentTime = globalTime;
+            return;
+        }
+
+        Request request = applyRecipeSelectionPolicy();
+
+        // Trigger recipe selection event
+        triggerRecipeSelectionEvent(request);
+
+        // Check if the request is ready to be processed
+        if (checkReadyRequestExist(request)) processRequest(request, globalTime);
+
+        callUpstreamToWork();
+        currentTime = globalTime;
+    }
+
+    private void triggerRecipeSelectionEvent(Request request) {
+        if (request == null) {
+            // Trigger recipe selection event with no selected recipe
+            postRecipeSelectionEvent("DEFAULT", -1);
+        } else {
+            // Trigger recipe selection event with selected recipe
+            postRecipeSelectionEvent("DEFAULT", waitingRequest.indexOf(request.getUid()));
+        }
+    }
+
+    /**
+     * Selects a request from the waiting list based on the Request selection policy.
+     * The selected request is removed from the waiting list and added to the working request list.
+     */
+    protected Request applyRecipeSelectionPolicy() {
+        // Get all ready requests
+        Map<Integer, String> readyRequests = getReadyRequests();
+        // If there are no ready requests, return null
+        if (readyRequests.isEmpty()) {
+            return null;
+        }
+        // Apply the request selection policy
+        int minIndex = Collections.min(readyRequests.keySet());
+        Request request = getRequest(waitingRequest.get(minIndex));
+
+        // Set the request status to READY
+        request.setStatus(RequestStatus.READY);
+        return request;
+    }
+
+    /**
+     * Returns a map of indices and recipe names for requests that have enough resources.
+     * The key is the index in the waitingRequest list, and the value is the recipe name.
+     */
+    protected Map<Integer, String> getReadyRequests() {
+        Map<Integer, String> readyRequests = new HashMap<>();
+        // Traverse the waitingRequest list
+        // Check if the request is ready to be processed
+        // If it is, add it to the readyRequests map
+        for (int i = 0; i < waitingRequest.size(); i++) {
+            Request request = getRequest(waitingRequest.get(i));
+            Recipe recipe = data.getExactRecipe(request.getRecipeName());
+            boolean canProcess = true;
+            for (String ingredient : recipe.getIngredients()) {
+                int requiredAmount = recipe.getIngredientAmount(ingredient);
+                if (resources.getOrDefault(ingredient, 0) < requiredAmount) {
+                    canProcess = false;
+                    break;
+                }
+            }
+            if (canProcess) {
+                readyRequests.put(i, request.getRecipeName());
+            }
+        }
+        return readyRequests;
+    }
+
+    /**
+     * Returns a list of RequestRecorder objects for the waiting requests.
+     * Each RequestRecorder contains a map of missing ingredients and the request status.
+     *
+     * @return a list of RequestRecorder objects
+     */
+    private List<RequestRecorder> getRecordIngredients() {
+        List<RequestRecorder> requestRecorders = new ArrayList<>();
+        for (int uid : waitingRequest) {
+            Request request = getRequest(uid);
+            Recipe recipe = data.getExactRecipe(request.getRecipeName());
+            Map<String, Integer> missingIngredients = new LinkedHashMap<>();
+            RequestStatus status = RequestStatus.READY;
+            for (String ingredient : recipe.getIngredients()) {
+                int requiredAmount = recipe.getIngredientAmount(ingredient);
+                int availableAmount = resources.getOrDefault(ingredient, 0);
+                int missingAmount = Math.max(0, requiredAmount - availableAmount);
+                if (missingAmount > 0) {
+                    missingIngredients.put(ingredient, missingAmount);
+                    status = RequestStatus.WAITING;
+                }
+            }
+            requestRecorders.add(new RequestRecorder(missingIngredients, status));
+        }
+        return requestRecorders;
+    }
+
+    /**
+     * Checks if the request is ready to be processed.
+     * If it is, it removes the request from the waiting list and adds it to the working list.
+     * It also sets the request status to WORKING and consumes the resources.
+     *
+     * @param request the request to check
+     * @return true if the request is ready, false otherwise
+     */
+    protected boolean checkReadyRequestExist(Request request) {
+        if (request == null) {
+            return false;
+        }
+        // Remove request from waiting list
+        waitingRequest.remove((Integer) (request.getUid()));
+        // Add request to working list
+        workingRequest.add(request.getUid());
+        // Set the request status to working
+        request.setStatus(RequestStatus.WORKING);
+        // Consume the resources
+        Recipe recipe = data.getExactRecipe(request.getRecipeName());
+        for (String ingredient : recipe.getIngredients()) {
+            int requiredAmount = recipe.getIngredientAmount(ingredient);
+            resources.put(ingredient, resources.get(ingredient) - requiredAmount);
+        }
+        // Set the building status to busy
+        this.isBusy = true;
+        return true;
+    }
+    /**
+     * Processes the request for the building.
+     * <p>
+     * It checks if the factory has already worked in this cycle.
+     * If not, it will process the request and set the current time.
+     *
+     * @param request the request to process
+     * @param globalTime the global time of the simulation
+     */
+    protected void processRequest(Request request, int globalTime) {
+        // Check if the factory has already worked in this cycle
+        if (currentTime < globalTime) {
+            currentTime = globalTime;
+            // Checking latency: if 0, remove request and deliver to source factory
+            request.processRequest();
+        }
+    }
+
+    /**
+     * Recursively calls workWork on upstream buildings to process requests.
+     */
+    protected void callUpstreamToWork() {
+        // Recursively call workWork until one step is done
+        for (String name : upstream) {
+            Building building = data.getExactBuilding(name);
+            building.workWork();
+        }
+    }
+
+    // ********** End of Working Logic ********* //
+
+
+
+    // ********** Start of Resource Delivery Logic ********* //
+
+    /**
+     * Delivers resources to the source factory.
+     * <p>
+     * First calls the upstream to deliver resources.
+     * Then checks if request is completed.
+     * If it is, remove the request from the workingRequest list and data.
+     * Deliver the resource to the source factory.
+     * Finally, set the mine status to vacant.
+     *
+     */
+    @Override
+    public void deliverResource() {
+        callUpstreamToDeliverResources();
+        // Get global time
+        int globalTime = data.getSequenceStepper().getTimestamp();
+        // Check if the workingRequest list is empty
+        // If it is empty, return
+        if (workingRequest.isEmpty()) {
+            return;
+        }
+
+        // Get the working request from the workingRequest list
+        int requestUid = workingRequest.get(0);
+        Request request = getRequest(requestUid);
+
+        if (request.getStatus() == RequestStatus.COMPLETED) {
+            // remove Request from both Building and Simulation Data
+            workingRequest.remove((Integer) (request.getUid()));
+            data.removeRequest(request.getUid());
+
+            // set Mine status to vacant
+            this.isBusy = false;
+
+            // Get the recipe name from the request
+            String recipeName = request.getRecipeName();
+
+            // check if is UserRequest
+            if (request instanceof UserRequest) {
+                System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + globalTime);
+                return;
+            }
+
+            // deliver resource to source factory
+            Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
+            sourceFactory.addResource(recipeName);
+//            System.out.println("[ingredient delivered]: " + recipeName + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
+
+            // publish ingredient delivered event
+            postIngredientDeliveredEvent(recipeName, globalTime, sourceFactory);
+        }
+
+    }
+
+    /**
+     * Recursively calls deliverResource on upstream buildings to deliver resources.
+     */
+    protected void callUpstreamToDeliverResources() {
+        if (upstream.isEmpty()) {
+            return;
+        }
+        // Recursively call deliverResource until one step is done
+        for (String name : upstream) {
+            Building building = data.getExactBuilding(name);
+            building.deliverResource();
+        }
+    }
+
+    // ********** End of Resource Delivery Logic ********* //
+
+    // ********** End of core logic ********* //
+
+
+    // ********** Event handling ********* //
+
+    /**
+     * post events to the eventQueue.
+     * @param event the event to post
+     */
+    private void postEvent(EventBase event) {
+        if (eventQueue == null) {
+            throw new UnsupportedOperationException(
+                    "Cannot call postEvent() on a Building that has no Event Queue"
+            );
+        }
+        this.eventQueue.post(event);
+    }
+
+    private void postIngredientAssignmentEvent(String ingredient, String targetName) {
+        postEvent(new IngredientAssignmentEvent(ingredient, this.name, targetName));
+    }
+
+    /**
+     * Posts an ingredient delivered event to the event queue.
+     *
+     * @param recipeName the name of the recipe
+     * @param globalTime the global time of the simulation
+     * @param sourceFactory the source factory that delivered the ingredient
+     */
+    private void postIngredientDeliveredEvent(String recipeName, int globalTime, Building sourceFactory) {
+        IngredientDeliveredEvent event = new IngredientDeliveredEvent(recipeName, this.name, sourceFactory.getName(), globalTime, sourceFactory.getReadyRequests());
+        postEvent(event);
+    }
+
+    private void postRecipeSelectionEvent(String policyName, int selectedRecipe) {
+        EventBase recipeSelectionEvent = new RecipeSelectionEvent(this.name, policyName, data.getSequenceStepper().getTimestamp(), getRecordIngredients(), selectedRecipe);
+        postEvent(recipeSelectionEvent);
+    }
 
     /**
      * Returns a string representation of the building.

@@ -38,7 +38,7 @@ public class RequestCommand implements ICLICommand {
         // Add the request to the building
         Recipe recipe = data.getExactRecipe(recipeName);
         UserRequest request = new UserRequest(recipeName, buildingName, recipe.getLatency(), data);
-        data.addRequestToPendingList(request);
+        data.addUserRequestToPendingList(request);
 
         return false;
     }

@@ -6,16 +6,14 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static ece651.FactorySimulator.FactorySimulationDataTest.loadJsonToData;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class BuildingTypeValidatorTest {
 
     @Test
     void checkMyRule() throws IOException {
-        FactorySimulationData invalidBuilding = loadJsonToData("src/test/resources/ValidatorJsonFiles/doors1_type_not_defined.json");
-        FactorySimulationData validBuilding = loadJsonToData("src/test/resources/doors1.json");
+        FactorySimulationData invalidBuilding = FactorySimulationData.loadJsonToData("src/test/resources/ValidatorJsonFiles/doors1_type_not_defined.json");
+        FactorySimulationData validBuilding = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
         BuildingTypeValidator btv = new BuildingTypeValidator(null);
         TypeBuilder tb = new TypeBuilder(invalidBuilding);
         tb.build();

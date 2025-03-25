@@ -71,13 +71,16 @@ public class SequenceStepper {
      * @param steppable the stepable object to attach
      */
     public void attach(ISteppable steppable) {
-        steppablesName.add(steppable.getName());
-        steppables.add(steppable);
+        if (!steppables.contains(steppable)) {
+            steppablesName.add(steppable.getName());
+            steppables.add(steppable);
+        }
     }
 
     public void attach(List<ISteppable> steppable) {
-        steppablesName.addAll(steppable.stream().map(ISteppable::getName).toList());
-        steppables.addAll(steppable);
+        for (ISteppable s : steppable) {
+            attach(s);
+        }
     }
 
     public void restoreSteppables(List<ISteppable> steppables) {

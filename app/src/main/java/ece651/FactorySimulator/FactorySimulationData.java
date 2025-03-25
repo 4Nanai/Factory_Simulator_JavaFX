@@ -7,9 +7,14 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UidGenerator;
+import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import ece651.FactorySimulator.Types.Type;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.util.*;
 
 /**
@@ -140,6 +145,12 @@ public class FactorySimulationData {
         targetFactory.addPendingRequest(request.getUid());
     }
 
+    @JsonIgnore
+    public void addUserRequestToPendingList(UserRequest request) {
+        addRequestToPendingList(request);
+        sequenceStepper.attach(this.getExactBuilding(request.getTargetFactoryName()));
+    }
+
     // Remove request by uid
     @JsonIgnore
     public void removeRequest(int uid) {
@@ -209,5 +220,25 @@ public class FactorySimulationData {
     @Override
     public int hashCode() {
         return Objects.hash(buildings, types, recipes, requests, sequenceStepper, uidGenerator, buildingMap, typeMap, recipeMap, requestMap);
+    }
+
+    public void saveJsonToFile(String fileName) throws IOException {
+        String json = JsonUtility.serialize(this);
+        try (FileWriter fileWriter = new FileWriter(fileName)) {
+            fileWriter.write(json);
+        }
+    }
+
+    public static FactorySimulationData loadJsonToData(String fileName) throws IOException {
+        FactorySimulationData data;
+        StringBuilder json = new StringBuilder();
+        try (FileReader fileReader = new FileReader(fileName)) {
+            BufferedReader bufferedReader = new BufferedReader(fileReader);
+            while (bufferedReader.ready()) {
+                json.append(bufferedReader.readLine());
+            }
+            data = JsonUtility.deserialize(json.toString(), FactorySimulationData.class);
+        }
+        return data;
     }
 }
