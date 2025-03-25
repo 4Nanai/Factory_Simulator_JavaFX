@@ -558,7 +558,7 @@ public class Building implements ISteppable {
 
             // check if is UserRequest
             if (request instanceof UserRequest) {
-                System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + globalTime);
+                // System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + globalTime);
                 return;
             }
 

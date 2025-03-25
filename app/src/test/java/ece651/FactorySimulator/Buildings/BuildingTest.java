@@ -168,18 +168,18 @@ public class BuildingTest {
     void testSimpleStep() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData("src/test/resources/doors1.json", new EventQueue());
         // Create a new Request
-        Request request = new UserRequest("door", "D", 5, data);
+        UserRequest request = new UserRequest("door", "D", 5, data);
         Building D = data.getExactBuilding("D");
         Building Hi = data.getExactBuilding("Hi");
         Building Ha = data.getExactBuilding("Ha");
         Building W = data.getExactBuilding("W");
         Building M = data.getExactBuilding("M");
 
-        data.addRequestToPendingList(request);
+        data.addUserRequestToPendingList(request);
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
 
-        assertBuildingQueueStatus(D,1, 0, 0);
+        assertBuildingQueueStatus(D,0, 1, 0);
 
         stepper.step();
 
@@ -213,23 +213,15 @@ public class BuildingTest {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
         DataBuilder db = new DataBuilder(data);
         db.build();
-        Request request = new UserRequest("door", "D", 5, data);
-        data.addRequestToPendingList(request);
-        Building D = data.getExactBuilding("D");
-        SequenceStepper stepper = data.getSequenceStepper();
-        stepper.attach(D);
-        assertThrows(IllegalArgumentException.class, stepper::step);
+        UserRequest request = new UserRequest("door", "D", 5, data);
+        assertThrows(IllegalArgumentException.class, () -> data.addUserRequestToPendingList(request));
     }
 
     @Test
     void testCannotFindSource() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1_cannot_find_source, new EventQueue());
-        Request request = new UserRequest("door", "D", 5, data);
-        data.addRequestToPendingList(request);
-        Building D = data.getExactBuilding("D");
-        SequenceStepper stepper = data.getSequenceStepper();
-        stepper.attach(D);
-        assertThrows(IllegalArgumentException.class, stepper::step);
+        UserRequest request = new UserRequest("door", "D", 5, data);
+        assertThrows(IllegalArgumentException.class, () -> data.addUserRequestToPendingList(request));
     }
 
     @Test

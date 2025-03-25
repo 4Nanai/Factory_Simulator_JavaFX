@@ -22,8 +22,8 @@ class FactoryTest {
         EventQueue eventQueue = new EventQueue();
         TestUtility.buildData(data, eventQueue);
         // Create a new Request
-        Request request = new UserRequest("door", "D", 2, data);
-        data.addRequestToPendingList(request);
+        UserRequest request = new UserRequest("door", "D", 2, data);
+        data.addUserRequestToPendingList(request);
 
         Building D = data.getExactBuilding("D");
 

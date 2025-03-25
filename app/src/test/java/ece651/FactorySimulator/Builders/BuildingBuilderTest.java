@@ -31,8 +31,8 @@ class BuildingBuilderTest {
         EventQueue eventQueue = new EventQueue();
         assertFalse(eventQueue.any());
         FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, eventQueue);
-        Request request = new UserRequest("door", "D", 12, data);
-        data.addRequestToPendingList(request);
+        UserRequest request = new UserRequest("door", "D", 12, data);
+        data.addUserRequestToPendingList(request);
         SequenceStepper stepper = data.getSequenceStepper();
         Building D = data.getExactBuilding("D");
         stepper.attach(D);
@@ -44,10 +44,7 @@ class BuildingBuilderTest {
     void testPostException() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, null);
         Building building = data.getExactBuilding("D");
-        Request request = new UserRequest("door", "D", 12, data);
-        data.addRequestToPendingList(request);
-        SequenceStepper stepper = data.getSequenceStepper();
-        stepper.attach(building);
-        assertThrows(UnsupportedOperationException.class, stepper::step);
+        UserRequest request = new UserRequest("door", "D", 12, data);
+        assertThrows(UnsupportedOperationException.class, () -> data.addUserRequestToPendingList(request));
     }
 }

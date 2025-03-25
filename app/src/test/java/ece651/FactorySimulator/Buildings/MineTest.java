@@ -1,11 +1,13 @@
 package ece651.FactorySimulator.Buildings;
 
+import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
+import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
@@ -23,8 +25,8 @@ public class MineTest {
     void testStep() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, new EventQueue());
 
-        Request request = new Request("wood", "D", "W", 1, data);
-        data.addRequestToPendingList(request);
+        UserRequest request = new UserRequest("wood", "W", 1, data);
+        data.addUserRequestToPendingList(request);
         // No need to add new Request Mine, build() will add it to target factory automatically
 
         Building W = data.getExactBuilding("W");
@@ -37,7 +39,7 @@ public class MineTest {
         // verify the result
         Building D = data.getExactBuilding("D");
 
-        assertFactoryGetResources(D, "wood", 1);
+        assertEquals(RequestStatus.COMPLETED, request.getStatus());
         assertRequestAccomplished(data, request);
         assertMineFinishAllOrder(W);
 
@@ -68,10 +70,10 @@ public class MineTest {
     void testMoreSteps() throws IOException {
         EventQueue eventQueue = new EventQueue();
         FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, eventQueue);
-        Request request1 = new Request("wood", "D", "W", 3, data);
-        Request request2 = new Request("wood", "D", "W", 3, data);
-        Request request3 = new Request("metal", "Hi", "M", 3, data);
-        Request request4 = new Request("metal", "Ha", "M", 2, data);
+        UserRequest request1 = new UserRequest("wood", "W", 3, data);
+        UserRequest request2 = new UserRequest("wood", "W", 3, data);
+        UserRequest request3 = new UserRequest("metal", "M", 3, data);
+        UserRequest request4 = new UserRequest("metal", "M", 2, data);
         Building W = data.getExactBuilding("W");
         Building M = data.getExactBuilding("M");
         Building D;
@@ -79,26 +81,33 @@ public class MineTest {
         Building Ha;
 
         // load request to target Mine
-        data.addRequestToPendingList(request1);
-        data.addRequestToPendingList(request2);
-        data.addRequestToPendingList(request3);
-        data.addRequestToPendingList(request4);
+        data.addUserRequestToPendingList(request1);
+        data.addUserRequestToPendingList(request2);
+        data.addUserRequestToPendingList(request3);
+        data.addUserRequestToPendingList(request4);
 
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(List.of(W, M));
         stepper.step();
 
         // verify pending list empty
-
         assertTrue(W.pendingRequest.isEmpty());
         assertTrue(M.pendingRequest.isEmpty());
 
         stepper.step();
         // verify save and load
 
-        String saveJson = JsonUtility.serialize(data);
-        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_2, saveJson);
-        FactorySimulationData loadedData = TestUtility.getBuiltData(FactorySimulationDataTest.doors1_mine_test_2, eventQueue);
+        data.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_2);
+        FactorySimulationData loadedData = new FactorySimulationData();
+        JsonUtility.deserializeInPlace(TestUtility.readFile(FactorySimulationDataTest.doors1_mine_test_2), loadedData);
+        DataBuilder builder = new DataBuilder(loadedData);
+        builder.setEventProducer(eventQueue);
+        builder.build();
+        request1 = (UserRequest) loadedData.getExactRequest(request1.getUid());
+        request2 = (UserRequest) loadedData.getExactRequest(request2.getUid());
+        request3 = (UserRequest) loadedData.getExactRequest(request3.getUid());
+        request4 = (UserRequest) loadedData.getExactRequest(request4.getUid());
+
 
         W = loadedData.getExactBuilding("W");
         M = loadedData.getExactBuilding("M");
@@ -114,17 +123,17 @@ public class MineTest {
         M.waitingRequest.forEach(uid -> assertEquals(RequestStatus.READY, data.getRequestMap().get(uid).getStatus()));
 
         // verify result
-        assertFactoryGetResources(Hi, "metal", 1); // request 3 completes
-        assertFactoryGetResources(D, "wood", 1); // request 1 completes
+        assertEquals(RequestStatus.COMPLETED, request3.getStatus()); // request 3 completes
+        assertEquals(RequestStatus.COMPLETED, request1.getStatus()); // request 1 completes
         assertRequestAccomplished(loadedData, request1);
         assertRequestAccomplished(loadedData, request3);
         stepper.step();
         stepper.step();
-        assertFactoryGetResources(Ha, "metal", 1); // request 4 completes
+        assertEquals(RequestStatus.COMPLETED, request4.getStatus());  // request 4 completes
         assertRequestAccomplished(loadedData, request4);
         assertMineFinishAllOrder(M);
         stepper.step();
-        assertFactoryGetResources(D, "wood", 2); // request 2 completes
+        assertEquals(RequestStatus.COMPLETED, request2.getStatus()); // request 2 completes
         assertRequestAccomplished(loadedData, request2);
         assertMineFinishAllOrder(W);
     }
@@ -134,8 +143,8 @@ public class MineTest {
         FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, new EventQueue());
 
         Building W = data.getExactBuilding("W");
-        Request request = new Request("wood", "D", "W", 1, data);
-        data.addRequestToPendingList(request);
+        UserRequest request = new UserRequest("wood", "W", 1, data);
+        data.addUserRequestToPendingList(request);
 
         assertDoesNotThrow(W::callUpstreamToWork);
         assertDoesNotThrow(W::callUpstreamToDeliverResources);
@@ -149,7 +158,7 @@ public class MineTest {
         // verify the result
         Building D = data.getExactBuilding("D");
 
-        assertFactoryGetResources(D, "wood", 1);
+        assertEquals(RequestStatus.COMPLETED, request.getStatus());
         assertRequestAccomplished(data, request);
         assertMineFinishAllOrder(W);
     }

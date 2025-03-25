@@ -90,7 +90,7 @@ class StreamCLITest {
     @Test
     void testWithEvents() throws IOException {
         String input = "request 'door' from 'D'\nfinish\n";
-        String expectedOutput = "0>0>[ingredient assignment]: wood assigned to D to deliver to W\n" +
+        String expectedOutput = "0>[ingredient assignment]: wood assigned to D to deliver to W\n" +
                 "[ingredient assignment]: handle assigned to D to deliver to Ha\n" +
                 "[ingredient assignment]: metal assigned to Ha to deliver to M\n" +
                 "[ingredient assignment]: hinge assigned to D to deliver to Hi\n" +
@@ -99,7 +99,7 @@ class StreamCLITest {
                 "[ingredient assignment]: metal assigned to Hi to deliver to M\n" +
                 "[ingredient assignment]: hinge assigned to D to deliver to Hi\n" +
                 "[ingredient assignment]: metal assigned to Hi to deliver to M\n" +
-                "[recipe selection]: D has DEFAULT on cycle 1\n" +
+                "0>[recipe selection]: D has DEFAULT on cycle 1\n" +
                 "  0: is not ready, waiting on {wood, handle, 3x hinge}\n" +
                 "[recipe selection]: Ha has DEFAULT on cycle 1\n" +
                 "  0: is not ready, waiting on {metal}\n" +

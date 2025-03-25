@@ -4,16 +4,13 @@
     "name" : "D",
     "mine" : [ ],
     "sources" : [ "W", "Hi", "Ha" ],
-    "pending_request" : [ ],
-    "waiting_request" : [ 0 ],
+    "pending_request" : [ 0 ],
+    "waiting_request" : [ ],
     "working_request" : [ ],
-    "resources" : {
-      "hinge" : 2,
-      "wood" : 1
-    },
+    "resources" : { },
     "is_busy" : false,
     "current_time" : 4,
-    "upstream_factories" : [ "W", "Ha", "Hi" ]
+    "upstream_factories" : [ ]
   }, {
     "type" : "handle",
     "name" : "Ha",
@@ -21,27 +18,23 @@
     "sources" : [ "M" ],
     "pending_request" : [ ],
     "waiting_request" : [ ],
-    "working_request" : [ 2 ],
-    "resources" : {
-      "metal" : 0
-    },
-    "is_busy" : true,
-    "current_time" : 4,
-    "upstream_factories" : [ "M" ]
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ]
   }, {
     "type" : "hinge",
     "name" : "Hi",
     "mine" : [ ],
     "sources" : [ "M" ],
     "pending_request" : [ ],
-    "waiting_request" : [ 8 ],
+    "waiting_request" : [ ],
     "working_request" : [ ],
-    "resources" : {
-      "metal" : 1
-    },
+    "resources" : { },
     "is_busy" : false,
-    "current_time" : 4,
-    "upstream_factories" : [ "M" ]
+    "current_time" : 0,
+    "upstream_factories" : [ ]
   }, {
     "type" : null,
     "name" : "W",
@@ -52,7 +45,7 @@
     "working_request" : [ ],
     "resources" : { },
     "is_busy" : false,
-    "current_time" : 1,
+    "current_time" : 0,
     "upstream_factories" : [ ]
   }, {
     "type" : null,
@@ -64,7 +57,7 @@
     "working_request" : [ ],
     "resources" : { },
     "is_busy" : false,
-    "current_time" : 4,
+    "current_time" : 0,
     "upstream_factories" : [ ]
   } ],
   "types" : [ {
@@ -112,34 +105,12 @@
     "recipe" : "door",
     "source" : null,
     "target" : "D",
-    "status" : "WAITING",
+    "status" : "PENDING",
     "latency" : 12,
     "awaiting_ingredients" : {
       "wood" : 1,
       "handle" : 1,
       "hinge" : 3
-    }
-  }, {
-    "uid" : 2,
-    "create_time" : 1,
-    "recipe" : "handle",
-    "source" : "D",
-    "target" : "Ha",
-    "status" : "WORKING",
-    "latency" : 2,
-    "awaiting_ingredients" : {
-      "metal" : 1
-    }
-  }, {
-    "uid" : 8,
-    "create_time" : 1,
-    "recipe" : "hinge",
-    "source" : "D",
-    "target" : "Hi",
-    "status" : "WAITING",
-    "latency" : 1,
-    "awaiting_ingredients" : {
-      "metal" : 1
     }
   } ],
   "sequence_stepper" : {
@@ -147,6 +118,6 @@
     "observers" : [ "D" ]
   },
   "uid_generator" : {
-    "uid" : 10
+    "uid" : 1
   }
 }
