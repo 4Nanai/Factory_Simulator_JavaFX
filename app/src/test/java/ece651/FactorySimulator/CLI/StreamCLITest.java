@@ -117,10 +117,11 @@ class StreamCLITest {
         testCLIWithInputFile(FactorySimulationDataTest.doors1, invalidInput, invalidOutput, true,
                 (data) -> {});
 
-//        String level0Input = "verbose 0\nrequest 'door' from 'D'\nfinish\n";
-//        String level0Output = "";
-//        testCLIWithInputFile(FactorySimulationDataTest.doors1, level0Input, level0Output, true,
-//                (data) -> {});
+        String level0Input = "verbose 0\nrequest 'door' from 'D'\nfinish\n";
+        String level0Output = "0>0>0>[order complete] Order 0 completed (door) at time 18\n" +
+                "Simulation completed at time-step 18\n";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, level0Input, level0Output, true,
+                (data) -> {});
 
         String level1Input = "verbose 1\nrequest 'door' from 'D'\nfinish\n";
         String level1Output = "0>0>[ingredient assignment]: wood assigned to W to deliver to D\n" +
@@ -149,6 +150,7 @@ class StreamCLITest {
                 "[ingredient delivered]: hinge to D from Hi on cycle 5\n" +
                 "[ingredient delivered]: handle to D from Ha on cycle 6\n" +
                 "  0: door is ready\n" +
+                "[order complete] Order 0 completed (door) at time 18\n" +
                 "Simulation completed at time-step 18\n";
         testCLIWithInputFile(FactorySimulationDataTest.doors1, level1Input, level1Output, true,
                 (data) -> {});
@@ -220,6 +222,7 @@ class StreamCLITest {
                 "[recipe selection]: D has DEFAULT on cycle 7\n" +
                 "  0: is ready\n" +
                 "  Selecting 0\n" +
+                "[order complete] Order 0 completed (door) at time 18\n" +
                 "Simulation completed at time-step 18\n";
         testCLIWithInputFile(FactorySimulationDataTest.doors1, level2Input, level2Output, true,
                 (data) -> {});
