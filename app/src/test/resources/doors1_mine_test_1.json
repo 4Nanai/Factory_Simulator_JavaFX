@@ -7,9 +7,7 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
-    "resources" : {
-      "wood" : 1
-    },
+    "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
     "upstream_factories" : [ ]

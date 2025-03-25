@@ -90,7 +90,7 @@ class StreamCLITest {
     @Test
     void testWithEvents() throws IOException {
         String input = "request 'door' from 'D'\nfinish\n";
-        String expectedOutput = "0>0>[ingredient assignment]: wood assigned to D to deliver to W\n" +
+        String expectedOutput = "0>[ingredient assignment]: wood assigned to D to deliver to W\n" +
                 "[ingredient assignment]: handle assigned to D to deliver to Ha\n" +
                 "[ingredient assignment]: metal assigned to Ha to deliver to M\n" +
                 "[ingredient assignment]: hinge assigned to D to deliver to Hi\n" +
@@ -99,7 +99,7 @@ class StreamCLITest {
                 "[ingredient assignment]: metal assigned to Hi to deliver to M\n" +
                 "[ingredient assignment]: hinge assigned to D to deliver to Hi\n" +
                 "[ingredient assignment]: metal assigned to Hi to deliver to M\n" +
-                "[recipe selection]: D has DEFAULT on cycle 1\n" +
+                "0>[recipe selection]: D has DEFAULT on cycle 1\n" +
                 "  0: is not ready, waiting on {wood, handle, 3x hinge}\n" +
                 "[recipe selection]: Ha has DEFAULT on cycle 1\n" +
                 "  0: is not ready, waiting on {metal}\n" +
@@ -173,8 +173,10 @@ class StreamCLITest {
 
     @Test
     void testLoad() throws IOException {
-        String input = "request 'door' from 'D'\nstep 2\nload src/test/resources/load_test.json\nfinish";
-        String expectedOutput = "0>0>2>5>Simulation completed at time-step 18\n";
+        String input = "request 'door' from 'D'\nstep 2\nload xxx xxx\nload /\\/\\/\\\nload src/test/resources/load_test.json\nfinish";
+        String expectedOutput = "0>0>2>load: Syntax error: load <filename>\n" +
+                "2>load: /\\/\\/\\ (No such file or directory)\n" +
+                "2>5>Simulation completed at time-step 18\n";
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
                 (data) -> {});
     }

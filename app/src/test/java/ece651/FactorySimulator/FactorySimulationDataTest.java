@@ -204,7 +204,7 @@ public class FactorySimulationDataTest {
         EventQueue eventQueue = new EventQueue();
         TestUtility.buildData(data, eventQueue);
         assertFalse(data.hasAnyRequests());
-        data.addRequestToPendingList(new UserRequest("door", "D", 12, data));
+        data.addUserRequestToPendingList(new UserRequest("door", "D", 12, data));
         Building D = data.getExactBuilding("D");
         assertTrue(data.hasAnyRequests());
         SequenceStepper stepper = data.getSequenceStepper();

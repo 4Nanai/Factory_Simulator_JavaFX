@@ -41,9 +41,9 @@ public class SequenceStepper {
      */
     public void step() {
         ++timestamp;
-        for (ISteppable steppable : steppables) {
-            steppable.handlePendingRequest();
-        }
+//        for (ISteppable steppable : steppables) {
+//            steppable.handlePendingRequest();
+//        }
         for (ISteppable steppable : steppables) {
             steppable.workWork();
         }
@@ -101,8 +101,9 @@ public class SequenceStepper {
     }
 
     public void detach(List<ISteppable> stepable) {
-        steppablesName.removeAll(stepable.stream().map(ISteppable::getName).toList());
-        steppables.removeAll(stepable);
+        for (ISteppable s : stepable) {
+            detach(s);
+        }
     }
 
     @Override

@@ -148,7 +148,9 @@ public class FactorySimulationData {
     @JsonIgnore
     public void addUserRequestToPendingList(UserRequest request) {
         addRequestToPendingList(request);
-        sequenceStepper.attach(this.getExactBuilding(request.getTargetFactoryName()));
+        Building targetFactory = this.getExactBuilding(request.getTargetFactoryName());
+        sequenceStepper.attach(targetFactory);
+        targetFactory.handlePendingRequest();
     }
 
     // Remove request by uid
