@@ -607,8 +607,8 @@ public class Building implements ISteppable {
         this.eventQueue.post(event);
     }
 
-    private void postIngredientAssignmentEvent(String ingredient, String targetName) {
-        postEvent(new IngredientAssignmentEvent(ingredient, this.name, targetName));
+    private void postIngredientAssignmentEvent(String ingredient, String sourceName) {
+        postEvent(new IngredientAssignmentEvent(ingredient, sourceName, this.name));
     }
 
     /**
