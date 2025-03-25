@@ -8,7 +8,7 @@
     "waiting_request" : [ 0 ],
     "working_request" : [ ],
     "resources" : {
-      "hinge" : 3,
+      "hinge" : 2,
       "wood" : 1
     },
     "is_busy" : false,
@@ -20,10 +20,10 @@
     "mine" : [ ],
     "sources" : [ "M1", "M2" ],
     "pending_request" : [ ],
-    "waiting_request" : [ ],
+    "waiting_request" : [ 6 ],
     "working_request" : [ 2 ],
     "resources" : {
-      "metal" : 0
+      "metal" : 1
     },
     "is_busy" : true,
     "current_time" : 5,
@@ -135,6 +135,17 @@
     "source" : "D",
     "target" : "Hw1",
     "status" : "WORKING",
+    "latency" : 1,
+    "awaiting_ingredients" : {
+      "metal" : 1
+    }
+  }, {
+    "uid" : 6,
+    "create_time" : 0,
+    "recipe" : "hinge",
+    "source" : "D",
+    "target" : "Hw1",
+    "status" : "WAITING",
     "latency" : 1,
     "awaiting_ingredients" : {
       "metal" : 1

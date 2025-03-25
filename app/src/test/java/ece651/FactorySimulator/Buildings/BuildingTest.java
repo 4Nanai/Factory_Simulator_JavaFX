@@ -5,7 +5,6 @@ import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
-import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
@@ -65,8 +64,8 @@ public class BuildingTest {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors2);
         EventQueue eventQueue = new EventQueue();
         TestUtility.buildData(data, eventQueue);
-        Request request = new UserRequest("door", "D", 12, data);
-        data.addRequestToPendingList(request);
+        UserRequest request = new UserRequest("door", "D", 12, data);
+        data.addUserRequestToPendingList(request);
         Building D = data.getExactBuilding("D");
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
@@ -212,6 +211,8 @@ public class BuildingTest {
     void testInvalidSource() throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_non_exist_source);
         DataBuilder db = new DataBuilder(data);
+        EventQueue queue = new EventQueue();
+        db.setEventProducer(queue);
         db.build();
         UserRequest request = new UserRequest("door", "D", 5, data);
         assertThrows(IllegalArgumentException.class, () -> data.addUserRequestToPendingList(request));

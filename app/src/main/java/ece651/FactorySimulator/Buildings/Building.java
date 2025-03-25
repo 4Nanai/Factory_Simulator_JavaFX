@@ -4,10 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import ece651.FactorySimulator.Events.Core.EventBase;
-import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
-import ece651.FactorySimulator.Events.Core.IngredientDeliveredEvent;
-import ece651.FactorySimulator.Events.Core.RecipeSelectionEvent;
+import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.ProcessedRecipe;
@@ -66,7 +63,7 @@ public class Building implements ISteppable {
 
     @JsonProperty("upstream_factories")
     // List of upstream building names chosen by current policy
-    protected List<String> upstream = new ArrayList<>();
+    protected Set<String> upstream = new LinkedHashSet<>();
 
     @JsonIgnore
     // The factory simulation data
@@ -252,18 +249,31 @@ public class Building implements ISteppable {
      * @param request the request to distribute
      */
     protected void ingredientAssignment(Request request) {
+        // Trigger source selection event and send the header
+        postSourceSelectionHeaderEvent(request);
         // Refresh the upstream list
-        this.upstream = new ArrayList<>();
+        this.upstream = new LinkedHashSet<>();
         // Get the recipe of the request
         Recipe recipe = data.getExactRecipe(request.getRecipeName());
         // Get the list of ingredients
         List<String> ingredients = recipe.getIngredients();
+        // Initialize Event sequence
+        int eventSequence = 0;
         for (String ingredient : ingredients) {
-            // Get the source building for the ingredient
-            Building target = findSource(ingredient);
-            // Record the upstream building
-            upstream.add(target.name);
             for (int i = 0; i < recipe.getIngredientAmount(ingredient); i++) {
+                // Initialize the source selection event body
+                SourceSelectionResultEvent sourceSelectionResultEvent = new SourceSelectionResultEvent();
+                // Set sourceSelectionResult before finding source
+                setSourceSelectionEvent(request, ingredient, eventSequence++, sourceSelectionResultEvent);
+                // Get the target source building for the ingredient
+                Building target = findSource(ingredient, sourceSelectionResultEvent);
+                // Record the upstream building
+                upstream.add(target.getName());
+                // Set source select event selected factory name
+                sourceSelectionResultEvent.setSelectedFactoryName(target.getName());
+                // Post the source selection event
+                postEvent(sourceSelectionResultEvent);
+
                 Request newRequest = new Request(ingredient, this.name, target.getName(), data.getExactRecipe(ingredient).getLatency(), data);
                 data.addRequestToPendingList(newRequest);
                 // publish ingredient assignment event
@@ -276,13 +286,21 @@ public class Building implements ISteppable {
         }
     }
 
+    private void setSourceSelectionEvent(Request request, String ingredient, int eventSequence, SourceSelectionResultEvent sourceSelectionResultEvent) {
+        // Set event building name, recipe name, index, ingredient name
+        sourceSelectionResultEvent.setBuildingName(this.name);
+        sourceSelectionResultEvent.setRecipeName(request.getRecipeName());
+        sourceSelectionResultEvent.setIngredientIndex(eventSequence);
+        sourceSelectionResultEvent.setIngredientName(ingredient);
+    }
+
     /**
      * Finds the source building for the given ingredient.
      *
      * @param ingredient the name of the ingredient
      * @return the source building for the ingredient
      */
-    private Building findSource(String ingredient) {
+    private Building findSource(String ingredient, SourceSelectionResultEvent sourceSelectionResultEvent) {
         // Get the recipe of the ingredient
         List<Building> sources = new ArrayList<>();
         Recipe ingredientRecipe = data.getExactRecipe(ingredient);
@@ -309,26 +327,33 @@ public class Building implements ISteppable {
         }
 
         // Apply the source selection policy to choose a source building
-        return applySourcePolicy(sources);
+        return applySourcePolicy(sources, sourceSelectionResultEvent);
     }
 
     /**
      * Applies the source selection policy to choose a source building.
-     * Currently, it selects the source with the fewest requests in its queue.
+     * Currently, it has policy of qlen(DEFAULT).
      *
      * @param sources the list of source buildings
      * @return the selected source building
      */
-    private static Building applySourcePolicy(List<Building> sources) {
+    private Building applySourcePolicy(List<Building> sources, SourceSelectionResultEvent sourceSelectionResultEvent) {
         // Find the source with the fewest requests in its queue
         int minQueueSize = Integer.MAX_VALUE;
+        // Create a map to store the scores of each source building
+        Map<String, Integer> factoryScores = new HashMap<>();
         Building selectedSource = null;
         for (Building source : sources) {
             if (source.getWaitingQueueSize() < minQueueSize) {
                 minQueueSize = source.getWaitingQueueSize();
+                factoryScores.put(source.getName(), source.getWaitingQueueSize());
                 selectedSource = source;
             }
         }
+        if (selectedSource == null) {
+            throw new IllegalArgumentException("No source found for ingredient: " + sourceSelectionResultEvent.getIngredientName());
+        }
+        sourceSelectionResultEvent.setFactoryScores(factoryScores);
         return selectedSource;
     }
 
@@ -623,9 +648,26 @@ public class Building implements ISteppable {
         postEvent(event);
     }
 
+    /**
+     * Posts a recipe selection event to the event queue.
+     *
+     * @param policyName the name of the policy
+     * @param selectedRecipe the index of the selected recipe
+     */
     private void postRecipeSelectionEvent(String policyName, int selectedRecipe) {
         EventBase recipeSelectionEvent = new RecipeSelectionEvent(this.name, policyName, data.getSequenceStepper().getTimestamp(), getRecordIngredients(), selectedRecipe);
         postEvent(recipeSelectionEvent);
+    }
+
+    /**
+     * Posts a source selection event to the event queue.
+     *
+     * @param request the request that triggered the event
+     */
+    private void postSourceSelectionHeaderEvent(Request request) {
+        // Trigger source selection event
+        EventBase sourceSelectionEvent = new SourceSelectionHeaderEvent(this.name, "DEFAULT", request.getRecipeName(), data.getSequenceStepper().getTimestamp());
+        postEvent(sourceSelectionEvent);
     }
 
     /**
