@@ -27,6 +27,13 @@ public class CLIEventVisitor implements IEventVisitor {
     }
 
     @Override
+    public void visit(UserOrderCompleteEvent event) {
+        out.println("[order complete] Order " + event.getOrderID()
+                + " completed (" + event.getItemName()
+                + ") at time " + event.getTimestamp());
+    }
+
+    @Override
     public void visit(IngredientAssignmentEvent event) {
         out.println("[ingredient assignment]: " + event.getRecipe()
                 + " assigned to " + event.getSourceBuilding()

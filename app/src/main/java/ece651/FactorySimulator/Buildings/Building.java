@@ -4,10 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import ece651.FactorySimulator.Events.Core.EventBase;
-import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
-import ece651.FactorySimulator.Events.Core.IngredientDeliveredEvent;
-import ece651.FactorySimulator.Events.Core.RecipeSelectionEvent;
+import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.ProcessedRecipe;
@@ -559,6 +556,7 @@ public class Building implements ISteppable {
             // check if is UserRequest
             if (request instanceof UserRequest) {
                 // System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + globalTime);
+                postUserOrderCompleteEvent(requestUid, recipeName, globalTime);
                 return;
             }
 
@@ -607,8 +605,8 @@ public class Building implements ISteppable {
         this.eventQueue.post(event);
     }
 
-    private void postIngredientAssignmentEvent(String ingredient, String targetName) {
-        postEvent(new IngredientAssignmentEvent(ingredient, this.name, targetName));
+    private void postIngredientAssignmentEvent(String ingredient, String sourceName) {
+        postEvent(new IngredientAssignmentEvent(ingredient, sourceName, this.name));
     }
 
     /**
@@ -626,6 +624,11 @@ public class Building implements ISteppable {
     private void postRecipeSelectionEvent(String policyName, int selectedRecipe) {
         EventBase recipeSelectionEvent = new RecipeSelectionEvent(this.name, policyName, data.getSequenceStepper().getTimestamp(), getRecordIngredients(), selectedRecipe);
         postEvent(recipeSelectionEvent);
+    }
+
+    private void postUserOrderCompleteEvent(int orderID, String itemName, int timestamp) {
+        EventBase userOrderCompletedEvent = new UserOrderCompleteEvent(orderID, itemName, timestamp);
+        postEvent(userOrderCompletedEvent);
     }
 
     /**

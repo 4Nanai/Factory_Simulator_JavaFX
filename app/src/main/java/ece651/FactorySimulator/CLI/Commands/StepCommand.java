@@ -24,7 +24,7 @@ public class StepCommand implements ICLICommand {
         }
 
         if (steps < 1 || steps > Integer.MAX_VALUE) {
-            throw new IllegalArgumentException("Argument error: steps must be between 1 and Integer.MAX_VALUE");
+            throw new IllegalArgumentException("Argument error: steps must be between 1 and Integer.MAX_VALUE inclusive");
         }
 
         SequenceStepper sequenceStepper = data.getSequenceStepper();

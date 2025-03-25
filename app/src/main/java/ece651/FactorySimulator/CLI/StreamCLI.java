@@ -2,6 +2,7 @@ package ece651.FactorySimulator.CLI;
 
 import ece651.FactorySimulator.CLI.Commands.*;
 import ece651.FactorySimulator.Events.CLIEventVisitor;
+import ece651.FactorySimulator.Events.Core.EventBase;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.Events.IEventConsumer;
 import ece651.FactorySimulator.Events.IEventProducer;
@@ -38,6 +39,9 @@ public class StreamCLI {
 
         LoadCommand loadCommand = new LoadCommand(eventQueue);
         commands.put(loadCommand.getKeyword(), loadCommand);
+
+        VerbosityCommand verbosityCommand = new VerbosityCommand();
+        commands.put(verbosityCommand.getKeyword(), verbosityCommand);
     }
 
     public void run() {
@@ -68,9 +72,12 @@ public class StreamCLI {
                     out.println(cmd.getKeyword() + ": " + e.getMessage());
                 }
 
-                // Process all events in the queue
+                // Process all events in the queue according to current verbosity
                 while(eventQueue.any()) {
-                    eventQueue.get().accept(eventVisitor);
+                    EventBase event = eventQueue.get();
+                    if(event.getVerbosity() <= data.getVerbosity()) {
+                        event.accept(eventVisitor);
+                    }
                 }
 
                 // Check simulation finish and exit if needed

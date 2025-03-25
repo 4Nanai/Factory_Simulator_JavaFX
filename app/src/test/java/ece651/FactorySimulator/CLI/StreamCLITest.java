@@ -76,7 +76,7 @@ class StreamCLITest {
         String input = "114514\nstep\n \n step    0\n step step\nstep 5\nfinish simulation\n\nfinish\n";
         String expectedOutput = "0>Command not found: 114514\n" +
                 "0>step: Syntax error: step <steps>\n" +
-                "0>0>step: Argument error: steps must be between 1 and Integer.MAX_VALUE\n" +
+                "0>0>step: Argument error: steps must be between 1 and Integer.MAX_VALUE inclusive\n" +
                 "0>step: Argument error: steps must be an integer\n" +
                 "0>5>finish: Syntax error: finish (no arguments)\n" +
                 "5>5>Simulation completed at time-step 18\n";
@@ -88,17 +88,84 @@ class StreamCLITest {
     }
 
     @Test
-    void testWithEvents() throws IOException {
-        String input = "request 'door' from 'D'\nfinish\n";
-        String expectedOutput = "0>[ingredient assignment]: wood assigned to D to deliver to W\n" +
-                "[ingredient assignment]: handle assigned to D to deliver to Ha\n" +
-                "[ingredient assignment]: metal assigned to Ha to deliver to M\n" +
-                "[ingredient assignment]: hinge assigned to D to deliver to Hi\n" +
-                "[ingredient assignment]: metal assigned to Hi to deliver to M\n" +
-                "[ingredient assignment]: hinge assigned to D to deliver to Hi\n" +
-                "[ingredient assignment]: metal assigned to Hi to deliver to M\n" +
-                "[ingredient assignment]: hinge assigned to D to deliver to Hi\n" +
-                "[ingredient assignment]: metal assigned to Hi to deliver to M\n" +
+    void testSave() throws IOException {
+        String input = "request 'door' from 'D'\nstep 5\nsave x x\nsave /\\/\\/\\\nsave src/test/resources/save_test.json\n";
+        String expectedOutput = "0>0>5>save: Syntax error: save <filename>\n" +
+                "5>save: /\\/\\/\\ (No such file or directory)\n" +
+                "5>5>";
+        testCLIWithInputFile(FactorySimulationDataTest.doors2, input, expectedOutput, false,
+                (data) -> {});
+    }
+
+    @Test
+    void testLoad() throws IOException {
+        String input = "request 'door' from 'D'\nstep 2\nload xxx xxx\nload /\\/\\/\\\nload src/test/resources/load_test.json\nfinish";
+        String expectedOutput = "0>0>2>load: Syntax error: load <filename>\n" +
+                "2>load: /\\/\\/\\ (No such file or directory)\n" +
+                "2>5>Simulation completed at time-step 18\n";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
+                (data) -> {});
+    }
+
+    @Test
+    void testVerbosity() throws IOException {
+        String invalidInput = "verbose xxx xxx\nverbose xxx\nverbose -1\nverbose 3\n";
+        String invalidOutput = "0>verbose: Syntax error: verbose <verbosity>\n" +
+                "0>verbose: Argument error: verbosity must be an integer\n" +
+                "0>verbose: Argument error: steps must be between 0 and 2 inclusive\n" +
+                "0>verbose: Argument error: steps must be between 0 and 2 inclusive\n" +
+                "0>";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, invalidInput, invalidOutput, true,
+                (data) -> {});
+
+        String level0Input = "verbose 0\nrequest 'door' from 'D'\nfinish\n";
+        String level0Output = "0>0>0>[order complete] Order 0 completed (door) at time 18\n" +
+                "Simulation completed at time-step 18\n";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, level0Input, level0Output, true,
+                (data) -> {});
+
+        String level1Input = "verbose 1\nrequest 'door' from 'D'\nfinish\n";
+        String level1Output = "0>0>[ingredient assignment]: wood assigned to W to deliver to D\n" +
+                "[ingredient assignment]: handle assigned to Ha to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Ha\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "0>[ingredient delivered]: wood to D from W on cycle 1\n" +
+                "[ingredient delivered]: metal to Ha from M on cycle 1\n" +
+                "  0: handle is ready\n" +
+                "[ingredient delivered]: metal to Hi from M on cycle 2\n" +
+                "  0: hinge is ready\n" +
+                "  1: hinge is ready\n" +
+                "  2: hinge is ready\n" +
+                "[ingredient delivered]: metal to Hi from M on cycle 3\n" +
+                "  0: hinge is ready\n" +
+                "  1: hinge is ready\n" +
+                "[ingredient delivered]: hinge to D from Hi on cycle 3\n" +
+                "[ingredient delivered]: metal to Hi from M on cycle 4\n" +
+                "  0: hinge is ready\n" +
+                "[ingredient delivered]: hinge to D from Hi on cycle 4\n" +
+                "[ingredient delivered]: hinge to D from Hi on cycle 5\n" +
+                "[ingredient delivered]: handle to D from Ha on cycle 6\n" +
+                "  0: door is ready\n" +
+                "[order complete] Order 0 completed (door) at time 18\n" +
+                "Simulation completed at time-step 18\n";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, level1Input, level1Output, true,
+                (data) -> {});
+
+        String level2Input = "verbose 2\nrequest 'door' from 'D'\nfinish\n";
+        String level2Output = "0>0>[ingredient assignment]: wood assigned to W to deliver to D\n" +
+                "[ingredient assignment]: handle assigned to Ha to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Ha\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
                 "0>[recipe selection]: D has DEFAULT on cycle 1\n" +
                 "  0: is not ready, waiting on {wood, handle, 3x hinge}\n" +
                 "[recipe selection]: Ha has DEFAULT on cycle 1\n" +
@@ -156,28 +223,10 @@ class StreamCLITest {
                 "[recipe selection]: D has DEFAULT on cycle 7\n" +
                 "  0: is ready\n" +
                 "  Selecting 0\n" +
+                "[order complete] Order 0 completed (door) at time 18\n" +
                 "Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, true,
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, level2Input, level2Output, true,
                 (data) -> {});
-    }
 
-    @Test
-    void testSave() throws IOException {
-        String input = "request 'door' from 'D'\nstep 5\nsave x x\nsave /\\/\\/\\\nsave src/test/resources/save_test.json\n";
-        String expectedOutput = "0>0>5>save: Syntax error: save <filename>\n" +
-                "5>save: /\\/\\/\\ (No such file or directory)\n" +
-                "5>5>";
-        testCLIWithInputFile(FactorySimulationDataTest.doors2, input, expectedOutput, false,
-                (data) -> {});
-    }
-
-    @Test
-    void testLoad() throws IOException {
-        String input = "request 'door' from 'D'\nstep 2\nload xxx xxx\nload /\\/\\/\\\nload src/test/resources/load_test.json\nfinish";
-        String expectedOutput = "0>0>2>load: Syntax error: load <filename>\n" +
-                "2>load: /\\/\\/\\ (No such file or directory)\n" +
-                "2>5>Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
-                (data) -> {});
     }
 }
