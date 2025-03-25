@@ -69,10 +69,8 @@ public class StreamCLI {
                 }
 
                 // Process all events in the queue
-                if(eventQueue != null && eventVisitor != null) {
-                    while(eventQueue.any()) {
-                        eventQueue.get().accept(eventVisitor);
-                    }
+                while(eventQueue.any()) {
+                    eventQueue.get().accept(eventVisitor);
                 }
 
                 // Check simulation finish and exit if needed
@@ -84,10 +82,6 @@ public class StreamCLI {
                 out.println("Command not found: " + command);
             }
         }
-    }
-
-    public StreamCLI(InputStream in, PrintStream out, FactorySimulationData data) {
-        this(in, out, null, null, data);
     }
 
     public StreamCLI(InputStream in, PrintStream out, EventQueue eventQueue, CLIEventVisitor eventVisitor, FactorySimulationData data) {

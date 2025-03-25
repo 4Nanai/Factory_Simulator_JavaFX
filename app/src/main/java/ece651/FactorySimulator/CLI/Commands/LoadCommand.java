@@ -38,9 +38,6 @@ public class LoadCommand implements ICLICommand {
         catch(IOException e) {
             throw new RuntimeException(e.getMessage());
         }
-        catch (Exception e) {
-            throw new RuntimeException(e);
-        }
 
         return false;
     }
