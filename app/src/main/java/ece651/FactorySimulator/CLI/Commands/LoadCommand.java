@@ -21,7 +21,7 @@ public class LoadCommand implements ICLICommand {
     @Override
     public boolean execute(String[] args, FactorySimulationData data) {
         if(args.length != 1) {
-            throw new IllegalArgumentException("Syntax error: save <filename>");
+            throw new IllegalArgumentException("Syntax error: load <filename>");
         }
 
         StringBuilder json = new StringBuilder();

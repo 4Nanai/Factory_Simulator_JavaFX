@@ -173,8 +173,8 @@ class StreamCLITest {
 
     @Test
     void testLoad() throws IOException {
-        String input = "request 'door' from 'D'\nstep 2\nloadxxx\nload /\\/\\/\\\nload src/test/resources/load_test.json\nfinish";
-        String expectedOutput = "0>0>2>Command not found: loadxxx\n" +
+        String input = "request 'door' from 'D'\nstep 2\nload xxx xxx\nload /\\/\\/\\\nload src/test/resources/load_test.json\nfinish";
+        String expectedOutput = "0>0>2>load: Syntax error: load <filename>\n" +
                 "2>load: /\\/\\/\\ (No such file or directory)\n" +
                 "2>5>Simulation completed at time-step 18\n";
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
