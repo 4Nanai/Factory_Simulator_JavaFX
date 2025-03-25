@@ -48,8 +48,8 @@ test{
 }
 clover{
     compiler {
-        sourceCompatibility = 17
-        targetCompatibility = 17
+        sourceCompatibility = 16
+        targetCompatibility = 16
         additionalArgs = "-g:lines,source,vars"
     }
     report {
