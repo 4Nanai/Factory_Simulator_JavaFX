@@ -10,9 +10,9 @@
 
 ## Development Environment
 - **Java Version**: 17
-- **Build Tool**: Gradle
+- **Build Tool**: Gradle 7.3.3
 - **Testing Framework**: JUnit Jupiter
-- **Code Coverage**: Clover
+- **Code Coverage**: Clover 4.5.2
 
 ## Precautions
 - **Please do not push any code to the master branch directly.**

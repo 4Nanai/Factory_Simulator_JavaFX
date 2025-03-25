@@ -27,8 +27,8 @@ dependencies {
 }
 
 compileJava {
-    sourceCompatibility = JavaVersion.VERSION_16
-    targetCompatibility = JavaVersion.VERSION_16
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
 }
 
 application {
@@ -48,8 +48,8 @@ test{
 }
 clover{
     compiler {
-        sourceCompatibility = 16
-        targetCompatibility = 16
+        sourceCompatibility = 17
+        targetCompatibility = 17
         additionalArgs = "-g:lines,source,vars"
     }
     report {
