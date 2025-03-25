@@ -111,6 +111,7 @@ class StreamCLITest {
     void testVerbosity() throws IOException {
         String invalidInput = "verbose xxx xxx\nverbose xxx\nverbose -1\nverbose 3\n";
         String invalidOutput = "0>verbose: Syntax error: verbose <verbosity>\n" +
+                "0>verbose: Argument error: verbosity must be an integer\n" +
                 "0>verbose: Argument error: steps must be between 0 and 2 inclusive\n" +
                 "0>verbose: Argument error: steps must be between 0 and 2 inclusive\n" +
                 "0>";
