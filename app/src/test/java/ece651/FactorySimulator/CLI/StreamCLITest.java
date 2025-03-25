@@ -10,6 +10,7 @@ import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
+import java.util.NoSuchElementException;
 import java.util.function.Consumer;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -25,7 +26,13 @@ class StreamCLITest {
         CLIEventVisitor visitor = new CLIEventVisitor(showEvents ? ps : new PrintStream(new ByteArrayOutputStream()));
         StreamCLI cli = new StreamCLI(is, ps, eventQueue, visitor, data);
         hook.accept(data);
-        cli.run();
+        try {
+            cli.run();
+        }
+        catch(NoSuchElementException ex) {
+            if(!ex.getMessage().contains("No line found"))
+                throw ex;
+        }
 
         String output = os.toString();
         assertEquals(expectedOutput, output);
@@ -40,9 +47,7 @@ class StreamCLITest {
                 "0>request: Try to get a non-existent Building\n" +
                 "0>0>Simulation completed at time-step 18\n";
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
-                (data) -> {
-                    data.getSequenceStepper().attach(data.getExactBuilding("D"));
-                });
+                (data) -> {});
     }
 
     @Test
@@ -57,9 +62,8 @@ class StreamCLITest {
         String expectedOutput4 = "0>5>13>17>Simulation completed at time-step 18\n";
 
         Consumer<FactorySimulationData> hook = (data) -> {
-            Request request = new UserRequest("door", "D", 12, data);
-            data.addRequestToPendingList(request);
-            data.getSequenceStepper().attach(data.getExactBuilding(request.getTargetFactoryName()));
+            UserRequest request = new UserRequest("door", "D", 12, data);
+            data.addUserRequestToPendingList(request);
         };
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input1, expectedOutput1, false, hook);
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input2, expectedOutput2, false, hook);
@@ -79,9 +83,8 @@ class StreamCLITest {
                 "5>5>Simulation completed at time-step 18\n";
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
                 (data) -> {
-                    Request request = new UserRequest("door", "D", 12, data);
-                    data.addRequestToPendingList(request);
-                    data.getSequenceStepper().attach(data.getExactBuilding(request.getTargetFactoryName()));
+                    UserRequest request = new UserRequest("door", "D", 12, data);
+                    data.addUserRequestToPendingList(request);
                 });
     }
 
@@ -113,8 +116,24 @@ class StreamCLITest {
                 "  0: door is ready\n" +
                 "Simulation completed at time-step 18\n";
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, true,
-                (data) -> {
-                    data.getSequenceStepper().attach(data.getExactBuilding("D"));
-                });
+                (data) -> {});
+    }
+
+    @Test
+    void testSave() throws IOException {
+        String input = "request 'door' from 'D'\nstep 5\nsave x x\nsave /\\/\\/\\\nsave src/test/resources/save_test.json\n";
+        String expectedOutput = "0>0>5>save: Syntax error: save <filename>\n" +
+                "5>save: /\\/\\/\\ (No such file or directory)\n" +
+                "5>5>";
+        testCLIWithInputFile(FactorySimulationDataTest.doors2, input, expectedOutput, false,
+                (data) -> {});
+    }
+
+    @Test
+    void testLoad() throws IOException {
+        String input = "request 'door' from 'D'\nstep 2\nload src/test/resources/load_test.json\nfinish";
+        String expectedOutput = "0>0>2>5>Simulation completed at time-step 18\n";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
+                (data) -> {});
     }
 }

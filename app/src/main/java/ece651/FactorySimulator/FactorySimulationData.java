@@ -7,6 +7,7 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UidGenerator;
+import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import ece651.FactorySimulator.Types.Type;
 
@@ -142,6 +143,12 @@ public class FactorySimulationData {
         this.requests.add(request);
         this.requestMap.put(request.getUid(), request);
         targetFactory.addPendingRequest(request.getUid());
+    }
+
+    @JsonIgnore
+    public void addUserRequestToPendingList(UserRequest request) {
+        addRequestToPendingList(request);
+        sequenceStepper.attach(this.getExactBuilding(request.getTargetFactoryName()));
     }
 
     // Remove request by uid

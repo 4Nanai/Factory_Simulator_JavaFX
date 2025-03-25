@@ -1,11 +1,10 @@
 package ece651.FactorySimulator.CLI;
 
-import ece651.FactorySimulator.CLI.Commands.FinishCommand;
-import ece651.FactorySimulator.CLI.Commands.ICLICommand;
-import ece651.FactorySimulator.CLI.Commands.RequestCommand;
-import ece651.FactorySimulator.CLI.Commands.StepCommand;
+import ece651.FactorySimulator.CLI.Commands.*;
 import ece651.FactorySimulator.Events.CLIEventVisitor;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.Events.IEventConsumer;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 
 import java.io.InputStream;
@@ -19,7 +18,7 @@ public class StreamCLI {
     private final PrintStream out;
 
     private final Map<String, ICLICommand> commands;
-    private final IEventConsumer eventQueue;
+    private final EventQueue eventQueue;
     private final CLIEventVisitor eventVisitor;
 
     private final FactorySimulationData data;
@@ -33,6 +32,12 @@ public class StreamCLI {
 
         FinishCommand finishCommand = new FinishCommand();
         commands.put(finishCommand.getKeyword(), finishCommand);
+
+        SaveCommand saveCommand = new SaveCommand();
+        commands.put(saveCommand.getKeyword(), saveCommand);
+
+        LoadCommand loadCommand = new LoadCommand(eventQueue);
+        commands.put(loadCommand.getKeyword(), loadCommand);
     }
 
     public void run() {
@@ -85,7 +90,7 @@ public class StreamCLI {
         this(in, out, null, null, data);
     }
 
-    public StreamCLI(InputStream in, PrintStream out, IEventConsumer eventQueue, CLIEventVisitor eventVisitor, FactorySimulationData data) {
+    public StreamCLI(InputStream in, PrintStream out, EventQueue eventQueue, CLIEventVisitor eventVisitor, FactorySimulationData data) {
         this.in = in;
         this.out = out;
         this.data = data;
