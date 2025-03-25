@@ -52,6 +52,9 @@ public class FactorySimulationData {
     @JsonIgnore
     private final Map<Integer, Request> requestMap;
 
+    @JsonProperty
+    private int verbosity = 0;
+
     public FactorySimulationData() {
         this.buildings = new ArrayList<>();
         this.types = new ArrayList<>();
@@ -135,6 +138,16 @@ public class FactorySimulationData {
     @JsonIgnore
     public Map<Integer, Request> getRequestMap() {
         return requestMap;
+    }
+
+    @JsonIgnore
+    public int getVerbosity() {
+        return verbosity;
+    }
+
+    @JsonIgnore
+    public void setVerbosity(int verbosity) {
+        this.verbosity = verbosity;
     }
 
     @JsonIgnore

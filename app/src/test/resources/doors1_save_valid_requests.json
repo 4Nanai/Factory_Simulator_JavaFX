@@ -1,4 +1,5 @@
 {
+  "verbosity" : 0,
   "buildings" : [ {
     "type" : "door",
     "name" : "D",
