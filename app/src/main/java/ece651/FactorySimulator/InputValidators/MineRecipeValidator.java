@@ -3,6 +3,8 @@ package ece651.FactorySimulator.InputValidators;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.FactorySimulationData;
 
+import java.util.List;
+
 /**
  * Validator that ensures that every mine in the simulation has recipes with no ingredients.
  * <p>
@@ -51,7 +53,7 @@ public class MineRecipeValidator extends InputValidator {
         for (Building building : data.getBuildings()) {
             if (building.isMine() && building.getSourcesName().isEmpty()) {
                 for (String recipeName : building.getMineName()) {
-                    var ingredients = data.getRecipeMap().get(recipeName).getIngredients();
+                    List<String> ingredients = data.getRecipeMap().get(recipeName).getIngredients();
                     if (!ingredients.isEmpty()) {
                         return "Error: The Recipe " + recipeName + " of the Mine " + building.getName() +
                                 " must have no ingredients, but it has: " + ingredients;
