@@ -33,8 +33,8 @@ public class Mine extends Building{
         // Mine is not busy
         if (!waitingRequest.isEmpty()) { // if waiting list is not empty
             this.isBusy = true; // set Mine status to busy
-            Request request = selectRequest();
-            checkRequestValid(request);
+            Request request = applyRecipeSelectionPolicy();
+            checkReadyRequestExist(request);
             processRequest(request, globalTime); // process the request
         }
     }
@@ -53,7 +53,7 @@ public class Mine extends Building{
     }
 
     @Override
-    protected Request selectRequest() {
+    protected Request applyRecipeSelectionPolicy() {
         return getRequest(waitingRequest.get(0));
     }
 

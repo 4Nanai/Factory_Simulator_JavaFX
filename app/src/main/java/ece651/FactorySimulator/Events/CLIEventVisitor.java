@@ -1,7 +1,8 @@
 package ece651.FactorySimulator.Events;
 
 import ece651.FactorySimulator.Events.Core.*;
-import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.RequestRecorder;
+import ece651.FactorySimulator.Requests.RequestStatus;
 
 import java.io.PrintStream;
 import java.util.ArrayList;
@@ -47,17 +48,18 @@ public class CLIEventVisitor implements IEventVisitor {
     @Override
     public void visit(RecipeSelectionEvent event) {
         out.println("[recipe selection]: " + event.getFactoryName() + " has " + event.getPolicyName() + " on cycle " + event.getTimestamp());
-        Map<Integer, Request> recipeStatus = event.getRecipeStatus();
-        for(int id : recipeStatus.keySet()) {
-            Map<String, Integer> awaitingIngredients = recipeStatus.get(id).getAwaitingIngredients();
-            if(awaitingIngredients.isEmpty()) {
+        List<RequestRecorder> requestRecorders = event.getRequestRecorders();
+        for(int id = 0; id < requestRecorders.size(); id++) {
+            Map<String, Integer> awaitingIngredients = requestRecorders.get(id).awaitingIngredients();
+            if(requestRecorders.get(id).status() == RequestStatus.READY) {
                 out.println("  " + id + ": is ready");
             }
             else {
                 out.println("  " + id + ": is not ready, waiting on " + formatAwaitingIngredients(awaitingIngredients));
             }
         }
-        out.println("  Selecting " + event.getSelectedRecipe());
+        // Print the selected recipe if recipe is selected
+        if (event.getSelectedRecipe() != -1) out.println("  Selecting " + event.getSelectedRecipe());
     }
 
     @Override

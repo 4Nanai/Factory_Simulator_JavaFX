@@ -1,18 +1,17 @@
 package ece651.FactorySimulator.Events;
 
 import ece651.FactorySimulator.Builders.DataBuilder;
-import ece651.FactorySimulator.Builders.RecipeBuilder;
 import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.RequestRecorder;
+import ece651.FactorySimulator.Requests.RequestStatus;
 import org.junit.jupiter.api.Test;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.PrintStream;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -32,9 +31,11 @@ class CLIEventVisitorTest {
 
         /* RecipeSelectionEvent */
         FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors2.json");
-        new DataBuilder(data).build();
+        DataBuilder db = new DataBuilder(data);
+        db.setEventProducer(queue);
+        db.build();
 
-        // Non ready recipe
+        // Not ready recipe
         Request req1 = new Request("door", null, "D", 123, data);
         data.addRequestToPendingList(req1);
 
@@ -44,9 +45,16 @@ class CLIEventVisitorTest {
         data.getExactBuilding("W").handlePendingRequest();
         data.getExactBuilding("W").workWork();
 
-        Map<Integer, Request> recipeStatus = new HashMap<>();
-        recipeStatus.put(0, req1);
-        recipeStatus.put(1, req2);
+        List<RequestRecorder> recipeStatus = new ArrayList<>();
+        Map<String, Integer> ingredients = new LinkedHashMap<>();
+        ingredients.put("wood", 1);
+        ingredients.put("handle", 1);
+        ingredients.put("hinge", 3);
+        RequestRecorder recorder = new RequestRecorder(ingredients, RequestStatus.WAITING);
+        recipeStatus.add(recorder);
+        recipeStatus.add(new RequestRecorder(new LinkedHashMap<>(Map.ofEntries(
+            Map.entry("wood", 0)
+        )), RequestStatus.READY));
         queue.post(new RecipeSelectionEvent("Factory", "Policy", 1919, recipeStatus, 1));
 
         /* SourceSelectionHeaderEvent */
