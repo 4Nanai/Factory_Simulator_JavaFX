@@ -53,13 +53,6 @@
         {
             "name" : "M",
             "mine" : "metal",
-            "sources" : [
-                "iron"
-            ]
-        },
-        {
-            "name" : "I",
-            "mine" : "iron",
             "sources" : []
         }
     ],
@@ -94,7 +87,9 @@
         },
         {
             "output" : "metal",
-            "ingredients" : {},
+            "ingredients" : {
+                "someIngredient" : 4
+            },
             "latency" : 1
         }
     ]

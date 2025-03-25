@@ -15,7 +15,7 @@ class MineRecipeValidatorTest {
         FactorySimulationData invalidType = buildMap("src/test/resources/ValidatorJsonFiles/doors1_mine_with_ingredients.json");
         MineRecipeValidator mrv = new MineRecipeValidator(null);
 
-        assertEquals("Error: The Recipe door used by Mine W must have no ingredients, but it has: [wood, handle, hinge]", mrv.checkMyRule(invalidType));
+        assertEquals("Error: The Recipe metal of the Mine M must have no ingredients, but it has: [someIngredient]", mrv.checkMyRule(invalidType));
         FactorySimulationData validType = buildMap("src/test/resources/doors1.json");
         assertNull(mrv.checkMyRule(validType));
 
