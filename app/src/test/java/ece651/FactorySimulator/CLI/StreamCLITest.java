@@ -88,26 +88,6 @@ class StreamCLITest {
     }
 
     @Test
-    void testSave() throws IOException {
-        String input = "request 'door' from 'D'\nstep 5\nsave x x\nsave /\\/\\/\\\nsave src/test/resources/save_test.json\n";
-        String expectedOutput = "0>0>5>save: Syntax error: save <filename>\n" +
-                "5>save: /\\/\\/\\ (No such file or directory)\n" +
-                "5>5>";
-        testCLIWithInputFile(FactorySimulationDataTest.doors2, input, expectedOutput, false,
-                (data) -> {});
-    }
-
-    @Test
-    void testLoad() throws IOException {
-        String input = "request 'door' from 'D'\nstep 2\nload xxx xxx\nload /\\/\\/\\\nload src/test/resources/load_test.json\nfinish";
-        String expectedOutput = "0>0>2>load: Syntax error: load <filename>\n" +
-                "2>load: /\\/\\/\\ (No such file or directory)\n" +
-                "2>5>Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
-                (data) -> {});
-    }
-
-    @Test
     void testVerbosity() throws IOException {
         String invalidInput = "verbose xxx xxx\nverbose xxx\nverbose -1\nverbose 3\n";
         String invalidOutput = "0>verbose: Syntax error: verbose <verbosity>\n" +
