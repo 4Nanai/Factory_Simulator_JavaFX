@@ -4,7 +4,6 @@ import ece651.FactorySimulator.Events.CLIEventVisitor;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
-import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
@@ -100,20 +99,63 @@ class StreamCLITest {
                 "[ingredient assignment]: metal assigned to Hi to deliver to M\n" +
                 "[ingredient assignment]: hinge assigned to D to deliver to Hi\n" +
                 "[ingredient assignment]: metal assigned to Hi to deliver to M\n" +
+                "[recipe selection]: D has DEFAULT on cycle 1\n" +
+                "  0: is not ready, waiting on {wood, handle, 3x hinge}\n" +
+                "[recipe selection]: Ha has DEFAULT on cycle 1\n" +
+                "  0: is not ready, waiting on {metal}\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 1\n" +
+                "  0: is not ready, waiting on {metal}\n" +
+                "  1: is not ready, waiting on {metal}\n" +
+                "  2: is not ready, waiting on {metal}\n" +
                 "[ingredient delivered]: wood to D from W on cycle 1\n" +
                 "[ingredient delivered]: metal to Ha from M on cycle 1\n" +
                 "  0: handle is ready\n" +
+                "[recipe selection]: D has DEFAULT on cycle 2\n" +
+                "  0: is not ready, waiting on {handle, 3x hinge}\n" +
+                "[recipe selection]: Ha has DEFAULT on cycle 2\n" +
+                "  0: is ready\n" +
+                "  Selecting 0\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 2\n" +
+                "  0: is not ready, waiting on {metal}\n" +
+                "  1: is not ready, waiting on {metal}\n" +
+                "  2: is not ready, waiting on {metal}\n" +
                 "[ingredient delivered]: metal to Hi from M on cycle 2\n" +
                 "  0: hinge is ready\n" +
+                "  1: hinge is ready\n" +
+                "  2: hinge is ready\n" +
+                "[recipe selection]: D has DEFAULT on cycle 3\n" +
+                "  0: is not ready, waiting on {handle, 3x hinge}\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 3\n" +
+                "  0: is ready\n" +
+                "  1: is ready\n" +
+                "  2: is ready\n" +
+                "  Selecting 0\n" +
                 "[ingredient delivered]: metal to Hi from M on cycle 3\n" +
                 "  0: hinge is ready\n" +
+                "  1: hinge is ready\n" +
                 "[ingredient delivered]: hinge to D from Hi on cycle 3\n" +
+                "[recipe selection]: D has DEFAULT on cycle 4\n" +
+                "  0: is not ready, waiting on {handle, 2x hinge}\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 4\n" +
+                "  0: is ready\n" +
+                "  1: is ready\n" +
+                "  Selecting 0\n" +
                 "[ingredient delivered]: metal to Hi from M on cycle 4\n" +
                 "  0: hinge is ready\n" +
                 "[ingredient delivered]: hinge to D from Hi on cycle 4\n" +
+                "[recipe selection]: D has DEFAULT on cycle 5\n" +
+                "  0: is not ready, waiting on {handle, hinge}\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 5\n" +
+                "  0: is ready\n" +
+                "  Selecting 0\n" +
                 "[ingredient delivered]: hinge to D from Hi on cycle 5\n" +
+                "[recipe selection]: D has DEFAULT on cycle 6\n" +
+                "  0: is not ready, waiting on {handle}\n" +
                 "[ingredient delivered]: handle to D from Ha on cycle 6\n" +
                 "  0: door is ready\n" +
+                "[recipe selection]: D has DEFAULT on cycle 7\n" +
+                "  0: is ready\n" +
+                "  Selecting 0\n" +
                 "Simulation completed at time-step 18\n";
         testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, true,
                 (data) -> {});
