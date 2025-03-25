@@ -10,21 +10,57 @@ import ece651.FactorySimulator.FactorySimulationData;
  * in a chain-of-responsibility pattern. When {@code validateInput} is invoked,
  * the current validator's rule is checked, and if no error message is returned,
  * the next validator in the chain (if any) is invoked.
- * </p>
- *
  * <p>
  * Each concrete validator must implement the {@link #checkMyRule(FactorySimulationData)}
  * method, which returns an error message as a {@code String} if the validation rule fails,
  * or {@code null} if the rule passes.
- * </p>
- *
  * <p>
  * The {@link #validateInput(FactorySimulationData)} method calls {@code checkMyRule}
- * on the current validator and, if that returns {@code null}, delegates to the next validator in the chain.
- * If no validator returns an error message, {@code validateInput} returns {@code null}.
- * </p>
- *
- * @see FactorySimulationData
+ * on the current validator and, if that returns {@code null}, delegates to the next
+ * validator in the chain. If no validator returns an error message, {@code validateInput}
+ * returns {@code null}.
+ * <p>
+ * --------------------------------------------------------------------------
+ * Suggested Validator Build Sequence:
+ * --------------------------------------------------------------------------
+ * 1. UniqueNameValidator
+ *    - Must run before map construction to ensure all names are unique.
+ * 2. CharacterValidator
+ *    - Checks that building, type, and recipe names do not contain invalid character '.
+ * 3. BuildingTypeValidator
+ *    - Ensures that every building’s type is defined in the types section.
+ * 4. SourceBuildingValidator
+ *    - Verifies that all buildings referenced as sources in a building are defined
+ *      in the buildings section.
+ * 5. MineSourceValidator
+ *    - Validates that a mine does not have any sources (i.e., the sources field is either
+ *      missing or an empty array).
+ * 6. TypeRecipeValidator
+ *    - Ensures that every recipe mentioned in the types section is defined in the recipes section.
+ * 7. RecipeIngredientValidator
+ *    - Checks that all ingredients specified in the recipes are defined in the recipes section.
+ * 8. FactoryRecipeValidator
+ *    - Verifies that recipes used by factories are appropriate – each recipe must have at least one input ingredient.
+ * 9. MineRecipeValidator
+ *    - Ensures that recipes used by mines have no ingredients (i.e., the ingredients list is empty).
+ * 10. FactoryIngredientAvailabilityValidator
+ *     - Confirms that for each factory, every ingredient required by its recipes is available from at least one of its source buildings.
+ * 11. RecipeLatencyValidator
+ *     - Validates the latency settings for recipes (ensuring they meet expected performance or process constraints).
+ * <p>
+ * --------------------------------------------------------------------------
+ * Validators Available:
+ * - UniqueNameValidator
+ * - CharacterValidator
+ * - BuildingTypeValidator
+ * - SourceBuildingValidator
+ * - MineSourceValidator
+ * - TypeRecipeValidator
+ * - RecipeIngredientValidator
+ * - FactoryRecipeValidator
+ * - MineRecipeValidator
+ * - FactoryIngredientAvailabilityValidator
+ * - RecipeLatencyValidator
  */
 public abstract class InputValidator {
     private final InputValidator next;
