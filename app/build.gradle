@@ -26,6 +26,11 @@ dependencies {
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.5'
 }
 
+compileJava {
+    sourceCompatibility = JavaVersion.VERSION_16
+    targetCompatibility = JavaVersion.VERSION_16
+}
+
 application {
     // Define the main class for the application.
     mainClass = 'ece651.FactorySimulator.App'
@@ -43,8 +48,8 @@ test{
 }
 clover{
     compiler {
-        sourceCompatibility = 1.8
-        targetCompatibility = 1.8
+        sourceCompatibility = 16
+        targetCompatibility = 16
         additionalArgs = "-g:lines,source,vars"
     }
     report {
