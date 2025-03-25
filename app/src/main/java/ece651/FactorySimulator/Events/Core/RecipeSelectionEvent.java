@@ -2,15 +2,15 @@ package ece651.FactorySimulator.Events.Core;
 
 import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
-import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.RequestRecorder;
 
-import java.util.Map;
+import java.util.List;
 
 public class RecipeSelectionEvent extends EventBase implements IVerbosityLimited {
     private final String factoryName;
     private final String policyName;
     private final int timestamp;
-    private final Map<Integer, Request> recipeStatus;
+    private final List<RequestRecorder> requestRecorders;
     private final int selectedRecipe;
 
     public String getFactoryName() {
@@ -25,19 +25,19 @@ public class RecipeSelectionEvent extends EventBase implements IVerbosityLimited
         return timestamp;
     }
 
-    public Map<Integer, Request> getRecipeStatus() {
-        return recipeStatus;
+    public List<RequestRecorder> getRequestRecorders() {
+        return requestRecorders;
     }
 
     public int getSelectedRecipe() {
         return selectedRecipe;
     }
 
-    public RecipeSelectionEvent(String factoryName, String policyName, int timestamp, Map<Integer, Request> recipeStatus, int selectedRecipe) {
+    public RecipeSelectionEvent(String factoryName, String policyName, int timestamp, List<RequestRecorder> requestRecorders, int selectedRecipe) {
         this.factoryName = factoryName;
         this.policyName = policyName;
         this.timestamp = timestamp;
-        this.recipeStatus = recipeStatus;
+        this.requestRecorders = requestRecorders;
         this.selectedRecipe = selectedRecipe;
     }
 
