@@ -4,6 +4,7 @@ import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -15,7 +16,7 @@ class RecipeBuilderTest {
 
     @Test
     void testBuild() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
         Recipe originalRecipe = data.getRecipes().get(0);
         DataBuilder db = new DataBuilder(data);
         db.build();

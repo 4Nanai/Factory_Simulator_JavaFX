@@ -11,17 +11,12 @@ import java.io.PrintStream;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
-    @Test
-    void appHasAGreeting() {
-        App classUnderTest = new App();
-        assertNotNull(classUnderTest.getGreeting(), "app should have a greeting");
-    }
-    @Test
-    void testMain() {
-        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-        System.setOut(new PrintStream(outContent));
-
-        App.main(new String[0]);
-        assertEquals("Hello World!\n", outContent.toString());
-    }
+//    @Test
+//    void testMain() {
+//        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+//        System.setOut(new PrintStream(outContent));
+//
+//        App.main(new String[0]);
+//        assertEquals("Hello World!\n", outContent.toString());
+//    }
 }

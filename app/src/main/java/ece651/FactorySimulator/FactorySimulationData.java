@@ -303,22 +303,10 @@ public class FactorySimulationData {
     }
 
     public void saveJsonToFile(String fileName) throws IOException {
-        String json = JsonUtility.serialize(this);
-        try (FileWriter fileWriter = new FileWriter(fileName)) {
-            fileWriter.write(json);
-        }
+        JsonUtility.serializeToFile(fileName, this);
     }
 
     public static FactorySimulationData loadJsonToData(String fileName) throws IOException {
-        FactorySimulationData data;
-        StringBuilder json = new StringBuilder();
-        try (FileReader fileReader = new FileReader(fileName)) {
-            BufferedReader bufferedReader = new BufferedReader(fileReader);
-            while (bufferedReader.ready()) {
-                json.append(bufferedReader.readLine());
-            }
-            data = JsonUtility.deserialize(json.toString(), FactorySimulationData.class);
-        }
-        return data;
+        return JsonUtility.deserializeFile(fileName, FactorySimulationData.class);
     }
 }

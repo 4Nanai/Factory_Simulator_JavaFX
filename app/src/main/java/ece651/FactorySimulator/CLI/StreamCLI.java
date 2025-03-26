@@ -4,8 +4,6 @@ import ece651.FactorySimulator.CLI.Commands.*;
 import ece651.FactorySimulator.Events.CLIEventVisitor;
 import ece651.FactorySimulator.Events.Core.EventBase;
 import ece651.FactorySimulator.Events.EventQueue;
-import ece651.FactorySimulator.Events.IEventConsumer;
-import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 
 import java.io.InputStream;
@@ -73,7 +71,7 @@ public class StreamCLI {
                 }
 
                 // Process all events in the queue according to current verbosity
-                while(eventQueue.any()) {
+                while(eventQueue.hasAny()) {
                     EventBase event = eventQueue.get();
                     if(event.getVerbosity() <= data.getVerbosity()) {
                         event.accept(eventVisitor);
