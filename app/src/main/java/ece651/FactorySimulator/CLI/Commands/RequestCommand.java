@@ -19,7 +19,7 @@ public class RequestCommand implements ICLICommand {
     @Override
     public boolean execute(String[] args, FactorySimulationData data) {
         if(args.length != 3
-                || !args[1].equals("from")
+                || !Utils.isAt(args, 1, "from")
                 || !(Utils.isStringLiteral(args[0]) && Utils.isStringLiteral(args[2]))
         ) {
             throw new IllegalArgumentException("Syntax error: request '<item>' from '<building>'");
