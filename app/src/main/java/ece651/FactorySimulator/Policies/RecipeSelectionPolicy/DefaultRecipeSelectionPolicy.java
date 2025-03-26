@@ -5,7 +5,7 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Requests.Request;
 
 public class DefaultRecipeSelectionPolicy implements IRecipeSelectionPolicy{
-    public static String policyName = "DEFAULT";
+    public static String policyName = "default";
     @JsonProperty("actual_policy")
     private IRecipeSelectionPolicy actualPolicy;
 

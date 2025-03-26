@@ -6,7 +6,7 @@ import ece651.FactorySimulator.Requests.Request;
 
 public class ReadyRecipeSelectionPolicy implements IRecipeSelectionPolicy{
     @JsonProperty("policy_name")
-    public String policyName = "READY";
+    public String policyName = "ready";
 
     public String getPolicyName() {
         return policyName;

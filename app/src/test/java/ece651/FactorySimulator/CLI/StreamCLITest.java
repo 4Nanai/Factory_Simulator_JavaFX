@@ -260,4 +260,20 @@ class StreamCLITest {
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {});
     }
+
+    @Test
+    void testRequestPolicyInvalid() throws IOException {
+        String input = "set xxx\nset policy xxx\nset policy request xxx\nset policy request xxx on 'xxx'\nset policy request 'xxx' on xxx\nset policy request 'door' in 'D'\nset policy request 'xxx' on 'D'\nset policy request 'fifo' on 'xxx'\n";
+        String expectedOutput = "0>set: Syntax error: set <type> <type-specific-args> (type=policy)\n" +
+                "0>set: Syntax error: set policy <type> (type=source|request)\n" +
+                "0>set: Syntax error: set policy request <policy> on <target> (policy=fifo|ready|sjf)\n" +
+                "0>set: Syntax error: set policy request <policy> on <target> (policy=fifo|ready|sjf)\n" +
+                "0>set: Syntax error: set policy request <policy> on <target> (policy=fifo|ready|sjf)\n" +
+                "0>set: Syntax error: set policy request <policy> on <target> (policy=fifo|ready|sjf)\n" +
+                "0>set: Try to get a non-existent Recipe Selection Policy\n" +
+                "0>set: Try to get a non-existent Building\n" +
+                "0>";
+        testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
+                (data) -> {});
+    }
 }
