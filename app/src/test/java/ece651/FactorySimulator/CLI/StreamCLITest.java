@@ -239,6 +239,24 @@ class StreamCLITest {
                 "Simulation completed at time-step 18\n";
         testCLIWithInputFile(TestUtility.doors1, level2Input, level2Output, true,
                 (data) -> {});
-
     }
+
+    @Test
+    void testSave() throws IOException {
+        String input = "request 'door' from 'D'\nstep 5\nsave x x\nsave /\\/\\/\\\nsave src/test/resources/save_test.json\n";
+        String expectedOutput = "0>0>5>save: Syntax error: save <filename>\n" +
+                "5>save: /\\/\\/\\ (No such file or directory)\n" +
+                "5>5>";
+        testCLIWithInputFile(TestUtility.doors2, input, expectedOutput, false,
+                (data) -> {});
+    }
+
+    @Test
+    void testLoad() throws IOException {
+        String input = "request 'door' from 'D'\nstep 10\nload src/test/resources/load_test.json\nstep 10\nstep 3\n";
+        String expectedOutput = "0>0>10>5>15>Simulation completed at time-step 18\n";
+        testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
+                (data) -> {});
+    }
+
 }
