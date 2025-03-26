@@ -18,7 +18,7 @@ class FactoryTest {
 
     @Test
     void testSimpleStep() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
         EventQueue eventQueue = new EventQueue();
         TestUtility.buildData(data, eventQueue);
         // Create a new Request

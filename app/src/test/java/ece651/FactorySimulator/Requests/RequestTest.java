@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Requests;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
+import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -13,7 +14,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class RequestTest {
 
     FactorySimulationData initialData() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
         DataBuilder builder = new DataBuilder(data);
         builder.build();
         return data;
@@ -91,7 +92,7 @@ public class RequestTest {
 
     @Test
     void testInvalidRecipe() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
         DataBuilder builder = new DataBuilder(data);
         builder.build();
         assertThrows(IllegalArgumentException.class, () -> new Request("InvalidRecipe", "Source", "Target", 2, data));
