@@ -18,7 +18,7 @@ class EventBaseTest {
     @Test
     void testIngredientEvent() throws IOException {
         EventQueue eventQueue = new EventQueue();
-        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, eventQueue);
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, eventQueue);
         Building D = data.getExactBuilding("D");
         Request request = new UserRequest("door", "D", 12, data);
         data.addRequestToPendingList(request);

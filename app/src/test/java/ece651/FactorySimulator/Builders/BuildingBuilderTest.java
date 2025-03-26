@@ -18,7 +18,7 @@ class BuildingBuilderTest {
 
     @Test
     void testBuild() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
         Building originalBuilding = data.getBuildings().get(0);
         DataBuilder db = new DataBuilder(data);
         db.build();
@@ -30,7 +30,7 @@ class BuildingBuilderTest {
     void testEventProducerInjection() throws IOException {
         EventQueue eventQueue = new EventQueue();
         assertFalse(eventQueue.any());
-        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, eventQueue);
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, eventQueue);
         UserRequest request = new UserRequest("door", "D", 12, data);
         data.addUserRequestToPendingList(request);
         SequenceStepper stepper = data.getSequenceStepper();
@@ -42,7 +42,7 @@ class BuildingBuilderTest {
 
     @Test
     void testPostException() throws IOException {
-        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, null);
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, null);
         Building building = data.getExactBuilding("D");
         UserRequest request = new UserRequest("door", "D", 12, data);
         assertThrows(UnsupportedOperationException.class, () -> data.addUserRequestToPendingList(request));

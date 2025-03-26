@@ -8,8 +8,14 @@ import java.io.FileReader;
 import java.io.IOException;
 
 public class TestUtility {
+    public static final String doors1 = "src/test/resources/doors1.json";
+    public static final String doors2 = "src/test/resources/doors2.json";
+
+    public static final String doors1_mine_test_2 = "src/test/resources/doors1_mine_test_2.json";
+
+
     public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(fileName);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(fileName);
         DataBuilder db = new DataBuilder(data);
         db.setEventProducer(eventProducer);
         db.build();
@@ -20,16 +26,5 @@ public class TestUtility {
         DataBuilder db = new DataBuilder(data);
         db.setEventProducer(eventProducer);
         db.build();
-    }
-
-    public static String readFile(String filePath) throws IOException {
-        StringBuilder json = new StringBuilder();
-        try (FileReader fileReader = new FileReader(filePath)) {
-            BufferedReader bufferedReader = new BufferedReader(fileReader);
-            while (bufferedReader.ready()) {
-                json.append(bufferedReader.readLine());
-            }
-            return json.toString();
-        }
     }
 }

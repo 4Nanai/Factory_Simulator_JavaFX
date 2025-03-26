@@ -19,11 +19,12 @@ import java.util.Set;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class MineTest {
+    public static final String doors1_mine_test_1 = "src/test/resources/doors1_mine_test_1.json";
 
     @Test
 //    @Disabled
     void testStep() throws IOException {
-        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, new EventQueue());
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
 
         UserRequest request = new UserRequest("wood", "W", 1, data);
         data.addUserRequestToPendingList(request);
@@ -43,8 +44,8 @@ public class MineTest {
         assertRequestAccomplished(data, request);
         assertMineFinishAllOrder(W);
 
-        data.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_1);
-        FactorySimulationData mineTest = TestUtility.getBuiltData(FactorySimulationDataTest.doors1_mine_test_1, new EventQueue());
+        data.saveJsonToFile(doors1_mine_test_1);
+        FactorySimulationData mineTest = TestUtility.getBuiltData(doors1_mine_test_1, new EventQueue());
         assertEquals(data, mineTest);
     }
 
@@ -69,7 +70,7 @@ public class MineTest {
 //    @Disabled
     void testMoreSteps() throws IOException {
         EventQueue eventQueue = new EventQueue();
-        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, eventQueue);
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, eventQueue);
         UserRequest request1 = new UserRequest("wood", "W", 3, data);
         UserRequest request2 = new UserRequest("wood", "W", 3, data);
         UserRequest request3 = new UserRequest("metal", "M", 3, data);
@@ -97,9 +98,9 @@ public class MineTest {
         stepper.step();
         // verify save and load
 
-        data.saveJsonToFile(FactorySimulationDataTest.doors1_mine_test_2);
+        data.saveJsonToFile(TestUtility.doors1_mine_test_2);
         FactorySimulationData loadedData = new FactorySimulationData();
-        JsonUtility.deserializeInPlace(TestUtility.readFile(FactorySimulationDataTest.doors1_mine_test_2), loadedData);
+        JsonUtility.deserializeFileInPlace(TestUtility.doors1_mine_test_2, loadedData);
         DataBuilder builder = new DataBuilder(loadedData);
         builder.setEventProducer(eventQueue);
         builder.build();
@@ -140,7 +141,7 @@ public class MineTest {
 
     @Test
     void testMineRecursionBehavior() throws IOException {
-        FactorySimulationData data = TestUtility.getBuiltData(FactorySimulationDataTest.doors1, new EventQueue());
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
 
         Building W = data.getExactBuilding("W");
         UserRequest request = new UserRequest("wood", "W", 1, data);

@@ -45,7 +45,7 @@ class StreamCLITest {
                 "0>request: Building D cannot handle recipe xxx\n" +
                 "0>request: Try to get a non-existent Building\n" +
                 "0>0>Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
+        testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {});
     }
 
@@ -64,10 +64,10 @@ class StreamCLITest {
             UserRequest request = new UserRequest("door", "D", 12, data);
             data.addUserRequestToPendingList(request);
         };
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input1, expectedOutput1, false, hook);
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input2, expectedOutput2, false, hook);
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input3, expectedOutput3, false, hook);
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input4, expectedOutput4, false, hook);
+        testCLIWithInputFile(TestUtility.doors1, input1, expectedOutput1, false, hook);
+        testCLIWithInputFile(TestUtility.doors1, input2, expectedOutput2, false, hook);
+        testCLIWithInputFile(TestUtility.doors1, input3, expectedOutput3, false, hook);
+        testCLIWithInputFile(TestUtility.doors1, input4, expectedOutput4, false, hook);
     }
 
 
@@ -80,7 +80,7 @@ class StreamCLITest {
                 "0>step: Argument error: steps must be an integer\n" +
                 "0>5>finish: Syntax error: finish (no arguments)\n" +
                 "5>5>Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
+        testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {
                     UserRequest request = new UserRequest("door", "D", 12, data);
                     data.addUserRequestToPendingList(request);
@@ -95,13 +95,13 @@ class StreamCLITest {
                 "0>verbose: Argument error: steps must be between 0 and 2 inclusive\n" +
                 "0>verbose: Argument error: steps must be between 0 and 2 inclusive\n" +
                 "0>";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, invalidInput, invalidOutput, true,
+        testCLIWithInputFile(TestUtility.doors1, invalidInput, invalidOutput, true,
                 (data) -> {});
 
         String level0Input = "verbose 0\nrequest 'door' from 'D'\nfinish\n";
         String level0Output = "0>0>0>[order complete] Order 0 completed (door) at time 18\n" +
                 "Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, level0Input, level0Output, true,
+        testCLIWithInputFile(TestUtility.doors1, level0Input, level0Output, true,
                 (data) -> {});
 
         String level1Input = "verbose 1\nrequest 'door' from 'D'\nfinish\n";
@@ -133,7 +133,7 @@ class StreamCLITest {
                 "  0: door is ready\n" +
                 "[order complete] Order 0 completed (door) at time 18\n" +
                 "Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, level1Input, level1Output, true,
+        testCLIWithInputFile(TestUtility.doors1, level1Input, level1Output, true,
                 (data) -> {});
 
         String level2Input = "verbose 2\nrequest 'door' from 'D'\nfinish\n";
@@ -237,7 +237,7 @@ class StreamCLITest {
                 "  Selecting 0\n" +
                 "[order complete] Order 0 completed (door) at time 18\n" +
                 "Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, level2Input, level2Output, true,
+        testCLIWithInputFile(TestUtility.doors1, level2Input, level2Output, true,
                 (data) -> {});
 
     }
