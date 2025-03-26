@@ -9,7 +9,7 @@ public class EventQueue implements IEventProducer, IEventConsumer {
     private final Queue<EventBase> queue = new LinkedList<>();
 
     @Override
-    public boolean any() {
+    public boolean hasAny() {
         return !queue.isEmpty();
     }
 

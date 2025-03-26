@@ -253,10 +253,11 @@ class StreamCLITest {
 
     @Test
     void testLoad() throws IOException {
-        String input = "request 'door' from 'D'\nstep 10\nload src/test/resources/load_test.json\nstep 10\nstep 3\n";
-        String expectedOutput = "0>0>10>5>15>Simulation completed at time-step 18\n";
+        String input = "request 'door' from 'D'\nstep 10\n load x x\nload /\\/\\/\\\nload src/test/resources/load_test.json\nstep 10\nstep 3\n";
+        String expectedOutput = "0>0>10>load: Syntax error: load <filename>\n" +
+                "10>load: /\\/\\/\\ (No such file or directory)\n" +
+                "10>5>15>Simulation completed at time-step 18\n";
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {});
     }
-
 }
