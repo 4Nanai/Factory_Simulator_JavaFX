@@ -1,15 +1,14 @@
 {
+  "verbosity" : 0,
   "buildings" : [ {
     "type" : "door",
     "name" : "D",
     "mine" : [ ],
-    "sources" : [ "W", "Hi", "Ha", "Q" ],
+    "sources" : [ "W", "Hi", "Ha" ],
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
-    "resources" : {
-      "wood" : 1
-    },
+    "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
     "upstream_factories" : [ ]
@@ -41,7 +40,7 @@
     "type" : null,
     "name" : "W",
     "mine" : [ "wood" ],
-    "sources" : [ "W" ],
+    "sources" : [ ],
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],

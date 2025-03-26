@@ -30,20 +30,8 @@ class SequenceStepperTest {
     }
 
     @Test
-    void testMockObserver() {
-        ISteppable mockBuilding = mock(ISteppable.class);
-        sequenceStepper.attach(mockBuilding);
-
-        sequenceStepper.step();
-        verify(mockBuilding, times(1)).handlePendingRequest();
-        sequenceStepper.detach(mockBuilding);
-        sequenceStepper.step();
-        verify(mockBuilding, times(1)).handlePendingRequest();
-    }
-
-    @Test
     void testAttachAndDetach() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder db = new DataBuilder(data);
         db.build();
         SequenceStepper stepper = data.getSequenceStepper();

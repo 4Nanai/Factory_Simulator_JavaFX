@@ -1,4 +1,5 @@
 {
+  "verbosity" : 0,
   "buildings" : [ {
     "type" : "door",
     "name" : "D",
@@ -100,37 +101,41 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 0,
-    "createTime" : 0,
+    "uid" : 0,
+    "create_time" : 0,
     "recipe" : "wood",
-    "source" : "D",
+    "source" : null,
     "target" : "W",
     "status" : "WORKING",
-    "latency" : 1
+    "latency" : 1,
+    "awaiting_ingredients" : { }
   }, {
-    "RequestUID" : 1,
-    "createTime" : 0,
+    "uid" : 1,
+    "create_time" : 0,
     "recipe" : "wood",
-    "source" : "D",
+    "source" : null,
     "target" : "W",
     "status" : "READY",
-    "latency" : 3
+    "latency" : 3,
+    "awaiting_ingredients" : { }
   }, {
-    "RequestUID" : 2,
-    "createTime" : 0,
+    "uid" : 2,
+    "create_time" : 0,
     "recipe" : "metal",
-    "source" : "Hi",
+    "source" : null,
     "target" : "M",
     "status" : "WORKING",
-    "latency" : 1
+    "latency" : 1,
+    "awaiting_ingredients" : { }
   }, {
-    "RequestUID" : 3,
-    "createTime" : 0,
+    "uid" : 3,
+    "create_time" : 0,
     "recipe" : "metal",
-    "source" : "Ha",
+    "source" : null,
     "target" : "M",
     "status" : "READY",
-    "latency" : 2
+    "latency" : 2,
+    "awaiting_ingredients" : { }
   } ],
   "sequence_stepper" : {
     "timestamp" : 2,

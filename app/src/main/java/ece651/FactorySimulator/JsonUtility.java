@@ -1,5 +1,6 @@
 package ece651.FactorySimulator;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 
 public class JsonUtility {
@@ -14,6 +15,10 @@ public class JsonUtility {
             System.err.println(e.getMessage());
             return null;
         }
+    }
+
+    public static <T> void deserializeInPlace(String json, T object) throws JsonProcessingException {
+        objectMapper.readerForUpdating(object).readValue(json);
     }
 
     // This method is used to convert an object to a JSON string.

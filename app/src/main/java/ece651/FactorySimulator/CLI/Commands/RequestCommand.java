@@ -35,10 +35,10 @@ public class RequestCommand implements ICLICommand {
             throw new IllegalArgumentException("Building " + buildingName + " cannot handle recipe " + recipeName);
         }
 
-        // Add the request to the building
+        // Add the request to the building and start dispatching
         Recipe recipe = data.getExactRecipe(recipeName);
         UserRequest request = new UserRequest(recipeName, buildingName, recipe.getLatency(), data);
-        data.addRequestToPendingList(request);
+        data.addUserRequestToPendingList(request);
 
         return false;
     }
