@@ -33,4 +33,20 @@ class AllValidatorsTest {
         chain = new CharacterValidator(chain);
         return chain;
     }
+
+    @Test
+    void checkRecipeSingleQuote() throws IOException {
+        InputValidator chain = buildChain();
+        FactorySimulationData data = buildMap("src/test/resources/ValidatorJsonFiles/1_3_recipe_single_quote.json");
+        String msg = chain.validateInput(data);
+        assertEquals("Error: Invalid character ' found in Recipe: 'door", msg);
+    }
+
+    @Test
+    void checkTypeSingleQuote() throws IOException {
+        InputValidator chain = buildChain();
+        FactorySimulationData data = buildMap("src/test/resources/ValidatorJsonFiles/1_2_type_single_quote.json");
+        String msg = chain.validateInput(data);
+        assertEquals("Error: Invalid character ' found in Type: d'o'o'r'", msg);
+    }
 }

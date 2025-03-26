@@ -1,0 +1,10 @@
+{
+  "types" : [
+    {
+      "name" : "d'o'o'r'",
+      "recipes" : [
+        "door"
+      ]
+    }
+  ]
+}
