@@ -10,7 +10,7 @@ import java.util.Map;
 
 public class FIFORecipeSelectionPolicy implements IRecipeSelectionPolicy{
     @JsonProperty("policy_name")
-    public String policyName = "fifo";
+    private String policyName = "fifo";
 
     public String getPolicyName() {
         return policyName;

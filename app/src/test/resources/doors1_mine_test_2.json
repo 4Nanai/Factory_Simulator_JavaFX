@@ -17,7 +17,7 @@
       "type" : "DEFAULT",
       "actual_policy" : {
         "type" : "FIFO",
-        "policy_name" : "FIFO"
+        "policy_name" : "fifo"
       }
     }
   }, {
@@ -37,7 +37,7 @@
       "type" : "DEFAULT",
       "actual_policy" : {
         "type" : "FIFO",
-        "policy_name" : "FIFO"
+        "policy_name" : "fifo"
       }
     }
   }, {
@@ -57,7 +57,7 @@
       "type" : "DEFAULT",
       "actual_policy" : {
         "type" : "FIFO",
-        "policy_name" : "FIFO"
+        "policy_name" : "fifo"
       }
     }
   }, {
@@ -79,7 +79,7 @@
       "type" : "DEFAULT",
       "actual_policy" : {
         "type" : "FIFO",
-        "policy_name" : "FIFO"
+        "policy_name" : "fifo"
       }
     }
   }, {
@@ -101,7 +101,7 @@
       "type" : "DEFAULT",
       "actual_policy" : {
         "type" : "FIFO",
-        "policy_name" : "FIFO"
+        "policy_name" : "fifo"
       }
     }
   } ],
@@ -192,7 +192,7 @@
     "type" : "DEFAULT",
     "actual_policy" : {
       "type" : "FIFO",
-      "policy_name" : "FIFO"
+      "policy_name" : "fifo"
     }
   },
   "default_source_selection_policy" : null

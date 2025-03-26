@@ -2,6 +2,7 @@
   "verbosity" : 0,
   "buildings" : [ {
     "type" : "door",
+    "readyRequests" : { },
     "name" : "D",
     "mine" : [ ],
     "sources" : [ "Hw1", "Hw2", "W" ],
@@ -14,9 +15,19 @@
     },
     "is_busy" : false,
     "current_time" : 5,
-    "upstream_factories" : [ "W", "Hw1", "Hw2" ]
+    "upstream_factories" : [ "W", "Hw1", "Hw2" ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    }
   }, {
     "type" : "Hw",
+    "readyRequests" : {
+      "0" : "hinge"
+    },
     "name" : "Hw1",
     "mine" : [ ],
     "sources" : [ "M1", "M2" ],
@@ -28,9 +39,17 @@
     },
     "is_busy" : true,
     "current_time" : 5,
-    "upstream_factories" : [ "M1" ]
+    "upstream_factories" : [ "M1" ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    }
   }, {
     "type" : "Hw",
+    "readyRequests" : { },
     "name" : "Hw2",
     "mine" : [ ],
     "sources" : [ "M1", "M2" ],
@@ -42,9 +61,17 @@
     },
     "is_busy" : false,
     "current_time" : 5,
-    "upstream_factories" : [ "M2" ]
+    "upstream_factories" : [ "M2" ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    }
   }, {
     "type" : null,
+    "readyRequests" : { },
     "name" : "W",
     "mine" : [ "wood" ],
     "sources" : [ ],
@@ -54,9 +81,17 @@
     "resources" : { },
     "is_busy" : false,
     "current_time" : 1,
-    "upstream_factories" : [ ]
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    }
   }, {
     "type" : null,
+    "readyRequests" : { },
     "name" : "M1",
     "mine" : [ "metal" ],
     "sources" : [ ],
@@ -66,9 +101,17 @@
     "resources" : { },
     "is_busy" : false,
     "current_time" : 2,
-    "upstream_factories" : [ ]
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    }
   }, {
     "type" : null,
+    "readyRequests" : { },
     "name" : "M2",
     "mine" : [ "metal" ],
     "sources" : [ ],
@@ -78,7 +121,14 @@
     "resources" : { },
     "is_busy" : false,
     "current_time" : 2,
-    "upstream_factories" : [ ]
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    }
   } ],
   "types" : [ {
     "name" : "door",
@@ -158,5 +208,13 @@
   },
   "uid_generator" : {
     "uid" : 10
-  }
+  },
+  "default_recipe_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "FIFO",
+      "policy_name" : "fifo"
+    }
+  },
+  "default_source_selection_policy" : null
 }
