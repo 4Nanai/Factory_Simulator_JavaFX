@@ -137,14 +137,46 @@ class StreamCLITest {
                 (data) -> {});
 
         String level2Input = "verbose 2\nrequest 'door' from 'D'\nfinish\n";
-        String level2Output = "0>0>[ingredient assignment]: wood assigned to W to deliver to D\n" +
+        String level2Output = "0>0>[source selection]: D (DEFAULT) has request for door on 0\n" +
+                "[D:door:0] For ingredient wood\n" +
+                "  W:0\n" +
+                "  Selecting W\n" +
+                "[ingredient assignment]: wood assigned to W to deliver to D\n" +
+                "[D:door:1] For ingredient handle\n" +
+                "  Ha:0\n" +
+                "  Selecting Ha\n" +
                 "[ingredient assignment]: handle assigned to Ha to deliver to D\n" +
+                "[source selection]: Ha (DEFAULT) has request for handle on 0\n" +
+                "[Ha:handle:0] For ingredient metal\n" +
+                "  M:0\n" +
+                "  Selecting M\n" +
                 "[ingredient assignment]: metal assigned to M to deliver to Ha\n" +
+                "[D:door:2] For ingredient hinge\n" +
+                "  Hi:0\n" +
+                "  Selecting Hi\n" +
                 "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[source selection]: Hi (DEFAULT) has request for hinge on 0\n" +
+                "[Hi:hinge:0] For ingredient metal\n" +
+                "  M:1\n" +
+                "  Selecting M\n" +
                 "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[D:door:3] For ingredient hinge\n" +
+                "  Hi:1\n" +
+                "  Selecting Hi\n" +
                 "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[source selection]: Hi (DEFAULT) has request for hinge on 0\n" +
+                "[Hi:hinge:0] For ingredient metal\n" +
+                "  M:2\n" +
+                "  Selecting M\n" +
                 "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[D:door:4] For ingredient hinge\n" +
+                "  Hi:2\n" +
+                "  Selecting Hi\n" +
                 "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[source selection]: Hi (DEFAULT) has request for hinge on 0\n" +
+                "[Hi:hinge:0] For ingredient metal\n" +
+                "  M:3\n" +
+                "  Selecting M\n" +
                 "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
                 "0>[recipe selection]: D has DEFAULT on cycle 1\n" +
                 "  0: is not ready, waiting on {wood, handle, 3x hinge}\n" +
