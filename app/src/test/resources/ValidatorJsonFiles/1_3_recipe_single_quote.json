@@ -1,0 +1,13 @@
+{
+    "recipes" : [
+         {
+             "output" : "'door",
+             "ingredients" : {
+                 "wood" : 1,
+                 "handle" : 1,
+                 "hinge" : 3
+             },
+             "latency" : 12
+         }
+     ]
+ }

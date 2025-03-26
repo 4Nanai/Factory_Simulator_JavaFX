@@ -51,7 +51,7 @@
         {
             "name" : "M",
             "mine" : "metal",
-            "sources" : []
+            "sources" : ["someSourcesThatMineShouldNotHave"]
         }
     ],
     "recipes" : [

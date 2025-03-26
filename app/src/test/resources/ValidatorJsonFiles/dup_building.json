@@ -1,0 +1,29 @@
+{
+  "types": [
+    {
+      "name": "door",
+      "recipes": [
+        "door"
+      ]
+    }
+  ],
+  "buildings": [
+    {
+      "name": "Factory1",
+      "type": "door",
+      "sources": []
+    },
+    {
+      "name": "Factory1",
+      "type": "door",
+      "sources": []
+    }
+  ],
+  "recipes": [
+    {
+      "output": "door",
+      "ingredients": { "wood": 1 },
+      "latency": 10
+    }
+  ]
+}
