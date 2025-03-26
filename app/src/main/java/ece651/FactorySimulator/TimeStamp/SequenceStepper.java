@@ -41,9 +41,9 @@ public class SequenceStepper {
      */
     public void step() {
         ++timestamp;
-        for (ISteppable steppable : steppables) {
-            steppable.handlePendingRequest();
-        }
+//        for (ISteppable steppable : steppables) {
+//            steppable.handlePendingRequest();
+//        }
         for (ISteppable steppable : steppables) {
             steppable.workWork();
         }
@@ -71,13 +71,16 @@ public class SequenceStepper {
      * @param steppable the stepable object to attach
      */
     public void attach(ISteppable steppable) {
-        steppablesName.add(steppable.getName());
-        steppables.add(steppable);
+        if (!steppables.contains(steppable)) {
+            steppablesName.add(steppable.getName());
+            steppables.add(steppable);
+        }
     }
 
     public void attach(List<ISteppable> steppable) {
-        steppablesName.addAll(steppable.stream().map(ISteppable::getName).toList());
-        steppables.addAll(steppable);
+        for (ISteppable s : steppable) {
+            attach(s);
+        }
     }
 
     public void restoreSteppables(List<ISteppable> steppables) {
@@ -98,8 +101,9 @@ public class SequenceStepper {
     }
 
     public void detach(List<ISteppable> stepable) {
-        steppablesName.removeAll(stepable.stream().map(ISteppable::getName).toList());
-        steppables.removeAll(stepable);
+        for (ISteppable s : stepable) {
+            detach(s);
+        }
     }
 
     @Override

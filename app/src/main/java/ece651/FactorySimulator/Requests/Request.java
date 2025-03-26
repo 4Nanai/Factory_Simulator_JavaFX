@@ -3,13 +3,16 @@ package ece651.FactorySimulator.Requests;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Recipes.Recipe;
 
+import java.util.HashMap;
+import java.util.Map;
 import java.util.Objects;
 
 public class Request {
-    @JsonProperty("RequestUID")
+    @JsonProperty("uid")
     protected int uid; // Unique Request id
-    @JsonProperty("createTime")
+    @JsonProperty("create_time")
     protected int createTime;
     @JsonProperty("recipe")
     protected String recipe; // Aka Recipe's output
@@ -21,7 +24,8 @@ public class Request {
     protected RequestStatus status = RequestStatus.PENDING;
     @JsonProperty("latency")
     protected int latency = 0;
-
+    @JsonProperty("awaiting_ingredients")
+    protected Map<String, Integer> awaitingIngredients;
 
     public Request() {
     }
@@ -35,26 +39,15 @@ public class Request {
      * @param data FactorySimulationData object to get UID and timestamp
      */
     public Request(String recipe, String source, String target, int latency, FactorySimulationData data) {
-        this(recipe, source, target, latency, data.getUidGenerator().getUid(), data.getSequenceStepper().getTimestamp());
-    }
-
-    /**
-     * Constructor for Request using parameters
-     * @param recipe name of the recipe
-     * @param source name of the source factory
-     * @param target name of the target factory
-     * @param latency latency required for production
-     * @param uid unique request id
-     * @param createTime timestamp of request creation
-     */
-    public Request(String recipe, String source, String target, int latency, int uid, int createTime) {
-        this.uid = uid;
-        this.createTime = createTime;
+        this.uid = data.getUidGenerator().getUid();
+        this.createTime = data.getSequenceStepper().getTimestamp();
         this.recipe = recipe;
         this.sourceFactory = source;
         this.targetFactory = target;
         this.latency = latency;
+        this.awaitingIngredients = data.getExactRecipe(recipe).getIngredientsMap();
     }
+
 
     public int getUid() {
         return uid;
@@ -84,6 +77,10 @@ public class Request {
 
     public int getCreateTime() {
         return createTime;
+    }
+
+    public Map<String, Integer> getAwaitingIngredients() {
+        return awaitingIngredients;
     }
 
     /**

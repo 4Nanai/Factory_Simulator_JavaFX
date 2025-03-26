@@ -1,33 +1,37 @@
 package ece651.FactorySimulator.CLI;
 
-import ece651.FactorySimulator.Builders.DataBuilder;
-import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.CLIEventVisitor;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
-import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
+import java.util.NoSuchElementException;
 import java.util.function.Consumer;
-import java.util.function.Function;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class StreamCLITest {
-    private void testCLIWithInputFile(String filePath, String input, String expectedOutput, Consumer<FactorySimulationData> hook) throws IOException {
+    private void testCLIWithInputFile(String filePath, String input, String expectedOutput, boolean showEvents, Consumer<FactorySimulationData> hook) throws IOException {
         InputStream is = new ByteArrayInputStream(input.getBytes());
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         PrintStream ps = new PrintStream(os);
 
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(filePath);
-        DataBuilder db = new DataBuilder(data);
-        db.build();
-
+        EventQueue eventQueue = new EventQueue();
+        FactorySimulationData data = TestUtility.getBuiltData(filePath, eventQueue);
+        CLIEventVisitor visitor = new CLIEventVisitor(showEvents ? ps : new PrintStream(new ByteArrayOutputStream()));
+        StreamCLI cli = new StreamCLI(is, ps, eventQueue, visitor, data);
         hook.accept(data);
-
-        StreamCLI cli = new StreamCLI(is, ps, data);
-        cli.run();
+        try {
+            cli.run();
+        }
+        catch(NoSuchElementException ex) {
+            if(!ex.getMessage().contains("No line found"))
+                throw ex;
+        }
 
         String output = os.toString();
         assertEquals(expectedOutput, output);
@@ -41,10 +45,8 @@ class StreamCLITest {
                 "0>request: Building D cannot handle recipe xxx\n" +
                 "0>request: Try to get a non-existent Building\n" +
                 "0>0>Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput,
-                (data) -> {
-                    data.getSequenceStepper().attach(data.getExactBuilding("D"));
-                });
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
+                (data) -> {});
     }
 
     @Test
@@ -59,14 +61,13 @@ class StreamCLITest {
         String expectedOutput4 = "0>5>13>17>Simulation completed at time-step 18\n";
 
         Consumer<FactorySimulationData> hook = (data) -> {
-            Request request = new UserRequest("door", "D", 12, data);
-            data.addRequestToPendingList(request);
-            data.getSequenceStepper().attach(data.getExactBuilding(request.getTargetFactoryName()));
+            UserRequest request = new UserRequest("door", "D", 12, data);
+            data.addUserRequestToPendingList(request);
         };
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input1, expectedOutput1, hook);
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input2, expectedOutput2, hook);
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input3, expectedOutput3, hook);
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input4, expectedOutput4, hook);
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input1, expectedOutput1, false, hook);
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input2, expectedOutput2, false, hook);
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input3, expectedOutput3, false, hook);
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input4, expectedOutput4, false, hook);
     }
 
 
@@ -75,15 +76,137 @@ class StreamCLITest {
         String input = "114514\nstep\n \n step    0\n step step\nstep 5\nfinish simulation\n\nfinish\n";
         String expectedOutput = "0>Command not found: 114514\n" +
                 "0>step: Syntax error: step <steps>\n" +
-                "0>0>step: Argument error: steps must be between 1 and Integer.MAX_VALUE\n" +
+                "0>0>step: Argument error: steps must be between 1 and Integer.MAX_VALUE inclusive\n" +
                 "0>step: Argument error: steps must be an integer\n" +
                 "0>5>finish: Syntax error: finish (no arguments)\n" +
                 "5>5>Simulation completed at time-step 18\n";
-        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput,
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, input, expectedOutput, false,
                 (data) -> {
-                    Request request = new UserRequest("door", "D", 12, data);
-                    data.addRequestToPendingList(request);
-                    data.getSequenceStepper().attach(data.getExactBuilding(request.getTargetFactoryName()));
+                    UserRequest request = new UserRequest("door", "D", 12, data);
+                    data.addUserRequestToPendingList(request);
                 });
+    }
+
+    @Test
+    void testVerbosity() throws IOException {
+        String invalidInput = "verbose xxx xxx\nverbose xxx\nverbose -1\nverbose 3\n";
+        String invalidOutput = "0>verbose: Syntax error: verbose <verbosity>\n" +
+                "0>verbose: Argument error: verbosity must be an integer\n" +
+                "0>verbose: Argument error: steps must be between 0 and 2 inclusive\n" +
+                "0>verbose: Argument error: steps must be between 0 and 2 inclusive\n" +
+                "0>";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, invalidInput, invalidOutput, true,
+                (data) -> {});
+
+        String level0Input = "verbose 0\nrequest 'door' from 'D'\nfinish\n";
+        String level0Output = "0>0>0>[order complete] Order 0 completed (door) at time 18\n" +
+                "Simulation completed at time-step 18\n";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, level0Input, level0Output, true,
+                (data) -> {});
+
+        String level1Input = "verbose 1\nrequest 'door' from 'D'\nfinish\n";
+        String level1Output = "0>0>[ingredient assignment]: wood assigned to W to deliver to D\n" +
+                "[ingredient assignment]: handle assigned to Ha to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Ha\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "0>[ingredient delivered]: wood to D from W on cycle 1\n" +
+                "[ingredient delivered]: metal to Ha from M on cycle 1\n" +
+                "  0: handle is ready\n" +
+                "[ingredient delivered]: metal to Hi from M on cycle 2\n" +
+                "  0: hinge is ready\n" +
+                "  1: hinge is ready\n" +
+                "  2: hinge is ready\n" +
+                "[ingredient delivered]: metal to Hi from M on cycle 3\n" +
+                "  0: hinge is ready\n" +
+                "  1: hinge is ready\n" +
+                "[ingredient delivered]: hinge to D from Hi on cycle 3\n" +
+                "[ingredient delivered]: metal to Hi from M on cycle 4\n" +
+                "  0: hinge is ready\n" +
+                "[ingredient delivered]: hinge to D from Hi on cycle 4\n" +
+                "[ingredient delivered]: hinge to D from Hi on cycle 5\n" +
+                "[ingredient delivered]: handle to D from Ha on cycle 6\n" +
+                "  0: door is ready\n" +
+                "[order complete] Order 0 completed (door) at time 18\n" +
+                "Simulation completed at time-step 18\n";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, level1Input, level1Output, true,
+                (data) -> {});
+
+        String level2Input = "verbose 2\nrequest 'door' from 'D'\nfinish\n";
+        String level2Output = "0>0>[ingredient assignment]: wood assigned to W to deliver to D\n" +
+                "[ingredient assignment]: handle assigned to Ha to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Ha\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
+                "[ingredient assignment]: metal assigned to M to deliver to Hi\n" +
+                "0>[recipe selection]: D has DEFAULT on cycle 1\n" +
+                "  0: is not ready, waiting on {wood, handle, 3x hinge}\n" +
+                "[recipe selection]: Ha has DEFAULT on cycle 1\n" +
+                "  0: is not ready, waiting on {metal}\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 1\n" +
+                "  0: is not ready, waiting on {metal}\n" +
+                "  1: is not ready, waiting on {metal}\n" +
+                "  2: is not ready, waiting on {metal}\n" +
+                "[ingredient delivered]: wood to D from W on cycle 1\n" +
+                "[ingredient delivered]: metal to Ha from M on cycle 1\n" +
+                "  0: handle is ready\n" +
+                "[recipe selection]: D has DEFAULT on cycle 2\n" +
+                "  0: is not ready, waiting on {handle, 3x hinge}\n" +
+                "[recipe selection]: Ha has DEFAULT on cycle 2\n" +
+                "  0: is ready\n" +
+                "  Selecting 0\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 2\n" +
+                "  0: is not ready, waiting on {metal}\n" +
+                "  1: is not ready, waiting on {metal}\n" +
+                "  2: is not ready, waiting on {metal}\n" +
+                "[ingredient delivered]: metal to Hi from M on cycle 2\n" +
+                "  0: hinge is ready\n" +
+                "  1: hinge is ready\n" +
+                "  2: hinge is ready\n" +
+                "[recipe selection]: D has DEFAULT on cycle 3\n" +
+                "  0: is not ready, waiting on {handle, 3x hinge}\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 3\n" +
+                "  0: is ready\n" +
+                "  1: is ready\n" +
+                "  2: is ready\n" +
+                "  Selecting 0\n" +
+                "[ingredient delivered]: metal to Hi from M on cycle 3\n" +
+                "  0: hinge is ready\n" +
+                "  1: hinge is ready\n" +
+                "[ingredient delivered]: hinge to D from Hi on cycle 3\n" +
+                "[recipe selection]: D has DEFAULT on cycle 4\n" +
+                "  0: is not ready, waiting on {handle, 2x hinge}\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 4\n" +
+                "  0: is ready\n" +
+                "  1: is ready\n" +
+                "  Selecting 0\n" +
+                "[ingredient delivered]: metal to Hi from M on cycle 4\n" +
+                "  0: hinge is ready\n" +
+                "[ingredient delivered]: hinge to D from Hi on cycle 4\n" +
+                "[recipe selection]: D has DEFAULT on cycle 5\n" +
+                "  0: is not ready, waiting on {handle, hinge}\n" +
+                "[recipe selection]: Hi has DEFAULT on cycle 5\n" +
+                "  0: is ready\n" +
+                "  Selecting 0\n" +
+                "[ingredient delivered]: hinge to D from Hi on cycle 5\n" +
+                "[recipe selection]: D has DEFAULT on cycle 6\n" +
+                "  0: is not ready, waiting on {handle}\n" +
+                "[ingredient delivered]: handle to D from Ha on cycle 6\n" +
+                "  0: door is ready\n" +
+                "[recipe selection]: D has DEFAULT on cycle 7\n" +
+                "  0: is ready\n" +
+                "  Selecting 0\n" +
+                "[order complete] Order 0 completed (door) at time 18\n" +
+                "Simulation completed at time-step 18\n";
+        testCLIWithInputFile(FactorySimulationDataTest.doors1, level2Input, level2Output, true,
+                (data) -> {});
+
     }
 }

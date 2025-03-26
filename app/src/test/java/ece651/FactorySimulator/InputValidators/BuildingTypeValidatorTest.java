@@ -6,8 +6,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 
-import static ece651.FactorySimulator.FactorySimulationDataTest.loadJsonToData;
-
 import static org.junit.jupiter.api.Assertions.*;
 
 class BuildingTypeValidatorTest {

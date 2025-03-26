@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.InputValidators;
 
 import ece651.FactorySimulator.Builders.BuildingBuilder;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import org.junit.jupiter.api.Test;
 

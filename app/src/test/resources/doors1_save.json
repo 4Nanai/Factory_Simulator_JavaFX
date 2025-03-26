@@ -1,4 +1,5 @@
 {
+  "verbosity" : 0,
   "buildings" : [ {
     "type" : "door",
     "name" : "D",
@@ -100,13 +101,18 @@
     "latency" : 1
   } ],
   "requests" : [ {
-    "RequestUID" : 0,
-    "createTime" : 0,
+    "uid" : 0,
+    "create_time" : 0,
     "recipe" : "door",
     "source" : null,
     "target" : "D",
     "status" : "PENDING",
-    "latency" : 12
+    "latency" : 12,
+    "awaiting_ingredients" : {
+      "wood" : 1,
+      "handle" : 1,
+      "hinge" : 3
+    }
   } ],
   "sequence_stepper" : {
     "timestamp" : 0,

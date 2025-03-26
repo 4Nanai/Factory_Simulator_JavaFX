@@ -12,7 +12,7 @@ import java.util.List;
 class DataBuilderTest {
     @Test
     void testBuild() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
         DataBuilder ab = new DataBuilder(data);
         ab.build();
         List<Building> buildings = data.getBuildings();

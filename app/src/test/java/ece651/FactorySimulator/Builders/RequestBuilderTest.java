@@ -13,16 +13,15 @@ import java.io.IOException;
 class RequestBuilderTest {
     @Test
     void testRequestBuilder() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
         DataBuilder dataBuilder = new DataBuilder(data);
         dataBuilder.build();
         Request request = new UserRequest("door", "D", 1, data);
         Request request1 = new Request("hinge", "D", "Hi", 1, data);
         data.getRequests().add(request);
         data.getRequests().add(request1);
-        String json = JsonUtility.serialize(data);
-        FactorySimulationDataTest.saveJsonToFile(FactorySimulationDataTest.doors1_save_valid_requests, json);
-        FactorySimulationData newData = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1_save_valid_requests);
+        data.saveJsonToFile(FactorySimulationDataTest.doors1_save_valid_requests);
+        FactorySimulationData newData = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1_save_valid_requests);
         DataBuilder dataBuilder1 = new DataBuilder(newData);
         assertDoesNotThrow(dataBuilder1::build);
         assertDoesNotThrow(() -> newData.getExactBuilding("D").getRequest(request.getUid()));

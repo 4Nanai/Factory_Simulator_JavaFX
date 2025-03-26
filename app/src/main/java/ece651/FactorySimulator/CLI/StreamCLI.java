@@ -1,11 +1,12 @@
 package ece651.FactorySimulator.CLI;
 
-import ece651.FactorySimulator.CLI.Commands.FinishCommand;
-import ece651.FactorySimulator.CLI.Commands.ICLICommand;
-import ece651.FactorySimulator.CLI.Commands.RequestCommand;
-import ece651.FactorySimulator.CLI.Commands.StepCommand;
+import ece651.FactorySimulator.CLI.Commands.*;
+import ece651.FactorySimulator.Events.CLIEventVisitor;
+import ece651.FactorySimulator.Events.Core.EventBase;
+import ece651.FactorySimulator.Events.EventQueue;
+import ece651.FactorySimulator.Events.IEventConsumer;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 
 import java.io.InputStream;
 import java.io.PrintStream;
@@ -18,6 +19,8 @@ public class StreamCLI {
     private final PrintStream out;
 
     private final Map<String, ICLICommand> commands;
+    private final EventQueue eventQueue;
+    private final CLIEventVisitor eventVisitor;
 
     private final FactorySimulationData data;
 
@@ -30,6 +33,15 @@ public class StreamCLI {
 
         FinishCommand finishCommand = new FinishCommand();
         commands.put(finishCommand.getKeyword(), finishCommand);
+
+        SaveCommand saveCommand = new SaveCommand();
+        commands.put(saveCommand.getKeyword(), saveCommand);
+
+        LoadCommand loadCommand = new LoadCommand(eventQueue);
+        commands.put(loadCommand.getKeyword(), loadCommand);
+
+        VerbosityCommand verbosityCommand = new VerbosityCommand();
+        commands.put(verbosityCommand.getKeyword(), verbosityCommand);
     }
 
     public void run() {
@@ -46,10 +58,12 @@ public class StreamCLI {
             String[] parts = line.split(" +");
             String command = parts[0];
             if(commands.containsKey(command)) {
+                // Get the command and arguments
                 ICLICommand cmd = commands.get(command);
                 String[] args = new String[parts.length - 1];
                 System.arraycopy(parts, 1, args, 0, parts.length - 1);
 
+                // Execute the command
                 boolean checkFinish = false;
                 try {
                     checkFinish = cmd.execute(args, data);
@@ -58,8 +72,15 @@ public class StreamCLI {
                     out.println(cmd.getKeyword() + ": " + e.getMessage());
                 }
 
-                // Collect events and output them
+                // Process all events in the queue according to current verbosity
+                while(eventQueue.any()) {
+                    EventBase event = eventQueue.get();
+                    if(event.getVerbosity() <= data.getVerbosity()) {
+                        event.accept(eventVisitor);
+                    }
+                }
 
+                // Check simulation finish and exit if needed
                 if(checkFinish && !data.hasAnyRequests()) {
                     out.println("Simulation completed at time-step " + data.getSequenceStepper().getTimestamp());
                     break;
@@ -70,10 +91,12 @@ public class StreamCLI {
         }
     }
 
-    public StreamCLI(InputStream in, PrintStream out, FactorySimulationData data) {
+    public StreamCLI(InputStream in, PrintStream out, EventQueue eventQueue, CLIEventVisitor eventVisitor, FactorySimulationData data) {
         this.in = in;
         this.out = out;
         this.data = data;
+        this.eventQueue = eventQueue;
+        this.eventVisitor = eventVisitor;
         this.commands = new HashMap<>();
         loadCommands();
     }

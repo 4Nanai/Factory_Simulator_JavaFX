@@ -23,7 +23,7 @@ public class TypeTest {
 
     @Test
     void testReconstructType() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData("src/test/resources/doors1.json");
+        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
         List<Type> types = data.getTypes();
         List<Recipe> recipes = data.getRecipes();
         List<String> recipeName = new ArrayList<>();

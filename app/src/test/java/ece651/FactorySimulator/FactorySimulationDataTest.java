@@ -2,6 +2,7 @@ package ece651.FactorySimulator;
 
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
@@ -165,9 +166,10 @@ public class FactorySimulationDataTest {
 
     @Test
     void testRequestDeserialize() throws IOException {
-
         FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(doors1);
-        data.getRequests().add(new Request("Type", "Source", "Target", 1, data));
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
+        data.getRequests().add(new Request("door", "Source", "Target", 1, data));
         String json = JsonUtility.serialize(data);
         saveJsonToFile(doors1_save_requests, json);
         FactorySimulationData data1 = FactorySimulationDataTest.loadJsonToData(doors1_save_requests);
@@ -178,8 +180,10 @@ public class FactorySimulationDataTest {
     @Test
     void testRemoveInvalidRequest() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
         assertThrows(IllegalArgumentException.class, () -> data.removeRequest(0));
-        Request req = new Request("test", "test", "test", 1, data);
+        Request req = new Request("door", "test", "test", 1, data);
         data.getRequestMap().put(req.getUid(), req);
         assertThrows(RuntimeException.class, () -> data.removeRequest(req.getUid()));
     }
@@ -187,18 +191,20 @@ public class FactorySimulationDataTest {
     @Test
     void testSimulationHasFinished() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
         assertFalse(data.hasAnyRequests());
-        data.getRequests().add(new Request("Type", "Source", "Target", 1, data));
+        data.getRequests().add(new Request("door", "Source", "Target", 1, data));
         assertTrue(data.hasAnyRequests());
     }
 
     @Test
     void testSimulationHasFinishedWithStep() throws IOException {
         FactorySimulationData data = loadJsonToData(doors1);
-        DataBuilder builder = new DataBuilder(data);
-        builder.build();
+        EventQueue eventQueue = new EventQueue();
+        TestUtility.buildData(data, eventQueue);
         assertFalse(data.hasAnyRequests());
-        data.addRequestToPendingList(new UserRequest("door", "D", 12, data));
+        data.addUserRequestToPendingList(new UserRequest("door", "D", 12, data));
         Building D = data.getExactBuilding("D");
         assertTrue(data.hasAnyRequests());
         SequenceStepper stepper = data.getSequenceStepper();

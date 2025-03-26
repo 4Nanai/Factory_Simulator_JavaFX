@@ -15,7 +15,7 @@ class RecipeBuilderTest {
 
     @Test
     void testBuild() throws IOException {
-        FactorySimulationData data = FactorySimulationDataTest.loadJsonToData(FactorySimulationDataTest.doors1);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(FactorySimulationDataTest.doors1);
         Recipe originalRecipe = data.getRecipes().get(0);
         DataBuilder db = new DataBuilder(data);
         db.build();
