@@ -20,7 +20,7 @@ class BuildingTypeValidatorTest {
     }
 
     public static FactorySimulationData buildMap(String fileName) throws IOException {
-        FactorySimulationData data = loadJsonToData(fileName);
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(fileName);
         DataBuilder db = new DataBuilder(data);
         db.build();
         return data;
