@@ -3,7 +3,6 @@ package ece651.FactorySimulator.Builders;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.Mine;
-import ece651.FactorySimulator.Events.IEventConsumer;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 
@@ -46,6 +45,13 @@ public class BuildingBuilder extends DataBuilder {
         int size = buildings.size();
         for (int i = 0; i < size; i++) {
             Building building = buildings.remove(0);
+
+            // Check Building Policies
+            if (building.getRecipeSelectionPolicy() == null) {
+                assert data.getDefaultRecipeSelectionPolicy() != null;
+                building.setRecipeSelectionPolicy(data.getDefaultRecipeSelectionPolicy());
+            }
+
             if (building.isFactory()) {
                 Factory factory = new Factory(building, data, eventProducer);
                 buildings.add(factory);

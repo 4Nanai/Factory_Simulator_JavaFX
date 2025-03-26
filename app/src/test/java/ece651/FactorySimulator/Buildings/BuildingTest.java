@@ -1,7 +1,6 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Builders.DataBuilder;
-import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
@@ -75,8 +74,9 @@ public class BuildingTest {
     @Test
     void testReconstructBuilding() throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
-        BuildingBuilder bb = new BuildingBuilder(data, new EventQueue());
-        bb.build();
+        DataBuilder db = new DataBuilder(data);
+        db.setEventProducer(new EventQueue());
+        db.build();
         List<Building> buildings = data.getBuildings();
         assertEquals(5, buildings.size());
         testBuildingsUsingDoors1(buildings);

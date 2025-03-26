@@ -2,6 +2,7 @@
   "verbosity" : 0,
   "buildings" : [ {
     "type" : "door",
+    "readyRequests" : { },
     "name" : "D",
     "mine" : [ ],
     "sources" : [ "W", "Hi", "Ha" ],
@@ -11,9 +12,17 @@
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
-    "upstream_factories" : [ ]
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "FIFO"
+      }
+    }
   }, {
     "type" : "handle",
+    "readyRequests" : { },
     "name" : "Ha",
     "mine" : [ ],
     "sources" : [ "M" ],
@@ -23,9 +32,17 @@
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
-    "upstream_factories" : [ ]
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "FIFO"
+      }
+    }
   }, {
     "type" : "hinge",
+    "readyRequests" : { },
     "name" : "Hi",
     "mine" : [ ],
     "sources" : [ "M" ],
@@ -35,9 +52,19 @@
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
-    "upstream_factories" : [ ]
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "FIFO"
+      }
+    }
   }, {
     "type" : null,
+    "readyRequests" : {
+      "0" : "wood"
+    },
     "name" : "W",
     "mine" : [ "wood" ],
     "sources" : [ ],
@@ -47,9 +74,19 @@
     "resources" : { },
     "is_busy" : true,
     "current_time" : 2,
-    "upstream_factories" : [ ]
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "FIFO"
+      }
+    }
   }, {
     "type" : null,
+    "readyRequests" : {
+      "0" : "metal"
+    },
     "name" : "M",
     "mine" : [ "metal" ],
     "sources" : [ ],
@@ -59,7 +96,14 @@
     "resources" : { },
     "is_busy" : true,
     "current_time" : 2,
-    "upstream_factories" : [ ]
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "FIFO"
+      }
+    }
   } ],
   "types" : [ {
     "name" : "door",
@@ -143,5 +187,13 @@
   },
   "uid_generator" : {
     "uid" : 4
-  }
+  },
+  "default_recipe_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "FIFO",
+      "policy_name" : "FIFO"
+    }
+  },
+  "default_source_selection_policy" : null
 }

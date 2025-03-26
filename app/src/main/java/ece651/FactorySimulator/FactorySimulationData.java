@@ -4,10 +4,12 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UidGenerator;
 import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import ece651.FactorySimulator.Types.Type;
 
@@ -43,6 +45,18 @@ public class FactorySimulationData {
     @JsonProperty("uid_generator")
     private final UidGenerator uidGenerator;
 
+    @JsonProperty("default_recipe_selection_policy")
+    private IRecipeSelectionPolicy defaultRecipeSelectionPolicy;
+
+    @JsonIgnore
+    private final Map<String, IRecipeSelectionPolicy> recipeSelectionPolicyMap;
+
+    @JsonProperty("default_source_selection_policy")
+    private ISourceSelectionPolicy defaultSourceSelectionPolicy;
+
+    @JsonIgnore
+    private final Map<String, ISourceSelectionPolicy> sourceSelectionPolicyMap;
+
     @JsonIgnore
     private final Map<String, Building> buildingMap;
     @JsonIgnore
@@ -62,6 +76,8 @@ public class FactorySimulationData {
         this.requests = new ArrayList<>();
         this.sequenceStepper = new SequenceStepper();
         this.uidGenerator = new UidGenerator();
+        this.recipeSelectionPolicyMap = new HashMap<>();
+        this.sourceSelectionPolicyMap = new HashMap<>();
         this.buildingMap = new HashMap<>();
         this.typeMap = new HashMap<>();
         this.recipeMap = new HashMap<>();
@@ -119,6 +135,35 @@ public class FactorySimulationData {
         if (requestMap.containsKey(uid)) return requestMap.get(uid);
         throw new IllegalArgumentException("Try to get a non-existent Request");
     }
+
+    /**
+     * Get default recipe selection policy
+     * @return the default recipe selection policy
+     */
+    public IRecipeSelectionPolicy getDefaultRecipeSelectionPolicy() {
+        return defaultRecipeSelectionPolicy;
+    }
+
+    /**
+     * Get default source selection policy
+     * @return the default source selection policy
+     */
+    public ISourceSelectionPolicy getDefaultSourceSelectionPolicy() {
+        return defaultSourceSelectionPolicy;
+    }
+
+    // Get recipe selection policy by name
+    public IRecipeSelectionPolicy getExactRecipeSelectionPolicy(String name) {
+        if (recipeSelectionPolicyMap.containsKey(name)) return recipeSelectionPolicyMap.get(name);
+        throw new IllegalArgumentException("Try to get a non-existent Recipe Selection Policy");
+    }
+
+    // Get source selection policy by name
+    public ISourceSelectionPolicy getExactSourceSelectionPolicy(String name) {
+        if (sourceSelectionPolicyMap.containsKey(name)) return sourceSelectionPolicyMap.get(name);
+        throw new IllegalArgumentException("Try to get a non-existent Source Selection Policy");
+    }
+
     // Get building Map
     @JsonIgnore
     public Map<String, Building> getBuildingMap() {
@@ -138,6 +183,26 @@ public class FactorySimulationData {
     @JsonIgnore
     public Map<Integer, Request> getRequestMap() {
         return requestMap;
+    }
+    // Get recipe selection policy map
+    @JsonIgnore
+    public Map<String, IRecipeSelectionPolicy> getRecipeSelectionPolicyMap() {
+        return recipeSelectionPolicyMap;
+    }
+    // Get source selection policy map
+    @JsonIgnore
+    public Map<String, ISourceSelectionPolicy> getSourceSelectionPolicyMap() {
+        return sourceSelectionPolicyMap;
+    }
+
+    @JsonIgnore
+    public void setDefaultRecipeSelectionPolicy(IRecipeSelectionPolicy defaultRecipeSelectionPolicy) {
+        this.defaultRecipeSelectionPolicy = defaultRecipeSelectionPolicy;
+    }
+
+    @JsonIgnore
+    public void setDefaultSourceSelectionPolicy(ISourceSelectionPolicy defaultSourceSelectionPolicy) {
+        this.defaultSourceSelectionPolicy = defaultSourceSelectionPolicy;
     }
 
     @JsonIgnore

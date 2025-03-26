@@ -7,6 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
 import ece651.FactorySimulator.Recipes.ProcessedRecipe;
 import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
@@ -65,6 +66,10 @@ public class Building implements ISteppable {
     // List of upstream building names chosen by current policy
     protected Set<String> upstream = new LinkedHashSet<>();
 
+    @JsonProperty("request_selection_policy")
+    // The request selection policy
+    protected IRecipeSelectionPolicy recipeSelectionPolicy = null;
+
     @JsonIgnore
     // The factory simulation data
     protected FactorySimulationData data = null;
@@ -97,6 +102,7 @@ public class Building implements ISteppable {
         this.isBusy = building.isBusy;
         this.currentTime = building.currentTime;
         this.upstream = building.upstream;
+        this.recipeSelectionPolicy = building.recipeSelectionPolicy;
         this.data = data;
         this.eventQueue = eventQueue;
     }
@@ -165,6 +171,11 @@ public class Building implements ISteppable {
         this.pendingRequest.add(uid);
     }
 
+    @JsonIgnore
+    public List<Integer> getWaitingRequest() {
+        return List.copyOf(waitingRequest);
+    }
+
     /**
      * Get the exact request from the data.
      * @param uid the uid of the request to get
@@ -218,6 +229,22 @@ public class Building implements ISteppable {
     @JsonIgnore
     public boolean isFactory() {
         return this.typeName != null;
+    }
+
+    /**
+     * Get the factory request selection policy.
+     * @return the request selection policy
+     */
+    public IRecipeSelectionPolicy getRecipeSelectionPolicy() {
+        return recipeSelectionPolicy;
+    }
+
+    /**
+     * Set the factory request selection policy.
+     * @param recipeSelectionPolicy the request selection policy to set
+     */
+    public void setRecipeSelectionPolicy(IRecipeSelectionPolicy recipeSelectionPolicy) {
+        this.recipeSelectionPolicy = recipeSelectionPolicy;
     }
 
     // ********** Core logic ********* //
@@ -284,14 +311,6 @@ public class Building implements ISteppable {
                 target.handlePendingRequest();
             }
         }
-    }
-
-    private void setSourceSelectionEvent(Request request, String ingredient, int eventSequence, SourceSelectionResultEvent sourceSelectionResultEvent) {
-        // Set event building name, recipe name, index, ingredient name
-        sourceSelectionResultEvent.setBuildingName(this.name);
-        sourceSelectionResultEvent.setRecipeName(request.getRecipeName());
-        sourceSelectionResultEvent.setIngredientIndex(eventSequence);
-        sourceSelectionResultEvent.setIngredientName(ingredient);
     }
 
     /**
@@ -386,7 +405,7 @@ public class Building implements ISteppable {
             return;
         }
 
-        Request request = applyRecipeSelectionPolicy();
+        Request request = this.recipeSelectionPolicy.applyRecipeSelectionPolicy(this);
 
         // Trigger recipe selection event
         triggerRecipeSelectionEvent(request);
@@ -408,31 +427,31 @@ public class Building implements ISteppable {
         }
     }
 
-    /**
-     * Selects a request from the waiting list based on the Request selection policy.
-     * The selected request is removed from the waiting list and added to the working request list.
-     */
-    protected Request applyRecipeSelectionPolicy() {
-        // Get all ready requests
-        Map<Integer, String> readyRequests = getReadyRequests();
-        // If there are no ready requests, return null
-        if (readyRequests.isEmpty()) {
-            return null;
-        }
-        // Apply the request selection policy
-        int minIndex = Collections.min(readyRequests.keySet());
-        Request request = getRequest(waitingRequest.get(minIndex));
-
-        // Set the request status to READY
-        request.setStatus(RequestStatus.READY);
-        return request;
-    }
+//    /**
+//     * Selects a request from the waiting list based on the Request selection policy.
+//     * The selected request is removed from the waiting list and added to the working request list.
+//     */
+//    protected Request applyRecipeSelectionPolicy() {
+//        // Get all ready requests
+//        Map<Integer, String> readyRequests = getReadyRequests();
+//        // If there are no ready requests, return null
+//        if (readyRequests.isEmpty()) {
+//            return null;
+//        }
+//        // Apply the request selection policy
+//        int minIndex = Collections.min(readyRequests.keySet());
+//        Request request = getRequest(waitingRequest.get(minIndex));
+//
+//        // Set the request status to READY
+//        request.setStatus(RequestStatus.READY);
+//        return request;
+//    }
 
     /**
      * Returns a map of indices and recipe names for requests that have enough resources.
      * The key is the index in the waitingRequest list, and the value is the recipe name.
      */
-    protected Map<Integer, String> getReadyRequests() {
+    public Map<Integer, String> getReadyRequests() {
         Map<Integer, String> readyRequests = new HashMap<>();
         // Traverse the waitingRequest list
         // Check if the request is ready to be processed
@@ -674,6 +693,21 @@ public class Building implements ISteppable {
         // Trigger source selection event
         EventBase sourceSelectionEvent = new SourceSelectionHeaderEvent(this.name, "DEFAULT", request.getRecipeName(), data.getSequenceStepper().getTimestamp());
         postEvent(sourceSelectionEvent);
+    }
+
+    /**
+     * Posts a source selection result event to the event queue.
+     *
+     * @param request the request that triggered the event
+     * @param ingredient the name of the ingredient
+     * @param eventSequence the sequence number of the event
+     */
+    private void setSourceSelectionEvent(Request request, String ingredient, int eventSequence, SourceSelectionResultEvent sourceSelectionResultEvent) {
+        // Set event building name, recipe name, index, ingredient name
+        sourceSelectionResultEvent.setBuildingName(this.name);
+        sourceSelectionResultEvent.setRecipeName(request.getRecipeName());
+        sourceSelectionResultEvent.setIngredientIndex(eventSequence);
+        sourceSelectionResultEvent.setIngredientName(ingredient);
     }
 
     /**
