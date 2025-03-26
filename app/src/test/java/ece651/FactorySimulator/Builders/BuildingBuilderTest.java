@@ -3,8 +3,6 @@ package ece651.FactorySimulator.Builders;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.FactorySimulationDataTest;
-import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
@@ -29,7 +27,7 @@ class BuildingBuilderTest {
     @Test
     void testEventProducerInjection() throws IOException {
         EventQueue eventQueue = new EventQueue();
-        assertFalse(eventQueue.any());
+        assertFalse(eventQueue.hasAny());
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, eventQueue);
         UserRequest request = new UserRequest("door", "D", 12, data);
         data.addUserRequestToPendingList(request);
@@ -37,7 +35,7 @@ class BuildingBuilderTest {
         Building D = data.getExactBuilding("D");
         stepper.attach(D);
         stepper.step();
-        assertTrue(eventQueue.any());
+        assertTrue(eventQueue.hasAny());
     }
 
     @Test

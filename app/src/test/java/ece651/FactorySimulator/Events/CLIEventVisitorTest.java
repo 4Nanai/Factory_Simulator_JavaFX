@@ -70,7 +70,7 @@ class CLIEventVisitorTest {
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         PrintStream ps = new PrintStream(os);
         CLIEventVisitor visitor = new CLIEventVisitor(ps);
-        while(queue.any()) {
+        while(queue.hasAny()) {
             queue.get().accept(visitor);
         }
         String expected = "[ingredient assignment]: Recipe assigned to Source to deliver to Target\n" +
