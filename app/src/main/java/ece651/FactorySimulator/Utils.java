@@ -22,4 +22,16 @@ public class Utils {
             fileWriter.write(content);
         }
     }
+
+    public static <T> boolean isAt(T[] array, int index, T value) {
+        return index >= 0 && index < array.length && array[index].equals(value);
+    }
+
+    public static boolean isStringLiteral(String argument) {
+        return argument.startsWith("'") && argument.endsWith("'");
+    }
+
+    public static String removeStringLiteral(String argument) {
+        return argument.substring(1, argument.length() - 1);
+    }
 }

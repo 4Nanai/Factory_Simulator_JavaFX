@@ -5,6 +5,7 @@ import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.Types.Type;
+import ece651.FactorySimulator.Utils;
 
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -19,14 +20,14 @@ public class RequestCommand implements ICLICommand {
     public boolean execute(String[] args, FactorySimulationData data) {
         if(args.length != 3
                 || !args[1].equals("from")
-                || !(args[0].matches("'.+'") && args[2].matches("'.+'"))
+                || !(Utils.isStringLiteral(args[0]) && Utils.isStringLiteral(args[2]))
         ) {
             throw new IllegalArgumentException("Syntax error: request '<item>' from '<building>'");
         }
 
-        String recipeName = args[0].substring(1, args[0].length() - 1);
+        String recipeName = Utils.removeStringLiteral(args[0]);
 
-        String buildingName = args[2].substring(1, args[2].length() - 1);
+        String buildingName = Utils.removeStringLiteral(args[2]);
         Building building = data.getExactBuilding(buildingName); // propagates exception if not found
 
         // Check if the building can handle the corresponding recipe
