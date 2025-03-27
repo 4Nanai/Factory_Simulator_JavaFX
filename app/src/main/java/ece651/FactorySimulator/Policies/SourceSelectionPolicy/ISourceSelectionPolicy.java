@@ -3,6 +3,9 @@ package ece651.FactorySimulator.Policies.SourceSelectionPolicy;
 import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
+
+import java.util.List;
 
 /**
  * This interface defines the source selection policy for buildings.
@@ -19,5 +22,5 @@ import ece651.FactorySimulator.Buildings.Building;
         @JsonSubTypes.Type(value = DefaultSourceSelectionPolicy.class, name = "DEFAULT")
 })
 public interface ISourceSelectionPolicy {
-    Building applySourcePolicy(Building thisBuilding);
+    Building applySourcePolicy(Building thisBuilding, List<Building> sources, SourceSelectionResultEvent event);
 }

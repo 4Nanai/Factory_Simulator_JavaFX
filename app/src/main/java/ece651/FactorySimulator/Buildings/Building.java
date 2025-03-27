@@ -321,18 +321,12 @@ public class Building implements ISteppable {
         int eventSequence = 0;
         for (String ingredient : ingredients) {
             for (int i = 0; i < recipe.getIngredientAmount(ingredient); i++) {
-                // Initialize the source selection event body
-                SourceSelectionResultEvent sourceSelectionResultEvent = new SourceSelectionResultEvent();
-                // Set sourceSelectionResult before finding source
-                setSourceSelectionEvent(request, ingredient, eventSequence++, sourceSelectionResultEvent);
+                SourceSelectionResultEvent sourceSelectionResultEvent = initializeSourceSelectionResultEvent(request, ingredient, eventSequence);
                 // Get the target source building for the ingredient
                 Building target = findSource(ingredient, sourceSelectionResultEvent);
                 // Record the upstream building
                 upstream.add(target.getName());
-                // Set source select event selected factory name
-                sourceSelectionResultEvent.setSelectedFactoryName(target.getName());
-                // Post the source selection event
-                postEvent(sourceSelectionResultEvent);
+                postSourceSelectionResultEvent(sourceSelectionResultEvent, target);
 
                 Request newRequest = new Request(ingredient, this.name, target.getName(), data.getExactRecipe(ingredient).getLatency(), data);
                 data.addRequestToPendingList(newRequest);
@@ -345,6 +339,8 @@ public class Building implements ISteppable {
             }
         }
     }
+
+
 
     /**
      * Finds the source building for the given ingredient.
@@ -731,16 +727,34 @@ public class Building implements ISteppable {
     /**
      * Posts a source selection result event to the event queue.
      *
+     * @param sourceSelectionResultEvent the source selection result event
+     * @param target the target building
+     */
+    private void postSourceSelectionResultEvent(SourceSelectionResultEvent sourceSelectionResultEvent, Building target) {
+        // Set source select event selected factory name
+        sourceSelectionResultEvent.setSelectedFactoryName(target.getName());
+        // Post the source selection event
+        postEvent(sourceSelectionResultEvent);
+    }
+
+    /**
+     * Initializes the source selection event body.
+     *
      * @param request the request that triggered the event
      * @param ingredient the name of the ingredient
      * @param eventSequence the sequence number of the event
+     * @return the initialized source selection event
      */
-    private void setSourceSelectionEvent(Request request, String ingredient, int eventSequence, SourceSelectionResultEvent sourceSelectionResultEvent) {
+    private SourceSelectionResultEvent initializeSourceSelectionResultEvent(Request request, String ingredient, int eventSequence) {
+        // Initialize the source selection event body
+        SourceSelectionResultEvent sourceSelectionResultEvent = new SourceSelectionResultEvent();
+        // Set sourceSelectionResult before finding source
         // Set event building name, recipe name, index, ingredient name
         sourceSelectionResultEvent.setBuildingName(this.name);
         sourceSelectionResultEvent.setRecipeName(request.getRecipeName());
         sourceSelectionResultEvent.setIngredientIndex(eventSequence);
         sourceSelectionResultEvent.setIngredientName(ingredient);
+        return sourceSelectionResultEvent;
     }
 
     /**
