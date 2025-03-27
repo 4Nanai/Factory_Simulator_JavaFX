@@ -20,5 +20,6 @@ import ece651.FactorySimulator.Requests.Request;
         @JsonSubTypes.Type(value = ReadyRecipeSelectionPolicy.class, name = "READY")
 })
 public interface IRecipeSelectionPolicy {
+    String getPolicyName();
     Request applyRecipeSelectionPolicy(Building building);
 }
