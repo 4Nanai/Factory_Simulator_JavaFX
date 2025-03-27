@@ -449,10 +449,10 @@ public class Building implements ISteppable {
     private void triggerRecipeSelectionEvent(Request request) {
         if (request == null) {
             // Trigger recipe selection event with no selected recipe
-            postRecipeSelectionEvent("DEFAULT", -1);
+            postRecipeSelectionEvent(this.getRecipeSelectionPolicy().getPolicyName(), -1);
         } else {
             // Trigger recipe selection event with selected recipe
-            postRecipeSelectionEvent("DEFAULT", waitingRequest.indexOf(request.getUid()));
+            postRecipeSelectionEvent(this.getRecipeSelectionPolicy().getPolicyName(), waitingRequest.indexOf(request.getUid()));
         }
     }
 

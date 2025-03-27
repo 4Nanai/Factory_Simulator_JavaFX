@@ -15,6 +15,7 @@ public class SJFRecipeSelectionPolicy implements IRecipeSelectionPolicy {
     @JsonProperty("policy_name")
     private String policyName = "sjf";
 
+    @Override
     public String getPolicyName() {
         return policyName;
     }
