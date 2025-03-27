@@ -8,6 +8,8 @@ import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.ReadyRecipeSelecti
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.SJFRecipeSelectionPolicy;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import org.junit.jupiter.api.Test;
 
 import java.io.*;
@@ -17,7 +19,7 @@ import java.util.function.Consumer;
 import static org.junit.jupiter.api.Assertions.*;
 
 class StreamCLITest {
-    private void testCLIWithInputFile(String filePath, String input, String expectedOutput, boolean showEvents, Consumer<FactorySimulationData> hook) throws IOException {
+    private String testCLIWithInputFile(String filePath, String input, String expectedOutput, boolean showEvents, Consumer<FactorySimulationData> hook) throws IOException {
         InputStream is = new ByteArrayInputStream(input.getBytes());
         ByteArrayOutputStream os = new ByteArrayOutputStream();
         PrintStream ps = new PrintStream(os);
@@ -37,6 +39,7 @@ class StreamCLITest {
 
         String output = os.toString();
         assertEquals(expectedOutput, output);
+        return output;
     }
 
     @Test
@@ -282,25 +285,43 @@ class StreamCLITest {
     @Test
     void testRequestPolicyDefault() throws IOException {
         String input = "set policy request 'sjf' on 'D'\n"
-                + "save src/test/resources/policy_test_d_sjf.json\n"
+                + "save src/test/resources/PolicyJsonTestFile/policy_test_d_sjf.json\n"
                 + "set policy request default on 'D'\n"
-                + "save src/test/resources/policy_test_d_default.json\n"
+                + "save src/test/resources/PolicyJsonTestFile/policy_test_d_default.json\n"
                 + "set policy request 'ready' on default\n"
-                + "save src/test/resources/policy_test_default_ready.json\n";
+                + "save src/test/resources/PolicyJsonTestFile/policy_test_default_ready.json\n";
         String expectedOutput = "0>0>0>0>0>0>0>";
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {});
 
-        FactorySimulationData data1 = TestUtility.getBuiltData("src/test/resources/policy_test_d_sjf.json", new EventQueue());
+        FactorySimulationData data1 = TestUtility.getBuiltData("src/test/resources/PolicyJsonTestFile/policy_test_d_sjf.json", new EventQueue());
         assertEquals(SJFRecipeSelectionPolicy.class, data1.getExactBuilding("D").getRecipeSelectionPolicy().getClass());
 
-        FactorySimulationData data2 = TestUtility.getBuiltData("src/test/resources/policy_test_d_default.json", new EventQueue());
+        FactorySimulationData data2 = TestUtility.getBuiltData("src/test/resources/PolicyJsonTestFile/policy_test_d_default.json", new EventQueue());
         assertEquals(DefaultRecipeSelectionPolicyAdaptor.class, data2.getExactBuilding("D").getRecipeSelectionPolicy().getClass());
         assertEquals(data2.getDefaultRecipeSelectionPolicy(), data2.getExactBuilding("D").getRecipeSelectionPolicy());
 
-        FactorySimulationData data3 = TestUtility.getBuiltData("src/test/resources/policy_test_default_ready.json", new EventQueue());
+        FactorySimulationData data3 = TestUtility.getBuiltData("src/test/resources/PolicyJsonTestFile/policy_test_default_ready.json", new EventQueue());
         assertEquals(DefaultRecipeSelectionPolicyAdaptor.class, data3.getExactBuilding("D").getRecipeSelectionPolicy().getClass());
         assertEquals(data3.getDefaultRecipeSelectionPolicy(), data3.getExactBuilding("D").getRecipeSelectionPolicy());
         assertEquals(ReadyRecipeSelectionPolicy.class, data3.getDefaultRecipeSelectionPolicy().getActualPolicy().getClass());
+    }
+
+    @Test
+    void testSimplelatSourceSelectionPolicy() throws IOException {
+        String level2Input = "verbose 2\nset policy source 'simplelat' on *\nrequest 'door' from 'D'\nstep 3\nrequest 'door' from 'D'\nfinish\n";
+        String level2Output = new String(Files.readAllBytes(Paths.get("src/test/resources/PolicyJsonTestFile/simplelat_test_output.txt")));
+        testCLIWithInputFile(TestUtility.doors1, level2Input, level2Output, true,
+                (data) -> {});
+    }
+
+    @Test
+    void testSimplelatAndQlenPolicy() throws IOException {
+        String level2Input = "verbose 2\nset policy source 'qlen' on *\nrequest 'door' from 'D'\nstep 3\nrequest 'door' from 'D'\nfinish\n";
+        String qlenOutput = new String(Files.readAllBytes(Paths.get("src/test/resources/PolicyJsonTestFile/qlen_test_output.txt")));
+        String simplelatOutput = new String(Files.readAllBytes(Paths.get("src/test/resources/PolicyJsonTestFile/simplelat_test_output.txt")));
+        String output = testCLIWithInputFile(TestUtility.doors1, level2Input, qlenOutput, true,
+                (data) -> {});
+        assertNotEquals(simplelatOutput, output);
     }
 }

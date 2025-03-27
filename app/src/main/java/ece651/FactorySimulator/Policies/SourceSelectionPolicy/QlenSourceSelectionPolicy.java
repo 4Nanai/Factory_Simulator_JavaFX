@@ -37,7 +37,7 @@ public class QlenSourceSelectionPolicy implements ISourceSelectionPolicy{
             }
         }
         if (selectedSource == null) {
-            throw new IllegalArgumentException("No source found for ingredient: " + event.getIngredientName());
+            throw new RuntimeException("Logic error: cannot find source for " + event.getIngredientName());
         }
         event.setFactoryScores(factoryScores);
         return selectedSource;
