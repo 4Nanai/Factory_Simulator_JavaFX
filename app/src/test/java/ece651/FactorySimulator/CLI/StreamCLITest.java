@@ -4,6 +4,9 @@ import ece651.FactorySimulator.Events.CLIEventVisitor;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.FactorySimulationDataTest;
+import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
+import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.ReadyRecipeSelectionPolicy;
+import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.SJFRecipeSelectionPolicy;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
@@ -275,5 +278,30 @@ class StreamCLITest {
                 "0>";
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {});
+    }
+
+    @Test
+    void testRequestPolicyDefault() throws IOException {
+        String input = "set policy request 'sjf' on 'D'\n"
+                + "save src/test/resources/policy_test_d_sjf.json\n"
+                + "set policy request default on 'D'\n"
+                + "save src/test/resources/policy_test_d_default.json\n"
+                + "set policy request 'ready' on default\n"
+                + "save src/test/resources/policy_test_default_ready.json\n";
+        String expectedOutput = "0>0>0>0>0>0>0>";
+        testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
+                (data) -> {});
+
+        FactorySimulationData data1 = TestUtility.getBuiltData("src/test/resources/policy_test_d_sjf.json", new EventQueue());
+        assertEquals(SJFRecipeSelectionPolicy.class, data1.getExactBuilding("D").getRecipeSelectionPolicy().getClass());
+
+        FactorySimulationData data2 = TestUtility.getBuiltData("src/test/resources/policy_test_d_default.json", new EventQueue());
+        assertEquals(DefaultRecipeSelectionPolicyAdaptor.class, data2.getExactBuilding("D").getRecipeSelectionPolicy().getClass());
+        assertEquals(data2.getDefaultRecipeSelectionPolicy(), data2.getExactBuilding("D").getRecipeSelectionPolicy());
+
+        FactorySimulationData data3 = TestUtility.getBuiltData("src/test/resources/policy_test_default_ready.json", new EventQueue());
+        assertEquals(DefaultRecipeSelectionPolicyAdaptor.class, data3.getExactBuilding("D").getRecipeSelectionPolicy().getClass());
+        assertEquals(data3.getDefaultRecipeSelectionPolicy(), data3.getExactBuilding("D").getRecipeSelectionPolicy());
+        assertEquals(ReadyRecipeSelectionPolicy.class, data3.getDefaultRecipeSelectionPolicy().getActualPolicy().getClass());
     }
 }

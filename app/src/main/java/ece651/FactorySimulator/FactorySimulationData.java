@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
@@ -43,7 +44,7 @@ public class FactorySimulationData {
     private final UidGenerator uidGenerator;
 
     @JsonProperty("default_recipe_selection_policy")
-    private IRecipeSelectionPolicy defaultRecipeSelectionPolicy;
+    private DefaultRecipeSelectionPolicyAdaptor defaultRecipeSelectionPolicy;
 
     @JsonIgnore
     private final Map<String, IRecipeSelectionPolicy> recipeSelectionPolicyMap;
@@ -137,7 +138,7 @@ public class FactorySimulationData {
      * Get default recipe selection policy
      * @return the default recipe selection policy
      */
-    public IRecipeSelectionPolicy getDefaultRecipeSelectionPolicy() {
+    public DefaultRecipeSelectionPolicyAdaptor getDefaultRecipeSelectionPolicy() {
         return defaultRecipeSelectionPolicy;
     }
 
@@ -193,8 +194,15 @@ public class FactorySimulationData {
     }
 
     @JsonIgnore
-    public void setDefaultRecipeSelectionPolicy(IRecipeSelectionPolicy defaultRecipeSelectionPolicy) {
+    public void setDefaultRecipeSelectionPolicy(DefaultRecipeSelectionPolicyAdaptor defaultRecipeSelectionPolicy) {
         this.defaultRecipeSelectionPolicy = defaultRecipeSelectionPolicy;
+    }
+
+    @JsonIgnore
+    public void setDefaultRecipeSelectionActualPolicy(IRecipeSelectionPolicy actualPolicy) {
+        if(actualPolicy instanceof DefaultRecipeSelectionPolicyAdaptor)
+            actualPolicy = ((DefaultRecipeSelectionPolicyAdaptor) actualPolicy).getActualPolicy();
+        this.defaultRecipeSelectionPolicy.setActualPolicy(actualPolicy);
     }
 
     @JsonIgnore

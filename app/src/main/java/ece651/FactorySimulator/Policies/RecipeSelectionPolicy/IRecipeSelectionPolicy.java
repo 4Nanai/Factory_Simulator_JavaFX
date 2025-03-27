@@ -15,7 +15,7 @@ import ece651.FactorySimulator.Requests.Request;
         property = "type")
 @JsonSubTypes({
         @JsonSubTypes.Type(value = FIFORecipeSelectionPolicy.class, name = "FIFO"),
-        @JsonSubTypes.Type(value = DefaultRecipeSelectionPolicy.class, name = "DEFAULT"),
+        @JsonSubTypes.Type(value = DefaultRecipeSelectionPolicyAdaptor.class, name = "DEFAULT"),
         @JsonSubTypes.Type(value = SJFRecipeSelectionPolicy.class, name = "SJF"),
         @JsonSubTypes.Type(value = ReadyRecipeSelectionPolicy.class, name = "READY")
 })
