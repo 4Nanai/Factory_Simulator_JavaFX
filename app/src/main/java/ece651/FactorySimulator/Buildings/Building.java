@@ -249,6 +249,28 @@ public class Building implements ISteppable {
     }
 
     /**
+     * Checks if the building is busy.
+     *
+     * @return true if the building is busy, false otherwise
+     */
+    @JsonIgnore
+    public boolean isBusy() {
+        return isBusy;
+    }
+
+    /**
+     * Get the current working request.
+     * @return the current working request
+     */
+    @JsonIgnore
+    public int getCurrentWorkingRequest() {
+        if (workingRequest.isEmpty()) {
+            throw new IllegalArgumentException("No working request found");
+        }
+        return workingRequest.get(0);
+    }
+
+    /**
      * Get the factory request selection policy.
      * @return the request selection policy
      */
