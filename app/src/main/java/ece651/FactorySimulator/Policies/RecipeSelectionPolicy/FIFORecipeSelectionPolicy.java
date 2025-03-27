@@ -5,9 +5,12 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
 
-import java.util.Collections;
 import java.util.Map;
 
+/**
+ * This class implements the FIFO recipe selection policy.
+ * It selects the first request in the queue to be processed.
+ */
 public class FIFORecipeSelectionPolicy implements IRecipeSelectionPolicy{
     @JsonProperty("policy_name")
     private String policyName = "fifo";
@@ -20,16 +23,16 @@ public class FIFORecipeSelectionPolicy implements IRecipeSelectionPolicy{
     public Request applyRecipeSelectionPolicy(Building building) {
         // Get all ready requests
         Map<Integer, String> readyRequests = building.getReadyRequests();
-        // If there are no ready requests, return null
+        // If there are no waiting requests, return null
         if (readyRequests.isEmpty()) {
             return null;
         }
-        // Apply the request selection policy
-        int minIndex = Collections.min(readyRequests.keySet());
-        Request request = building.getRequest(building.getWaitingRequest().get(minIndex));
+        // Get the first request from the waitingRequest list
+        int firstRequestUid = building.getWaitingRequest().get(0);
+        Request firstRequest = building.getRequest(firstRequestUid);
 
         // Set the request status to READY
-        request.setStatus(RequestStatus.READY);
-        return request;
+        if (readyRequests.containsKey(0)) firstRequest.setStatus(RequestStatus.READY);
+        return firstRequest;
     }
 }

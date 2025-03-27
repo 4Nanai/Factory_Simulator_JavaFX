@@ -4,15 +4,15 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Requests.Request;
 
+/**
+ * This class is the default recipe selection policy.
+ * It contains a default policy that is used when no other policy is specified.
+ */
 public class DefaultRecipeSelectionPolicy implements IRecipeSelectionPolicy{
     @JsonProperty("actual_policy")
     private IRecipeSelectionPolicy actualPolicy;
 
     public DefaultRecipeSelectionPolicy() {
-    }
-
-    public DefaultRecipeSelectionPolicy(IRecipeSelectionPolicy actualPolicy) {
-        this.actualPolicy = actualPolicy;
     }
 
     public void setActualPolicy(IRecipeSelectionPolicy actualPolicy) {

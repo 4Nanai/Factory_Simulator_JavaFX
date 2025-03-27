@@ -3,6 +3,10 @@ package ece651.FactorySimulator.Policies.SourceSelectionPolicy;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 
+/**
+ * This class implements the Recursive Latency (Recursivelat) source selection policy.
+ * It recursively selects the source building with the shortest latency to be used for processing.
+ */
 public class RecursivelatSourceSelectionPolicy implements ISourceSelectionPolicy {
     @JsonProperty("policy_name")
     private String policyName = "recursivelat";

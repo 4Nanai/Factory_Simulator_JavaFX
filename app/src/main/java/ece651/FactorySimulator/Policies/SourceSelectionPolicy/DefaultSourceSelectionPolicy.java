@@ -3,15 +3,15 @@ package ece651.FactorySimulator.Policies.SourceSelectionPolicy;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 
+/**
+ * This class is the default source selection policy.
+ * It contains a default policy that is used when no other policy is specified.
+ */
 public class DefaultSourceSelectionPolicy implements ISourceSelectionPolicy {
     @JsonProperty("actual_policy")
     private ISourceSelectionPolicy actualPolicy;
 
     public DefaultSourceSelectionPolicy() {
-    }
-
-    public DefaultSourceSelectionPolicy(ISourceSelectionPolicy actualPolicy) {
-        this.actualPolicy = actualPolicy;
     }
 
     public void setActualPolicy(ISourceSelectionPolicy actualPolicy) {

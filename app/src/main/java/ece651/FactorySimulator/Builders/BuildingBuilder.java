@@ -46,17 +46,7 @@ public class BuildingBuilder extends DataBuilder {
         for (int i = 0; i < size; i++) {
             Building building = buildings.remove(0);
 
-            // Check Recipe Selection Policies
-            if (building.getRecipeSelectionPolicy() == null) {
-                assert data.getDefaultRecipeSelectionPolicy() != null;
-                building.setRecipeSelectionPolicy(data.getDefaultRecipeSelectionPolicy());
-            }
-
-            // Check Source Selection Policies
-            if (building.getSourceSelectionPolicy() == null) {
-                assert data.getDefaultSourceSelectionPolicy() != null;
-                building.setSourceSelectionPolicy(data.getDefaultSourceSelectionPolicy());
-            }
+            setDefaultPolicies(data, building);
 
             if (building.isFactory()) {
                 Factory factory = new Factory(building, data, eventProducer);
@@ -67,6 +57,18 @@ public class BuildingBuilder extends DataBuilder {
                 buildings.add(mine);
                 buildingMap.put(mine.getName(), mine);
             }
+        }
+    }
+
+    private static void setDefaultPolicies(FactorySimulationData data, Building building) {
+        // Check Recipe Selection Policies
+        if (building.getRecipeSelectionPolicy() == null) {
+            building.setRecipeSelectionPolicy(data.getDefaultRecipeSelectionPolicy());
+        }
+
+        // Check Source Selection Policies
+        if (building.getSourceSelectionPolicy() == null) {
+            building.setSourceSelectionPolicy(data.getDefaultSourceSelectionPolicy());
         }
     }
 }

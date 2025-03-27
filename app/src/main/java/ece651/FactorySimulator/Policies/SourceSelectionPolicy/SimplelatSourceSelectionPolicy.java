@@ -3,6 +3,10 @@ package ece651.FactorySimulator.Policies.SourceSelectionPolicy;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 
+/**
+ * This class implements the Simple Latency (Simplelat) source selection policy.
+ * It selects the source building with the current working request remained latency to be used for processing.
+ */
 public class SimplelatSourceSelectionPolicy implements ISourceSelectionPolicy {
     @JsonProperty("policy_name")
     private String policyName = "simplelat";

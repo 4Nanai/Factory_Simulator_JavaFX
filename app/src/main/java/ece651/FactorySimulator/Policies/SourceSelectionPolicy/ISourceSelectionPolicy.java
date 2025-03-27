@@ -4,6 +4,10 @@ import com.fasterxml.jackson.annotation.JsonSubTypes;
 import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import ece651.FactorySimulator.Buildings.Building;
 
+/**
+ * This interface defines the source selection policy for buildings.
+ * It is used to determine which source building to use for a building.
+ */
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.NAME,
         include = JsonTypeInfo.As.PROPERTY,
