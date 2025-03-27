@@ -321,7 +321,7 @@ public class Building implements ISteppable {
         int eventSequence = 0;
         for (String ingredient : ingredients) {
             for (int i = 0; i < recipe.getIngredientAmount(ingredient); i++) {
-                SourceSelectionResultEvent sourceSelectionResultEvent = initializeSourceSelectionResultEvent(request, ingredient, eventSequence);
+                SourceSelectionResultEvent sourceSelectionResultEvent = initializeSourceSelectionResultEvent(request, ingredient, eventSequence++);
                 // Get the target source building for the ingredient
                 Building target = findSource(ingredient, sourceSelectionResultEvent);
                 // Record the upstream building
