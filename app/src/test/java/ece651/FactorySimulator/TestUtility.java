@@ -3,13 +3,12 @@ package ece651.FactorySimulator;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.IEventProducer;
 
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.IOException;
 
 public class TestUtility {
     public static final String doors1 = "src/test/resources/doors1.json";
     public static final String doors2 = "src/test/resources/doors2.json";
+    public static final String doors2_ready_recipe_selection_test = "src/test/resources/doors2_ready_recipe_selection_test.json";
 
     public static final String doors1_mine_test_2 = "src/test/resources/doors1_mine_test_2.json";
 
