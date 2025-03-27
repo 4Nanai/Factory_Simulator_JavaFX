@@ -2,6 +2,7 @@ package ece651.FactorySimulator.Events.Core;
 
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
+import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
@@ -10,6 +11,8 @@ import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+
+import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 
 class EventBaseTest {
     @Test
@@ -26,5 +29,22 @@ class EventBaseTest {
             EventBase event = eventQueue.get();
             System.out.println(event);
         }
+    }
+
+    @Test
+    void eventBaseAcceptVisitorNull() {
+        EventBase event = new EventBase() {
+            @Override
+            public int getVerbosity() {
+                return 0;
+            }
+
+            @Override
+            public void accept(IEventVisitor visitor) {
+                // No operation
+            }
+        };
+
+        assertDoesNotThrow(() -> event.accept(null));
     }
 }

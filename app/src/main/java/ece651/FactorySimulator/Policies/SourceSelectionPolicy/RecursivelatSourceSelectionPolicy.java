@@ -113,10 +113,6 @@ class Path {
     public Path(UniqueFactory factory) {
         this.path.add(factory);
     }
-    public Path append(UniqueFactory factory) {
-        this.path.add(factory);
-        return this;
-    }
 
     @Override
     public boolean equals(Object o) {
