@@ -32,7 +32,7 @@ public class SetCommand implements ICLICommand {
         }
 
         if(targetName.equals("default")) {
-            data.setDefaultRecipeSelectionPolicy(policy);
+            data.setDefaultRecipeSelectionActualPolicy(policy);
         }
         else if(targetName.equals("*")) {
             for(Building building : data.getBuildings()) {

@@ -6,14 +6,18 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Requests.Request;
 
 /**
- * This class is the default recipe selection policy.
+ * This class is the wrapper for default recipe selection policy.
  * It contains a default policy that is used when no other policy is specified.
  */
-public class DefaultRecipeSelectionPolicy implements IRecipeSelectionPolicy{
+public class DefaultRecipeSelectionPolicyAdaptor implements IRecipeSelectionPolicy {
     @JsonProperty("actual_policy")
     private IRecipeSelectionPolicy actualPolicy;
 
-    public DefaultRecipeSelectionPolicy() {
+    public DefaultRecipeSelectionPolicyAdaptor() {
+    }
+
+    public IRecipeSelectionPolicy getActualPolicy() {
+        return actualPolicy;
     }
 
     public void setActualPolicy(IRecipeSelectionPolicy actualPolicy) {
