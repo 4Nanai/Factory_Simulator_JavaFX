@@ -3,8 +3,29 @@
  */
 package ece651.FactorySimulator;
 
-public class App {
-    public static void main(String[] args) {
+import ece651.FactorySimulator.Builders.DataBuilder;
+import ece651.FactorySimulator.CLI.StreamCLI;
+import ece651.FactorySimulator.Events.CLIEventVisitor;
+import ece651.FactorySimulator.Events.EventQueue;
 
+import java.io.IOException;
+
+public class App {
+    public static void main(String[] args) throws IOException {
+        if(args.length != 1) {
+            throw new IllegalArgumentException("Usage: app <input_file>");
+        }
+
+        EventQueue eventQueue = new EventQueue();
+
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(args[0]);
+
+        DataBuilder dataBuilder = new DataBuilder(data);
+        dataBuilder.setEventProducer(eventQueue);
+        dataBuilder.build();
+
+        CLIEventVisitor visitor = new CLIEventVisitor(System.out);
+        StreamCLI cli = new StreamCLI(System.in, System.out, eventQueue, visitor, data);
+        cli.run();
     }
 }

@@ -5,18 +5,36 @@ package ece651.FactorySimulator;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.io.PrintStream;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
-//    @Test
-//    void testMain() {
-//        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
-//        System.setOut(new PrintStream(outContent));
-//
-//        App.main(new String[0]);
-//        assertEquals("Hello World!\n", outContent.toString());
-//    }
+    private void testCLIMain(String[] args, String input, String expectedOutput) throws IOException {
+        ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        System.setOut(new PrintStream(outContent));
+        System.setIn(new ByteArrayInputStream(input.getBytes()));
+        App.main(args);
+        assertEquals(expectedOutput, outContent.toString());
+    }
+
+    @Test
+    void testMainNoFilePath() {
+        assertThrows(IllegalArgumentException.class, () -> testCLIMain(new String[0], "", ""));
+    }
+
+    @Test
+    void testMainInvalidFilePath() {
+        assertThrows(IOException.class, () ->testCLIMain(new String[]{"\\/\\/\\/"}, "",  ""));
+    }
+
+    @Test
+    void testMain() throws IOException {
+        testCLIMain(new String[]{TestUtility.doors2}, "request 'door' from 'D'\nfinish\n",
+                "0>0>[order complete] Order 0 completed (door) at time 19\n" +
+                "Simulation completed at time-step 19\n");
+    }
 }
