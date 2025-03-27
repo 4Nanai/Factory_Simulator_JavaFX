@@ -16,6 +16,7 @@ public class ReadyRecipeSelectionPolicy implements IRecipeSelectionPolicy{
     @JsonProperty("policy_name")
     private String policyName = "ready";
 
+    @Override
     public String getPolicyName() {
         return policyName;
     }

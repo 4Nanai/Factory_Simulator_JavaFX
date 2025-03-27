@@ -15,6 +15,7 @@ public class FIFORecipeSelectionPolicy implements IRecipeSelectionPolicy{
     @JsonProperty("policy_name")
     private String policyName = "fifo";
 
+    @Override
     public String getPolicyName() {
         return policyName;
     }

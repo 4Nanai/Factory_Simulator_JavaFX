@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Policies.RecipeSelectionPolicy;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Requests.Request;
@@ -17,6 +18,12 @@ public class DefaultRecipeSelectionPolicy implements IRecipeSelectionPolicy{
 
     public void setActualPolicy(IRecipeSelectionPolicy actualPolicy) {
         this.actualPolicy = actualPolicy;
+    }
+
+    @JsonIgnore
+    @Override
+    public String getPolicyName() {
+        return this.actualPolicy.getPolicyName();
     }
 
     @Override
