@@ -3,6 +3,7 @@ package ece651.FactorySimulator.CLI.Commands;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
+import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
 import ece651.FactorySimulator.Utils;
 
 import java.util.Set;
@@ -50,32 +51,31 @@ public class SetCommand implements ICLICommand {
                 || !(args[2].equals("default") || Utils.isStringLiteral(args[2]))
                 || !(args[4].equals("default") || args[4].equals("*") || Utils.isStringLiteral(args[4]))
         ) {
-            throw new IllegalArgumentException("Syntax error: set policy request <policy> on <target>");
+            throw new IllegalArgumentException("Syntax error: set policy request <policy> on <target> (policy=" + String.join("|", sourcePolicyNames) + ")");
         }
 
         String policyName = args[2];
         String targetName = args[4];
 
-        // TODO: Impl
-//        SourcePolicy policy;
-//        if(policyName.equals("default")) {
-//            policy = data.getDefaultSourcePolicy();
-//        }
-//        else {
-//            policy = data.getExactSourcePolicy(Utils.removeStringLiteral(policyName));
-//        }
-//
-//        if(targetName.equals("default")) {
-//            data.setDefaultSourcePolicy(policy);
-//        }
-//        else if(targetName.equals("*")) {
-//            for(Building building : data.getBuildings()) {
-//                building.setSourcePolicy(policy);
-//            }
-//        }
-//        else {
-//            data.getExactBuilding(Utils.removeStringLiteral(targetName)).setSourcePolicy(policy);
-//        }
+        ISourceSelectionPolicy policy;
+        if(policyName.equals("default")) {
+            policy = data.getDefaultSourceSelectionPolicy();
+        }
+        else {
+            policy = data.getExactSourceSelectionPolicy(Utils.removeStringLiteral(policyName));
+        }
+
+        if(targetName.equals("default")) {
+            data.setDefaultSourceSelectionActualPolicy(policy);
+        }
+        else if(targetName.equals("*")) {
+            for(Building building : data.getBuildings()) {
+                building.setSourceSelectionPolicy(policy);
+            }
+        }
+        else {
+            data.getExactBuilding(Utils.removeStringLiteral(targetName)).setSourceSelectionPolicy(policy);
+        }
     }
 
     private void executePolicy(String[] args, FactorySimulationData data) {

@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
+import ece651.FactorySimulator.Policies.SourceSelectionPolicy.DefaultSourceSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UidGenerator;
@@ -50,7 +51,7 @@ public class FactorySimulationData {
     private final Map<String, IRecipeSelectionPolicy> recipeSelectionPolicyMap;
 
     @JsonProperty("default_source_selection_policy")
-    private ISourceSelectionPolicy defaultSourceSelectionPolicy;
+    private DefaultSourceSelectionPolicyAdaptor defaultSourceSelectionPolicy;
 
     @JsonIgnore
     private final Map<String, ISourceSelectionPolicy> sourceSelectionPolicyMap;
@@ -206,8 +207,15 @@ public class FactorySimulationData {
     }
 
     @JsonIgnore
-    public void setDefaultSourceSelectionPolicy(ISourceSelectionPolicy defaultSourceSelectionPolicy) {
+    public void setDefaultSourceSelectionPolicy(DefaultSourceSelectionPolicyAdaptor defaultSourceSelectionPolicy) {
         this.defaultSourceSelectionPolicy = defaultSourceSelectionPolicy;
+    }
+
+    @JsonIgnore
+    public void setDefaultSourceSelectionActualPolicy(ISourceSelectionPolicy actualPolicy) {
+        if(actualPolicy instanceof DefaultSourceSelectionPolicyAdaptor)
+            actualPolicy = ((DefaultSourceSelectionPolicyAdaptor) actualPolicy).getActualPolicy();
+        this.defaultSourceSelectionPolicy.setActualPolicy(actualPolicy);
     }
 
     @JsonIgnore

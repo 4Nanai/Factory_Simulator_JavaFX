@@ -11,11 +11,15 @@ import java.util.List;
  * This class is the default source selection policy.
  * It contains a default policy that is used when no other policy is specified.
  */
-public class DefaultSourceSelectionPolicy implements ISourceSelectionPolicy {
+public class DefaultSourceSelectionPolicyAdaptor implements ISourceSelectionPolicy {
     @JsonProperty("actual_policy")
     private ISourceSelectionPolicy actualPolicy;
 
-    public DefaultSourceSelectionPolicy() {
+    public DefaultSourceSelectionPolicyAdaptor() {
+    }
+
+    public ISourceSelectionPolicy getActualPolicy() {
+        return actualPolicy;
     }
 
     public void setActualPolicy(ISourceSelectionPolicy actualPolicy) {

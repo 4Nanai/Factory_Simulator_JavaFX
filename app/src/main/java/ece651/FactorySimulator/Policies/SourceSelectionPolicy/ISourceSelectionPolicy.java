@@ -19,7 +19,7 @@ import java.util.List;
         @JsonSubTypes.Type(value = QlenSourceSelectionPolicy.class, name = "QLEN"),
         @JsonSubTypes.Type(value = RecursivelatSourceSelectionPolicy.class, name = "RECURSIVELAT"),
         @JsonSubTypes.Type(value = SimplelatSourceSelectionPolicy.class, name = "SIMPLELAT"),
-        @JsonSubTypes.Type(value = DefaultSourceSelectionPolicy.class, name = "DEFAULT")
+        @JsonSubTypes.Type(value = DefaultSourceSelectionPolicyAdaptor.class, name = "DEFAULT")
 })
 public interface ISourceSelectionPolicy {
     String getPolicyName();

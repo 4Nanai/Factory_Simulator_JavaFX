@@ -41,7 +41,8 @@ public class StreamCLI {
         VerbosityCommand verbosityCommand = new VerbosityCommand();
         commands.put(verbosityCommand.getKeyword(), verbosityCommand);
 
-        SetCommand setCommand = new SetCommand(this.data.getRecipeSelectionPolicyMap().keySet(), null);
+        SetCommand setCommand = new SetCommand(this.data.getRecipeSelectionPolicyMap().keySet(),
+                this.data.getSourceSelectionPolicyMap().keySet());
         commands.put(setCommand.getKeyword(), setCommand);
     }
 
