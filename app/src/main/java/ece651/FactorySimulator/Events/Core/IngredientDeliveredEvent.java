@@ -45,16 +45,16 @@ public class IngredientDeliveredEvent extends EventBase implements IVerbosityLim
         return 1;
     }
 
-    @Override
-    public String toString() {
-        return "IngredientDeliveredEvent{" +
-                "ingredientName='" + ingredientName + '\'' +
-                ", sourceBuildingName='" + sourceBuildingName + '\'' +
-                ", targetBuildingName='" + targetBuildingName + '\'' +
-                ", timestamp=" + timestamp +
-                ", readyRecipes=" + readyRecipes +
-                '}';
-    }
+//    @Override
+//    public String toString() {
+//        return "IngredientDeliveredEvent{" +
+//                "ingredientName='" + ingredientName + '\'' +
+//                ", sourceBuildingName='" + sourceBuildingName + '\'' +
+//                ", targetBuildingName='" + targetBuildingName + '\'' +
+//                ", timestamp=" + timestamp +
+//                ", readyRecipes=" + readyRecipes +
+//                '}';
+//    }
 
     @Override
     public void accept (IEventVisitor visitor) {

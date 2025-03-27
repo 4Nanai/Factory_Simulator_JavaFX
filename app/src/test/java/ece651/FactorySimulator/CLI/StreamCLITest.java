@@ -1,11 +1,13 @@
 package ece651.FactorySimulator.CLI;
 
+import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.CLIEventVisitor;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.ReadyRecipeSelectionPolicy;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.SJFRecipeSelectionPolicy;
+
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
 import java.nio.file.Files;
@@ -305,6 +307,41 @@ class StreamCLITest {
         assertEquals(DefaultRecipeSelectionPolicyAdaptor.class, data3.getExactBuilding("D").getRecipeSelectionPolicy().getClass());
         assertEquals(data3.getDefaultRecipeSelectionPolicy(), data3.getExactBuilding("D").getRecipeSelectionPolicy());
         assertEquals(ReadyRecipeSelectionPolicy.class, data3.getDefaultRecipeSelectionPolicy().getActualPolicy().getClass());
+    }
+
+    @Test
+    void testRequestPolicyWildcard() throws IOException {
+        String input = "set policy request 'sjf' on *\n"
+                + "save src/test/resources/PolicyJsonTestFile/policy_test_wildcard_sjf.json\n"
+                + "set policy request default on *\n"
+                + "save src/test/resources/PolicyJsonTestFile/policy_test_wildcard_default.json\n";
+        String expectedOutput = "0>0>0>0>0>";
+        testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
+                (data) -> {});
+
+        FactorySimulationData data1 = TestUtility.getBuiltData("src/test/resources/PolicyJsonTestFile/policy_test_wildcard_sjf.json", new EventQueue());
+        for(Building building : data1.getBuildings()) {
+            assertEquals(SJFRecipeSelectionPolicy.class, building.getRecipeSelectionPolicy().getClass());
+        }
+
+        FactorySimulationData data2 = TestUtility.getBuiltData("src/test/resources/PolicyJsonTestFile/policy_test_wildcard_default.json", new EventQueue());
+        for(Building building : data2.getBuildings()) {
+            assertEquals(DefaultRecipeSelectionPolicyAdaptor.class, building.getRecipeSelectionPolicy().getClass());
+            assertEquals(data2.getDefaultRecipeSelectionPolicy(), building.getRecipeSelectionPolicy());
+        }
+    }
+
+    @Test
+    void testRequestPolicyDefaultSelf() throws IOException {
+        String input = "set policy request 'ready' on default\n"
+                + "set policy request default on default\n"
+                + "save src/test/resources/PolicyJsonTestFile/policy_test_default_self.json\n";
+        String expectedOutput = "0>0>0>0>";
+        testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
+                (data) -> {});
+
+        FactorySimulationData data = TestUtility.getBuiltData("src/test/resources/PolicyJsonTestFile/policy_test_default_self.json", new EventQueue());
+        assertEquals(ReadyRecipeSelectionPolicy.class, data.getDefaultRecipeSelectionPolicy().getActualPolicy().getClass());
     }
 
     @Test

@@ -31,14 +31,14 @@ public class IngredientAssignmentEvent extends EventBase implements IVerbosityLi
         return 1;
     }
 
-    @Override
-    public String toString() {
-        return "IngredientAssignmentEvent{" +
-                "recipe='" + recipe + '\'' +
-                ", sourceBuilding='" + sourceBuilding + '\'' +
-                ", targetBuilding='" + targetBuilding + '\'' +
-                '}';
-    }
+//    @Override
+//    public String toString() {
+//        return "IngredientAssignmentEvent{" +
+//                "recipe='" + recipe + '\'' +
+//                ", sourceBuilding='" + sourceBuilding + '\'' +
+//                ", targetBuilding='" + targetBuilding + '\'' +
+//                '}';
+//    }
 
     @Override
     public void accept (IEventVisitor visitor) {
