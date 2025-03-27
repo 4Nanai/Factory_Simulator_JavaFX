@@ -238,4 +238,12 @@ public class BuildingTest {
         stepper.attach(D);
         assertDoesNotThrow(() -> stepper.stepTo(10));
     }
+
+    @Test
+    void testNoCurrentWorkingRequest() throws IOException {
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
+        DataBuilder db = new DataBuilder(data);
+        db.build();
+        assertThrows(IllegalStateException.class, () -> data.getExactBuilding("D").getCurrentWorkingRequest());
+    }
 }

@@ -41,7 +41,7 @@ public class SourceSelectionPolicyBuilder extends DataBuilder {
 
         // Reconnect all the building's default policy to FSD's
         for(Building building : data.getBuildings()) {
-            if(building.getSourceSelectionPolicy() instanceof DefaultRecipeSelectionPolicyAdaptor) {
+            if(building.getSourceSelectionPolicy() instanceof DefaultSourceSelectionPolicyAdaptor) {
                 building.setSourceSelectionPolicy(data.getDefaultSourceSelectionPolicy());
             }
         }

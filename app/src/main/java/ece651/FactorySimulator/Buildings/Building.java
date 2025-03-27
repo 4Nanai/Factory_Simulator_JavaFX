@@ -308,7 +308,7 @@ public class Building implements ISteppable {
     @JsonIgnore
     public int getCurrentWorkingRequest() {
         if (workingRequest.isEmpty()) {
-            throw new IllegalArgumentException("No working request found");
+            throw new IllegalStateException("No working request found");
         }
         return workingRequest.get(0);
     }

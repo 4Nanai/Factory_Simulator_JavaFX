@@ -28,16 +28,10 @@ public class FIFORecipeSelectionPolicy implements IRecipeSelectionPolicy{
         if (readyRequests.isEmpty()) {
             return null;
         }
-        // Find if the first request is ready
-        if (readyRequests.containsKey(0)) {
-            // Get the first request
-            Request firstRequest = building.getRequest(building.getWaitingRequest().get(0));
-            // Set the request status to READY
-            firstRequest.setStatus(RequestStatus.READY);
-            return firstRequest;
-        } else {
-            // If the first request is not ready, return null
-            return null;
-        }
+        // Get the first request
+        Request firstRequest = building.getRequest(building.getWaitingRequest().get(0));
+        // Set the request status to READY
+        firstRequest.setStatus(RequestStatus.READY);
+        return firstRequest;
     }
 }

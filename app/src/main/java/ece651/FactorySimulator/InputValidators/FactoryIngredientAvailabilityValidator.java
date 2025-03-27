@@ -122,8 +122,7 @@ public class FactoryIngredientAvailabilityValidator extends InputValidator {
      */
     private boolean isIngredientAvailable(Building factory, String ingredient, FactorySimulationData data) {
         for (String sourceName : factory.getSourcesName()) {
-            if (!data.getBuildingMap().containsKey(sourceName)) continue;
-            Building sourceBuilding = data.getBuildingMap().get(sourceName);
+            Building sourceBuilding = data.getExactBuilding(sourceName);
             if (canSourceProduceIngredient(sourceBuilding, ingredient)) {
                 return true;
             }

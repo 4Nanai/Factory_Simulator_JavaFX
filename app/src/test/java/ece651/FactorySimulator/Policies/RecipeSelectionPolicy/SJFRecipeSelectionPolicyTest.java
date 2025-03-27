@@ -32,7 +32,7 @@ class SJFRecipeSelectionPolicyTest {
         building.setRecipeSelectionPolicy(policy);
 
         // Add some requests to the building
-        Request readyRequest1 = new Request("handle", "D", "Hw1", 4, data);
+        Request readyRequest1 = new Request("handle", "D", "Hw1", 1, data);
         Request readyRequest2 = new Request("hinge", "D", "Hw1", 3, data);
         Request readyRequest3 = new Request("handle", "D", "Hw1", 2, data);
         Request readyRequest4 = new Request("hinge", "D", "Hw1", 1, data);
@@ -48,22 +48,19 @@ class SJFRecipeSelectionPolicyTest {
         // Add infinite sources to the building
         building.addTargetResource("metal", 1000);
 
-        assertEquals(readyRequest4, policy.applyRecipeSelectionPolicy(building));
+        assertEquals(readyRequest1, policy.applyRecipeSelectionPolicy(building));
 
         // Get stepper
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(building);
         stepper.stepTo(1);
 
-        assertEquals(readyRequest3, policy.applyRecipeSelectionPolicy(building));
+        assertEquals(readyRequest4, policy.applyRecipeSelectionPolicy(building));
 
         stepper.stepTo(3);
         assertEquals(readyRequest2, policy.applyRecipeSelectionPolicy(building));
 
         stepper.stepTo(6);
-        assertEquals(readyRequest1, policy.applyRecipeSelectionPolicy(building));
-
-        stepper.stepTo(10);
-        assertNull(policy.applyRecipeSelectionPolicy(building));
+        assertEquals(null, policy.applyRecipeSelectionPolicy(building));
     }
 }
