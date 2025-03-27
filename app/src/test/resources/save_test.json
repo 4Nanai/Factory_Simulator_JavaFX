@@ -215,12 +215,7 @@
     "source" : null,
     "target" : "D",
     "status" : "WAITING",
-    "latency" : 12,
-    "awaiting_ingredients" : {
-      "wood" : 1,
-      "handle" : 1,
-      "hinge" : 3
-    }
+    "latency" : 12
   }, {
     "uid" : 2,
     "create_time" : 0,
@@ -228,10 +223,7 @@
     "source" : "D",
     "target" : "Hw1",
     "status" : "WORKING",
-    "latency" : 1,
-    "awaiting_ingredients" : {
-      "metal" : 1
-    }
+    "latency" : 1
   }, {
     "uid" : 6,
     "create_time" : 0,
@@ -239,10 +231,7 @@
     "source" : "D",
     "target" : "Hw1",
     "status" : "WAITING",
-    "latency" : 1,
-    "awaiting_ingredients" : {
-      "metal" : 1
-    }
+    "latency" : 1
   } ],
   "sequence_stepper" : {
     "timestamp" : 5,

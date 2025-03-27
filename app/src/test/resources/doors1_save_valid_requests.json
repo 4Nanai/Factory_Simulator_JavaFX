@@ -182,12 +182,7 @@
     "source" : null,
     "target" : "D",
     "status" : "PENDING",
-    "latency" : 1,
-    "awaiting_ingredients" : {
-      "wood" : 1,
-      "handle" : 1,
-      "hinge" : 3
-    }
+    "latency" : 1
   }, {
     "uid" : 1,
     "create_time" : 0,
@@ -195,10 +190,7 @@
     "source" : "D",
     "target" : "Hi",
     "status" : "PENDING",
-    "latency" : 1,
-    "awaiting_ingredients" : {
-      "metal" : 1
-    }
+    "latency" : 1
   } ],
   "sequence_stepper" : {
     "timestamp" : 0,

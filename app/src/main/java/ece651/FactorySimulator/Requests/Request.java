@@ -3,10 +3,7 @@ package ece651.FactorySimulator.Requests;
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Recipes.Recipe;
 
-import java.util.HashMap;
-import java.util.Map;
 import java.util.Objects;
 
 public class Request {
@@ -24,8 +21,6 @@ public class Request {
     protected RequestStatus status = RequestStatus.PENDING;
     @JsonProperty("latency")
     protected int latency = 0;
-    @JsonProperty("awaiting_ingredients")
-    protected Map<String, Integer> awaitingIngredients;
 
     public Request() {
     }
@@ -45,7 +40,6 @@ public class Request {
         this.sourceFactory = source;
         this.targetFactory = target;
         this.latency = latency;
-        this.awaitingIngredients = data.getExactRecipe(recipe).getIngredientsMap();
     }
 
 
@@ -79,8 +73,12 @@ public class Request {
         return createTime;
     }
 
-    public Map<String, Integer> getAwaitingIngredients() {
-        return awaitingIngredients;
+    /**
+     * Get the number of ingredients needed for this request
+     * @return number of ingredients needed
+     */
+    public int getLatency() {
+        return latency;
     }
 
     /**

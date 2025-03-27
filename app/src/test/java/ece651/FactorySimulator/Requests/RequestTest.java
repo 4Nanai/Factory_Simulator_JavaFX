@@ -2,7 +2,6 @@ package ece651.FactorySimulator.Requests;
 
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
@@ -88,13 +87,5 @@ public class RequestTest {
         assertNotEquals(request1, request);
         expected = "Request " + request1.getUid() + " : " + request1.getStatus() + " (Created at " + request1.getCreateTime() + ")";
         assertEquals(expected, request1.toString());
-    }
-
-    @Test
-    void testInvalidRecipe() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
-        DataBuilder builder = new DataBuilder(data);
-        builder.build();
-        assertThrows(IllegalArgumentException.class, () -> new Request("InvalidRecipe", "Source", "Target", 2, data));
     }
 }

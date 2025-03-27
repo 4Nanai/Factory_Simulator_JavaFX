@@ -186,8 +186,7 @@
     "source" : null,
     "target" : "W",
     "status" : "WORKING",
-    "latency" : 1,
-    "awaiting_ingredients" : { }
+    "latency" : 1
   }, {
     "uid" : 1,
     "create_time" : 0,
@@ -195,8 +194,7 @@
     "source" : null,
     "target" : "W",
     "status" : "READY",
-    "latency" : 3,
-    "awaiting_ingredients" : { }
+    "latency" : 3
   }, {
     "uid" : 2,
     "create_time" : 0,
@@ -204,8 +202,7 @@
     "source" : null,
     "target" : "M",
     "status" : "WORKING",
-    "latency" : 1,
-    "awaiting_ingredients" : { }
+    "latency" : 1
   }, {
     "uid" : 3,
     "create_time" : 0,
@@ -213,8 +210,7 @@
     "source" : null,
     "target" : "M",
     "status" : "READY",
-    "latency" : 2,
-    "awaiting_ingredients" : { }
+    "latency" : 2
   } ],
   "sequence_stepper" : {
     "timestamp" : 2,

@@ -208,6 +208,17 @@ public class Building implements ISteppable {
     }
 
     /**
+     * Adds a resource to the building's resources map with a specified amount.
+     * Method is only used in test.
+     *
+     * @param resourceName the name of the resource to add
+     * @param amount       the amount of the resource to add
+     */
+    public void addTargetResource(String resourceName, int amount) {
+        resources.put(resourceName, resources.getOrDefault(resourceName, 0) + amount);
+    }
+
+    /**
      * Gets the length of the waiting queue.
      *
      * @return the length of the waiting queue
