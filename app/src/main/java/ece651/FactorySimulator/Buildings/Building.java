@@ -12,10 +12,7 @@ import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPo
 import ece651.FactorySimulator.Recipes.ProcessedRecipe;
 import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
-import ece651.FactorySimulator.Requests.RequestRecorder;
-import ece651.FactorySimulator.Requests.Request;
-import ece651.FactorySimulator.Requests.RequestStatus;
-import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.Requests.*;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 import ece651.FactorySimulator.Types.Type;
 
@@ -199,6 +196,32 @@ public class Building implements ISteppable {
     }
 
     /**
+     * Get the exact recipe from the data.
+     * @param recipeName the name of the recipe to get
+     * @return the recipe
+     */
+    @JsonIgnore
+    public Recipe getRecipe(String recipeName) {
+        if (data != null) {
+            return data.getExactRecipe(recipeName);
+        } else {
+            throw new UnsupportedOperationException(
+                    "Cannot call getRecipe() on a Building that has not been rebuilt"
+            );
+        }
+    }
+
+    /**
+     * Get the resources stored in the building.
+     *
+     * @return resources map
+     */
+    @JsonIgnore
+    public Map<String, Integer> getResources() {
+        return resources;
+    }
+
+    /**
      * Adds a resource to the building's resources map.
      *
      * @param resourceName the name of the resource to add
@@ -229,6 +252,15 @@ public class Building implements ISteppable {
     }
 
     /**
+     * Get the ingredient latency for the given ingredient.
+     * @param ingredient the name of the ingredient
+     * @return the latency of the ingredient
+     */
+    public int getIngredientLatency(String ingredient) {
+        return data.getExactRecipe(ingredient).getLatency();
+    }
+
+    /**
      * Checks if the building is a mine.
      *
      * @return true if the building is a mine, false otherwise
@@ -256,6 +288,17 @@ public class Building implements ISteppable {
     @JsonIgnore
     public boolean isBusy() {
         return isBusy;
+    }
+
+    /**
+     * Checks if the building is working on the request.
+     * @param request the request to check
+     * @return true if the building is working on the request, false otherwise
+     */
+    @JsonIgnore
+    public boolean isWorkingOnIngredient(RecipeWrappedRequest request) {
+        if (!this.isBusy()) return false;
+        return getRequest(this.getCurrentWorkingRequest()).getRecipeName().equals(request.getRecipeName());
     }
 
     /**
@@ -300,6 +343,43 @@ public class Building implements ISteppable {
      */
     public void setSourceSelectionPolicy(ISourceSelectionPolicy sourceSelectionPolicy) {
         this.sourceSelectionPolicy = sourceSelectionPolicy;
+    }
+
+    public int calculateTotalLatency() {
+        int totalLatency = 0;
+
+        // Calculate the total remaining latency for each request in the queue
+        for (int requestUid : this.getWaitingRequest()) {
+            Request request = this.getRequest(requestUid);
+            int remainingLatency = request.getLatency();
+            totalLatency += remainingLatency;
+        }
+
+        // Add the remaining latency of the current working request if any
+        if (this.isBusy()) {
+            Request workingRequest = this.getRequest(this.getCurrentWorkingRequest());
+            int remainingLatency = workingRequest.getLatency();
+            totalLatency += remainingLatency;
+        }
+
+        return totalLatency;
+    }
+
+    /**
+     * Returns a list of all requests in the working queue followed by the waiting queue.
+     *
+     * @return a list of all requests in the working and waiting queues
+     */
+    @JsonIgnore
+    public List<Request> getAllRequests() {
+        List<Request> allRequests = new ArrayList<>();
+        for (int uid : workingRequest) {
+            allRequests.add(getRequest(uid));
+        }
+        for (int uid : waitingRequest) {
+            allRequests.add(getRequest(uid));
+        }
+        return allRequests;
     }
 
     // ********** Core logic ********* //
@@ -350,7 +430,7 @@ public class Building implements ISteppable {
                 upstream.add(target.getName());
                 postSourceSelectionResultEvent(sourceSelectionResultEvent, target);
 
-                Request newRequest = new Request(ingredient, this.name, target.getName(), data.getExactRecipe(ingredient).getLatency(), data);
+                Request newRequest = new Request(ingredient, this.name, target.getName(), getIngredientLatency(ingredient), data);
                 data.addRequestToPendingList(newRequest);
                 // publish ingredient assignment event
                 postIngredientAssignmentEvent(ingredient, target.getName());
@@ -362,8 +442,6 @@ public class Building implements ISteppable {
         }
     }
 
-
-
     /**
      * Finds the source building for the given ingredient.
      *
@@ -372,22 +450,33 @@ public class Building implements ISteppable {
      */
     private Building findSource(String ingredient, SourceSelectionResultEvent sourceSelectionResultEvent) {
         // Get the recipe of the ingredient
+        List<Building> sources = getCorrespondingSources(ingredient);
+
+        // Apply the source selection policy to choose a source building
+        return this.getSourceSelectionPolicy().applySourcePolicy(this, sources, sourceSelectionResultEvent);
+    }
+
+    /**
+     * Gets the corresponding sources for the given ingredient.
+     * It checks if the ingredient is a processed recipe or a raw recipe and returns the corresponding sources.
+     *
+     * @param ingredient the name of the ingredient
+     * @return a list of source buildings for the ingredient
+     */
+    public List<Building> getCorrespondingSources(String ingredient) {
         List<Building> sources = new ArrayList<>();
         Recipe ingredientRecipe = data.getExactRecipe(ingredient);
 
         // Get the list of source buildings
-        for (String string : sourcesName) {
-            Building source = data.getExactBuilding(string);
-            // Check if the source is a factory or a mine
-            // If it is a factory, check if the recipe is a processed recipe
-            // If it is a mine, check if the recipe is a raw recipe
-            if (source instanceof Factory &&
+        for (String sourceName : sourcesName) {
+            Building source = data.getExactBuilding(sourceName);
+            boolean isFactoryWithProcessedRecipe = source instanceof Factory &&
                     ingredientRecipe instanceof ProcessedRecipe &&
-                    source.getType().getRecipesName().contains(ingredient)) {
-                sources.add(source);
-            } else if (source instanceof Mine &&
+                    source.getType().getRecipesName().contains(ingredient);
+            boolean isMineWithRawRecipe = source instanceof Mine &&
                     ingredientRecipe instanceof RawRecipe &&
-                    source.getMineName().contains(ingredient)) {
+                    source.getMineName().contains(ingredient);
+            if (isFactoryWithProcessedRecipe || isMineWithRawRecipe) {
                 sources.add(source);
             }
         }
@@ -395,9 +484,7 @@ public class Building implements ISteppable {
         if (sources.isEmpty()) {
             throw new IllegalArgumentException("No source found for ingredient: " + ingredient);
         }
-
-        // Apply the source selection policy to choose a source building
-        return this.getSourceSelectionPolicy().applySourcePolicy(this, sources, sourceSelectionResultEvent);
+        return sources;
     }
 
 

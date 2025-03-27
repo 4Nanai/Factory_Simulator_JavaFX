@@ -3,7 +3,6 @@ package ece651.FactorySimulator.Policies.SourceSelectionPolicy;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
-import ece651.FactorySimulator.Requests.Request;
 
 import java.util.HashMap;
 import java.util.List;
@@ -31,21 +30,7 @@ public class SimplelatSourceSelectionPolicy implements ISourceSelectionPolicy {
         Map<String, Integer> factoryScores = new HashMap<>();
 
         for (Building source : sources) {
-            int totalLatency = 0;
-
-            // Calculate the total remaining latency for each request in the queue
-            for (int requestUid : source.getWaitingRequest()) {
-                Request request = source.getRequest(requestUid);
-                int remainingLatency = request.getLatency();
-                totalLatency += remainingLatency;
-            }
-
-            // Add the remaining latency of the current working request if any
-            if (source.isBusy()) {
-                Request workingRequest = source.getRequest(source.getCurrentWorkingRequest());
-                int remainingLatency = workingRequest.getLatency();
-                totalLatency += remainingLatency;
-            }
+            int totalLatency = source.calculateTotalLatency();
 
             // Update factory scores
             factoryScores.put(source.getName(), totalLatency);

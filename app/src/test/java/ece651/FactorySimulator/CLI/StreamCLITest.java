@@ -324,4 +324,20 @@ class StreamCLITest {
                 (data) -> {});
         assertNotEquals(simplelatOutput, output);
     }
+
+    @Test
+    void testDoors2Json() throws IOException {
+        String level2Input = "verbose 2\nrequest 'door' from 'D'\nfinish\n";
+        String doors2Output = new String(Files.readAllBytes(Paths.get("src/test/resources/doors2_default_output.txt")));
+        testCLIWithInputFile(TestUtility.doors2, level2Input, doors2Output, true,
+                (data) -> {});
+    }
+
+    @Test
+    void testRecursivelatSourceSelectionPolicy() throws IOException {
+        String level2Input = "verbose 2\nset policy source 'recursivelat' on *\nrequest 'door' from 'D'\nfinish\n";
+        String level2Output = new String(Files.readAllBytes(Paths.get("src/test/resources/PolicyJsonTestFile/recursivelat_test_output.txt")));
+        testCLIWithInputFile(TestUtility.doors1, level2Input, level2Output, true,
+                (data) -> {});
+    }
 }
