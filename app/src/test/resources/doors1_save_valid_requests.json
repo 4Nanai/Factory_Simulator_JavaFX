@@ -19,6 +19,13 @@
         "type" : "FIFO",
         "policy_name" : "fifo"
       }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
     }
   }, {
     "type" : "handle",
@@ -38,6 +45,13 @@
       "actual_policy" : {
         "type" : "FIFO",
         "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
       }
     }
   }, {
@@ -59,6 +73,13 @@
         "type" : "FIFO",
         "policy_name" : "fifo"
       }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
     }
   }, {
     "type" : null,
@@ -79,6 +100,13 @@
         "type" : "FIFO",
         "policy_name" : "fifo"
       }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
     }
   }, {
     "type" : null,
@@ -98,6 +126,13 @@
       "actual_policy" : {
         "type" : "FIFO",
         "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
       }
     }
   } ],
@@ -179,5 +214,11 @@
       "policy_name" : "fifo"
     }
   },
-  "default_source_selection_policy" : null
+  "default_source_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "QLEN",
+      "policy_name" : "qlen"
+    }
+  }
 }

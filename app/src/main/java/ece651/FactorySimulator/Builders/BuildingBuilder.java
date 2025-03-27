@@ -46,10 +46,16 @@ public class BuildingBuilder extends DataBuilder {
         for (int i = 0; i < size; i++) {
             Building building = buildings.remove(0);
 
-            // Check Building Policies
+            // Check Recipe Selection Policies
             if (building.getRecipeSelectionPolicy() == null) {
                 assert data.getDefaultRecipeSelectionPolicy() != null;
                 building.setRecipeSelectionPolicy(data.getDefaultRecipeSelectionPolicy());
+            }
+
+            // Check Source Selection Policies
+            if (building.getSourceSelectionPolicy() == null) {
+                assert data.getDefaultSourceSelectionPolicy() != null;
+                building.setSourceSelectionPolicy(data.getDefaultSourceSelectionPolicy());
             }
 
             if (building.isFactory()) {

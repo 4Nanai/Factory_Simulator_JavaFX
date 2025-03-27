@@ -8,6 +8,7 @@ import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
+import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
 import ece651.FactorySimulator.Recipes.ProcessedRecipe;
 import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
@@ -70,6 +71,10 @@ public class Building implements ISteppable {
     // The request selection policy
     protected IRecipeSelectionPolicy recipeSelectionPolicy = null;
 
+    @JsonProperty("source_selection_policy")
+    // The source selection policy
+    protected ISourceSelectionPolicy sourceSelectionPolicy = null;
+
     @JsonIgnore
     // The factory simulation data
     protected FactorySimulationData data = null;
@@ -103,6 +108,7 @@ public class Building implements ISteppable {
         this.currentTime = building.currentTime;
         this.upstream = building.upstream;
         this.recipeSelectionPolicy = building.recipeSelectionPolicy;
+        this.sourceSelectionPolicy = building.sourceSelectionPolicy;
         this.data = data;
         this.eventQueue = eventQueue;
     }
@@ -245,6 +251,22 @@ public class Building implements ISteppable {
      */
     public void setRecipeSelectionPolicy(IRecipeSelectionPolicy recipeSelectionPolicy) {
         this.recipeSelectionPolicy = recipeSelectionPolicy;
+    }
+
+    /**
+     * Get the factory source selection policy.
+     * @return the source selection policy
+     */
+    public ISourceSelectionPolicy getSourceSelectionPolicy() {
+        return sourceSelectionPolicy;
+    }
+
+    /**
+     * Set the factory source selection policy.
+     * @param sourceSelectionPolicy the source selection policy to set
+     */
+    public void setSourceSelectionPolicy(ISourceSelectionPolicy sourceSelectionPolicy) {
+        this.sourceSelectionPolicy = sourceSelectionPolicy;
     }
 
     // ********** Core logic ********* //

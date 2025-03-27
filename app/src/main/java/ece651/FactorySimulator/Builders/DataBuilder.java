@@ -28,22 +28,44 @@ public class DataBuilder {
      * Reconstructs the data with the correct types.
      */
     public void build() {
-        RecipeBuilder recipeBuilder = new RecipeBuilder(data);
-        recipeBuilder.build();
+        buildRecipes();
+        buildTypes();
+        buildRequests();
+        buildPolicies();
+        BuildBuilding();
+        BuildStepper();
+    }
 
-        TypeBuilder typeBuilder = new TypeBuilder(data);
-        typeBuilder.build();
+    private void BuildStepper() {
+        StepperBuilder stepperBuilder = new StepperBuilder(data);
+        stepperBuilder.build();
+    }
 
+    private void BuildBuilding() {
+        BuildingBuilder buildingBuilder = new BuildingBuilder(data, eventProducer);
+        buildingBuilder.build();
+    }
+
+    private void buildRequests() {
         RequestBuilder requestBuilder = new RequestBuilder(data);
         requestBuilder.build();
+    }
 
+    private void buildTypes() {
+        TypeBuilder typeBuilder = new TypeBuilder(data);
+        typeBuilder.build();
+    }
+
+    private void buildRecipes() {
+        RecipeBuilder recipeBuilder = new RecipeBuilder(data);
+        recipeBuilder.build();
+    }
+
+    private void buildPolicies() {
         RecipeSelectionPolicyBuilder recipeSelectionPolicyBuilder = new RecipeSelectionPolicyBuilder(data);
         recipeSelectionPolicyBuilder.build();
 
-        BuildingBuilder buildingBuilder = new BuildingBuilder(data, eventProducer);
-        buildingBuilder.build();
-
-        StepperBuilder stepperBuilder = new StepperBuilder(data);
-        stepperBuilder.build();
+        SourceSelectionPolicyBuilder sourceSelectionPolicyBuilder = new SourceSelectionPolicyBuilder(data);
+        sourceSelectionPolicyBuilder.build();
     }
 }
