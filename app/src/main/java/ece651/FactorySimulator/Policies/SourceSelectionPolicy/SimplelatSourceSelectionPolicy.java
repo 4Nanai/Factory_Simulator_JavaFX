@@ -14,6 +14,7 @@ public class SimplelatSourceSelectionPolicy implements ISourceSelectionPolicy {
     @JsonProperty("policy_name")
     private String policyName = "simplelat";
 
+    @Override
     public String getPolicyName() {
         return policyName;
     }

@@ -14,6 +14,7 @@ public class RecursivelatSourceSelectionPolicy implements ISourceSelectionPolicy
     @JsonProperty("policy_name")
     private String policyName = "recursivelat";
 
+    @Override
     public String getPolicyName() {
         return policyName;
     }

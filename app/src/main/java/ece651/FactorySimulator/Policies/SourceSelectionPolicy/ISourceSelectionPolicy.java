@@ -22,5 +22,6 @@ import java.util.List;
         @JsonSubTypes.Type(value = DefaultSourceSelectionPolicy.class, name = "DEFAULT")
 })
 public interface ISourceSelectionPolicy {
+    String getPolicyName();
     Building applySourcePolicy(Building thisBuilding, List<Building> sources, SourceSelectionResultEvent event);
 }

@@ -3,7 +3,6 @@ package ece651.FactorySimulator.CLI;
 import ece651.FactorySimulator.Events.CLIEventVisitor;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.ReadyRecipeSelectionPolicy;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.SJFRecipeSelectionPolicy;
@@ -140,7 +139,7 @@ class StreamCLITest {
                 (data) -> {});
 
         String level2Input = "verbose 2\nrequest 'door' from 'D'\nfinish\n";
-        String level2Output = "0>0>[source selection]: D (DEFAULT) has request for door on 0\n" +
+        String level2Output = "0>0>[source selection]: D (qlen) has request for door on 0\n" +
                 "[D:door:0] For ingredient wood\n" +
                 "  W:0\n" +
                 "  Selecting W\n" +
@@ -149,7 +148,7 @@ class StreamCLITest {
                 "  Ha:0\n" +
                 "  Selecting Ha\n" +
                 "[ingredient assignment]: handle assigned to Ha to deliver to D\n" +
-                "[source selection]: Ha (DEFAULT) has request for handle on 0\n" +
+                "[source selection]: Ha (qlen) has request for handle on 0\n" +
                 "[Ha:handle:0] For ingredient metal\n" +
                 "  M:0\n" +
                 "  Selecting M\n" +
@@ -158,7 +157,7 @@ class StreamCLITest {
                 "  Hi:0\n" +
                 "  Selecting Hi\n" +
                 "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
-                "[source selection]: Hi (DEFAULT) has request for hinge on 0\n" +
+                "[source selection]: Hi (qlen) has request for hinge on 0\n" +
                 "[Hi:hinge:0] For ingredient metal\n" +
                 "  M:1\n" +
                 "  Selecting M\n" +
@@ -167,7 +166,7 @@ class StreamCLITest {
                 "  Hi:1\n" +
                 "  Selecting Hi\n" +
                 "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
-                "[source selection]: Hi (DEFAULT) has request for hinge on 0\n" +
+                "[source selection]: Hi (qlen) has request for hinge on 0\n" +
                 "[Hi:hinge:0] For ingredient metal\n" +
                 "  M:2\n" +
                 "  Selecting M\n" +
@@ -176,7 +175,7 @@ class StreamCLITest {
                 "  Hi:2\n" +
                 "  Selecting Hi\n" +
                 "[ingredient assignment]: hinge assigned to Hi to deliver to D\n" +
-                "[source selection]: Hi (DEFAULT) has request for hinge on 0\n" +
+                "[source selection]: Hi (qlen) has request for hinge on 0\n" +
                 "[Hi:hinge:0] For ingredient metal\n" +
                 "  M:3\n" +
                 "  Selecting M\n" +

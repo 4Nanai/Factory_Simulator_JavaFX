@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Policies.SourceSelectionPolicy;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
@@ -19,6 +20,12 @@ public class DefaultSourceSelectionPolicy implements ISourceSelectionPolicy {
 
     public void setActualPolicy(ISourceSelectionPolicy actualPolicy) {
         this.actualPolicy = actualPolicy;
+    }
+
+    @JsonIgnore
+    @Override
+    public String getPolicyName() {
+        return this.actualPolicy.getPolicyName();
     }
 
     @Override

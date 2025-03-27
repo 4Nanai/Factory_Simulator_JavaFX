@@ -375,35 +375,9 @@ public class Building implements ISteppable {
         }
 
         // Apply the source selection policy to choose a source building
-        return applySourcePolicy(sources, sourceSelectionResultEvent);
+        return this.getSourceSelectionPolicy().applySourcePolicy(this, sources, sourceSelectionResultEvent);
     }
 
-    /**
-     * Applies the source selection policy to choose a source building.
-     * Currently, it has policy of qlen(DEFAULT).
-     *
-     * @param sources the list of source buildings
-     * @return the selected source building
-     */
-    private Building applySourcePolicy(List<Building> sources, SourceSelectionResultEvent sourceSelectionResultEvent) {
-        // Find the source with the fewest requests in its queue
-        int minQueueSize = Integer.MAX_VALUE;
-        // Create a map to store the scores of each source building
-        Map<String, Integer> factoryScores = new HashMap<>();
-        Building selectedSource = null;
-        for (Building source : sources) {
-            if (source.getWaitingQueueSize() < minQueueSize) {
-                minQueueSize = source.getWaitingQueueSize();
-                factoryScores.put(source.getName(), source.getWaitingQueueSize());
-                selectedSource = source;
-            }
-        }
-        if (selectedSource == null) {
-            throw new IllegalArgumentException("No source found for ingredient: " + sourceSelectionResultEvent.getIngredientName());
-        }
-        sourceSelectionResultEvent.setFactoryScores(factoryScores);
-        return selectedSource;
-    }
 
     // ********** End of Requests Assignment ********* //
 
@@ -720,7 +694,7 @@ public class Building implements ISteppable {
      */
     private void postSourceSelectionHeaderEvent(Request request) {
         // Trigger source selection event
-        EventBase sourceSelectionEvent = new SourceSelectionHeaderEvent(this.name, "DEFAULT", request.getRecipeName(), data.getSequenceStepper().getTimestamp());
+        EventBase sourceSelectionEvent = new SourceSelectionHeaderEvent(this.name, this.getSourceSelectionPolicy().getPolicyName(), request.getRecipeName(), data.getSequenceStepper().getTimestamp());
         postEvent(sourceSelectionEvent);
     }
 
