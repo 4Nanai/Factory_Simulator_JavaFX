@@ -101,12 +101,18 @@ public abstract class InputValidator {
     }
 
     public static InputValidator buildChain() {
-        // Build the chain from the last validator up to the first.
-        InputValidator chain = new FactoryIngredientAvailabilityValidator(null);
-        chain = new UniqueNameValidator(chain);
+        InputValidator chain = new RecipeLatencyValidator(null);
+        chain = new FactoryIngredientAvailabilityValidator(chain);
+        chain = new RecipeIngredientCircularDependencyValidator(chain);
+        chain = new MineRecipeValidator(chain);
+        chain = new FactoryRecipeValidator(chain);
         chain = new RecipeIngredientValidator(chain);
+        chain = new TypeRecipeValidator(chain);
+        chain = new MineSourceValidator(chain);
+        chain = new SourceBuildingValidator(chain);
         chain = new BuildingTypeValidator(chain);
         chain = new CharacterValidator(chain);
+        chain = new UniqueNameValidator(chain);
         return chain;
     }
 }

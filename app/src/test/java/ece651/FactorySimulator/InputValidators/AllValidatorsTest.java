@@ -22,7 +22,7 @@ class AllValidatorsTest {
         //assertEquals("Error: The recipe SomethingCantBeMade specified in Type type \"ICantMakeThis\" : [SomethingCantBeMade] is not defined in Types section", msg);
         assertNull(msg);
         FactorySimulationData data1 = buildMap("src/test/resources/ValidatorJsonFiles/dup_recipe.json");
-        assertEquals("Error: The Ingredient wood specified in Recipe\"door\" : [wood=1] is not defined in the recipes section", chain.validateInput(data1));
+        assertEquals("Error: Duplicate recipe name found: door", chain.validateInput(data1));
     }
 
     @Test
