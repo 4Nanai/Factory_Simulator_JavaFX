@@ -50,6 +50,9 @@ public class SequenceStepper {
         for (ISteppable steppable : steppables) {
             steppable.deliverResource();
         }
+        for (ISteppable steppable : steppables) {
+            steppable.resetDeliverable();
+        }
     }
 
     /**

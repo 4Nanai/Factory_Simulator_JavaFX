@@ -73,6 +73,9 @@ public class Building implements ISteppable {
     protected ISourceSelectionPolicy sourceSelectionPolicy = null;
 
     @JsonIgnore
+    protected Boolean deliverable = true;
+
+    @JsonIgnore
     // The factory simulation data
     protected FactorySimulationData data = null;
 
@@ -291,6 +294,26 @@ public class Building implements ISteppable {
     }
 
     /**
+     * Get if the building has delivered the resource.
+     *
+     * @return true if the building has delivered the resource, false otherwise
+     */
+    @JsonIgnore
+    public Boolean getDeliverable() {
+        return deliverable;
+    }
+
+    /**
+     * Set if the building has delivered the resource.
+     *
+     * @param deliverable true if the building has delivered the resource, false otherwise
+     */
+    @JsonIgnore
+    public void setDeliverable(Boolean deliverable) {
+        this.deliverable = deliverable;
+    }
+
+    /**
      * Checks if the building is working on the request.
      * @param request the request to check
      * @return true if the building is working on the request, false otherwise
@@ -382,6 +405,60 @@ public class Building implements ISteppable {
         return allRequests;
     }
 
+    /**
+     * Returns a map of indices and recipe names for requests that have enough resources.
+     * The key is the index in the waitingRequest list, and the value is the recipe name.
+     */
+    public Map<Integer, String> getReadyRequests() {
+        Map<Integer, String> readyRequests = new HashMap<>();
+        // Traverse the waitingRequest list
+        // Check if the request is ready to be processed
+        // If it is, add it to the readyRequests map
+        for (int i = 0; i < waitingRequest.size(); i++) {
+            Request request = getRequest(waitingRequest.get(i));
+            Recipe recipe = data.getExactRecipe(request.getRecipeName());
+            boolean canProcess = true;
+            for (String ingredient : recipe.getIngredients()) {
+                int requiredAmount = recipe.getIngredientAmount(ingredient);
+                if (resources.getOrDefault(ingredient, 0) < requiredAmount) {
+                    canProcess = false;
+                    break;
+                }
+            }
+            if (canProcess) {
+                readyRequests.put(i, request.getRecipeName());
+            }
+        }
+        return readyRequests;
+    }
+
+    /**
+     * Returns a list of RequestRecorder objects for the waiting requests.
+     * Each RequestRecorder contains a map of missing ingredients and the request status.
+     *
+     * @return a list of RequestRecorder objects
+     */
+    private List<RequestRecorder> getRecordIngredients() {
+        List<RequestRecorder> requestRecorders = new ArrayList<>();
+        for (int uid : waitingRequest) {
+            Request request = getRequest(uid);
+            Recipe recipe = data.getExactRecipe(request.getRecipeName());
+            Map<String, Integer> missingIngredients = new LinkedHashMap<>();
+            RequestStatus status = RequestStatus.READY;
+            for (String ingredient : recipe.getIngredients()) {
+                int requiredAmount = recipe.getIngredientAmount(ingredient);
+                int availableAmount = resources.getOrDefault(ingredient, 0);
+                int missingAmount = Math.max(0, requiredAmount - availableAmount);
+                if (missingAmount > 0) {
+                    missingIngredients.put(ingredient, missingAmount);
+                    status = RequestStatus.WAITING;
+                }
+            }
+            requestRecorders.add(new RequestRecorder(missingIngredients, status));
+        }
+        return requestRecorders;
+    }
+
     // ********** Core logic ********* //
 
     // ********** Start of Requests Assignment Logic ********* //
@@ -413,8 +490,6 @@ public class Building implements ISteppable {
     protected void ingredientAssignment(Request request) {
         // Trigger source selection event and send the header
         postSourceSelectionHeaderEvent(request);
-        // Refresh the upstream list
-        this.upstream = new LinkedHashSet<>();
         // Get the recipe of the request
         Recipe recipe = data.getExactRecipe(request.getRecipeName());
         // Get the list of ingredients
@@ -503,6 +578,12 @@ public class Building implements ISteppable {
     @Override
     public void workWork() {
         int globalTime = data.getSequenceStepper().getTimestamp();
+
+        // Check if the building has already worked in this cycle
+        if (currentTime == globalTime) {
+            return;
+        }
+
         if (isBusy) {
             // work on the current request
             processRequest(getRequest(workingRequest.get(0)), globalTime);
@@ -524,9 +605,8 @@ public class Building implements ISteppable {
 
         // Check if the request is ready to be processed
         if (checkReadyRequestExist(request)) processRequest(request, globalTime);
-
-        callUpstreamToWork();
         currentTime = globalTime;
+        callUpstreamToWork();
     }
 
     private void triggerRecipeSelectionEvent(Request request) {
@@ -558,60 +638,6 @@ public class Building implements ISteppable {
 //        request.setStatus(RequestStatus.READY);
 //        return request;
 //    }
-
-    /**
-     * Returns a map of indices and recipe names for requests that have enough resources.
-     * The key is the index in the waitingRequest list, and the value is the recipe name.
-     */
-    public Map<Integer, String> getReadyRequests() {
-        Map<Integer, String> readyRequests = new HashMap<>();
-        // Traverse the waitingRequest list
-        // Check if the request is ready to be processed
-        // If it is, add it to the readyRequests map
-        for (int i = 0; i < waitingRequest.size(); i++) {
-            Request request = getRequest(waitingRequest.get(i));
-            Recipe recipe = data.getExactRecipe(request.getRecipeName());
-            boolean canProcess = true;
-            for (String ingredient : recipe.getIngredients()) {
-                int requiredAmount = recipe.getIngredientAmount(ingredient);
-                if (resources.getOrDefault(ingredient, 0) < requiredAmount) {
-                    canProcess = false;
-                    break;
-                }
-            }
-            if (canProcess) {
-                readyRequests.put(i, request.getRecipeName());
-            }
-        }
-        return readyRequests;
-    }
-
-    /**
-     * Returns a list of RequestRecorder objects for the waiting requests.
-     * Each RequestRecorder contains a map of missing ingredients and the request status.
-     *
-     * @return a list of RequestRecorder objects
-     */
-    private List<RequestRecorder> getRecordIngredients() {
-        List<RequestRecorder> requestRecorders = new ArrayList<>();
-        for (int uid : waitingRequest) {
-            Request request = getRequest(uid);
-            Recipe recipe = data.getExactRecipe(request.getRecipeName());
-            Map<String, Integer> missingIngredients = new LinkedHashMap<>();
-            RequestStatus status = RequestStatus.READY;
-            for (String ingredient : recipe.getIngredients()) {
-                int requiredAmount = recipe.getIngredientAmount(ingredient);
-                int availableAmount = resources.getOrDefault(ingredient, 0);
-                int missingAmount = Math.max(0, requiredAmount - availableAmount);
-                if (missingAmount > 0) {
-                    missingIngredients.put(ingredient, missingAmount);
-                    status = RequestStatus.WAITING;
-                }
-            }
-            requestRecorders.add(new RequestRecorder(missingIngredients, status));
-        }
-        return requestRecorders;
-    }
 
     /**
      * Checks if the request is ready to be processed.
@@ -688,6 +714,8 @@ public class Building implements ISteppable {
      */
     @Override
     public void deliverResource() {
+        // Set the building hasDelivered to true
+        this.setDeliverable(false);
         callUpstreamToDeliverResources();
         // Get global time
         int globalTime = data.getSequenceStepper().getTimestamp();
@@ -740,7 +768,23 @@ public class Building implements ISteppable {
         // Recursively call deliverResource until one step is done
         for (String name : upstream) {
             Building building = data.getExactBuilding(name);
+            // Check if the building hasDelivered
+            if (!building.getDeliverable()) {
+                continue;
+            }
             building.deliverResource();
+        }
+    }
+
+    @Override
+    public void resetDeliverable() {
+        this.deliverable = true;
+        for (String name : upstream) {
+            Building building = data.getExactBuilding(name);
+            if (building.getDeliverable()) {
+                continue;
+            }
+            building.resetDeliverable();
         }
     }
 

@@ -9,9 +9,9 @@ public interface ISteppable {
 
     String getName();
 
-    void handlePendingRequest();
-
     void workWork();
 
     void deliverResource();
+
+    void resetDeliverable();
 }
