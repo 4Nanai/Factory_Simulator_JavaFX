@@ -50,9 +50,9 @@ public class TypeRecipeValidator extends InputValidator {
     protected String checkMyRule(FactorySimulationData data) {
         for (Type type : data.getTypes()) {
             for (String recipeName : type.getRecipesName()) {
-                if (!data.getTypeMap().containsKey(recipeName)) {
-                    return "Error: The recipe " + recipeName + " specified in Type " + type +
-                            " is not defined in Types section";
+                if (!data.getRecipeMap().containsKey(recipeName)) {
+                    return "Error: The Recipe " + recipeName + " specified in Type " + type +
+                            " is not defined in Recipe section";
                 }
             }
         }

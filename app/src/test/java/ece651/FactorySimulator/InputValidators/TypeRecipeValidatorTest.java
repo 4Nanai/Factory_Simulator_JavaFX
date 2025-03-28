@@ -12,9 +12,9 @@ class TypeRecipeValidatorTest {
 
     @Test
     void checkMyRule() throws IOException {
-        FactorySimulationData invalidType = buildMap("src/test/resources/ValidatorJsonFiles/doors1_invalid_type_name.json");
+        FactorySimulationData invalidType = buildMap("src/test/resources/ValidatorJsonFiles/doors1_recipe_not_defined.json");
         TypeRecipeValidator tpv = new TypeRecipeValidator(null);
-        assertEquals("Error: The recipe handle specified in Type type \"han'dle\" : [handle] is not defined in Types section", tpv.checkMyRule(invalidType));
+        assertEquals("Error: The Recipe NoHandle specified in Type type \"han'dle\" : [NoHandle] is not defined in Recipe section", tpv.checkMyRule(invalidType));
         FactorySimulationData validType = buildMap("src/test/resources/doors1.json");
         assertNull(tpv.checkMyRule(validType));
     }
