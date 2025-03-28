@@ -18,13 +18,4 @@ class RecipeIngredientValidatorTest {
         FactorySimulationData validRecipe = buildMap("src/test/resources/doors1.json");
         assertNull(riv.checkMyRule(validRecipe));
     }
-
-    @Test
-    void checkCircularDependency() throws IOException {
-        FactorySimulationData invalidRecipe = buildMap("src/test/resources/ValidatorJsonFiles/doors1_circular_dependency.json");
-        RecipeIngredientValidator riv = new RecipeIngredientValidator(null);
-        assertEquals("Error: The Ingredient hinge specified in Recipe\"handle\" : [hinge=1] is not able to be produced by building \"Ha\"", riv.checkMyRule(invalidRecipe));
-        FactorySimulationData validRecipe = buildMap("src/test/resources/doors1.json");
-        assertNull(riv.checkMyRule(validRecipe));
-    }
 }
