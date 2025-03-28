@@ -48,6 +48,12 @@ public class Recipe {
     }
 
     @JsonIgnore
+    public Map<String, Integer> getIngredientsMap() {
+        return new HashMap<>(ingredients);
+    }
+
+
+    @JsonIgnore
     public int getIngredientAmount(String ingredient) {
         return ingredients.getOrDefault(ingredient, 0);
     }

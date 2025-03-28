@@ -10,6 +10,8 @@ import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
@@ -24,11 +26,12 @@ class RecursivelatSourceSelectionPolicyTest {
         dataBuilder.build();
 
         RecipeWrappedRequest request = new RecipeWrappedRequest("door", 0);
-        UniqueFactory uniqueFactory = new UniqueFactory(0, data.getExactBuilding("D"));
-        RecursivelatSourceSelectionPolicy.uidGenerator.getUid();
-        Usage usage = new Usage();
-        Path path = new Path(uniqueFactory);
-        int ans = RecursivelatSourceSelectionPolicy.estimate(request, uniqueFactory, usage, path);
+        Building testBuilding = data.getExactBuilding("D");
+        int uid = RecursivelatSourceSelectionPolicy.uidGenerator.getUid();
+        RecursivelatSourceSelectionPolicy.IngredientUsageTracker usage = new RecursivelatSourceSelectionPolicy.IngredientUsageTracker();
+        List<RecursivelatSourceSelectionPolicy.PathNode> path = new ArrayList<>();
+        path.add(new RecursivelatSourceSelectionPolicy.PathNode(testBuilding, uid));
+        int ans = RecursivelatSourceSelectionPolicy.estimate(request, testBuilding, usage, path);
         assertEquals(13, ans);
     }
 
@@ -46,11 +49,11 @@ class RecursivelatSourceSelectionPolicyTest {
 
         RecipeWrappedRequest request = new RecipeWrappedRequest("door", 0);
 
-        UniqueFactory uniqueFactory = new UniqueFactory(0, D);
-        RecursivelatSourceSelectionPolicy.uidGenerator.getUid();
-        Usage usage = new Usage();
-        Path path = new Path(uniqueFactory);
-        int ans = RecursivelatSourceSelectionPolicy.estimate(request, uniqueFactory, usage, path);
+        int uid = RecursivelatSourceSelectionPolicy.uidGenerator.getUid();
+        RecursivelatSourceSelectionPolicy.IngredientUsageTracker usage = new RecursivelatSourceSelectionPolicy.IngredientUsageTracker();
+        List<RecursivelatSourceSelectionPolicy.PathNode> path = new ArrayList<>();
+        path.add(new RecursivelatSourceSelectionPolicy.PathNode(D, uid));
+        int ans = RecursivelatSourceSelectionPolicy.estimate(request, D, usage, path);
         assertEquals(56, ans);
     }
 
@@ -69,11 +72,56 @@ class RecursivelatSourceSelectionPolicyTest {
 
         RecipeWrappedRequest request = new RecipeWrappedRequest("door", 0);
 
-        UniqueFactory uniqueFactory = new UniqueFactory(0, D);
-        RecursivelatSourceSelectionPolicy.uidGenerator.getUid();
-        Usage usage = new Usage();
-        Path path = new Path(uniqueFactory);
-        int ans = RecursivelatSourceSelectionPolicy.estimate(request, uniqueFactory, usage, path);
+        int uid = RecursivelatSourceSelectionPolicy.uidGenerator.getUid();
+        RecursivelatSourceSelectionPolicy.IngredientUsageTracker usage = new RecursivelatSourceSelectionPolicy.IngredientUsageTracker();
+        List<RecursivelatSourceSelectionPolicy.PathNode> path = new ArrayList<>();
+        path.add(new RecursivelatSourceSelectionPolicy.PathNode(D, uid));
+        int ans = RecursivelatSourceSelectionPolicy.estimate(request, D, usage, path);
         assertEquals(38, ans);
+    }
+
+    @Test
+    void testEstimateDoor2() throws IOException {
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors2);
+        EventQueue eventQueue = new EventQueue();
+        DataBuilder dataBuilder = new DataBuilder(data);
+        dataBuilder.setEventProducer(eventQueue);
+        dataBuilder.build();
+        Building D = data.getExactBuilding("D");
+        UserRequest userRequest = new UserRequest("door", "D", 12, data);
+        data.addUserRequestToPendingList(userRequest);
+
+
+        RecipeWrappedRequest request = new RecipeWrappedRequest("door", 0);
+
+        int uid = RecursivelatSourceSelectionPolicy.uidGenerator.getUid();
+        RecursivelatSourceSelectionPolicy.IngredientUsageTracker usage = new RecursivelatSourceSelectionPolicy.IngredientUsageTracker();
+        List<RecursivelatSourceSelectionPolicy.PathNode> path = new ArrayList<>();
+        path.add(new RecursivelatSourceSelectionPolicy.PathNode(D, uid));
+        int ans = RecursivelatSourceSelectionPolicy.estimate(request, D, usage, path);
+        assertEquals(40, ans);
+    }
+
+    @Test
+    void testMoreEstimateDoor2() throws IOException {
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors2);
+        EventQueue eventQueue = new EventQueue();
+        DataBuilder dataBuilder = new DataBuilder(data);
+        dataBuilder.setEventProducer(eventQueue);
+        dataBuilder.build();
+        Building D = data.getExactBuilding("D");
+        UserRequest userRequest = new UserRequest("door", "D", 12, data);
+        data.addUserRequestToPendingList(userRequest);
+
+        D.addTargetResource("hinge", 2);
+
+        RecipeWrappedRequest request = new RecipeWrappedRequest("door", 0);
+
+        int uid = RecursivelatSourceSelectionPolicy.uidGenerator.getUid();
+        RecursivelatSourceSelectionPolicy.IngredientUsageTracker usage = new RecursivelatSourceSelectionPolicy.IngredientUsageTracker();
+        List<RecursivelatSourceSelectionPolicy.PathNode> path = new ArrayList<>();
+        path.add(new RecursivelatSourceSelectionPolicy.PathNode(D, uid));
+        int ans = RecursivelatSourceSelectionPolicy.estimate(request, D, usage, path);
+        assertEquals(30, ans);
     }
 }
