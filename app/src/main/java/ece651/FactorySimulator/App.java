@@ -7,6 +7,7 @@ import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.CLI.StreamCLI;
 import ece651.FactorySimulator.Events.CLIEventVisitor;
 import ece651.FactorySimulator.Events.EventQueue;
+import ece651.FactorySimulator.InputValidators.InputValidator;
 
 import java.io.IOException;
 
@@ -23,6 +24,14 @@ public class App {
         DataBuilder dataBuilder = new DataBuilder(data);
         dataBuilder.setEventProducer(eventQueue);
         dataBuilder.build();
+
+        // Validate the input data using the chain of validators
+        InputValidator chain = InputValidator.buildChain();
+        String msg = chain.validateInput(data);
+        if (msg != null) {
+            System.err.println(msg);
+            return;
+        }
 
         CLIEventVisitor visitor = new CLIEventVisitor(System.out);
         StreamCLI cli = new StreamCLI(System.in, System.out, eventQueue, visitor, data);
