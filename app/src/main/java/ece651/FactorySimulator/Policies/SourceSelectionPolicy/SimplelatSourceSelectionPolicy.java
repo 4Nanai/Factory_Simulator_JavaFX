@@ -42,9 +42,6 @@ public class SimplelatSourceSelectionPolicy implements ISourceSelectionPolicy {
             }
         }
 
-        if (selectedBuilding == null) {
-            throw new RuntimeException("Logic error: cannot find source for " + event.getIngredientName());
-        }
         event.setFactoryScores(factoryScores);
         return selectedBuilding;
     }

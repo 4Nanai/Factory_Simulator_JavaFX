@@ -147,7 +147,7 @@ public class FactorySimulationData {
      * Get default source selection policy
      * @return the default source selection policy
      */
-    public ISourceSelectionPolicy getDefaultSourceSelectionPolicy() {
+    public DefaultSourceSelectionPolicyAdaptor getDefaultSourceSelectionPolicy() {
         return defaultSourceSelectionPolicy;
     }
 

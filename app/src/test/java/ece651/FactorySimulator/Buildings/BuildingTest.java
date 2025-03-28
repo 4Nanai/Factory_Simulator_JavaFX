@@ -129,6 +129,7 @@ public class BuildingTest {
             assertThrows(UnsupportedOperationException.class, building::getType);
             assertThrows(UnsupportedOperationException.class, () -> building.getMine(""));
             assertThrows(UnsupportedOperationException.class, () -> building.getRequest(0));
+            assertThrows(UnsupportedOperationException.class, () -> building.getRecipe(""));
         }
 
         ab.build();

@@ -181,9 +181,7 @@ public class RecursivelatSourceSelectionPolicy implements ISourceSelectionPolicy
                 selectedBuilding = source;
             }
         }
-        if (selectedBuilding == null) {
-            throw new RuntimeException("Logic error: cannot find source for " + event.getIngredientName());
-        }
+
         event.setFactoryScores(factoryScores);
         return selectedBuilding;
     }
