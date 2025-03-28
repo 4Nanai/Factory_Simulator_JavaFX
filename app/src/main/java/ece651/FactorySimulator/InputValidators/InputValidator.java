@@ -99,4 +99,14 @@ public abstract class InputValidator {
         }
         return null;
     }
+
+    public static InputValidator buildChain() {
+        // Build the chain from the last validator up to the first.
+        InputValidator chain = new FactoryIngredientAvailabilityValidator(null);
+        chain = new UniqueNameValidator(chain);
+        chain = new RecipeIngredientValidator(chain);
+        chain = new BuildingTypeValidator(chain);
+        chain = new CharacterValidator(chain);
+        return chain;
+    }
 }
