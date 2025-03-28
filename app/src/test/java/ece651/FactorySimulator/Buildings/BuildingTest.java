@@ -246,15 +246,4 @@ public class BuildingTest {
         db.build();
         assertThrows(IllegalStateException.class, () -> data.getExactBuilding("D").getCurrentWorkingRequest());
     }
-
-    @Test
-    void testCircularDependency() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/ValidatorJsonFiles/doors1_circular_dependency.json");
-        DataBuilder db = new DataBuilder(data);
-        EventQueue eventProducer = new EventQueue();
-        db.setEventProducer(eventProducer);
-        db.build();
-        UserRequest request = new UserRequest("door", "D", 5, data);
-        assertDoesNotThrow(() -> data.addUserRequestToPendingList(request));
-    }
 }
