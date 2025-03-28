@@ -162,13 +162,13 @@
   0: is ready
   1: is ready
   Selecting 0
-[recipe selection]: Hw2 has fifo on cycle 7
-  0: is ready
-  Selecting 0
 [recipe selection]: Hw1 has fifo on cycle 7
   0: is ready
   1: is ready
   2: is ready
+  Selecting 0
+[recipe selection]: Hw2 has fifo on cycle 7
+  0: is ready
   Selecting 0
 [ingredient delivered]: metal to Hw1 from M1 on cycle 7
   0: hinge is ready

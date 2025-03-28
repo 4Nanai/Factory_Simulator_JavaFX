@@ -1,0 +1,114 @@
+{
+  "types" : [
+    {
+      "name" : "double_doors",
+      "recipes" : [
+        "double_doors",
+        "handle"
+      ]
+    },
+    {
+      "name" : "door",
+      "recipes" : [
+        "door"
+      ]
+    },
+    {
+      "name" : "handle",
+      "recipes" : [
+        "handle"
+      ]
+    },
+    {
+      "name" : "hinge",
+      "recipes" : [
+        "hinge"
+      ]
+    }
+  ],
+  "buildings" : [
+    {
+      "name" : "DD",
+      "type" : "double_doors",
+      "sources" : [
+        "D",
+        "Ha"
+      ]
+    },
+    {
+      "name" : "D",
+      "type" : "door",
+      "sources" : [
+        "W",
+        "Hi",
+        "Ha",
+        "DD"
+      ]
+    },
+    {
+      "name" : "Ha",
+      "type" : "handle",
+      "sources" : [
+        "M"
+      ]
+    },
+    {
+      "name" : "Hi",
+      "type" : "hinge",
+      "sources" : [
+        "M"
+      ]
+    },
+    {
+      "name" : "W",
+      "mine" : "wood",
+      "sources" : []
+    },
+    {
+      "name" : "M",
+      "mine" : "metal",
+      "sources" : []
+    }
+  ],
+  "recipes" : [
+    {
+      "output" : "double_doors",
+      "ingredients" : {
+        "door" : 2
+      }
+    },
+    {
+      "output" : "door",
+      "ingredients" : {
+        "wood" : 1,
+        "handle" : 1,
+        "hinge" : 3
+      },
+      "latency" : 12
+    },
+    {
+      "output" : "handle",
+      "ingredients" : {
+        "metal" : 1
+      },
+      "latency" : 5
+    },
+    {
+      "output" : "hinge",
+      "ingredients" : {
+        "metal" : 1
+      },
+      "latency" : 1
+    },
+    {
+      "output" : "wood",
+      "ingredients" : {},
+      "latency" : 1
+    },
+    {
+      "output" : "metal",
+      "ingredients" : {},
+      "latency" : 1
+    }
+  ]
+}

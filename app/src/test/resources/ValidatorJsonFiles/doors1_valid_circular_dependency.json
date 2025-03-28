@@ -1,6 +1,13 @@
 {
   "types" : [
     {
+      "name" : "double_doors",
+      "recipes" : [
+        "double_doors",
+        "handle"
+      ]
+    },
+    {
       "name" : "door",
       "recipes" : [
         "door"
@@ -21,9 +28,18 @@
   ],
   "buildings" : [
     {
+      "name" : "DD",
+      "type" : "double_doors",
+        "sources" : [
+          "D",
+          "M"
+        ]
+    },
+    {
       "name" : "D",
       "type" : "door",
       "sources" : [
+        "DD",
         "W",
         "Hi",
         "Ha"
@@ -56,6 +72,13 @@
   ],
   "recipes" : [
     {
+      "output" : "double_doors",
+      "ingredients" : {
+        "door" : 2
+      },
+        "latency" : 1
+    },
+    {
       "output" : "door",
       "ingredients" : {
         "wood" : 1,
@@ -67,16 +90,14 @@
     {
       "output" : "handle",
       "ingredients" : {
-        "metal" : 1,
-        "hinge" : 1
+        "metal" : 1
       },
       "latency" : 5
     },
     {
       "output" : "hinge",
       "ingredients" : {
-        "metal" : 1,
-        "handle" : 1
+        "metal" : 1
       },
       "latency" : 1
     },

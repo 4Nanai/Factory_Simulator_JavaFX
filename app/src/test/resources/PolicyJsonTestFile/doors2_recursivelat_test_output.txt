@@ -150,11 +150,11 @@
   0: is not ready, waiting on {metal}
   1: is not ready, waiting on {metal}
 [ingredient delivered]: wood to D from W on cycle 6
-[ingredient delivered]: metal to Hw1 from M2 on cycle 6
-  0: hinge is ready
-  1: hinge is ready
 [ingredient delivered]: metal to Hw2 from M1 on cycle 6
   0: handle is ready
+  1: hinge is ready
+[ingredient delivered]: metal to Hw1 from M2 on cycle 6
+  0: hinge is ready
   1: hinge is ready
 [ingredient delivered]: handle to D from Hw1 on cycle 6
   0: door is ready
@@ -163,17 +163,17 @@
   0: is ready
   1: is ready
   Selecting 0
-[recipe selection]: Hw2 has fifo on cycle 7
-  0: is ready
-  1: is ready
-  Selecting 0
 [recipe selection]: Hw1 has fifo on cycle 7
   0: is ready
   1: is ready
   Selecting 0
-[ingredient delivered]: metal to Hw2 from M2 on cycle 7
-  0: hinge is ready
+[recipe selection]: Hw2 has fifo on cycle 7
+  0: is ready
+  1: is ready
+  Selecting 0
 [ingredient delivered]: metal to Hw1 from M1 on cycle 7
+  0: hinge is ready
+[ingredient delivered]: metal to Hw2 from M2 on cycle 7
   0: hinge is ready
 [ingredient delivered]: hinge to D from Hw1 on cycle 7
 [recipe selection]: Hw1 has fifo on cycle 8

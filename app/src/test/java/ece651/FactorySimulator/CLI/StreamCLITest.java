@@ -369,24 +369,27 @@ class StreamCLITest {
     @Test
     void testSourceSelectionPolicyInvalid() throws IOException {
         String level2Input = "set xxx\nset policy xxx\nset policy source xxx\nset policy source xxx on 'xxx'\nset policy source 'xxx' on xxx\nset policy source 'qlen' in 'D'\nset policy source 'xxx' on 'D'\nset policy source 'qlen' on 'xxx'\n";
-        String level2Output = "0>set: Syntax error: set <type> <type-specific-args> (type=policy)\n" +
-                "0>set: Syntax error: set policy <type> (type=source|request)\n" +
-                "0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)\n" +
-                "0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)\n" +
-                "0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)\n" +
-                "0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)\n" +
-                "0>set: Try to get a non-existent Source Selection Policy\n" +
-                "0>set: Try to get a non-existent Building\n" +
-                "0>";
+        String level2Output = """
+                              0>set: Syntax error: set <type> <type-specific-args> (type=policy)
+                              0>set: Syntax error: set policy <type> (type=source|request)
+                              0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)
+                              0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)
+                              0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)
+                              0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)
+                              0>set: Try to get a non-existent Source Selection Policy
+                              0>set: Try to get a non-existent Building
+                              0>""";
         testCLIWithInputFile(TestUtility.doors1, level2Input, level2Output, true,
                 (data) -> {});
     }
 
     @Test
     void testSourceSelectionPolicyDefaultSelf() throws IOException {
-        String input = "set policy source 'recursivelat' on default\n" +
-                "set policy source default on default\n" +
-                "save src/test/resources/PolicyJsonTestFile/policy_test_source_default_self.json\n";
+        String input = """
+                       set policy source 'recursivelat' on default
+                       set policy source default on default
+                       save src/test/resources/PolicyJsonTestFile/policy_test_source_default_self.json
+                       """;
         String expectedOutput = "0>0>0>0>";
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {});
@@ -442,6 +445,14 @@ class StreamCLITest {
         String level2Input = "verbose 2\nset policy source 'recursivelat' on *\nrequest 'door' from 'D'\nstep 5\nrequest 'door' from 'D'\nfinish\n";
         String level2Output = new String(Files.readAllBytes(Paths.get("src/test/resources/PolicyJsonTestFile/doors2_recursivelat_test_output.txt")));
         testCLIWithInputFile(TestUtility.doors2, level2Input, level2Output, true,
+                (data) -> {});
+    }
+
+    @Test
+    void testDoors1ValidCircularDependency() throws IOException {
+        String input = "verbose 1\nrequest 'double_doors' from 'DD'\nfinish\n";
+        String expectedOutput = new String(Files.readAllBytes(Paths.get("src/test/resources/ValidatorJsonFiles/doors1_valid_circular_dependency_output.txt")));
+        testCLIWithInputFile(TestUtility.doors1_valid_circular_dependency, input, expectedOutput, true,
                 (data) -> {});
     }
 }

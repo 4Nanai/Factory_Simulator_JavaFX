@@ -40,4 +40,12 @@ class AllValidatorsTest {
         String msg = chain.validateInput(data);
         assertEquals("Error: Invalid character ' found in Type: d'o'o'r'", msg);
     }
+
+    @Test
+    void checkLackOfSourceFactory() throws IOException {
+        InputValidator chain = buildChain();
+        FactorySimulationData data = buildMap("src/test/resources/ValidatorJsonFiles/doors1_lack_of_source_factory.json");
+        String msg = chain.validateInput(data);
+        assertEquals("Error: Factory Ha requires ingredient hinge for recipe handle, but no source building can produce it.", msg);
+    }
 }
