@@ -8,6 +8,7 @@ import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelec
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.ReadyRecipeSelectionPolicy;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.SJFRecipeSelectionPolicy;
 
+import ece651.FactorySimulator.Policies.SourceSelectionPolicy.RecursivelatSourceSelectionPolicy;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
 import java.nio.file.Files;
@@ -363,6 +364,35 @@ class StreamCLITest {
 
         FactorySimulationData data = TestUtility.getBuiltData("src/test/resources/PolicyJsonTestFile/policy_test_default_self.json", new EventQueue());
         assertEquals(ReadyRecipeSelectionPolicy.class, data.getDefaultRecipeSelectionPolicy().getActualPolicy().getClass());
+    }
+
+    @Test
+    void testSourceSelectionPolicyInvalid() throws IOException {
+        String level2Input = "set xxx\nset policy xxx\nset policy source xxx\nset policy source xxx on 'xxx'\nset policy source 'xxx' on xxx\nset policy source 'qlen' in 'D'\nset policy source 'xxx' on 'D'\nset policy source 'qlen' on 'xxx'\n";
+        String level2Output = "0>set: Syntax error: set <type> <type-specific-args> (type=policy)\n" +
+                "0>set: Syntax error: set policy <type> (type=source|request)\n" +
+                "0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)\n" +
+                "0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)\n" +
+                "0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)\n" +
+                "0>set: Syntax error: set policy request <policy> on <target> (policy=qlen|recursivelat|simplelat)\n" +
+                "0>set: Try to get a non-existent Source Selection Policy\n" +
+                "0>set: Try to get a non-existent Building\n" +
+                "0>";
+        testCLIWithInputFile(TestUtility.doors1, level2Input, level2Output, true,
+                (data) -> {});
+    }
+
+    @Test
+    void testSourceSelectionPolicyDefaultSelf() throws IOException {
+        String input = "set policy source 'recursivelat' on default\n" +
+                "set policy source default on default\n" +
+                "save src/test/resources/PolicyJsonTestFile/policy_test_source_default_self.json\n";
+        String expectedOutput = "0>0>0>0>";
+        testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
+                (data) -> {});
+
+        FactorySimulationData data = TestUtility.getBuiltData("src/test/resources/PolicyJsonTestFile/policy_test_source_default_self.json", new EventQueue());
+        assertEquals(RecursivelatSourceSelectionPolicy.class, data.getDefaultSourceSelectionPolicy().getActualPolicy().getClass());
     }
 
     @Test

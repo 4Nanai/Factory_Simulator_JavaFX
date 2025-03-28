@@ -36,9 +36,7 @@ public class QlenSourceSelectionPolicy implements ISourceSelectionPolicy{
                 selectedSource = source;
             }
         }
-        if (selectedSource == null) {
-            throw new RuntimeException("Logic error: cannot find source for " + event.getIngredientName());
-        }
+
         event.setFactoryScores(factoryScores);
         return selectedSource;
     }

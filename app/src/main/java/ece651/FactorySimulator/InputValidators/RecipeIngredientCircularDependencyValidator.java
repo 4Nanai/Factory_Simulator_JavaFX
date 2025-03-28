@@ -25,20 +25,18 @@ public class RecipeIngredientCircularDependencyValidator extends InputValidator 
         currentPath.add(recipeName);
 
         Recipe recipe = data.getExactRecipe(recipeName);
-        if (recipe != null) {
-            for (String ingredient : recipe.getIngredients()) {
-                if (visiting.contains(ingredient)) {
-                    int startIndex = currentPath.indexOf(ingredient);
-                    List<String> cycle = new ArrayList<>(currentPath.subList(startIndex, currentPath.size()));
-                    cycle.add(ingredient); // Complete the cycle
-                    return String.join(" - ", cycle);
-                }
+        for (String ingredient : recipe.getIngredients()) {
+            if (visiting.contains(ingredient)) {
+                int startIndex = currentPath.indexOf(ingredient);
+                List<String> cycle = new ArrayList<>(currentPath.subList(startIndex, currentPath.size()));
+                cycle.add(ingredient); // Complete the cycle
+                return String.join(" - ", cycle);
+            }
 
-                if (!visited.contains(ingredient) && data.getRecipeMap().containsKey(ingredient)) {
-                    String cycle = hasCycleWithPath(data, ingredient, visiting, visited, currentPath);
-                    if (cycle != null) {
-                        return cycle;
-                    }
+            if (!visited.contains(ingredient) && data.getRecipeMap().containsKey(ingredient)) {
+                String cycle = hasCycleWithPath(data, ingredient, visiting, visited, currentPath);
+                if (cycle != null) {
+                    return cycle;
                 }
             }
         }

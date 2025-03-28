@@ -13,18 +13,50 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.List;
 
+import static ece651.FactorySimulator.Policies.SourceSelectionPolicy.RecursivelatSourceSelectionPolicy.PathNode;
+import static ece651.FactorySimulator.Policies.SourceSelectionPolicy.RecursivelatSourceSelectionPolicy.BuildingLatencyPair;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 
 class RecursivelatSourceSelectionPolicyTest {
 
     @Test
-    void testEstimate() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
-        EventQueue eventQueue = new EventQueue();
-        DataBuilder dataBuilder = new DataBuilder(data);
-        dataBuilder.setEventProducer(eventQueue);
-        dataBuilder.build();
+    void testIntermediateDataStructureEquals() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        Building d = data.getExactBuilding("D");
+        Building ha = data.getExactBuilding("Ha");
 
+        PathNode node1 = new PathNode(d, 0);
+        PathNode node2 = new PathNode(d, 0);
+        PathNode node3 = new PathNode(d, 1);
+        PathNode node4 = new PathNode(ha, 0);
+
+        BuildingLatencyPair pair1 = new BuildingLatencyPair(d, 0);
+        BuildingLatencyPair pair2 = new BuildingLatencyPair(d, 0);
+        BuildingLatencyPair pair3 = new BuildingLatencyPair(d, 1);
+        BuildingLatencyPair pair4 = new BuildingLatencyPair(ha, 0);
+
+        assertNotEquals(node1, null);
+        assertNotEquals(pair1, node1);
+        assertEquals(node1, node2);
+        assertNotEquals(node1, node3);
+        assertNotEquals(node1, node4);
+        assertEquals(node1.hashCode(), node2.hashCode());
+        assertNotEquals(node1.hashCode(), node3.hashCode());
+
+        assertNotEquals(pair1, null);
+        assertNotEquals(node1, pair1);
+        assertEquals(pair1, pair2);
+        assertNotEquals(pair1, pair3);
+        assertNotEquals(pair1, pair4);
+        assertEquals(pair1.hashCode(), pair2.hashCode());
+        assertNotEquals(pair1.hashCode(), pair3.hashCode());
+    }
+
+    @Test
+    void testEstimate() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
         RecipeWrappedRequest request = new RecipeWrappedRequest("door", 0);
         Building testBuilding = data.getExactBuilding("D");
         int uid = RecursivelatSourceSelectionPolicy.uidGenerator.getUid();
@@ -37,11 +69,7 @@ class RecursivelatSourceSelectionPolicyTest {
 
     @Test
     void testEstimateDoor1() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
-        EventQueue eventQueue = new EventQueue();
-        DataBuilder dataBuilder = new DataBuilder(data);
-        dataBuilder.setEventProducer(eventQueue);
-        dataBuilder.build();
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
         Building D = data.getExactBuilding("D");
         UserRequest userRequest = new UserRequest("door", "D", 12, data);
         data.addUserRequestToPendingList(userRequest);
@@ -59,11 +87,7 @@ class RecursivelatSourceSelectionPolicyTest {
 
     @Test
     void testMoreEstimateDoor1() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
-        EventQueue eventQueue = new EventQueue();
-        DataBuilder dataBuilder = new DataBuilder(data);
-        dataBuilder.setEventProducer(eventQueue);
-        dataBuilder.build();
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
         Building D = data.getExactBuilding("D");
         UserRequest userRequest = new UserRequest("door", "D", 12, data);
         data.addUserRequestToPendingList(userRequest);
@@ -82,11 +106,7 @@ class RecursivelatSourceSelectionPolicyTest {
 
     @Test
     void testEstimateDoor2() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors2);
-        EventQueue eventQueue = new EventQueue();
-        DataBuilder dataBuilder = new DataBuilder(data);
-        dataBuilder.setEventProducer(eventQueue);
-        dataBuilder.build();
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         Building D = data.getExactBuilding("D");
         UserRequest userRequest = new UserRequest("door", "D", 12, data);
         data.addUserRequestToPendingList(userRequest);
@@ -104,11 +124,7 @@ class RecursivelatSourceSelectionPolicyTest {
 
     @Test
     void testMoreEstimateDoor2() throws IOException {
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors2);
-        EventQueue eventQueue = new EventQueue();
-        DataBuilder dataBuilder = new DataBuilder(data);
-        dataBuilder.setEventProducer(eventQueue);
-        dataBuilder.build();
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         Building D = data.getExactBuilding("D");
         UserRequest userRequest = new UserRequest("door", "D", 12, data);
         data.addUserRequestToPendingList(userRequest);
