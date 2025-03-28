@@ -1,0 +1,194 @@
+0>0>0>[source selection]: D (recursivelat) has request for door on 0
+[D:door:0] For ingredient wood
+  W:0
+  Selecting W
+[ingredient assignment]: wood assigned to W to deliver to D
+[D:door:1] For ingredient handle
+  Hw2:0
+  Hw1:0
+  Selecting Hw1
+[ingredient assignment]: handle assigned to Hw1 to deliver to D
+[source selection]: Hw1 (recursivelat) has request for handle on 0
+[Hw1:handle:0] For ingredient metal
+  M1:0
+  M2:0
+  Selecting M1
+[ingredient assignment]: metal assigned to M1 to deliver to Hw1
+[D:door:2] For ingredient hinge
+  Hw2:0
+  Hw1:11
+  Selecting Hw2
+[ingredient assignment]: hinge assigned to Hw2 to deliver to D
+[source selection]: Hw2 (recursivelat) has request for hinge on 0
+[Hw2:hinge:0] For ingredient metal
+  M1:2
+  M2:0
+  Selecting M2
+[ingredient assignment]: metal assigned to M2 to deliver to Hw2
+[D:door:3] For ingredient hinge
+  Hw2:4
+  Hw1:12
+  Selecting Hw2
+[ingredient assignment]: hinge assigned to Hw2 to deliver to D
+[source selection]: Hw2 (recursivelat) has request for hinge on 0
+[Hw2:hinge:0] For ingredient metal
+  M1:2
+  M2:2
+  Selecting M1
+[ingredient assignment]: metal assigned to M1 to deliver to Hw2
+[D:door:4] For ingredient hinge
+  Hw2:10
+  Hw1:12
+  Selecting Hw2
+[ingredient assignment]: hinge assigned to Hw2 to deliver to D
+[source selection]: Hw2 (recursivelat) has request for hinge on 0
+[Hw2:hinge:0] For ingredient metal
+  M1:6
+  M2:2
+  Selecting M2
+[ingredient assignment]: metal assigned to M2 to deliver to Hw2
+0>[recipe selection]: D has fifo on cycle 1
+  0: is not ready, waiting on {wood, handle, 3x hinge}
+[recipe selection]: Hw1 has fifo on cycle 1
+  0: is not ready, waiting on {metal}
+[recipe selection]: Hw2 has fifo on cycle 1
+  0: is not ready, waiting on {metal}
+  1: is not ready, waiting on {metal}
+  2: is not ready, waiting on {metal}
+[ingredient delivered]: wood to D from W on cycle 1
+[ingredient delivered]: metal to Hw1 from M1 on cycle 1
+  0: handle is ready
+[ingredient delivered]: metal to Hw2 from M2 on cycle 1
+  0: hinge is ready
+  1: hinge is ready
+  2: hinge is ready
+[recipe selection]: D has fifo on cycle 2
+  0: is not ready, waiting on {handle, 3x hinge}
+[recipe selection]: Hw1 has fifo on cycle 2
+  0: is ready
+  Selecting 0
+[recipe selection]: Hw2 has fifo on cycle 2
+  0: is ready
+  1: is ready
+  2: is ready
+  Selecting 0
+[ingredient delivered]: metal to Hw2 from M1 on cycle 2
+  0: hinge is ready
+  1: hinge is ready
+[ingredient delivered]: metal to Hw2 from M2 on cycle 2
+  0: hinge is ready
+  1: hinge is ready
+[ingredient delivered]: hinge to D from Hw2 on cycle 2
+[recipe selection]: D has fifo on cycle 3
+  0: is not ready, waiting on {handle, 2x hinge}
+[recipe selection]: Hw2 has fifo on cycle 3
+  0: is ready
+  1: is ready
+  Selecting 0
+[ingredient delivered]: hinge to D from Hw2 on cycle 3
+[recipe selection]: D has fifo on cycle 4
+  0: is not ready, waiting on {handle, hinge}
+[recipe selection]: Hw2 has fifo on cycle 4
+  0: is ready
+  Selecting 0
+[ingredient delivered]: hinge to D from Hw2 on cycle 4
+[recipe selection]: D has fifo on cycle 5
+  0: is not ready, waiting on {handle}
+5>[source selection]: D (recursivelat) has request for door on 5
+[D:door:0] For ingredient wood
+  W:0
+  Selecting W
+[ingredient assignment]: wood assigned to W to deliver to D
+[D:door:1] For ingredient handle
+  Hw2:0
+  Hw1:1
+  Selecting Hw2
+[ingredient assignment]: handle assigned to Hw2 to deliver to D
+[source selection]: Hw2 (recursivelat) has request for handle on 5
+[Hw2:handle:0] For ingredient metal
+  M1:0
+  M2:0
+  Selecting M1
+[ingredient assignment]: metal assigned to M1 to deliver to Hw2
+[D:door:2] For ingredient hinge
+  Hw2:11
+  Hw1:1
+  Selecting Hw1
+[ingredient assignment]: hinge assigned to Hw1 to deliver to D
+[source selection]: Hw1 (recursivelat) has request for hinge on 5
+[Hw1:hinge:0] For ingredient metal
+  M1:2
+  M2:0
+  Selecting M2
+[ingredient assignment]: metal assigned to M2 to deliver to Hw1
+[D:door:3] For ingredient hinge
+  Hw2:12
+  Hw1:6
+  Selecting Hw1
+[ingredient assignment]: hinge assigned to Hw1 to deliver to D
+[source selection]: Hw1 (recursivelat) has request for hinge on 5
+[Hw1:hinge:0] For ingredient metal
+  M1:2
+  M2:2
+  Selecting M1
+[ingredient assignment]: metal assigned to M1 to deliver to Hw1
+[D:door:4] For ingredient hinge
+  Hw2:12
+  Hw1:15
+  Selecting Hw2
+[ingredient assignment]: hinge assigned to Hw2 to deliver to D
+[source selection]: Hw2 (recursivelat) has request for hinge on 5
+[Hw2:hinge:0] For ingredient metal
+  M1:6
+  M2:2
+  Selecting M2
+[ingredient assignment]: metal assigned to M2 to deliver to Hw2
+5>[recipe selection]: D has fifo on cycle 6
+  0: is not ready, waiting on {handle}
+  1: is not ready, waiting on {handle}
+[recipe selection]: Hw2 has fifo on cycle 6
+  0: is not ready, waiting on {metal}
+  1: is not ready, waiting on {metal}
+[ingredient delivered]: wood to D from W on cycle 6
+[ingredient delivered]: metal to Hw1 from M2 on cycle 6
+  0: hinge is ready
+  1: hinge is ready
+[ingredient delivered]: metal to Hw2 from M1 on cycle 6
+  0: handle is ready
+  1: hinge is ready
+[ingredient delivered]: handle to D from Hw1 on cycle 6
+  0: door is ready
+  1: door is ready
+[recipe selection]: D has fifo on cycle 7
+  0: is ready
+  1: is ready
+  Selecting 0
+[recipe selection]: Hw2 has fifo on cycle 7
+  0: is ready
+  1: is ready
+  Selecting 0
+[recipe selection]: Hw1 has fifo on cycle 7
+  0: is ready
+  1: is ready
+  Selecting 0
+[ingredient delivered]: metal to Hw2 from M2 on cycle 7
+  0: hinge is ready
+[ingredient delivered]: metal to Hw1 from M1 on cycle 7
+  0: hinge is ready
+[ingredient delivered]: hinge to D from Hw1 on cycle 7
+[recipe selection]: Hw1 has fifo on cycle 8
+  0: is ready
+  Selecting 0
+[ingredient delivered]: hinge to D from Hw1 on cycle 8
+[ingredient delivered]: handle to D from Hw2 on cycle 11
+[recipe selection]: Hw2 has fifo on cycle 12
+  0: is ready
+  Selecting 0
+[ingredient delivered]: hinge to D from Hw2 on cycle 12
+  0: door is ready
+[order complete] Order 0 completed (door) at time 18
+[recipe selection]: D has fifo on cycle 19
+  0: is ready
+  Selecting 0
+[order complete] Order 10 completed (door) at time 30
+Simulation completed at time-step 30
