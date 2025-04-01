@@ -27,27 +27,17 @@ public class BuildingCoordinateBuilder extends DataBuilder {
             }
         }
 
-        // Must be within MAX_DISTANCE of at least one building in each dimension
-        boolean withinXRange = false;
-        boolean withinYRange = false;
-
+        // Must be within MAX_DISTANCE of at least one building in both dimensions
         for (Building other : placedBuildings) {
             int dx = Math.abs(x - other.getX());
-            if (dx <= MAX_DISTANCE) {
-                withinXRange = true;
-            }
-
             int dy = Math.abs(y - other.getY());
-            if (dy <= MAX_DISTANCE) {
-                withinYRange = true;
-            }
 
-            if (withinXRange && withinYRange) {
-                break;
+            if (dx <= MAX_DISTANCE && dy <= MAX_DISTANCE) {
+                return true;
             }
         }
 
-        return withinXRange && withinYRange;
+        return false;
     }
 
     private void placeBuilding(List<Building> placedBuildings, Building building) {
