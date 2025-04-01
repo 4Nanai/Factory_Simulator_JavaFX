@@ -1,0 +1,106 @@
+{
+    "types" : [
+        {
+            "name" : "door",
+            "recipes" : [
+                "door"
+            ]
+        },
+        {
+            "name" : "Hw",
+            "recipes" : [
+                "handle",
+                "hinge"
+            ]
+        }
+    ],
+    "buildings" : [
+        {
+            "name" : "D",
+            "x": 1,
+            "y": 2,
+            "type" : "door",
+            "sources" : [
+                "Hw1",
+                "Hw2",
+                "W"
+            ]
+        },
+        {
+            "name" : "Hw1",
+            "x": 3,
+            "y": 4,
+            "type" : "Hw",
+            "sources" : [
+                "M1",
+                "M2"
+            ]
+        },
+        {
+            "name" : "Hw2",
+            "x": 5,
+            "y": 6,
+            "type" : "Hw",
+            "sources" : [
+                "M1",
+                "M2"
+            ]
+        },
+        {
+            "name" : "W",
+            "x": 7,
+            "y": 8,
+            "mine" : "wood",
+            "sources" : []
+        },
+        {
+            "name" : "M1",
+            "x": 9,
+            "y": 10,
+            "mine" : "metal",
+            "sources" : []
+        },
+        {
+            "name" : "M2",
+            "x": 11,
+            "y": 12,
+            "mine" : "metal",
+            "sources" : []
+        }
+    ],
+    "recipes" : [
+        {
+            "output" : "door",
+            "ingredients" : {
+                "wood" : 1,
+                "handle" : 1,
+                "hinge" : 3
+            },
+            "latency" : 12
+        },
+        {
+            "output" : "handle",
+            "ingredients" : {
+                "metal" : 1
+            },
+            "latency" : 5
+        },
+        {
+            "output" : "hinge",
+            "ingredients" : {
+                "metal" : 1
+            },
+            "latency" : 1
+        },
+        {
+            "output" : "wood",
+            "ingredients" : {},
+            "latency" : 1
+        },
+        {
+            "output" : "metal",
+            "ingredients" : {},
+            "latency" : 1
+        }
+    ]
+}
