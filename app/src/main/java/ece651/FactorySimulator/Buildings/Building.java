@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.*;
+import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -139,12 +140,15 @@ public class Building implements ISteppable {
         return y;
     }
 
-    public void setX(Integer x) {
-        this.x = x;
+    @JsonIgnore
+    public Coordinate getCoordinate() {
+        return new Coordinate(this.x, this.y);
     }
 
-    public void setY(Integer y) {
-        this.y = y;
+    @JsonIgnore
+    public void setCoordinate(Coordinate coordinate) {
+        this.x = coordinate.getX();
+        this.y = coordinate.getY();
     }
 
     /**

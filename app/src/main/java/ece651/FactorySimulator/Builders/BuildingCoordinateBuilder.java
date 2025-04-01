@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Builders;
 
+import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.FactorySimulationData;
 
@@ -16,12 +17,13 @@ public class BuildingCoordinateBuilder extends DataBuilder {
         super(data);
     }
 
-    private boolean validateCoordinate(List<Building> placedBuildings, int x, int y) {
+    private boolean validateCoordinate(List<Building> placedBuildings, Coordinate coordinate) {
+        int x = coordinate.getX();
+        int y = coordinate.getY();
         // Must be at least MIN_DISTANCE away from all other buildings in BOTH dimensions
         for (Building other : placedBuildings) {
             int dx = Math.abs(x - other.getX());
             int dy = Math.abs(y - other.getY());
-
             if (dx < MIN_DISTANCE || dy < MIN_DISTANCE) {
                 return false;
             }
@@ -40,7 +42,7 @@ public class BuildingCoordinateBuilder extends DataBuilder {
         return false;
     }
 
-    private void placeBuilding(List<Building> placedBuildings, Building building) {
+    private Coordinate randomPlaceBuilding(List<Building> placedBuildings, Building building) {
         for(int i = 0; i < MAX_ATTEMPTS; ++i) {
             // Select a random reference building
             int index = (int) (Math.random() * placedBuildings.size());
@@ -55,10 +57,9 @@ public class BuildingCoordinateBuilder extends DataBuilder {
             if (Math.random() > 0.5) dx = -dx;
             if (Math.random() > 0.5) dy = -dy;
 
-            if (validateCoordinate(placedBuildings, reference.getX() + dx, reference.getY() + dy)) {
-                building.setX(reference.getX() + dx);
-                building.setY(reference.getY() + dy);
-                return;
+            Coordinate possibleCoordinate = reference.getCoordinate().add(dx, dy);
+            if (validateCoordinate(placedBuildings, possibleCoordinate)) {
+                return possibleCoordinate;
             }
         }
 
@@ -82,15 +83,15 @@ public class BuildingCoordinateBuilder extends DataBuilder {
         // If no buildings have coordinates, place the first one at origin
         if (placedBuildings.isEmpty() && !notPlacedBuildings.isEmpty()) {
             Building firstBuilding = notPlacedBuildings.remove(0);
-            firstBuilding.setX(0);
-            firstBuilding.setY(0);
+            firstBuilding.setCoordinate(new Coordinate(0, 0));
             placedBuildings.add(firstBuilding);
         }
 
         // Place remaining buildings without coordinates
         while(!notPlacedBuildings.isEmpty()) {
             Building building = notPlacedBuildings.remove(0);
-            placeBuilding(placedBuildings, building);
+            Coordinate tried = randomPlaceBuilding(placedBuildings, building);
+            building.setCoordinate(tried);
             placedBuildings.add(building);
         }
     }
