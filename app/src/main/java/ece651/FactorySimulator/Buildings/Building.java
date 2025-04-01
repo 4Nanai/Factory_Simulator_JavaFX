@@ -139,6 +139,14 @@ public class Building implements ISteppable {
         return y;
     }
 
+    public void setX(Integer x) {
+        this.x = x;
+    }
+
+    public void setY(Integer y) {
+        this.y = y;
+    }
+
     /**
      * Gets the type name of the building.
      *

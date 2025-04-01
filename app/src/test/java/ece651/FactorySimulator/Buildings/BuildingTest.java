@@ -250,7 +250,7 @@ public class BuildingTest {
 
     @Test
     void testCoordinateData() throws IOException {
-        FactorySimulationData oldVersion = TestUtility.getBuiltData("src/test/resources/doors1.json", new EventQueue());
+        FactorySimulationData oldVersion = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         for(Building b : oldVersion.getBuildings()) {
             assertNull(b.getX());
             assertNull(b.getY());
