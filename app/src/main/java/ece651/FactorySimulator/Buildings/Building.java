@@ -1,9 +1,7 @@
 package ece651.FactorySimulator.Buildings;
 
-import com.fasterxml.jackson.annotation.JsonFormat;
-import com.fasterxml.jackson.annotation.JsonGetter;
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.*;
+import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -22,6 +20,14 @@ public class Building implements ISteppable {
     @JsonProperty("name")
     // The name of the building
     protected String name;
+
+    @JsonProperty("x")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    protected Integer x;
+
+    @JsonProperty("y")
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    protected Integer y;
 
     @JsonProperty("type")
     // The type of the building
@@ -97,6 +103,8 @@ public class Building implements ISteppable {
      */
     public Building(Building building, FactorySimulationData data, IEventProducer eventQueue) {
         this.name = building.name;
+        this.x = building.x;
+        this.y = building.y;
         this.typeName = building.typeName;
         this.mineName = building.mineName;
         this.sourcesName.addAll(building.sourcesName);
@@ -122,6 +130,25 @@ public class Building implements ISteppable {
      */
     public String getName() {
         return this.name;
+    }
+
+    public Integer getX() {
+        return x;
+    }
+
+    public Integer getY() {
+        return y;
+    }
+
+    @JsonIgnore
+    public Coordinate getCoordinate() {
+        return new Coordinate(this.x, this.y);
+    }
+
+    @JsonIgnore
+    public void setCoordinate(Coordinate coordinate) {
+        this.x = coordinate.getX();
+        this.y = coordinate.getY();
     }
 
     /**

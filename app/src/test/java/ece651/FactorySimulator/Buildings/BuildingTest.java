@@ -3,7 +3,6 @@ package ece651.FactorySimulator.Buildings;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
@@ -18,7 +17,7 @@ import java.util.Objects;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class BuildingTest {
-    public static final String doors1_non_exist_source = "src/test/resources/doors1_non_exist_source.json";
+    public static final String doors1_non_exist_source = "src/test/resources/ValidatorJsonFiles/doors1_non_exist_source.json";
     public static final String doors1_cannot_find_source = "src/test/resources/doors1_cannot_find_source.json";
     public static final String doors1_single_request_simulation_save = "src/test/resources/doors1_single_request_simulation_save.json";
 
@@ -246,5 +245,25 @@ public class BuildingTest {
         DataBuilder db = new DataBuilder(data);
         db.build();
         assertThrows(IllegalStateException.class, () -> data.getExactBuilding("D").getCurrentWorkingRequest());
+    }
+
+    @Test
+    void testCoordinateData() throws IOException {
+        FactorySimulationData oldVersion = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        for(Building b : oldVersion.getBuildings()) {
+            assertNull(b.getX());
+            assertNull(b.getY());
+        }
+
+        FactorySimulationData fullCoords = TestUtility.getBuiltData("src/test/resources/ValidatorJsonFiles/doors2_full_coord.json", new EventQueue());
+        for(Building b : fullCoords.getBuildings()) {
+            assertTrue(b.getX() > 0);
+            assertTrue(b.getY() > 0);
+        }
+
+        FactorySimulationData incompleteCoords = TestUtility.getBuiltData("src/test/resources/ValidatorJsonFiles/doors2_incomplete_coord.json", new EventQueue());
+        Building b = incompleteCoords.getExactBuilding("Hw1");
+        assertEquals(3, b.getX());
+        assertNull(b.getY());
     }
 }
