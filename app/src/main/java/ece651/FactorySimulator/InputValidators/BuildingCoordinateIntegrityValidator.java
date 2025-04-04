@@ -15,7 +15,7 @@ public class BuildingCoordinateIntegrityValidator extends InputValidator {
     @Override
     protected String checkMyRule(FactorySimulationData data) {
         for (Building b : data.getBuildings()) {
-            if(b.getX() == null ^ b.getY() == null) {
+            if(b.getRow() == null ^ b.getColumn() == null) {
                 return "Building " + b.getName() + " has incomplete coordinate information";
             }
         }

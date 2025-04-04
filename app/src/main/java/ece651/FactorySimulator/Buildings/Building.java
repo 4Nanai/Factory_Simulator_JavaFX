@@ -21,13 +21,13 @@ public class Building implements ISteppable {
     // The name of the building
     protected String name;
 
-    @JsonProperty("x")
+    @JsonProperty("row")
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer x;
+    protected Integer row;
 
-    @JsonProperty("y")
+    @JsonProperty("column")
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer y;
+    protected Integer column;
 
     @JsonProperty("type")
     // The type of the building
@@ -103,8 +103,8 @@ public class Building implements ISteppable {
      */
     public Building(Building building, FactorySimulationData data, IEventProducer eventQueue) {
         this.name = building.name;
-        this.x = building.x;
-        this.y = building.y;
+        this.row = building.row;
+        this.column = building.column;
         this.typeName = building.typeName;
         this.mineName = building.mineName;
         this.sourcesName.addAll(building.sourcesName);
@@ -132,23 +132,23 @@ public class Building implements ISteppable {
         return this.name;
     }
 
-    public Integer getX() {
-        return x;
+    public Integer getRow() {
+        return row;
     }
 
-    public Integer getY() {
-        return y;
+    public Integer getColumn() {
+        return column;
     }
 
     @JsonIgnore
     public Coordinate getCoordinate() {
-        return new Coordinate(this.x, this.y);
+        return new Coordinate(this.row, this.column);
     }
 
     @JsonIgnore
     public void setCoordinate(Coordinate coordinate) {
-        this.x = coordinate.getX();
-        this.y = coordinate.getY();
+        this.row = coordinate.getRow();
+        this.column = coordinate.getColumn();
     }
 
     /**

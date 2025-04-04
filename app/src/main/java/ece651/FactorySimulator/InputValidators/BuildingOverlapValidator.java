@@ -19,11 +19,11 @@ public class BuildingOverlapValidator extends InputValidator {
     protected String checkMyRule(FactorySimulationData data) {
         Map<Long, Building> occupied = new HashMap<>();
         for (Building b : data.getBuildings()) {
-            if(b.getX() != null && b.getY() != null) {
-                long key = (long) b.getX() << 32 | b.getY();
+            if(b.getRow() != null && b.getColumn() != null) {
+                long key = (long) b.getRow() << 32 | b.getColumn();
                 if (occupied.containsKey(key)) {
                     return "Building " + b.getName() + " overlaps with building " + occupied.get(key).getName()
-                            + " at (" + b.getX() + ", " + b.getY() + ")";
+                            + " at (" + b.getRow() + ", " + b.getColumn() + ")";
                 } else {
                     occupied.put(key, b);
                 }

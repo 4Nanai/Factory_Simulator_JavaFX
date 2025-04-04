@@ -3,34 +3,34 @@ package ece651.FactorySimulator.Board;
 import java.util.Objects;
 
 public class Coordinate {
-    private final int x;
-    private final int y;
+    private final int row;
+    private final int column;
 
-    public Coordinate(int x, int y) {
-        this.x = x;
-        this.y = y;
+    public Coordinate(int row, int column) {
+        this.row = row;
+        this.column = column;
     }
 
-    public int getX() {
-        return x;
+    public int getRow() {
+        return row;
     }
 
-    public int getY() {
-        return y;
+    public int getColumn() {
+        return column;
     }
 
-    public Coordinate add(int dx, int dy) {
-        return new Coordinate(x + dx, y + dy);
+    public Coordinate add(int row, int column) {
+        return new Coordinate(this.row + row, this.column + column);
     }
 
     public Coordinate add(Coordinate other) {
-        return new Coordinate(x + other.x, y + other.y);
+        return new Coordinate(row + other.row, column + other.column);
     }
 
     @Override
     public String toString() {
-        return "(" + x +
-                ", " + y +
+        return "(" + row +
+                ", " + column +
                 ')';
     }
 
@@ -38,7 +38,7 @@ public class Coordinate {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Coordinate that = (Coordinate) o;
-        return x == that.x && y == that.y;
+        return row == that.row && column == that.column;
     }
 
     @Override

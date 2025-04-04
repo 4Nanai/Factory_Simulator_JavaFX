@@ -11,6 +11,7 @@ public class TestUtility {
     public static final String doors2_ready_recipe_selection_test = "src/test/resources/PolicyJsonTestFile/doors2_ready_recipe_selection_test.json";
     public static final String doors1_mine_test_2 = "src/test/resources/doors1_mine_test_2.json";
     public static final String doors1_valid_circular_dependency = "src/test/resources/ValidatorJsonFiles/doors1_valid_circular_dependency.json";
+    public static final String doors2_valid_but_weird_placement = "src/test/resources/BuildingPlacementTestFile/doors2_valid_but_weird_placement.json";
 
 
     public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {

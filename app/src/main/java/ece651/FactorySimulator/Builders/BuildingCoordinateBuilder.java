@@ -4,26 +4,24 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.FactorySimulationData;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
 
 public class BuildingCoordinateBuilder extends DataBuilder {
 
     private static final int MIN_DISTANCE = 5;
     private static final int MAX_DISTANCE = 10;
-    private static final int MAX_ATTEMPTS = 1000;
 
     public BuildingCoordinateBuilder(FactorySimulationData data) {
         super(data);
     }
 
     private boolean validateCoordinate(List<Building> placedBuildings, Coordinate coordinate) {
-        int x = coordinate.getX();
-        int y = coordinate.getY();
+        int row = coordinate.getRow();
+        int column = coordinate.getColumn();
         // Must be at least MIN_DISTANCE away from all other buildings in BOTH dimensions
         for (Building other : placedBuildings) {
-            int dx = Math.abs(x - other.getX());
-            int dy = Math.abs(y - other.getY());
+            int dx = Math.abs(row - other.getRow());
+            int dy = Math.abs(column - other.getColumn());
             if (dx < MIN_DISTANCE || dy < MIN_DISTANCE) {
                 return false;
             }
@@ -31,8 +29,8 @@ public class BuildingCoordinateBuilder extends DataBuilder {
 
         // Must be within MAX_DISTANCE of at least one building in both dimensions
         for (Building other : placedBuildings) {
-            int dx = Math.abs(x - other.getX());
-            int dy = Math.abs(y - other.getY());
+            int dx = Math.abs(row - other.getRow());
+            int dy = Math.abs(column - other.getColumn());
 
             if (dx <= MAX_DISTANCE && dy <= MAX_DISTANCE) {
                 return true;
@@ -42,29 +40,44 @@ public class BuildingCoordinateBuilder extends DataBuilder {
         return false;
     }
 
-    private Coordinate randomPlaceBuilding(List<Building> placedBuildings, Building building) {
-        for(int i = 0; i < MAX_ATTEMPTS; ++i) {
-            // Select a random reference building
-            int index = (int) (Math.random() * placedBuildings.size());
-            Building reference = placedBuildings.get(index);
+    private Coordinate bfsPlaceBuilding(List<Building> placedBuildings, Building building) {
+        Queue<Coordinate> queue = new LinkedList<>();
+        Set<Coordinate> visited = new HashSet<>();
 
-            // Generate x and y offsets that will be MIN_DISTANCE away but within MAX_DISTANCE
-            // of at least one building
-            int dx = MIN_DISTANCE + (int) (Math.random() * (MAX_DISTANCE - MIN_DISTANCE) / 2);
-            int dy = MIN_DISTANCE + (int) (Math.random() * (MAX_DISTANCE - MIN_DISTANCE) / 2);
+        // Initialize the queue with the coordinates of placed buildings
+        for (Building placedBuilding : placedBuildings) {
+            queue.add(placedBuilding.getCoordinate());
+            visited.add(placedBuilding.getCoordinate());
+        }
 
-            // Randomly choose direction
-            if (Math.random() > 0.5) dx = -dx;
-            if (Math.random() > 0.5) dy = -dy;
+        while (!queue.isEmpty()) {
+            Coordinate current = queue.poll();
 
-            Coordinate possibleCoordinate = reference.getCoordinate().add(dx, dy);
-            if (validateCoordinate(placedBuildings, possibleCoordinate)) {
-                return possibleCoordinate;
+            // Generate possible coordinates around the current coordinate
+            for (int dx = -MAX_DISTANCE; dx <= MAX_DISTANCE; dx++) {
+                for (int dy = -MAX_DISTANCE; dy <= MAX_DISTANCE; dy++) {
+                    if (Math.abs(dx) < MIN_DISTANCE && Math.abs(dy) < MIN_DISTANCE) {
+                        continue;
+                    }
+
+                    Coordinate possibleCoordinate = current.add(dx, dy);
+
+                    // Ensure place new Building within bounds
+                    if (possibleCoordinate.getRow() < 0 || possibleCoordinate.getColumn() < 0) {
+                        continue;
+                    }
+
+                    if (!visited.contains(possibleCoordinate) && validateCoordinate(placedBuildings, possibleCoordinate)) {
+                        return possibleCoordinate;
+                    }
+
+                    visited.add(possibleCoordinate);
+                    queue.add(possibleCoordinate);
+                }
             }
         }
 
-        throw new RuntimeException("Failed to find coordinate for building " + building.getName()
-                + " after " + MAX_ATTEMPTS + " attempts");
+        throw new RuntimeException("Failed to find coordinate for building " + building.getName());
     }
 
     @Override
@@ -73,8 +86,9 @@ public class BuildingCoordinateBuilder extends DataBuilder {
         List<Building> notPlacedBuildings = new ArrayList<>();
 
         for (Building building : data.getBuildings()) {
-            if (building.getX() != null && building.getY() != null) {
+            if (building.getRow() != null && building.getColumn() != null) {
                 placedBuildings.add(building);
+                validateCoordinate(placedBuildings, new Coordinate(9, 9));
             } else {
                 notPlacedBuildings.add(building);
             }
@@ -90,7 +104,7 @@ public class BuildingCoordinateBuilder extends DataBuilder {
         // Place remaining buildings without coordinates
         while(!notPlacedBuildings.isEmpty()) {
             Building building = notPlacedBuildings.remove(0);
-            Coordinate tried = randomPlaceBuilding(placedBuildings, building);
+            Coordinate tried = bfsPlaceBuilding(placedBuildings, building);
             building.setCoordinate(tried);
             placedBuildings.add(building);
         }

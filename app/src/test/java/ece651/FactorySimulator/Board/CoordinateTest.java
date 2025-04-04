@@ -8,8 +8,8 @@ class CoordinateTest {
     @Test
     void coordinateCreation() {
         Coordinate coord = new Coordinate(5, 10);
-        assertEquals(5, coord.getX());
-        assertEquals(10, coord.getY());
+        assertEquals(5, coord.getRow());
+        assertEquals(10, coord.getColumn());
     }
 
     @Test

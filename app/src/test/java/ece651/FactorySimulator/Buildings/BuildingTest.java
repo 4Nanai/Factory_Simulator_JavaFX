@@ -251,19 +251,19 @@ public class BuildingTest {
     void testCoordinateData() throws IOException {
         FactorySimulationData oldVersion = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         for(Building b : oldVersion.getBuildings()) {
-            assertNull(b.getX());
-            assertNull(b.getY());
+            assertNull(b.getRow());
+            assertNull(b.getColumn());
         }
 
         FactorySimulationData fullCoords = TestUtility.getBuiltData("src/test/resources/ValidatorJsonFiles/doors2_full_coord.json", new EventQueue());
         for(Building b : fullCoords.getBuildings()) {
-            assertTrue(b.getX() > 0);
-            assertTrue(b.getY() > 0);
+            assertTrue(b.getRow() > 0);
+            assertTrue(b.getColumn() > 0);
         }
 
         FactorySimulationData incompleteCoords = TestUtility.getBuiltData("src/test/resources/ValidatorJsonFiles/doors2_incomplete_coord.json", new EventQueue());
         Building b = incompleteCoords.getExactBuilding("Hw1");
-        assertEquals(3, b.getX());
-        assertNull(b.getY());
+        assertEquals(3, b.getRow());
+        assertNull(b.getColumn());
     }
 }
