@@ -10,6 +10,7 @@ public class BuildingCoordinateBuilder extends DataBuilder {
 
     private static final int MIN_DISTANCE = 5;
     private static final int MAX_DISTANCE = 10;
+    private static final int MAX_BOARD_SIZE = 100;
 
     public BuildingCoordinateBuilder(FactorySimulationData data) {
         super(data);
@@ -62,8 +63,13 @@ public class BuildingCoordinateBuilder extends DataBuilder {
 
                     Coordinate possibleCoordinate = current.add(dx, dy);
 
+                    if (visited.contains(possibleCoordinate)) {
+                        continue;
+                    }
+
                     // Ensure place new Building within bounds
-                    if (possibleCoordinate.getRow() < 0 || possibleCoordinate.getColumn() < 0) {
+                    if (possibleCoordinate.getRow() < 0 || possibleCoordinate.getColumn() < 0 ||
+                        possibleCoordinate.getRow() >= MAX_BOARD_SIZE || possibleCoordinate.getColumn() >= MAX_BOARD_SIZE) {
                         continue;
                     }
 
@@ -77,7 +83,7 @@ public class BuildingCoordinateBuilder extends DataBuilder {
             }
         }
 
-        throw new RuntimeException("Failed to find coordinate for building " + building.getName());
+        throw new RuntimeException("Failed to find coordinate for building " + building.getName() + "\n Try to increase the board size");
     }
 
     @Override
@@ -89,7 +95,7 @@ public class BuildingCoordinateBuilder extends DataBuilder {
             if (building.getRow() != null && building.getColumn() != null) {
                 placedBuildings.add(building);
                 validateCoordinate(placedBuildings, new Coordinate(9, 9));
-            } else {
+            } else if (building.getRow() == null && building.getColumn() == null) {
                 notPlacedBuildings.add(building);
             }
         }

@@ -14,6 +14,7 @@ public class TestUtility {
     public static final String doors2_valid_but_weird_placement = "src/test/resources/BuildingPlacementTestFile/doors2_valid_but_weird_placement.json";
 
 
+
     public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(fileName);
         DataBuilder db = new DataBuilder(data);
