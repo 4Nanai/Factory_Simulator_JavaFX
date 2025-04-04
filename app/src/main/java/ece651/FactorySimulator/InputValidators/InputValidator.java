@@ -111,6 +111,7 @@ public abstract class InputValidator {
         chain = new MineSourceValidator(chain);
         chain = new SourceBuildingValidator(chain);
         chain = new BuildingTypeValidator(chain);
+        chain = new BuildingCoordinateIntegrityValidator(chain);
         chain = new CharacterValidator(chain);
         chain = new UniqueNameValidator(chain);
         return chain;

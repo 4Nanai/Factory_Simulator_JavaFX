@@ -32,18 +32,24 @@ public class DataBuilder {
         buildTypes();
         buildRequests();
         buildPolicies();
-        BuildBuilding();
-        BuildStepper();
+        buildCoordinate();
+        buildBuilding();
+        buildStepper();
     }
 
-    private void BuildStepper() {
+    private void buildStepper() {
         StepperBuilder stepperBuilder = new StepperBuilder(data);
         stepperBuilder.build();
     }
 
-    private void BuildBuilding() {
+    private void buildBuilding() {
         BuildingBuilder buildingBuilder = new BuildingBuilder(data, eventProducer);
         buildingBuilder.build();
+    }
+
+    private void buildCoordinate() {
+        BuildingCoordinateBuilder buildingCoordinateBuilder = new BuildingCoordinateBuilder(data);
+        buildingCoordinateBuilder.build();
     }
 
     private void buildRequests() {

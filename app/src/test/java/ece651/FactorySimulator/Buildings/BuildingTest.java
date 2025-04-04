@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Buildings;
 
+import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -249,7 +250,7 @@ public class BuildingTest {
 
     @Test
     void testCoordinateData() throws IOException {
-        FactorySimulationData oldVersion = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        FactorySimulationData oldVersion = FactorySimulationData.loadJsonToData(TestUtility.doors2);
         for(Building b : oldVersion.getBuildings()) {
             assertNull(b.getRow());
             assertNull(b.getColumn());
@@ -261,7 +262,9 @@ public class BuildingTest {
             assertTrue(b.getColumn() > 0);
         }
 
-        FactorySimulationData incompleteCoords = TestUtility.getBuiltData("src/test/resources/ValidatorJsonFiles/doors2_incomplete_coord.json", new EventQueue());
+        FactorySimulationData incompleteCoords = FactorySimulationData.loadJsonToData("src/test/resources/ValidatorJsonFiles/doors2_incomplete_coord.json");
+        BuildingBuilder bb = new BuildingBuilder(incompleteCoords, new EventQueue());
+        bb.build();
         Building b = incompleteCoords.getExactBuilding("Hw1");
         assertEquals(3, b.getRow());
         assertNull(b.getColumn());

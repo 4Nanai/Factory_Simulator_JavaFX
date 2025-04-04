@@ -75,4 +75,11 @@ class BuildingCoordinateBuilderTest {
         Building lastBuilding = data.getBuildings().get(data.getBuildings().size() - 1);
         assertEquals(new Coordinate(9, 9), lastBuilding.getCoordinate());
     }
+
+    @Test
+    void testCannotPlaceBuilding() throws IOException {
+        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/BuildingPlacementTestFile/doors2_invalid_placement_of_size_100.json");
+        BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(data);
+        assertThrows(RuntimeException.class, builder::build);
+    }
 }
