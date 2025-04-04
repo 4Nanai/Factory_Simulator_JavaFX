@@ -918,7 +918,11 @@ public class Building implements ISteppable {
      */
     @Override
     public String toString() {
-        return "Building \"" + name + "\" : " + (isBusy ? "Busy" : "Vacant");
+        if (this.row != null && this.column != null) {
+            return "Building \"" + name + "\" at: " + new Coordinate(this.row, this.column);
+        } else {
+            return "Building \"" + name + "\" at: not placed yet";
+        }
     }
 
     @Override
