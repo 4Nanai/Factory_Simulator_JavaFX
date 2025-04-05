@@ -42,7 +42,7 @@ class BuildingCoordinateBuilderTest {
     }
 
     @Test
-    void test() throws IOException {
+    void testNotThrow() throws IOException {
         for(int i = 0; i < 1000; ++i) {
             FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
             BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(data);

@@ -1,14 +1,12 @@
 package ece651.FactorySimulator.CLI.Commands;
 
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.Types.Type;
 import ece651.FactorySimulator.Utils;
-
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
 
 public class RequestCommand implements ICLICommand {
     @Override
@@ -29,9 +27,10 @@ public class RequestCommand implements ICLICommand {
 
         String buildingName = Utils.removeStringLiteral(args[2]);
         Building building = data.getExactBuilding(buildingName); // propagates exception if not found
+        if (!building.isFactory()) throw new IllegalArgumentException("Building " + buildingName + " is a mine, not a factory");
 
         // Check if the building can handle the corresponding recipe
-        Type buildingType = data.getExactType(building.getTypeName());
+        Type buildingType = data.getExactType(((Factory)building).getTypeName());
         if(!buildingType.hasRecipe(recipeName)) {
             throw new IllegalArgumentException("Building " + buildingName + " cannot handle recipe " + recipeName);
         }

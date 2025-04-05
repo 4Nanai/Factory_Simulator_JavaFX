@@ -1,8 +1,6 @@
 package ece651.FactorySimulator.Builders;
 
 import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Buildings.Factory;
-import ece651.FactorySimulator.Buildings.Mine;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 
@@ -32,31 +30,23 @@ public class BuildingBuilder extends DataBuilder {
     }
 
     /**
-     * Reconstructs the buildings by associating them with their corresponding types or recipes.
-     *
-     * @param buildings the list of all buildings
-     * @param data the FactorySimulationData contains all data
-     * @throws IllegalArgumentException if a type or recipe is not found for a building
+     * Set policies for the buildings.
+     * Set the event queue for the buildings.
+     * Put the buildings into the building map.
+     * @param buildings list of buildings
+     * @param buildingMap map of buildings
+     * @param data FactorySimulationData
+     * @param eventProducer event producer
      */
     private static void reconstructBuildings(List<Building> buildings,
                                              Map<String, Building> buildingMap,
                                              FactorySimulationData data,
                                              IEventProducer eventProducer) {
-        int size = buildings.size();
-        for (int i = 0; i < size; i++) {
-            Building building = buildings.remove(0);
-
+        for (Building building : buildings) {
             setDefaultPolicies(data, building);
-
-            if (building.isFactory()) {
-                Factory factory = new Factory(building, data, eventProducer);
-                buildings.add(factory);
-                buildingMap.put(factory.getName(), factory);
-            } else { // if (building.isMine()) {
-                Mine mine = new Mine(building, data, eventProducer);
-                buildings.add(mine);
-                buildingMap.put(mine.getName(), mine);
-            }
+            building.setEventQueue(eventProducer);
+            building.setData(data);
+            buildingMap.put(building.getName(), building);
         }
     }
 
