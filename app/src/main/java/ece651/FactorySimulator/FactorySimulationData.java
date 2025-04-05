@@ -380,6 +380,7 @@ public class FactorySimulationData {
         return JsonUtility.deserializeFile(fileName, FactorySimulationData.class);
     }
 
+    @JsonIgnore
     public Map<Coordinate, Building> getBuildingPlacements() {
         Map<Coordinate, Building> buildingPlacements = new HashMap<>();
         for (Building building : buildings) {
