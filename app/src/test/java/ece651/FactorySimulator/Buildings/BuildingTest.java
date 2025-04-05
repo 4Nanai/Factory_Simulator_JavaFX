@@ -126,7 +126,6 @@ public class BuildingTest {
         DataBuilder ab = new DataBuilder(data);
         List<Building> buildings = data.getBuildings();
         for (Building building : buildings) {
-            assertThrows(UnsupportedOperationException.class, building::getType);
             assertThrows(UnsupportedOperationException.class, () -> building.getMine(""));
             assertThrows(UnsupportedOperationException.class, () -> building.getRequest(0));
             assertThrows(UnsupportedOperationException.class, () -> building.getRecipe(""));
@@ -144,11 +143,11 @@ public class BuildingTest {
         for (Building building : buildings) {
             Type type = null;
             try {
-                type = building.getType();
+                if (building instanceof Factory factory) type = factory.getType();
             } catch (UnsupportedOperationException ignored) {}
             List<String> outputs = null;
             try {
-                outputs = building.getMineName();
+                if (building instanceof Mine mine) outputs = mine.getMineName();
             } catch (UnsupportedOperationException ignored) {}
             assertFalse(type == null && outputs == null);
             if (type != null) assertTrue(types.contains(type));
@@ -268,5 +267,13 @@ public class BuildingTest {
         Building b = incompleteCoords.getExactBuilding("Hw1");
         assertEquals(3, b.getRow());
         assertNull(b.getColumn());
+    }
+
+    @Test
+    void testGetBuildingType() {
+        Building building = new Factory();
+        assertEquals("Factory", building.getBuildingType());
+        building = new Mine();
+        assertEquals("Mine", building.getBuildingType());
     }
 }

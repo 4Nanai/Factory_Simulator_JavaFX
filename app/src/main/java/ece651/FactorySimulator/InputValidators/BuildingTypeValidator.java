@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.InputValidators;
 
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Types.Type;
 
@@ -38,7 +39,7 @@ public class BuildingTypeValidator extends InputValidator {
      * Checks that every factory building in the provided simulation data has a type defined in the type map.
      * <p>
      * For each building that is a factory (determined by {@link Building#isFactory()}), the method verifies
-     * that the type (obtained via {@link Building#getTypeName()}) exists in the simulation data's type map.
+     * that the type (obtained via {@link Factory#getTypeName()}) exists in the simulation data's type map.
      * If a building references an undefined type, an error message is returned indicating which building and type
      * caused the error.
      * </p>
@@ -50,8 +51,8 @@ public class BuildingTypeValidator extends InputValidator {
     protected String checkMyRule(FactorySimulationData data) {
         Map<String, Type> typeMap = data.getTypeMap();
         for (Building building : data.getBuildings()) {
-            if (building.isFactory() && !typeMap.containsKey(building.getTypeName())) {
-                return "Error: The type " + building.getTypeName() +
+            if (building.isFactory() && !typeMap.containsKey(((Factory)building).getTypeName())) {
+                return "Error: The type " + ((Factory)building).getTypeName() +
                         " of building " + building.getName() +
                         " is not defined";
             }

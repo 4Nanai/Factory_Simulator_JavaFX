@@ -3,6 +3,8 @@ package ece651.FactorySimulator.Events.Core;
 import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
+import java.util.Objects;
+
 public class IngredientAssignmentEvent extends EventBase implements IVerbosityLimited {
     private final String recipe;
     private final String sourceBuilding;
@@ -43,5 +45,17 @@ public class IngredientAssignmentEvent extends EventBase implements IVerbosityLi
     @Override
     public void accept (IEventVisitor visitor) {
         visitor.visit(this);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        IngredientAssignmentEvent that = (IngredientAssignmentEvent) o;
+        return Objects.equals(recipe, that.recipe) && Objects.equals(sourceBuilding, that.sourceBuilding) && Objects.equals(targetBuilding, that.targetBuilding);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(recipe, sourceBuilding, targetBuilding);
     }
 }

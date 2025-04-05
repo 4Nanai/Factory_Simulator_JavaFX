@@ -3,6 +3,8 @@ package ece651.FactorySimulator.Events.Core;
 import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
+import java.util.Objects;
+
 public class SourceSelectionHeaderEvent extends EventBase implements IVerbosityLimited {
     private final String buildingName;
     private final String policyName;
@@ -40,5 +42,17 @@ public class SourceSelectionHeaderEvent extends EventBase implements IVerbosityL
     @Override
     public void accept (IEventVisitor visitor) {
         visitor.visit(this);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        SourceSelectionHeaderEvent that = (SourceSelectionHeaderEvent) o;
+        return timestamp == that.timestamp && Objects.equals(buildingName, that.buildingName) && Objects.equals(policyName, that.policyName) && Objects.equals(recipeName, that.recipeName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(buildingName, policyName, recipeName, timestamp);
     }
 }

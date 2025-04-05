@@ -2,6 +2,10 @@ package ece651.FactorySimulator.Board;
 
 import java.util.Objects;
 
+/**
+ * Represents a coordinate on the board.
+ * The coordinate is represented by a row and column index.
+ */
 public class Coordinate {
     private final int row;
     private final int column;
@@ -11,18 +15,39 @@ public class Coordinate {
         this.column = column;
     }
 
+    /**
+     * Get the row index of the coordinate.
+     * @return the row index
+     */
     public int getRow() {
         return row;
     }
 
+    /**
+     * Get the column index of the coordinate.
+     * @return the column index
+     */
     public int getColumn() {
         return column;
     }
 
+    /**
+     * Adds the given row and column to the current coordinate and
+     * returns a new coordinate.
+     * @param row row to be added
+     * @param column column to be added
+     * @return a new coordinate with the added row and column
+     */
     public Coordinate add(int row, int column) {
         return new Coordinate(this.row + row, this.column + column);
     }
 
+    /**
+     * Adds the given coordinate to the current coordinate and
+     * returns a new coordinate.
+     * @param other the coordinate to be added
+     * @return a new coordinate with the added row and column
+     */
     public Coordinate add(Coordinate other) {
         return new Coordinate(row + other.row, column + other.column);
     }

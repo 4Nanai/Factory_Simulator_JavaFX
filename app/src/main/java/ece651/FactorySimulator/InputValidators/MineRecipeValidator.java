@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.InputValidators;
 
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.Mine;
 import ece651.FactorySimulator.FactorySimulationData;
 
 import java.util.List;
@@ -11,7 +12,7 @@ import java.util.List;
  * In this simulation, mines are expected to produce raw materials and thus their associated recipes
  * must not require any input ingredients. This validator iterates over all buildings, and for each building
  * identified as a mine (via {@link Building#isMine()}), it examines each recipe name associated with the mine
- * (obtained from {@link Building#getMineName()}). It retrieves the corresponding {@code Recipe} from the recipe map
+ * (obtained from {@link Mine#getMineName()}). It retrieves the corresponding {@code Recipe} from the recipe map
  * in the simulation data and checks that the recipe's ingredients list is empty.
  * </p>
  * <p>
@@ -40,7 +41,7 @@ public class MineRecipeValidator extends InputValidator {
      * <p>
      * The method iterates over all buildings in the simulation data. For each building that is identified as a mine
      * (i.e. {@code building.isMine()} returns {@code true}) and whose source list is empty, it iterates over each recipe
-     * name returned by {@link Building#getMineName()}. It then retrieves the corresponding recipe from the recipe map in
+     * name returned by {@link Mine#getMineName()}. It then retrieves the corresponding recipe from the recipe map in
      * the simulation data and examines its ingredients via {@code getIngredients()}. If the ingredients list is not empty,
      * the validator returns an error message indicating that the mine's recipe must have no ingredients.
      * </p>
@@ -52,7 +53,7 @@ public class MineRecipeValidator extends InputValidator {
     protected String checkMyRule(FactorySimulationData data) {
         for (Building building : data.getBuildings()) {
             if (building.isMine() && building.getSourcesName().isEmpty()) {
-                for (String recipeName : building.getMineName()) {
+                for (String recipeName : ((Mine)building).getMineName()) {
                     List<String> ingredients = data.getRecipeMap().get(recipeName).getIngredients();
                     if (!ingredients.isEmpty()) {
                         return "Error: The Recipe " + recipeName + " of the Mine " + building.getName() +
