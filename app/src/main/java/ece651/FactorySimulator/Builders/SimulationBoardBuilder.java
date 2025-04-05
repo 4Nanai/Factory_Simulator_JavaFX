@@ -27,10 +27,8 @@ public class SimulationBoardBuilder extends DataBuilder{
      * @param data the FactorySimulationData contains all data
      */
     private void placeBuilding(SimulationBoard simulationBoard, FactorySimulationData data) {
-        for (var entry : data.getBuildingPlacements().entrySet()) {
-            var coordinate = entry.getKey();
-            var building = entry.getValue();
-            simulationBoard.addBuildingPlacement(coordinate, building);
+        for (var item : data.getBuildings()) {
+            item.addToBoard(simulationBoard);
         }
     }
 }

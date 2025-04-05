@@ -70,5 +70,6 @@ class CoordinateTest {
     @Test
     void testInvalidFromString() {
         assertThrows(IllegalArgumentException.class, () -> Coordinate.fromString("invalid"));
+        assertEquals(new Coordinate(1, 1), Coordinate.fromString("(1, 1)"));
     }
 }

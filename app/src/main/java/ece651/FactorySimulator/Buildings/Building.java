@@ -2,6 +2,9 @@ package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.*;
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -23,7 +26,7 @@ import java.util.*;
         @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class)
 })
 
-public class Building implements ISteppable {
+public class Building implements ISteppable, IPlaceable {
     @JsonProperty("name")
     // The name of the building
     protected String name;
@@ -873,6 +876,16 @@ public class Building implements ISteppable {
         return sourceSelectionResultEvent;
     }
 
+    @Override
+    public void accept(IPlaceableVisitor visitor) {
+        visitor.visit(this);
+    }
+
+    @Override
+    public void addToBoard(SimulationBoard board) {
+        board.addPlaceable(this.getCoordinate(), this);
+    }
+
     /**
      * Returns a string representation of the building.
      *
@@ -898,4 +911,5 @@ public class Building implements ISteppable {
     public int hashCode() {
         return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, data);
     }
+
 }

@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Builders;
 
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
@@ -18,7 +19,7 @@ class SimulationBoardBuilderTest {
     void testBuild() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         SimulationBoard simulationBoard = data.getSimulationBoard();
-        Map<Coordinate, Building> buildingPlacements = simulationBoard.getBuildingPlacements();
+        Map<Coordinate, IPlaceable> buildingPlacements = simulationBoard.getPlaceableMap();
         assertFalse(buildingPlacements.isEmpty());
         Building d = data.getExactBuilding("D");
         Building hw1 = data.getExactBuilding("Hw1");
@@ -32,5 +33,19 @@ class SimulationBoardBuilderTest {
         assertEquals(buildingPlacements.get(new Coordinate(15, 15)), w);
         assertEquals(buildingPlacements.get(new Coordinate(20, 20)), m1);
         assertEquals(buildingPlacements.get(new Coordinate(25, 25)), m2);
+    }
+
+    @Test
+    void testConsistency() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        Map<Coordinate, IPlaceable> placementMap = simulationBoard.getPlaceableMap();
+        Map<Coordinate, Building> buildingPlacement = data.getBuildingPlacements();
+        for (Map.Entry<Coordinate, IPlaceable> entry : placementMap.entrySet()) {
+            Coordinate coordinate = entry.getKey();
+            IPlaceable placeable = entry.getValue();
+            assertTrue(buildingPlacement.containsKey(coordinate));
+            assertEquals(placeable, buildingPlacement.get(coordinate));
+        }
     }
 }

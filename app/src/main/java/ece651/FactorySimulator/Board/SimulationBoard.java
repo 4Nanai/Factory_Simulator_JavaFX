@@ -9,7 +9,7 @@ import java.util.Map;
 
 public class SimulationBoard {
     @JsonIgnore
-    private final Map<Coordinate, Building> buildingPlacements = new HashMap<>();
+    private final Map<Coordinate, IPlaceable> placeableMap = new HashMap<>();
     @JsonProperty("width")
     private int width;
     @JsonProperty("height")
@@ -22,11 +22,15 @@ public class SimulationBoard {
         this.height = height;
     }
 
-    public void addBuildingPlacement(Coordinate coordinate, Building building) {
-        buildingPlacements.put(coordinate, building);
+    public void addPlaceable(Coordinate coordinate, IPlaceable placeable) {
+        placeableMap.put(coordinate, placeable);
     }
 
-    public Map<Coordinate, Building> getBuildingPlacements() {
-        return buildingPlacements;
+    public Map<Coordinate, IPlaceable> getPlaceableMap() {
+        return placeableMap;
+    }
+
+    public IPlaceable getPlaceableAt(Coordinate coordinate) {
+        return placeableMap.get(coordinate);
     }
 }

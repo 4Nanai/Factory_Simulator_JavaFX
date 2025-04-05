@@ -2,6 +2,7 @@ package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Types.Type;
 
 import java.util.Objects;
@@ -34,6 +35,11 @@ public class Factory extends Building{
                     "Cannot call getType() on a Building that has not been rebuilt"
             );
         }
+    }
+
+    @Override
+    public void accept(IPlaceableVisitor visitor) {
+        visitor.visit(this);
     }
 
     @Override
