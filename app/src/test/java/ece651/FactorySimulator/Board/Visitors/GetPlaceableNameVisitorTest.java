@@ -6,6 +6,7 @@ import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Routes.Route;
 import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
@@ -28,5 +29,8 @@ class GetPlaceableNameVisitorTest {
         Building test = new Building();
         test.accept(visitor);
         assertNull(visitor.getName());
+        Route route = new Route();
+        route.accept(visitor);
+        assertEquals("Route", visitor.getName());
     }
 }
