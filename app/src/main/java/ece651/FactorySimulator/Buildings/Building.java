@@ -20,7 +20,8 @@ import java.util.*;
 )
 @JsonSubTypes({
         @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Factory.class),
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class)
+        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class),
+        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Storage.class),
 })
 
 public class Building implements ISteppable {

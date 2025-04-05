@@ -12,7 +12,7 @@ public class TestUtility {
     public static final String doors1_mine_test_2 = "src/test/resources/doors1_mine_test_2.json";
     public static final String doors1_valid_circular_dependency = "src/test/resources/ValidatorJsonFiles/doors1_valid_circular_dependency.json";
     public static final String doors2_valid_but_weird_placement = "src/test/resources/BuildingPlacementTestFile/doors2_valid_but_weird_placement.json";
-
+    public static final String storage1 = "src/test/resources/StorageJsonFiles/simpleStorage.json";
 
 
     public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {

@@ -1,8 +1,7 @@
 package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
-import ece651.FactorySimulator.Events.IEventProducer;
-import ece651.FactorySimulator.FactorySimulationData;
+
 
 public class Storage extends Building {
     @JsonProperty("stores")
@@ -16,7 +15,19 @@ public class Storage extends Building {
 
 
 
-    public Storage(Building building, FactorySimulationData data, IEventProducer event) {
-        super(building, data, event);
+    public Storage() {
+        super();
+    }
+
+    public double getPriority() {
+        return priority;
+    }
+
+    public int getCapacity() {
+        return capacity;
+    }
+
+    public String getItemTypeStored() {
+        return itemTypeStored;
     }
 }
