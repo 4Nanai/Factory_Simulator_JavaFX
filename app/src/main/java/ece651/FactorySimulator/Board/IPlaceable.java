@@ -1,12 +1,13 @@
 package ece651.FactorySimulator.Board;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 
 public interface IPlaceable {
-//    @JsonIgnore
-//    default boolean isStackable() {
-//        return false;
-//    }
+    @JsonIgnore
+    default boolean isStackable(Coordinate sourceCoordinate) {
+        return false;
+    }
     /**
      * Add the placeable to the board.
      *

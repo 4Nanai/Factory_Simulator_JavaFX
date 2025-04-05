@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Board.Visitors;
 
+import ece651.FactorySimulator.Routes.Route;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.Mine;
@@ -24,6 +25,11 @@ public class GetPlaceableNameVisitor implements IPlaceableVisitor {
     @Override
     public void visit(Mine mine) {
         name = mine.getName();
+    }
+
+    @Override
+    public void visit(Route route) {
+        name = "Route";
     }
 
     public String getName() {

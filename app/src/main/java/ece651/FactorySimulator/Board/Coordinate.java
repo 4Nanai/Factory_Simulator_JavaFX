@@ -62,6 +62,27 @@ public class Coordinate {
         return new Coordinate(row + other.row, column + other.column);
     }
 
+    /**
+     * Subtracts the given row and column from the current coordinate and
+     * returns a new coordinate.
+     * @param row row to be subtracted
+     * @param column column to be subtracted
+     * @return a new coordinate with the subtracted row and column
+     */
+    public Coordinate subtract(int row, int column) {
+        return new Coordinate(this.row - row, this.column - column);
+    }
+
+    /**
+     * Subtracts the given coordinate from the current coordinate and
+     * returns a new coordinate.
+     * @param other the coordinate to be subtracted
+     * @return a new coordinate with the subtracted row and column
+     */
+    public Coordinate subtract(Coordinate other) {
+        return new Coordinate(row - other.row, column - other.column);
+    }
+
     public boolean isValid() {
         return this.row >= 0 && this.column >= 0;
     }

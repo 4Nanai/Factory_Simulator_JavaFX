@@ -41,7 +41,7 @@ public class SimulationBoard {
     /**
      * Get the placeable at the given coordinate.
      * @param coordinate the coordinate to get the placeable at
-     * @return the placeable at the given coordinate
+     * @return the placeable at the given coordinate if it exists, null otherwise
      */
     public IPlaceable getPlaceableAt(Coordinate coordinate) {
         return placeableMap.get(coordinate);
