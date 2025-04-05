@@ -2,7 +2,6 @@ package ece651.FactorySimulator.Board;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import ece651.FactorySimulator.Buildings.Building;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -22,14 +21,28 @@ public class SimulationBoard {
         this.height = height;
     }
 
+    /**
+     * Add a placeable to the board.
+     * @param coordinate the coordinate to add the placeable to
+     * @param placeable the placeable to add
+     */
     public void addPlaceable(Coordinate coordinate, IPlaceable placeable) {
         placeableMap.put(coordinate, placeable);
     }
 
+    /**
+     * Get the placeable map.
+     * @return the placeable map
+     */
     public Map<Coordinate, IPlaceable> getPlaceableMap() {
         return placeableMap;
     }
 
+    /**
+     * Get the placeable at the given coordinate.
+     * @param coordinate the coordinate to get the placeable at
+     * @return the placeable at the given coordinate
+     */
     public IPlaceable getPlaceableAt(Coordinate coordinate) {
         return placeableMap.get(coordinate);
     }
