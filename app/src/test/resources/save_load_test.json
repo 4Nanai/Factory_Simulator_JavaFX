@@ -234,5 +234,8 @@
       "type" : "QLEN",
       "policy_name" : "qlen"
     }
-  }
+  },
+  "board_width" : 35,
+  "board_height" : 35,
+  "board" : null
 }

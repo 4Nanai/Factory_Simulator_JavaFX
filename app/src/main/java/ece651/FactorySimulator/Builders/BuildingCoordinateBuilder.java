@@ -90,11 +90,16 @@ public class BuildingCoordinateBuilder extends DataBuilder {
     public void build() {
         List<Building> placedBuildings = new ArrayList<>();
         List<Building> notPlacedBuildings = new ArrayList<>();
+        // Record the maximum row and column values
+        int maxRow = 0;
+        int maxColumn = 0;
 
         for (Building building : data.getBuildings()) {
             if (building.getRow() != null && building.getColumn() != null) {
                 placedBuildings.add(building);
-                validateCoordinate(placedBuildings, new Coordinate(9, 9));
+                // Update maxRow and maxColumn
+                maxRow = Math.max(maxRow, building.getRow());
+                maxColumn = Math.max(maxColumn, building.getColumn());
             } else if (building.getRow() == null && building.getColumn() == null) {
                 notPlacedBuildings.add(building);
             }
@@ -113,6 +118,12 @@ public class BuildingCoordinateBuilder extends DataBuilder {
             Coordinate tried = bfsPlaceBuilding(placedBuildings, building);
             building.setCoordinate(tried);
             placedBuildings.add(building);
+            // Update maxRow and maxColumn
+            maxRow = Math.max(maxRow, tried.getRow());
+            maxColumn = Math.max(maxColumn, tried.getColumn());
         }
+        // Update the maximum row and column values in the data
+        data.setBoardHeight(maxRow + MAX_DISTANCE);
+        data.setBoardWidth(maxColumn + MAX_DISTANCE);
     }
 }

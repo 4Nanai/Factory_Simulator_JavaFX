@@ -65,6 +65,13 @@ public class FactorySimulationData {
     @JsonIgnore
     private final Map<Integer, Request> requestMap;
 
+    @JsonProperty("board_width")
+    private int boardWidth = 0;
+    @JsonProperty("board_height")
+    private int boardHeight = 0;
+    @JsonProperty("board")
+    private String board = null;
+
     @JsonProperty
     private int verbosity = 0;
 
@@ -256,6 +263,38 @@ public class FactorySimulationData {
     @JsonIgnore
     public boolean hasAnyRequests() {
         return !requests.isEmpty();
+    }
+
+    /**
+     * Get the board width
+     * @return the board width
+     */
+    public int getBoardWidth() {
+        return boardWidth;
+    }
+
+    /**
+     * Set the board width
+     * @param boardWidth the board width
+     */
+    public void setBoardWidth(int boardWidth) {
+        this.boardWidth = boardWidth;
+    }
+
+    /**
+     * Get the board height
+     * @return the board height
+     */
+    public int getBoardHeight() {
+        return boardHeight;
+    }
+
+    /**
+     * Set the board height
+     * @param boardHeight the board height
+     */
+    public void setBoardHeight(int boardHeight) {
+        this.boardHeight = boardHeight;
     }
 
     @Override
