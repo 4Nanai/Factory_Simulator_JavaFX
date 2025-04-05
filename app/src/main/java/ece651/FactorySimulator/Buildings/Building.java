@@ -29,12 +29,10 @@ public class Building implements ISteppable {
     protected String name;
 
     @JsonProperty("row")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer row;
+    protected int row = -1;
 
     @JsonProperty("column")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer column;
+    protected int column = -1;
 
     @JsonProperty("sources")
     // The name of the sources
@@ -115,6 +113,9 @@ public class Building implements ISteppable {
 
     @JsonIgnore
     public Coordinate getCoordinate() {
+        if (this.row == -1 && this.column == -1) {
+            return null;
+        }
         return new Coordinate(this.row, this.column);
     }
 
@@ -879,7 +880,7 @@ public class Building implements ISteppable {
      */
     @Override
     public String toString() {
-        if (this.row != null && this.column != null) {
+        if (this.row != -1 && this.column != -1) {
             return "Building \"" + name + "\" at: " + new Coordinate(this.row, this.column);
         } else {
             return "Building \"" + name + "\" at: not placed yet";

@@ -3,6 +3,8 @@ package ece651.FactorySimulator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
@@ -69,8 +71,8 @@ public class FactorySimulationData {
     private int boardWidth = 0;
     @JsonProperty("board_height")
     private int boardHeight = 0;
-    @JsonProperty("board")
-    private String board = null;
+    @JsonProperty("simulation_board")
+    private SimulationBoard simulationBoard = null;
 
     @JsonProperty
     private int verbosity = 0;
@@ -297,6 +299,22 @@ public class FactorySimulationData {
         this.boardHeight = boardHeight;
     }
 
+    /**
+     * Get the simulation board
+     * @return the simulation board
+     */
+    public SimulationBoard getSimulationBoard() {
+        return simulationBoard;
+    }
+
+    /**
+     * Set the simulation board
+     * @param simulationBoard the simulation board
+     */
+    public void setSimulationBoard(SimulationBoard simulationBoard) {
+        this.simulationBoard = simulationBoard;
+    }
+
     @Override
     public String toString() {
         StringBuilder buildings = new StringBuilder();
@@ -360,5 +378,15 @@ public class FactorySimulationData {
 
     public static FactorySimulationData loadJsonToData(String fileName) throws IOException {
         return JsonUtility.deserializeFile(fileName, FactorySimulationData.class);
+    }
+
+    public Map<Coordinate, Building> getBuildingPlacements() {
+        Map<Coordinate, Building> buildingPlacements = new HashMap<>();
+        for (Building building : buildings) {
+            if (building.getCoordinate() != null) {
+                buildingPlacements.put(building.getCoordinate(), building);
+            }
+        }
+        return buildingPlacements;
     }
 }

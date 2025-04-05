@@ -1,5 +1,181 @@
 {
   "verbosity" : 0,
+  "buildingPlacements" : {
+    "(25, 25)" : {
+      "readyRequests" : { },
+      "name" : "M2",
+      "row" : 25,
+      "column" : 25,
+      "sources" : [ ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "QLEN",
+          "policy_name" : "qlen"
+        }
+      },
+      "mine" : [ "metal" ]
+    },
+    "(5, 5)" : {
+      "type" : "Hw",
+      "readyRequests" : { },
+      "name" : "Hw1",
+      "row" : 5,
+      "column" : 5,
+      "sources" : [ "M1", "M2" ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "QLEN",
+          "policy_name" : "qlen"
+        }
+      }
+    },
+    "(15, 15)" : {
+      "readyRequests" : { },
+      "name" : "W",
+      "row" : 15,
+      "column" : 15,
+      "sources" : [ ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "QLEN",
+          "policy_name" : "qlen"
+        }
+      },
+      "mine" : [ "wood" ]
+    },
+    "(10, 10)" : {
+      "type" : "Hw",
+      "readyRequests" : { },
+      "name" : "Hw2",
+      "row" : 10,
+      "column" : 10,
+      "sources" : [ "M1", "M2" ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "QLEN",
+          "policy_name" : "qlen"
+        }
+      }
+    },
+    "(20, 20)" : {
+      "readyRequests" : { },
+      "name" : "M1",
+      "row" : 20,
+      "column" : 20,
+      "sources" : [ ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "QLEN",
+          "policy_name" : "qlen"
+        }
+      },
+      "mine" : [ "metal" ]
+    },
+    "(0, 0)" : {
+      "type" : "door",
+      "readyRequests" : { },
+      "name" : "D",
+      "row" : 0,
+      "column" : 0,
+      "sources" : [ "Hw1", "Hw2", "W" ],
+      "pending_request" : [ 0 ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "QLEN",
+          "policy_name" : "qlen"
+        }
+      }
+    }
+  },
   "buildings" : [ {
     "type" : "door",
     "readyRequests" : { },
@@ -237,5 +413,184 @@
   },
   "board_width" : 35,
   "board_height" : 35,
-  "board" : null
+  "simulation_board" : {
+    "buildingPlacements" : {
+      "(25, 25)" : {
+        "readyRequests" : { },
+        "name" : "M2",
+        "row" : 25,
+        "column" : 25,
+        "sources" : [ ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "QLEN",
+            "policy_name" : "qlen"
+          }
+        },
+        "mine" : [ "metal" ]
+      },
+      "(5, 5)" : {
+        "type" : "Hw",
+        "readyRequests" : { },
+        "name" : "Hw1",
+        "row" : 5,
+        "column" : 5,
+        "sources" : [ "M1", "M2" ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "QLEN",
+            "policy_name" : "qlen"
+          }
+        }
+      },
+      "(15, 15)" : {
+        "readyRequests" : { },
+        "name" : "W",
+        "row" : 15,
+        "column" : 15,
+        "sources" : [ ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "QLEN",
+            "policy_name" : "qlen"
+          }
+        },
+        "mine" : [ "wood" ]
+      },
+      "(10, 10)" : {
+        "type" : "Hw",
+        "readyRequests" : { },
+        "name" : "Hw2",
+        "row" : 10,
+        "column" : 10,
+        "sources" : [ "M1", "M2" ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "QLEN",
+            "policy_name" : "qlen"
+          }
+        }
+      },
+      "(20, 20)" : {
+        "readyRequests" : { },
+        "name" : "M1",
+        "row" : 20,
+        "column" : 20,
+        "sources" : [ ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "QLEN",
+            "policy_name" : "qlen"
+          }
+        },
+        "mine" : [ "metal" ]
+      },
+      "(0, 0)" : {
+        "type" : "door",
+        "readyRequests" : { },
+        "name" : "D",
+        "row" : 0,
+        "column" : 0,
+        "sources" : [ "Hw1", "Hw2", "W" ],
+        "pending_request" : [ 0 ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "QLEN",
+            "policy_name" : "qlen"
+          }
+        }
+      }
+    },
+    "width" : 35,
+    "height" : 35
+  }
 }

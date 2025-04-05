@@ -35,6 +35,12 @@ public class DataBuilder {
         buildCoordinate();
         buildBuilding();
         buildStepper();
+        buildSimulationBoard();
+    }
+
+    private void buildSimulationBoard() {
+        SimulationBoardBuilder boardBuilder = new SimulationBoardBuilder(data);
+        boardBuilder.build();
     }
 
     private void buildStepper() {

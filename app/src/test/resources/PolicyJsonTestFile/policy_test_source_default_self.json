@@ -1,5 +1,152 @@
 {
   "verbosity" : 0,
+  "buildingPlacements" : {
+    "(5, 5)" : {
+      "type" : "handle",
+      "readyRequests" : { },
+      "name" : "Ha",
+      "row" : 5,
+      "column" : 5,
+      "sources" : [ "M" ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "RECURSIVELAT",
+          "policy_name" : "recursivelat"
+        }
+      }
+    },
+    "(15, 15)" : {
+      "readyRequests" : { },
+      "name" : "W",
+      "row" : 15,
+      "column" : 15,
+      "sources" : [ ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "RECURSIVELAT",
+          "policy_name" : "recursivelat"
+        }
+      },
+      "mine" : [ "wood" ]
+    },
+    "(10, 10)" : {
+      "type" : "hinge",
+      "readyRequests" : { },
+      "name" : "Hi",
+      "row" : 10,
+      "column" : 10,
+      "sources" : [ "M" ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "RECURSIVELAT",
+          "policy_name" : "recursivelat"
+        }
+      }
+    },
+    "(20, 20)" : {
+      "readyRequests" : { },
+      "name" : "M",
+      "row" : 20,
+      "column" : 20,
+      "sources" : [ ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "RECURSIVELAT",
+          "policy_name" : "recursivelat"
+        }
+      },
+      "mine" : [ "metal" ]
+    },
+    "(0, 0)" : {
+      "type" : "door",
+      "readyRequests" : { },
+      "name" : "D",
+      "row" : 0,
+      "column" : 0,
+      "sources" : [ "W", "Hi", "Ha" ],
+      "pending_request" : [ ],
+      "waiting_request" : [ ],
+      "working_request" : [ ],
+      "resources" : { },
+      "is_busy" : false,
+      "current_time" : 0,
+      "upstream_factories" : [ ],
+      "request_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "FIFO",
+          "policy_name" : "fifo"
+        }
+      },
+      "source_selection_policy" : {
+        "type" : "DEFAULT",
+        "actual_policy" : {
+          "type" : "RECURSIVELAT",
+          "policy_name" : "recursivelat"
+        }
+      }
+    }
+  },
   "buildings" : [ {
     "type" : "door",
     "readyRequests" : { },
@@ -204,5 +351,155 @@
   },
   "board_width" : 30,
   "board_height" : 30,
-  "board" : null
+  "simulation_board" : {
+    "buildingPlacements" : {
+      "(5, 5)" : {
+        "type" : "handle",
+        "readyRequests" : { },
+        "name" : "Ha",
+        "row" : 5,
+        "column" : 5,
+        "sources" : [ "M" ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "RECURSIVELAT",
+            "policy_name" : "recursivelat"
+          }
+        }
+      },
+      "(15, 15)" : {
+        "readyRequests" : { },
+        "name" : "W",
+        "row" : 15,
+        "column" : 15,
+        "sources" : [ ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "RECURSIVELAT",
+            "policy_name" : "recursivelat"
+          }
+        },
+        "mine" : [ "wood" ]
+      },
+      "(10, 10)" : {
+        "type" : "hinge",
+        "readyRequests" : { },
+        "name" : "Hi",
+        "row" : 10,
+        "column" : 10,
+        "sources" : [ "M" ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "RECURSIVELAT",
+            "policy_name" : "recursivelat"
+          }
+        }
+      },
+      "(20, 20)" : {
+        "readyRequests" : { },
+        "name" : "M",
+        "row" : 20,
+        "column" : 20,
+        "sources" : [ ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "RECURSIVELAT",
+            "policy_name" : "recursivelat"
+          }
+        },
+        "mine" : [ "metal" ]
+      },
+      "(0, 0)" : {
+        "type" : "door",
+        "readyRequests" : { },
+        "name" : "D",
+        "row" : 0,
+        "column" : 0,
+        "sources" : [ "W", "Hi", "Ha" ],
+        "pending_request" : [ ],
+        "waiting_request" : [ ],
+        "working_request" : [ ],
+        "resources" : { },
+        "is_busy" : false,
+        "current_time" : 0,
+        "upstream_factories" : [ ],
+        "request_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "FIFO",
+            "policy_name" : "fifo"
+          }
+        },
+        "source_selection_policy" : {
+          "type" : "DEFAULT",
+          "actual_policy" : {
+            "type" : "RECURSIVELAT",
+            "policy_name" : "recursivelat"
+          }
+        }
+      }
+    },
+    "width" : 30,
+    "height" : 30
+  }
 }

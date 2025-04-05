@@ -66,4 +66,9 @@ class CoordinateTest {
         String differentClassObject = "Not a Coordinate";
         assertNotEquals(coord, differentClassObject);
     }
+
+    @Test
+    void testInvalidFromString() {
+        assertThrows(IllegalArgumentException.class, () -> Coordinate.fromString("invalid"));
+    }
 }

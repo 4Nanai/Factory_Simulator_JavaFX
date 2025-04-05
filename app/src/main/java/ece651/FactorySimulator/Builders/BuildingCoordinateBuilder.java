@@ -16,7 +16,7 @@ public class BuildingCoordinateBuilder extends DataBuilder {
         super(data);
     }
 
-    private boolean validateCoordinate(List<Building> placedBuildings, Coordinate coordinate) {
+    boolean validateCoordinate(List<Building> placedBuildings, Coordinate coordinate) {
         int row = coordinate.getRow();
         int column = coordinate.getColumn();
         // Must be at least MIN_DISTANCE away from all other buildings in BOTH dimensions
@@ -95,12 +95,12 @@ public class BuildingCoordinateBuilder extends DataBuilder {
         int maxColumn = 0;
 
         for (Building building : data.getBuildings()) {
-            if (building.getRow() != null && building.getColumn() != null) {
+            if (building.getCoordinate() != null) {
                 placedBuildings.add(building);
                 // Update maxRow and maxColumn
                 maxRow = Math.max(maxRow, building.getRow());
                 maxColumn = Math.max(maxColumn, building.getColumn());
-            } else if (building.getRow() == null && building.getColumn() == null) {
+            } else if (building.getCoordinate() == null) {
                 notPlacedBuildings.add(building);
             }
         }

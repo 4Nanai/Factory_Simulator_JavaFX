@@ -15,6 +15,16 @@ public class Coordinate {
         this.column = column;
     }
 
+    public static Coordinate fromString(String key) {
+        String[] parts = key.replace("(", "").replace(")", "").split(", ");
+        if (parts.length != 2) {
+            throw new IllegalArgumentException("Invalid coordinate format: " + key);
+        }
+        int row = Integer.parseInt(parts[0]);
+        int column = Integer.parseInt(parts[1]);
+        return new Coordinate(row, column);
+    }
+
     /**
      * Get the row index of the coordinate.
      * @return the row index
@@ -50,6 +60,10 @@ public class Coordinate {
      */
     public Coordinate add(Coordinate other) {
         return new Coordinate(row + other.row, column + other.column);
+    }
+
+    public boolean isValid() {
+        return this.row >= 0 && this.column >= 0;
     }
 
     @Override
