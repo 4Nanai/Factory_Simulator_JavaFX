@@ -94,29 +94,6 @@ public class Building implements ISteppable {
     public Building() {
     }
 
-    /**
-     * Copy constructor.
-     *
-     * @param building the Building object to copy
-     */
-    public Building(Building building, FactorySimulationData data, IEventProducer eventQueue) {
-        this.name = building.name;
-        this.row = building.row;
-        this.column = building.column;
-        this.sourcesName.addAll(building.sourcesName);
-        this.pendingRequest = building.pendingRequest;
-        this.waitingRequest = building.waitingRequest;
-        this.workingRequest = building.workingRequest;
-        this.resources = building.resources;
-        this.isBusy = building.isBusy;
-        this.currentTime = building.currentTime;
-        this.upstream = building.upstream;
-        this.recipeSelectionPolicy = building.recipeSelectionPolicy;
-        this.sourceSelectionPolicy = building.sourceSelectionPolicy;
-        this.data = data;
-        this.eventQueue = eventQueue;
-    }
-
     // ********** Getters and Setters ********* //
 
     /**

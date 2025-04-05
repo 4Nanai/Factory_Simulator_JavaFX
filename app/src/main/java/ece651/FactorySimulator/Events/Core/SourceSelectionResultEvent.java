@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
 import java.util.Map;
+import java.util.Objects;
 
 public class SourceSelectionResultEvent extends EventBase implements IVerbosityLimited {
     private String buildingName;
@@ -81,5 +82,17 @@ public class SourceSelectionResultEvent extends EventBase implements IVerbosityL
     @Override
     public void accept (IEventVisitor visitor) {
         visitor.visit(this);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        SourceSelectionResultEvent that = (SourceSelectionResultEvent) o;
+        return ingredientIndex == that.ingredientIndex && Objects.equals(buildingName, that.buildingName) && Objects.equals(recipeName, that.recipeName) && Objects.equals(ingredientName, that.ingredientName) && Objects.equals(factoryScores, that.factoryScores) && Objects.equals(selectedFactoryName, that.selectedFactoryName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(buildingName, recipeName, ingredientIndex, ingredientName, factoryScores, selectedFactoryName);
     }
 }

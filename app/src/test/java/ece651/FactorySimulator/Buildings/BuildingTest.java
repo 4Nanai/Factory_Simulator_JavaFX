@@ -268,4 +268,12 @@ public class BuildingTest {
         assertEquals(3, b.getRow());
         assertNull(b.getColumn());
     }
+
+    @Test
+    void testGetBuildingType() {
+        Building building = new Factory();
+        assertEquals("Factory", building.getBuildingType());
+        building = new Mine();
+        assertEquals("Mine", building.getBuildingType());
+    }
 }

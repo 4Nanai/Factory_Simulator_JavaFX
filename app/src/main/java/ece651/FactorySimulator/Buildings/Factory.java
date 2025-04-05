@@ -2,8 +2,6 @@ package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import ece651.FactorySimulator.Events.IEventProducer;
-import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Types.Type;
 
 import java.util.Objects;
@@ -16,10 +14,6 @@ public class Factory extends Building{
 
     public Factory() {
         super();
-    }
-
-    public Factory(Building building, FactorySimulationData data, IEventProducer eventProducer) {
-        super(building, data, eventProducer);
     }
 
     /**
