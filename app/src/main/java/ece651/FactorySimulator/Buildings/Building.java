@@ -512,7 +512,7 @@ public class Building implements ISteppable {
      * @param ingredient the name of the ingredient
      * @return the source building for the ingredient
      */
-    private Building findSource(String ingredient, SourceSelectionResultEvent sourceSelectionResultEvent) {
+    Building findSource(String ingredient, SourceSelectionResultEvent sourceSelectionResultEvent) {
         // Get the recipe of the ingredient
         List<Building> sources = getCorrespondingSources(ingredient);
 
@@ -788,7 +788,7 @@ public class Building implements ISteppable {
      * post events to the eventQueue.
      * @param event the event to post
      */
-    private void postEvent(EventBase event) {
+    void postEvent(EventBase event) {
         if (eventQueue == null) {
             throw new UnsupportedOperationException(
                     "Cannot call postEvent() on a Building that has no Event Queue"
