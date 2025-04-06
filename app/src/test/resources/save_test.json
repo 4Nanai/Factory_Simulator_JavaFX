@@ -264,6 +264,7 @@
   "board_height" : 35,
   "simulation_board" : {
     "width" : 35,
-    "height" : 35
+    "height" : 35,
+    "paths" : [ ]
   }
 }
