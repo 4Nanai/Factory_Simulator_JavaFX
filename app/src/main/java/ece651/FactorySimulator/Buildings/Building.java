@@ -287,16 +287,6 @@ public class Building implements ISteppable, IPlaceable {
         return deliverable;
     }
 
-    /**
-     * Set if the building has delivered the resource.
-     *
-     * @param deliverable true if the building has delivered the resource, false otherwise
-     */
-    @JsonIgnore
-    public void setDeliverable(Boolean deliverable) {
-        this.deliverable = deliverable;
-    }
-
     public void setEventQueue(IEventProducer eventQueue) {
         this.eventQueue = eventQueue;
     }
@@ -707,7 +697,7 @@ public class Building implements ISteppable, IPlaceable {
     @Override
     public void deliverResource() {
         // Set the building hasDelivered to true
-        this.setDeliverable(false);
+        this.deliverable = false;
         callUpstreamToDeliverResources();
         // Get global time
         int globalTime = data.getSequenceStepper().getTimestamp();
