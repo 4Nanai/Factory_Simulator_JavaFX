@@ -8,7 +8,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.util.Objects;
 
-public class Route implements IConnectable {
+public class Route implements IPassable {
     private Coordinate coordinate;
     private RouteFlow routeFlow;
     private int inDegree;
@@ -144,7 +144,7 @@ public class Route implements IConnectable {
      * @param previousRoute the connectable to connect
      */
     @Override
-    public void connectPrevious(IConnectable previousRoute) {
+    public void connectPrevious(IPassable previousRoute) {
         if (inDegree == 3 && outDegree == 1) {
             throw new IllegalArgumentException("Cannot connect a route that create a dead node\n");
         }
@@ -205,7 +205,7 @@ public class Route implements IConnectable {
     }
 
     @Override
-    public IConnectable copyOf() {
+    public IPassable copyOf() {
         Route copy = new Route();
         copy.coordinate = this.coordinate;
         copy.routeFlow = new RouteFlow();
@@ -223,7 +223,7 @@ public class Route implements IConnectable {
     }
 
     @Override
-    public IConnectable getConnectable() {
+    public IPassable getPassable() {
         return this;
     }
 

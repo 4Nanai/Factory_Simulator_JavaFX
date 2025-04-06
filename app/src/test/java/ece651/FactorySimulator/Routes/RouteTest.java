@@ -18,7 +18,7 @@ class RouteTest {
         assertThrows(NullPointerException.class, () -> route.canBeConnected(new Coordinate(0, 1)));
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         SimulationBoard simulationBoard = data.getSimulationBoard();
-        IConnectable route1 = new Route(new Coordinate(5, 4), simulationBoard);
+        IPassable route1 = new Route(new Coordinate(5, 4), simulationBoard);
         assertNull(simulationBoard.getPlaceableAt(route1.getCoordinate()));
         route1.addToBoard(simulationBoard);
         assertEquals(route1, simulationBoard.getPlaceableAt(route1.getCoordinate()));
@@ -28,7 +28,7 @@ class RouteTest {
     void testUpdateRouteFlow() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         SimulationBoard simulationBoard = data.getSimulationBoard();
-        IConnectable route = new Route(new Coordinate(5, 4), null);
+        IPassable route = new Route(new Coordinate(5, 4), null);
         simulationBoard.addPlaceable(route.getCoordinate(), route);
         assertEquals(0, route.getInDegree());
         assertEquals(0, route.getOutDegree());
@@ -104,33 +104,33 @@ class RouteTest {
     void testConnectionTowards() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         SimulationBoard simulationBoard = data.getSimulationBoard();
-        IConnectable route55 = new Route(new Coordinate(5, 5), simulationBoard);
-        IConnectable route54 = new Route(new Coordinate(5, 4), simulationBoard);
-        IConnectable route56 = new Route(new Coordinate(5, 6), simulationBoard);
-        IConnectable route45 = new Route(new Coordinate(4, 5), simulationBoard);
-        IConnectable route65 = new Route(new Coordinate(6, 5), simulationBoard);
-        IConnectable route55Copy1 = route55.copyOf();
+        IPassable route55 = new Route(new Coordinate(5, 5), simulationBoard);
+        IPassable route54 = new Route(new Coordinate(5, 4), simulationBoard);
+        IPassable route56 = new Route(new Coordinate(5, 6), simulationBoard);
+        IPassable route45 = new Route(new Coordinate(4, 5), simulationBoard);
+        IPassable route65 = new Route(new Coordinate(6, 5), simulationBoard);
+        IPassable route55Copy1 = route55.copyOf();
         assertDoesNotThrow(() -> route55Copy1.connectPrevious(route54.copyOf()));
         assertDoesNotThrow(() -> route55Copy1.connectPrevious(route56.copyOf()));
         assertDoesNotThrow(() -> route55Copy1.connectPrevious(route45.copyOf()));
         assertEquals(3, route55Copy1.getInDegree());
         assertEquals(1, route55Copy1.getOutDegree());
         assertFalse(route55Copy1.canBeConnected(route65.getCoordinate()));
-        IConnectable route55Copy2 = route55.copyOf();
+        IPassable route55Copy2 = route55.copyOf();
         assertDoesNotThrow(() -> route55Copy2.connectPrevious(route45.copyOf()));
         assertDoesNotThrow(() -> route55Copy2.connectPrevious(route65.copyOf()));
         assertDoesNotThrow(() -> route55Copy2.connectPrevious(route54.copyOf()));
         assertEquals(3, route55Copy2.getInDegree());
         assertEquals(1, route55Copy2.getOutDegree());
         assertFalse(route55Copy2.canBeConnected(route56.getCoordinate()));
-        IConnectable route55Copy3 = route55.copyOf();
+        IPassable route55Copy3 = route55.copyOf();
         assertDoesNotThrow(() -> route55Copy3.connectPrevious(route56.copyOf()));
         assertDoesNotThrow(() -> route55Copy3.connectPrevious(route65.copyOf()));
         assertDoesNotThrow(() -> route55Copy3.connectPrevious(route45.copyOf()));
         assertEquals(3, route55Copy3.getInDegree());
         assertEquals(1, route55Copy3.getOutDegree());
         assertFalse(route55Copy3.canBeConnected(route54.getCoordinate()));
-        IConnectable route55Copy4 = route55.copyOf();
+        IPassable route55Copy4 = route55.copyOf();
         assertDoesNotThrow(() -> route55Copy4.connectPrevious(route54.copyOf()));
         assertDoesNotThrow(() -> route55Copy4.connectPrevious(route56.copyOf()));
         assertDoesNotThrow(() -> route55Copy4.connectPrevious(route65.copyOf()));
@@ -141,8 +141,8 @@ class RouteTest {
 
     @Test
     void testCopyOf() {
-        IConnectable route1 = new Route(new Coordinate(5, 4), null);
-        IConnectable route2 = route1.copyOf();
+        IPassable route1 = new Route(new Coordinate(5, 4), null);
+        IPassable route2 = route1.copyOf();
         assertNotNull(route2);
         assertEquals(route1, route2);
     }
