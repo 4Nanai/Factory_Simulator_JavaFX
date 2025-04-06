@@ -1,0 +1,42 @@
+package ece651.FactorySimulator.Builders;
+
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.Path;
+import ece651.FactorySimulator.Board.SimulationBoard;
+import ece651.FactorySimulator.Events.EventQueue;
+import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.TestUtility;
+import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+class PathBuilderTest {
+    @Test
+    void testPathBuilder() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        Path path1 = new Path();
+        Path path2 = new Path();
+        path1.setStartPoint(new Coordinate(0, 1));
+        path1.pushBack(new Coordinate(0, 2));
+        path1.pushBack(new Coordinate(0, 3));
+        path1.pushBack(new Coordinate(1, 3));
+        path1.setEndPoint(new Coordinate(1, 4));
+        path2.setStartPoint(new Coordinate(1, 4));
+        path2.pushBack(new Coordinate(1, 5));
+        path2.pushBack(new Coordinate(2, 5));
+        path2.pushBack(new Coordinate(3, 5));
+        path2.setEndPoint(new Coordinate(4, 5));
+
+        simulationBoard.addPath(path1);
+        simulationBoard.addPath(path2);
+
+        PathBuilder pathBuilder = new PathBuilder(data);
+        pathBuilder.build();
+
+        // Check if the paths are built correctly
+        assertNotNull(simulationBoard.getPlaceableAt(new Coordinate(4, 5)));
+    }
+}

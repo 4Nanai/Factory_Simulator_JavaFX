@@ -30,6 +30,7 @@ public class DataBuilder {
     public void build() {
         buildMetaData();
         buildSimulationBoard();
+        buildPath();
     }
 
     private void buildMetaData() {
@@ -40,6 +41,11 @@ public class DataBuilder {
         buildCoordinate();
         buildBuilding();
         buildStepper();
+    }
+
+    private void buildPath() {
+        PathBuilder pathBuilder = new PathBuilder(data);
+        pathBuilder.build();
     }
 
     private void buildSimulationBoard() {

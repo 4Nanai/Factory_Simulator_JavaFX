@@ -33,13 +33,13 @@ class IConnectableTest {
         IConnectable route32Connectable = getIConnectable(simulationBoard, route32);
         IConnectable route34Connectable = getIConnectable(simulationBoard, route34);
         assertTrue(route33Connectable.canBeConnected(route23Connectable.getCoordinate()));
-        route33Connectable.beConnectedBy(route23Connectable);
+        route33Connectable.connectPrevious(route23Connectable);
         assertTrue(route33Connectable.canBeConnected(route43Connectable.getCoordinate()));
-        route33Connectable.beConnectedBy(route43Connectable);
+        route33Connectable.connectPrevious(route43Connectable);
         assertTrue(route33Connectable.canBeConnected(route32Connectable.getCoordinate()));
-        route33Connectable.beConnectedBy(route32Connectable);
+        route33Connectable.connectPrevious(route32Connectable);
         assertFalse(route33Connectable.canBeConnected(route34Connectable.getCoordinate()));
-        assertThrows(IllegalArgumentException.class, () -> route33Connectable.beConnectedBy(route34Connectable));
+        assertThrows(IllegalArgumentException.class, () -> route33Connectable.connectPrevious(route34Connectable));
         assertEquals(route32, route32Connectable);
         assertEquals(route23, route23Connectable);
         assertEquals(route43, route43Connectable);

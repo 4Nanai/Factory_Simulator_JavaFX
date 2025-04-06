@@ -26,7 +26,7 @@ public interface IConnectable extends IPlaceable {
      * Connect provided connectable to the current connectable.
      * @param connectable the connectable to connect
      */
-    void beConnectedBy(IConnectable connectable);
+    void connectPrevious(IConnectable connectable);
 
     /**
      * Update the route flow of the connectable.

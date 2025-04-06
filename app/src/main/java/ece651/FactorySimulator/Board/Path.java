@@ -6,6 +6,8 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 import java.util.List;
 
 public class Path {
+    private Coordinate startPoint;
+    private Coordinate endPoint;
     List<Coordinate> path;
     int pathLength;
 
@@ -24,6 +26,22 @@ public class Path {
 
     public int getPathLength() {
         return pathLength;
+    }
+
+    public Coordinate getStartPoint() {
+        return startPoint;
+    }
+
+    public Coordinate getEndPoint() {
+        return endPoint;
+    }
+
+    public void setStartPoint(Coordinate startPoint) {
+        this.startPoint = startPoint;
+    }
+
+    public void setEndPoint(Coordinate endPoint) {
+        this.endPoint = endPoint;
     }
 
     public void recordInBoard(@NonNull SimulationBoard board) {

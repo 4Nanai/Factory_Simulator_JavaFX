@@ -68,7 +68,7 @@ class RouteTest {
         SimulationBoard simulationBoard = data.getSimulationBoard();
         Route route54 = new Route(new Coordinate(5, 4), simulationBoard);
         Route route53 = new Route(new Coordinate(5, 3), simulationBoard);
-        route53.beConnectedBy(route54);
+        route53.connectPrevious(route54);
         RouteFlow routeDirection53 = route53.getRouteDirection();
         assertTrue(routeDirection53.isEAST_IN());
         RouteFlow routeDirection54 = route54.getRouteDirection();
@@ -81,13 +81,13 @@ class RouteTest {
         SimulationBoard simulationBoard = data.getSimulationBoard();
         Route route54 = new Route(new Coordinate(5, 4), simulationBoard);
         Route route53 = new Route(new Coordinate(5, 3), simulationBoard);
-        route53.beConnectedBy(route54);
+        route53.connectPrevious(route54);
         assertFalse(() -> route54.canBeConnected(route53.getCoordinate()));
         assertTrue(() -> route53.canBeConnected(new Coordinate(5, 2)));
         assertThrows(IllegalArgumentException.class, () -> route53.canBeConnected(new Coordinate(4, 4)));
         assertThrows(IllegalArgumentException.class, () -> route54.canBeConnected(route54.getCoordinate()));
         Route route56 = new Route(new Coordinate(5, 6), simulationBoard);
-        assertThrows(IllegalArgumentException.class, () -> route56.beConnectedBy(route54));
+        assertThrows(IllegalArgumentException.class, () -> route56.connectPrevious(route54));
     }
 
     @Test
@@ -95,7 +95,7 @@ class RouteTest {
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         SimulationBoard simulationBoard = data.getSimulationBoard();
         Route route54 = new Route(new Coordinate(5, 4), simulationBoard);
-        assertThrows(IllegalArgumentException.class, () -> route54.beConnectedBy(route54));
+        assertThrows(IllegalArgumentException.class, () -> route54.connectPrevious(route54));
         route54.addToBoard(simulationBoard);
         assertEquals(route54, simulationBoard.getPlaceableAt(route54.getCoordinate()));
     }
@@ -110,30 +110,30 @@ class RouteTest {
         IConnectable route45 = new Route(new Coordinate(4, 5), simulationBoard);
         IConnectable route65 = new Route(new Coordinate(6, 5), simulationBoard);
         IConnectable route55Copy1 = route55.copyOf();
-        assertDoesNotThrow(() -> route55Copy1.beConnectedBy(route54.copyOf()));
-        assertDoesNotThrow(() -> route55Copy1.beConnectedBy(route56.copyOf()));
-        assertDoesNotThrow(() -> route55Copy1.beConnectedBy(route45.copyOf()));
+        assertDoesNotThrow(() -> route55Copy1.connectPrevious(route54.copyOf()));
+        assertDoesNotThrow(() -> route55Copy1.connectPrevious(route56.copyOf()));
+        assertDoesNotThrow(() -> route55Copy1.connectPrevious(route45.copyOf()));
         assertEquals(3, route55Copy1.getInDegree());
         assertEquals(1, route55Copy1.getOutDegree());
         assertFalse(route55Copy1.canBeConnected(route65.getCoordinate()));
         IConnectable route55Copy2 = route55.copyOf();
-        assertDoesNotThrow(() -> route55Copy2.beConnectedBy(route45.copyOf()));
-        assertDoesNotThrow(() -> route55Copy2.beConnectedBy(route65.copyOf()));
-        assertDoesNotThrow(() -> route55Copy2.beConnectedBy(route54.copyOf()));
+        assertDoesNotThrow(() -> route55Copy2.connectPrevious(route45.copyOf()));
+        assertDoesNotThrow(() -> route55Copy2.connectPrevious(route65.copyOf()));
+        assertDoesNotThrow(() -> route55Copy2.connectPrevious(route54.copyOf()));
         assertEquals(3, route55Copy2.getInDegree());
         assertEquals(1, route55Copy2.getOutDegree());
         assertFalse(route55Copy2.canBeConnected(route56.getCoordinate()));
         IConnectable route55Copy3 = route55.copyOf();
-        assertDoesNotThrow(() -> route55Copy3.beConnectedBy(route56.copyOf()));
-        assertDoesNotThrow(() -> route55Copy3.beConnectedBy(route65.copyOf()));
-        assertDoesNotThrow(() -> route55Copy3.beConnectedBy(route45.copyOf()));
+        assertDoesNotThrow(() -> route55Copy3.connectPrevious(route56.copyOf()));
+        assertDoesNotThrow(() -> route55Copy3.connectPrevious(route65.copyOf()));
+        assertDoesNotThrow(() -> route55Copy3.connectPrevious(route45.copyOf()));
         assertEquals(3, route55Copy3.getInDegree());
         assertEquals(1, route55Copy3.getOutDegree());
         assertFalse(route55Copy3.canBeConnected(route54.getCoordinate()));
         IConnectable route55Copy4 = route55.copyOf();
-        assertDoesNotThrow(() -> route55Copy4.beConnectedBy(route54.copyOf()));
-        assertDoesNotThrow(() -> route55Copy4.beConnectedBy(route56.copyOf()));
-        assertDoesNotThrow(() -> route55Copy4.beConnectedBy(route65.copyOf()));
+        assertDoesNotThrow(() -> route55Copy4.connectPrevious(route54.copyOf()));
+        assertDoesNotThrow(() -> route55Copy4.connectPrevious(route56.copyOf()));
+        assertDoesNotThrow(() -> route55Copy4.connectPrevious(route65.copyOf()));
         assertEquals(3, route55Copy4.getInDegree());
         assertEquals(1, route55Copy4.getOutDegree());
         assertFalse(route55Copy4.canBeConnected(route45.getCoordinate()));
@@ -174,7 +174,7 @@ class RouteTest {
     void routeConnectsToAdjacentRoute() {
         Route route1 = new Route(new Coordinate(5, 5), null);
         Route route2 = new Route(new Coordinate(5, 4), null);
-        route1.beConnectedBy(route2);
+        route1.connectPrevious(route2);
         assertTrue(route1.getRouteDirection().isWEST_IN());
         assertTrue(route2.getRouteDirection().isEAST_OUT());
     }
@@ -183,7 +183,7 @@ class RouteTest {
     void routeCannotConnectToNonAdjacentRoute() {
         Route route1 = new Route(new Coordinate(5, 5), null);
         Route route2 = new Route(new Coordinate(5, 7), null);
-        assertThrows(IllegalArgumentException.class, () -> route1.beConnectedBy(route2));
+        assertThrows(IllegalArgumentException.class, () -> route1.connectPrevious(route2));
     }
 
     @Test
@@ -192,9 +192,9 @@ class RouteTest {
         Route route1 = new Route(new Coordinate(5, 4), null);
         Route route2 = new Route(new Coordinate(5, 6), null);
         Route route3 = new Route(new Coordinate(4, 5), null);
-        route.beConnectedBy(route1);
-        route.beConnectedBy(route2);
-        route.beConnectedBy(route3);
+        route.connectPrevious(route1);
+        route.connectPrevious(route2);
+        route.connectPrevious(route3);
         assertEquals(3, route.getInDegree());
         assertEquals(1, route.getOutDegree());
     }

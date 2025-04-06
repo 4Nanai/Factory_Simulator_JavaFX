@@ -139,8 +139,12 @@ public class Route implements IConnectable {
         outDegree++;
     }
 
+    /**
+     * Connect the provided connectable to the current connectable.
+     * @param previousRoute the connectable to connect
+     */
     @Override
-    public void beConnectedBy(IConnectable previousRoute) {
+    public void connectPrevious(IConnectable previousRoute) {
         if (inDegree == 3 && outDegree == 1) {
             throw new IllegalArgumentException("Cannot connect a route that create a dead node\n");
         }
