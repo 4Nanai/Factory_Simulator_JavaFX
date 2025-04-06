@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Board;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
+import ece651.FactorySimulator.Routes.IConnectable;
+import ece651.FactorySimulator.Routes.Route;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.util.List;
@@ -21,6 +22,7 @@ public class Path {
     }
 
     public void pushBack(@NonNull Coordinate coordinate) {
+        pathLength++;
         path.add(coordinate);
     }
 
@@ -44,7 +46,56 @@ public class Path {
         this.endPoint = endPoint;
     }
 
-    public void recordInBoard(@NonNull SimulationBoard board) {
-        board.addPath(this);
+    public void recordInBoard(@NonNull SimulationBoard simulationBoard) {
+        simulationBoard.addPath(this);
+    }
+
+    /**
+     * Build the path in the simulation board.
+     *
+     * @param simulationBoard the simulation board to build the path in
+     */
+    public void buildInBoard(@NonNull SimulationBoard simulationBoard) {
+        if (path.isEmpty()) {
+            return;
+        }
+
+        IConnectable previousRoute = null;
+
+        // Check and connect startPoint
+        if (startPoint != null) {
+            IPlaceable placeableAt = simulationBoard.getPlaceableAt(startPoint);
+            if (placeableAt instanceof IConnectable startConnectable) {
+                previousRoute = startConnectable;
+            }
+            else if (placeableAt == null) {
+                previousRoute = new Route(startPoint, simulationBoard);
+            }
+        }
+
+        for (Coordinate coordinate : path) {
+            IConnectable currentRoute = new Route(coordinate, simulationBoard);
+
+            if (previousRoute != null) {
+                currentRoute.connectPrevious(previousRoute);
+                previousRoute.addToBoard(simulationBoard);
+            }
+
+            previousRoute = currentRoute;
+        }
+
+        // Check and connect endPoint
+        if (endPoint != null) {
+            IPlaceable placeableAt = simulationBoard.getPlaceableAt(endPoint);
+            if (placeableAt instanceof IConnectable endConnectable) {
+                endConnectable.connectPrevious(previousRoute);
+            } else if (placeableAt == null) {
+                IConnectable endRoute = new Route(endPoint, simulationBoard);
+                endRoute.connectPrevious(previousRoute);
+                endRoute.addToBoard(simulationBoard);
+            }
+        }
+
+        previousRoute.addToBoard(simulationBoard);
     }
 }

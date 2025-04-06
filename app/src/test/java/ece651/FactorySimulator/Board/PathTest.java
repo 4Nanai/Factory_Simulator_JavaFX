@@ -24,4 +24,15 @@ class PathTest {
         assertEquals(1, board.getPaths().size());
         assertEquals(path, board.getPaths().get(0));
     }
+
+    @Test
+    void testStartPointAndEndPoint() {
+        Path path = new Path();
+        path.setStartPoint(new Coordinate(1, 1));
+        path.pushBack(new Coordinate(1, 2));
+        path.setEndPoint(new Coordinate(1, 3));
+        assertEquals(1, path.getPathLength());
+        assertEquals(new Coordinate(1, 1), path.getStartPoint());
+        assertEquals(new Coordinate(1, 3), path.getEndPoint());
+    }
 }
