@@ -1,5 +1,7 @@
 package ece651.FactorySimulator.Routes;
 
+import java.util.Objects;
+
 public class RouteFlow {
     private boolean NORTH_IN;
     private boolean NORTH_OUT;
@@ -83,5 +85,17 @@ public class RouteFlow {
 
     public void setWEST_OUT(boolean WEST_OUT) {
         this.WEST_OUT = WEST_OUT;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        RouteFlow routeFlow = (RouteFlow) o;
+        return NORTH_IN == routeFlow.NORTH_IN && NORTH_OUT == routeFlow.NORTH_OUT && SOUTH_IN == routeFlow.SOUTH_IN && SOUTH_OUT == routeFlow.SOUTH_OUT && EAST_IN == routeFlow.EAST_IN && EAST_OUT == routeFlow.EAST_OUT && WEST_IN == routeFlow.WEST_IN && WEST_OUT == routeFlow.WEST_OUT;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(NORTH_IN, NORTH_OUT, SOUTH_IN, SOUTH_OUT, EAST_IN, EAST_OUT, WEST_IN, WEST_OUT);
     }
 }

@@ -6,6 +6,8 @@ import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Buildings.Building;
 
+import java.util.Objects;
+
 public class Route implements IPlaceable {
     private Coordinate coordinate;
     private RouteFlow routeFlow;
@@ -19,7 +21,7 @@ public class Route implements IPlaceable {
         this.routeFlow = new RouteFlow();
         this.inDegree = 0;
         this.outDegree = 0;
-        checkAndSetBuildingFlow(board);
+        if (board != null) checkAndSetBuildingFlow(board);
     }
 
     /**
@@ -28,7 +30,7 @@ public class Route implements IPlaceable {
      * @return true if the coordinates can be merged, false otherwise
      */
     @Override
-    public boolean isStackable(Coordinate sourceCoordinate) {
+    public boolean canFlowThrough(Coordinate sourceCoordinate) {
         if (sourceCoordinate.equals(coordinate)) {
             throw new IllegalArgumentException("Cannot stack one route on itself\n");
         }
@@ -129,7 +131,11 @@ public class Route implements IPlaceable {
         return outDegree;
     }
 
-    public void connectRoute(Route previousRoute) {
+    @Override
+    public void connectToPlaceable(IPlaceable placeable) {
+        if (!(placeable instanceof Route previousRoute)) {
+            throw new IllegalArgumentException("Cannot connect a route to a non-route placeable\n");
+        }
         if (previousRoute.getCoordinate().equals(coordinate)) {
             throw new IllegalArgumentException("Cannot connect one route on itself\n");
         }
@@ -183,5 +189,34 @@ public class Route implements IPlaceable {
         }
     }
 
-    // TODO: CopyOF
+
+    @Override
+    public IPlaceable copyOf() {
+        Route copy = new Route();
+        copy.coordinate = this.coordinate;
+        copy.routeFlow = new RouteFlow();
+        copy.routeFlow.setNORTH_IN(this.routeFlow.isNORTH_IN());
+        copy.routeFlow.setNORTH_OUT(this.routeFlow.isNORTH_OUT());
+        copy.routeFlow.setSOUTH_IN(this.routeFlow.isSOUTH_IN());
+        copy.routeFlow.setSOUTH_OUT(this.routeFlow.isSOUTH_OUT());
+        copy.routeFlow.setEAST_IN(this.routeFlow.isEAST_IN());
+        copy.routeFlow.setEAST_OUT(this.routeFlow.isEAST_OUT());
+        copy.routeFlow.setWEST_IN(this.routeFlow.isWEST_IN());
+        copy.routeFlow.setWEST_OUT(this.routeFlow.isWEST_OUT());
+        copy.inDegree = this.inDegree;
+        copy.outDegree = this.outDegree;
+        return copy;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        Route route = (Route) o;
+        return inDegree == route.inDegree && outDegree == route.outDegree && Objects.equals(coordinate, route.coordinate) && Objects.equals(routeFlow, route.routeFlow);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(coordinate, routeFlow, inDegree, outDegree);
+    }
 }
