@@ -37,7 +37,6 @@ public class SimulationBoard {
     public Map<Coordinate, IPlaceable> getPlaceableMap() {
         return placeableMap;
     }
-
     /**
      * Get the placeable at the given coordinate.
      * @param coordinate the coordinate to get the placeable at

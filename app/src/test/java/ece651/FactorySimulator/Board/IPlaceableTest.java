@@ -7,7 +7,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class IPlaceableTest {
     @Test
-    void placeableCannotFlowThroughAnyCoordinate() {
+    void placeableIsNotConnectableByDefault() {
         IPlaceable placeable = new IPlaceable() {
             @Override
             public Coordinate getCoordinate() {
@@ -22,45 +22,11 @@ class IPlaceableTest {
             public void accept(IPlaceableVisitor visitor) {
             }
         };
-        assertFalse(placeable.canFlowThrough(new Coordinate(1, 1)));
+        assertFalse(placeable.isConnectable());
     }
 
     @Test
-    void placeableConnectToPlaceableDoesNothing() {
-        IPlaceable placeable1 = new IPlaceable() {
-            @Override
-            public Coordinate getCoordinate() {
-                return new Coordinate(0, 0);
-            }
-
-            @Override
-            public void addToBoard(SimulationBoard board) {
-            }
-
-            @Override
-            public void accept(IPlaceableVisitor visitor) {
-            }
-        };
-        IPlaceable placeable2 = new IPlaceable() {
-            @Override
-            public Coordinate getCoordinate() {
-                return new Coordinate(1, 1);
-            }
-
-            @Override
-            public void addToBoard(SimulationBoard board) {
-            }
-
-            @Override
-            public void accept(IPlaceableVisitor visitor) {
-            }
-        };
-        placeable1.connectToPlaceable(placeable2);
-        // No assertions needed as the default implementation does nothing
-    }
-
-    @Test
-    void placeableCopyOfReturnsNull() {
+    void placeableGetConnectableReturnsNullByDefault() {
         IPlaceable placeable = new IPlaceable() {
             @Override
             public Coordinate getCoordinate() {
@@ -75,6 +41,6 @@ class IPlaceableTest {
             public void accept(IPlaceableVisitor visitor) {
             }
         };
-        assertNull(placeable.copyOf());
+        assertNull(placeable.getConnectable());
     }
 }

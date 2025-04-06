@@ -1,14 +1,13 @@
 package ece651.FactorySimulator.Routes;
 
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Buildings.Building;
 
 import java.util.Objects;
 
-public class Route implements IPlaceable {
+public class Route implements IConnectable {
     private Coordinate coordinate;
     private RouteFlow routeFlow;
     private int inDegree;
@@ -30,7 +29,7 @@ public class Route implements IPlaceable {
      * @return true if the coordinates can be merged, false otherwise
      */
     @Override
-    public boolean canFlowThrough(Coordinate sourceCoordinate) {
+    public boolean canBeConnected(Coordinate sourceCoordinate) {
         if (sourceCoordinate.equals(coordinate)) {
             throw new IllegalArgumentException("Cannot stack one route on itself\n");
         }
@@ -127,19 +126,26 @@ public class Route implements IPlaceable {
         return inDegree;
     }
 
+    public void addInDegree() {
+        inDegree++;
+    }
+
     public int getOutDegree() {
         return outDegree;
     }
 
+    public void addOutDegree() {
+        outDegree++;
+    }
+
     @Override
-    public void connectToPlaceable(IPlaceable placeable) {
-        if (!(placeable instanceof Route previousRoute)) {
-            throw new IllegalArgumentException("Cannot connect a route to a non-route placeable\n");
+    public void beConnectedBy(IConnectable previousRoute) {
+        if (inDegree == 3 && outDegree == 1) {
+            throw new IllegalArgumentException("Cannot connect a route that create a dead node\n");
         }
         if (previousRoute.getCoordinate().equals(coordinate)) {
             throw new IllegalArgumentException("Cannot connect one route on itself\n");
         }
-
         Coordinate diff = previousRoute.getCoordinate().subtract(coordinate);
         int rowDiff = diff.getRow();
         int colDiff = diff.getColumn();
@@ -148,22 +154,22 @@ public class Route implements IPlaceable {
             routeFlow.setNORTH_IN(true);
             inDegree++;
             previousRoute.getRouteDirection().setSOUTH_OUT(true);
-            previousRoute.outDegree++;
+            previousRoute.addOutDegree();
         } else if (rowDiff == 1 && colDiff == 0) { // South
             routeFlow.setSOUTH_IN(true);
             inDegree++;
             previousRoute.getRouteDirection().setNORTH_OUT(true);
-            previousRoute.outDegree++;
+            previousRoute.addOutDegree();
         } else if (rowDiff == 0 && colDiff == -1) { // West
             routeFlow.setWEST_IN(true);
             inDegree++;
             previousRoute.getRouteDirection().setEAST_OUT(true);
-            previousRoute.outDegree++;
+            previousRoute.addOutDegree();
         } else if (rowDiff == 0 && colDiff == 1) { // East
             routeFlow.setEAST_IN(true);
             inDegree++;
             previousRoute.getRouteDirection().setWEST_OUT(true);
-            previousRoute.outDegree++;
+            previousRoute.addOutDegree();
         } else {
             throw new IllegalArgumentException("Routes must be adjacent in one of the four cardinal directions");
         }
@@ -191,7 +197,7 @@ public class Route implements IPlaceable {
 
 
     @Override
-    public IPlaceable copyOf() {
+    public IConnectable copyOf() {
         Route copy = new Route();
         copy.coordinate = this.coordinate;
         copy.routeFlow = new RouteFlow();
@@ -206,6 +212,11 @@ public class Route implements IPlaceable {
         copy.inDegree = this.inDegree;
         copy.outDegree = this.outDegree;
         return copy;
+    }
+
+    @Override
+    public IConnectable getConnectable() {
+        return this;
     }
 
     @Override
