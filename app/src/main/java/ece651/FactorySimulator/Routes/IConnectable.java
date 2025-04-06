@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Routes;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.SimulationBoard;
 
 public interface IConnectable extends IPlaceable {
     /**
@@ -26,6 +27,13 @@ public interface IConnectable extends IPlaceable {
      * @param connectable the connectable to connect
      */
     void beConnectedBy(IConnectable connectable);
+
+    /**
+     * Update the route flow of the connectable.
+     * if new building is added, check and set the route flow
+     * @param board the simulation board to check for adjacent buildings
+     */
+    void updateRouteFlow(SimulationBoard board);
 
     /**
      * Get the coordinate of the connectable.

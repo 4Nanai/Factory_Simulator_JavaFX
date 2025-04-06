@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Buildings.Building;
+import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.util.Objects;
 
@@ -195,6 +196,9 @@ public class Route implements IConnectable {
         }
     }
 
+    public void updateRouteFlow(@NonNull SimulationBoard board) {
+        checkAndSetBuildingFlow(board);
+    }
 
     @Override
     public IConnectable copyOf() {

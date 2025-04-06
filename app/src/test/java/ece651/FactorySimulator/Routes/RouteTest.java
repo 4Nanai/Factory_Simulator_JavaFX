@@ -13,9 +13,28 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class RouteTest {
     @Test
-    void testRouteInit() {
+    void testRouteInit() throws IOException {
         Route route = new Route();
         assertThrows(NullPointerException.class, () -> route.canBeConnected(new Coordinate(0, 1)));
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        IConnectable route1 = new Route(new Coordinate(5, 4), simulationBoard);
+        assertNull(simulationBoard.getPlaceableAt(route1.getCoordinate()));
+        route1.addToBoard(simulationBoard);
+        assertEquals(route1, simulationBoard.getPlaceableAt(route1.getCoordinate()));
+    }
+
+    @Test
+    void testUpdateRouteFlow() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        IConnectable route = new Route(new Coordinate(5, 4), null);
+        simulationBoard.addPlaceable(route.getCoordinate(), route);
+        assertEquals(0, route.getInDegree());
+        assertEquals(0, route.getOutDegree());
+        route.updateRouteFlow(simulationBoard);
+        assertEquals(1, route.getInDegree());
+        assertEquals(1, route.getOutDegree());
     }
 
     @Test
