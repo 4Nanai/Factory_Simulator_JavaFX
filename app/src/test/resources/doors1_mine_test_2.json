@@ -4,7 +4,8 @@
     "type" : "door",
     "readyRequests" : { },
     "name" : "D",
-    "mine" : [ ],
+    "row" : 0,
+    "column" : 0,
     "sources" : [ "W", "Hi", "Ha" ],
     "pending_request" : [ ],
     "waiting_request" : [ ],
@@ -31,7 +32,8 @@
     "type" : "handle",
     "readyRequests" : { },
     "name" : "Ha",
-    "mine" : [ ],
+    "row" : 5,
+    "column" : 5,
     "sources" : [ "M" ],
     "pending_request" : [ ],
     "waiting_request" : [ ],
@@ -58,7 +60,8 @@
     "type" : "hinge",
     "readyRequests" : { },
     "name" : "Hi",
-    "mine" : [ ],
+    "row" : 10,
+    "column" : 10,
     "sources" : [ "M" ],
     "pending_request" : [ ],
     "waiting_request" : [ ],
@@ -82,12 +85,12 @@
       }
     }
   }, {
-    "type" : null,
     "readyRequests" : {
       "0" : "wood"
     },
     "name" : "W",
-    "mine" : [ "wood" ],
+    "row" : 15,
+    "column" : 15,
     "sources" : [ ],
     "pending_request" : [ ],
     "waiting_request" : [ 1 ],
@@ -109,14 +112,15 @@
         "type" : "QLEN",
         "policy_name" : "qlen"
       }
-    }
+    },
+    "mine" : [ "wood" ]
   }, {
-    "type" : null,
     "readyRequests" : {
       "0" : "metal"
     },
     "name" : "M",
-    "mine" : [ "metal" ],
+    "row" : 20,
+    "column" : 20,
     "sources" : [ ],
     "pending_request" : [ ],
     "waiting_request" : [ 3 ],
@@ -138,7 +142,8 @@
         "type" : "QLEN",
         "policy_name" : "qlen"
       }
-    }
+    },
+    "mine" : [ "metal" ]
   } ],
   "types" : [ {
     "name" : "door",

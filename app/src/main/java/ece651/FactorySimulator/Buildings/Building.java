@@ -12,31 +12,29 @@ import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.*;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
-import ece651.FactorySimulator.Types.Type;
 
 import java.util.*;
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.DEDUCTION,
+        defaultImpl = Building.class
+)
+@JsonSubTypes({
+        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Factory.class),
+        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class)
+})
 
 public class Building implements ISteppable {
     @JsonProperty("name")
     // The name of the building
     protected String name;
 
-    @JsonProperty("x")
+    @JsonProperty("row")
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer x;
+    protected Integer row;
 
-    @JsonProperty("y")
+    @JsonProperty("column")
     @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer y;
-
-    @JsonProperty("type")
-    // The type of the building
-    protected String typeName;
-
-    @JsonProperty("mine")
-    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
-    // The name of the mine
-    protected List<String> mineName = new ArrayList<>();
+    protected Integer column;
 
     @JsonProperty("sources")
     // The name of the sources
@@ -96,31 +94,6 @@ public class Building implements ISteppable {
     public Building() {
     }
 
-    /**
-     * Copy constructor.
-     *
-     * @param building the Building object to copy
-     */
-    public Building(Building building, FactorySimulationData data, IEventProducer eventQueue) {
-        this.name = building.name;
-        this.x = building.x;
-        this.y = building.y;
-        this.typeName = building.typeName;
-        this.mineName = building.mineName;
-        this.sourcesName.addAll(building.sourcesName);
-        this.pendingRequest = building.pendingRequest;
-        this.waitingRequest = building.waitingRequest;
-        this.workingRequest = building.workingRequest;
-        this.resources = building.resources;
-        this.isBusy = building.isBusy;
-        this.currentTime = building.currentTime;
-        this.upstream = building.upstream;
-        this.recipeSelectionPolicy = building.recipeSelectionPolicy;
-        this.sourceSelectionPolicy = building.sourceSelectionPolicy;
-        this.data = data;
-        this.eventQueue = eventQueue;
-    }
-
     // ********** Getters and Setters ********* //
 
     /**
@@ -132,55 +105,30 @@ public class Building implements ISteppable {
         return this.name;
     }
 
-    public Integer getX() {
-        return x;
+    public Integer getRow() {
+        return row;
     }
 
-    public Integer getY() {
-        return y;
+    public Integer getColumn() {
+        return column;
     }
 
     @JsonIgnore
     public Coordinate getCoordinate() {
-        return new Coordinate(this.x, this.y);
+        return new Coordinate(this.row, this.column);
     }
 
     @JsonIgnore
     public void setCoordinate(Coordinate coordinate) {
-        this.x = coordinate.getX();
-        this.y = coordinate.getY();
+        this.row = coordinate.getRow();
+        this.column = coordinate.getColumn();
     }
 
     /**
-     * Gets the type name of the building.
-     *
-     * @return the type name of the building
+     * Gets the mine instance according to mine's name.
+     * @param name the name of the mine
+     * @return the mine instance
      */
-    @JsonGetter("type")
-    public String getTypeName() {
-        return this.typeName;
-    }
-
-    public Type getType() {
-        if (data != null) {
-            return data.getExactType(this.typeName);
-        } else {
-            throw new UnsupportedOperationException(
-                    "Cannot call getType() on a Building that has not been rebuilt"
-            );
-        }
-    }
-
-    /**
-     * Gets the mine name of the building.
-     *
-     * @return the mine name of the building
-     */
-    @JsonIgnore
-    public List<String> getMineName() {
-        return this.mineName;
-    }
-
     public Recipe getMine(String name) {
         if (data != null) {
             return data.getExactRecipe(name);
@@ -290,6 +238,11 @@ public class Building implements ISteppable {
         return data.getExactRecipe(ingredient).getLatency();
     }
 
+    @JsonIgnore
+    public String getBuildingType() {
+        return this.getClass().getSimpleName();
+    }
+
     /**
      * Checks if the building is a mine.
      *
@@ -297,7 +250,7 @@ public class Building implements ISteppable {
      */
     @JsonIgnore
     public boolean isMine() {
-        return !this.mineName.isEmpty();
+        return this instanceof Mine;
     }
 
     /**
@@ -307,7 +260,7 @@ public class Building implements ISteppable {
      */
     @JsonIgnore
     public boolean isFactory() {
-        return this.typeName != null;
+        return this instanceof Factory;
     }
 
     /**
@@ -338,6 +291,14 @@ public class Building implements ISteppable {
     @JsonIgnore
     public void setDeliverable(Boolean deliverable) {
         this.deliverable = deliverable;
+    }
+
+    public void setEventQueue(IEventProducer eventQueue) {
+        this.eventQueue = eventQueue;
+    }
+
+    public void setData(FactorySimulationData data) {
+        this.data = data;
     }
 
     /**
@@ -574,10 +535,10 @@ public class Building implements ISteppable {
             Building source = data.getExactBuilding(sourceName);
             boolean isFactoryWithProcessedRecipe = source instanceof Factory &&
                     ingredientRecipe instanceof ProcessedRecipe &&
-                    source.getType().getRecipesName().contains(ingredient);
+                    ((Factory)source).getType().getRecipesName().contains(ingredient);
             boolean isMineWithRawRecipe = source instanceof Mine &&
                     ingredientRecipe instanceof RawRecipe &&
-                    source.getMineName().contains(ingredient);
+                    ((Mine)source).getMineName().contains(ingredient);
             if (isFactoryWithProcessedRecipe || isMineWithRawRecipe) {
                 sources.add(source);
             }
@@ -918,18 +879,22 @@ public class Building implements ISteppable {
      */
     @Override
     public String toString() {
-        return "Building \"" + name + "\" : " + (isBusy ? "Busy" : "Vacant");
+        if (this.row != null && this.column != null) {
+            return "Building \"" + name + "\" at: " + new Coordinate(this.row, this.column);
+        } else {
+            return "Building \"" + name + "\" at: not placed yet";
+        }
     }
 
     @Override
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Building building = (Building) o;
-        return isBusy == building.isBusy && Objects.equals(name, building.name) && Objects.equals(typeName, building.typeName) && Objects.equals(mineName, building.mineName) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources);
+        return isBusy == building.isBusy && Objects.equals(name, building.name) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, typeName, mineName, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, data);
+        return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, data);
     }
 }

@@ -1,6 +1,8 @@
 package ece651.FactorySimulator.InputValidators;
 
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.Factory;
+import ece651.FactorySimulator.Buildings.Mine;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Types.Type;
@@ -41,7 +43,7 @@ public class FactoryIngredientAvailabilityValidator extends InputValidator {
      * are available from at least one of its source buildings.
      * <p>
      * The method iterates over every building in the simulation data. If the building is a factory,
-     * it calls {@link #checkFactoryIngredients(Building, FactorySimulationData)}. If an error is found,
+     * it calls {@link #checkFactoryIngredients(Factory, FactorySimulationData)}. If an error is found,
      * it is immediately returned. If no error is found, {@code null} is returned.
      * </p>
      *
@@ -52,7 +54,7 @@ public class FactoryIngredientAvailabilityValidator extends InputValidator {
     protected String checkMyRule(FactorySimulationData data) {
         for (Building factory : data.getBuildings()) {
             if (!factory.isFactory()) continue;
-            String error = checkFactoryIngredients(factory, data);
+            String error = checkFactoryIngredients(((Factory)factory), data);
             if (error != null) {
                 return error;
             }
@@ -72,7 +74,7 @@ public class FactoryIngredientAvailabilityValidator extends InputValidator {
      * @param data    the factory simulation data.
      * @return an error message if an ingredient requirement is not met; {@code null} otherwise.
      */
-    private String checkFactoryIngredients(Building factory, FactorySimulationData data) {
+    private String checkFactoryIngredients(Factory factory, FactorySimulationData data) {
         Type factoryType = factory.getType();
         for (String recipeName : factoryType.getRecipesName()) {
             Recipe recipe = data.getRecipeMap().get(recipeName);
@@ -142,9 +144,9 @@ public class FactoryIngredientAvailabilityValidator extends InputValidator {
      * @return {@code true} if the source building can produce the ingredient; {@code false} otherwise.
      */
     private boolean canSourceProduceIngredient(Building sourceBuilding, String ingredient) {
-        if (sourceBuilding.isFactory() && sourceBuilding.getType().getRecipesName().contains(ingredient)) {
+        if (sourceBuilding.isFactory() && ((Factory)sourceBuilding).getType().getRecipesName().contains(ingredient)) {
             return true;
         }
-        return sourceBuilding.isMine() && sourceBuilding.getMineName().contains(ingredient);
+        return sourceBuilding.isMine() && ((Mine)sourceBuilding).getMineName().contains(ingredient);
     }
 }

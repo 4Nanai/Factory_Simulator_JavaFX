@@ -31,56 +31,58 @@ public class FactorySimulationDataTest {
     @Test
     void testToString() throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
-        String expected = "Buildings:\n" +
-                "[  Building \"D\" : Vacant,\n" +
-                "  Building \"Ha\" : Vacant,\n" +
-                "  Building \"Hi\" : Vacant,\n" +
-                "  Building \"W\" : Vacant,\n" +
-                "  Building \"M\" : Vacant\n" +
-                "]\n" +
-                "Types:\n" +
-                "[  type \"door\" : [door],\n" +
-                "  type \"handle\" : [handle],\n" +
-                "  type \"hinge\" : [hinge]\n" +
-                "]\n" +
-                "Recipes:\n" +
-                "[  Recipe\"door\" : [wood=1, handle=1, hinge=3],\n" +
-                "  Recipe\"handle\" : [metal=1],\n" +
-                "  Recipe\"hinge\" : [metal=1],\n" +
-                "  Recipe\"wood\" : Raw material,\n" +
-                "  Recipe\"metal\" : Raw material\n" +
-                "]\n" +
-                "Requests:\n" +
-                "[\n" +
-                "]";
+        String expected = """
+                          Buildings:
+                          [  Building "D" at: not placed yet,
+                            Building "Ha" at: not placed yet,
+                            Building "Hi" at: not placed yet,
+                            Building "W" at: not placed yet,
+                            Building "M" at: not placed yet
+                          ]
+                          Types:
+                          [  type "door" : [door],
+                            type "handle" : [handle],
+                            type "hinge" : [hinge]
+                          ]
+                          Recipes:
+                          [  Recipe"door" : [wood=1, handle=1, hinge=3],
+                            Recipe"handle" : [metal=1],
+                            Recipe"hinge" : [metal=1],
+                            Recipe"wood" : Raw material,
+                            Recipe"metal" : Raw material
+                          ]
+                          Requests:
+                          [
+                          ]""";
         assertEquals(expected, data.toString());
 
         FactorySimulationData data2 = FactorySimulationData.loadJsonToData(TestUtility.doors1_mine_test_2);
-        String expected2 = "Buildings:\n" +
-                "[  Building \"D\" : Vacant,\n" +
-                "  Building \"Ha\" : Vacant,\n" +
-                "  Building \"Hi\" : Vacant,\n" +
-                "  Building \"W\" : Busy,\n" +
-                "  Building \"M\" : Busy\n" +
-                "]\n" +
-                "Types:\n" +
-                "[  type \"door\" : [door],\n" +
-                "  type \"handle\" : [handle],\n" +
-                "  type \"hinge\" : [hinge]\n" +
-                "]\n" +
-                "Recipes:\n" +
-                "[  Recipe\"door\" : [wood=1, handle=1, hinge=3],\n" +
-                "  Recipe\"handle\" : [metal=1],\n" +
-                "  Recipe\"hinge\" : [metal=1],\n" +
-                "  Recipe\"wood\" : Raw material,\n" +
-                "  Recipe\"metal\" : Raw material\n" +
-                "]\n" +
-                "Requests:\n" +
-                "[  Request 0 : WORKING (Created at 0),\n" +
-                "  Request 1 : READY (Created at 0),\n" +
-                "  Request 2 : WORKING (Created at 0),\n" +
-                "  Request 3 : READY (Created at 0)\n" +
-                "]";
+        String expected2 = """
+                           Buildings:
+                           [  Building "D" at: (0, 0),
+                             Building "Ha" at: (5, 5),
+                             Building "Hi" at: (10, 10),
+                             Building "W" at: (15, 15),
+                             Building "M" at: (20, 20)
+                           ]
+                           Types:
+                           [  type "door" : [door],
+                             type "handle" : [handle],
+                             type "hinge" : [hinge]
+                           ]
+                           Recipes:
+                           [  Recipe"door" : [wood=1, handle=1, hinge=3],
+                             Recipe"handle" : [metal=1],
+                             Recipe"hinge" : [metal=1],
+                             Recipe"wood" : Raw material,
+                             Recipe"metal" : Raw material
+                           ]
+                           Requests:
+                           [  Request 0 : WORKING (Created at 0),
+                             Request 1 : READY (Created at 0),
+                             Request 2 : WORKING (Created at 0),
+                             Request 3 : READY (Created at 0)
+                           ]""";
         assertEquals(expected2, data2.toString());
     }
 

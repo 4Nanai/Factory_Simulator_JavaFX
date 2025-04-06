@@ -1,20 +1,35 @@
 package ece651.FactorySimulator.Buildings;
 
-import ece651.FactorySimulator.Events.IEventProducer;
-import ece651.FactorySimulator.FactorySimulationData;
+import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
-import ece651.FactorySimulator.Types.Type;
+
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Objects;
 
 public class Mine extends Building{
 
-    public Mine(Building building, FactorySimulationData data, IEventProducer eventProducer) {
-        super(building, data, eventProducer);
+    @JsonProperty("mine")
+    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
+    // The name of the mine
+    protected List<String> mineName = new ArrayList<>();
+
+    public Mine() {
+        super();
     }
 
-    @Override
-    public Type getType() {
-        throw new UnsupportedOperationException("Call getType on a Mine, which has no Type");
+
+    /**
+     * Gets the mine name of the building.
+     *
+     * @return the mine name of the building
+     */
+    @JsonIgnore
+    public List<String> getMineName() {
+        return this.mineName;
     }
 
     /**
@@ -65,5 +80,18 @@ public class Mine extends Building{
     @Override
     protected void ingredientAssignment(Request request) {
         // No distribution for Mine
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        if (!super.equals(o)) return false;
+        Mine mine = (Mine) o;
+        return Objects.equals(mineName, mine.mineName);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(super.hashCode(), mineName);
     }
 }

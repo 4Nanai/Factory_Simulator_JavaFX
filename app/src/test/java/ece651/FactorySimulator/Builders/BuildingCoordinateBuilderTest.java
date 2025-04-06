@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Builders;
 
+import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -17,12 +18,12 @@ class BuildingCoordinateBuilderTest {
             if(b == target) {
                 continue;
             }
-            int dX = Math.abs(b.getX() - target.getX());
-            int dY = Math.abs(b.getY() - target.getY());
+            int dX = Math.abs(b.getRow() - target.getRow());
+            int dY = Math.abs(b.getColumn() - target.getColumn());
             if(dX < 5 || dY < 5) {
                 fail("Building is too close: " +
                         String.format("%s: (%d, %d) <-> %s: (%d, %d)",
-                                target.getName(), target.getX(), target.getY(), b.getName(), b.getX(), b.getY()));
+                                target.getName(), target.getRow(), target.getColumn(), b.getName(), b.getRow(), b.getColumn()));
             }
         }
 
@@ -31,8 +32,8 @@ class BuildingCoordinateBuilderTest {
             if(b == target) {
                 continue;
             }
-            int dX = Math.abs(b.getX() - target.getX());
-            int dY = Math.abs(b.getY() - target.getY());
+            int dX = Math.abs(b.getRow() - target.getRow());
+            int dY = Math.abs(b.getColumn() - target.getColumn());
             if(dX <= 10 && dY <= 10) {
                 return;
             }
@@ -41,16 +42,44 @@ class BuildingCoordinateBuilderTest {
     }
 
     @Test
-    void test() throws IOException {
+    void testNotThrow() throws IOException {
         for(int i = 0; i < 1000; ++i) {
             FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
             BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(data);
             assertDoesNotThrow(builder::build);
             for (Building b : data.getBuildings()) {
-                assertNotNull(b.getX());
-                assertNotNull(b.getY());
+                assertNotNull(b.getRow());
+                assertNotNull(b.getColumn());
                 assertBuildingDistance(data, b);
             }
         }
+    }
+
+    @Test
+    void testConsistency() throws IOException {
+        FactorySimulationData data1 = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        FactorySimulationData data2 = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        assertEquals(data1, data2);
+        BuildingCoordinateBuilder builder1 = new BuildingCoordinateBuilder(data1);
+        assertDoesNotThrow(builder1::build);
+        BuildingCoordinateBuilder builder2 = new BuildingCoordinateBuilder(data2);
+        assertDoesNotThrow(builder2::build);
+        assertEquals(data1, data2);
+    }
+
+    @Test
+    void testPlaceWeirdBuilding() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2_valid_but_weird_placement, new EventQueue());
+        BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(data);
+        assertDoesNotThrow(builder::build);
+        Building lastBuilding = data.getBuildings().get(data.getBuildings().size() - 1);
+        assertEquals(new Coordinate(9, 9), lastBuilding.getCoordinate());
+    }
+
+    @Test
+    void testCannotPlaceBuilding() throws IOException {
+        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/BuildingPlacementTestFile/doors2_invalid_placement_of_size_100.json");
+        BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(data);
+        assertThrows(RuntimeException.class, builder::build);
     }
 }

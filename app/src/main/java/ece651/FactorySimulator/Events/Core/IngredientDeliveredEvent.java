@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Events.IEventVisitor;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 
 import java.util.Map;
+import java.util.Objects;
 
 public class IngredientDeliveredEvent extends EventBase implements IVerbosityLimited {
     private final String ingredientName;
@@ -59,5 +60,17 @@ public class IngredientDeliveredEvent extends EventBase implements IVerbosityLim
     @Override
     public void accept (IEventVisitor visitor) {
         visitor.visit(this);
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (o == null || getClass() != o.getClass()) return false;
+        IngredientDeliveredEvent that = (IngredientDeliveredEvent) o;
+        return timestamp == that.timestamp && Objects.equals(ingredientName, that.ingredientName) && Objects.equals(sourceBuildingName, that.sourceBuildingName) && Objects.equals(targetBuildingName, that.targetBuildingName) && Objects.equals(readyRecipes, that.readyRecipes);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(ingredientName, sourceBuildingName, targetBuildingName, timestamp, readyRecipes);
     }
 }

@@ -2,35 +2,60 @@ package ece651.FactorySimulator.Board;
 
 import java.util.Objects;
 
+/**
+ * Represents a coordinate on the board.
+ * The coordinate is represented by a row and column index.
+ */
 public class Coordinate {
-    private final int x;
-    private final int y;
+    private final int row;
+    private final int column;
 
-    public Coordinate(int x, int y) {
-        this.x = x;
-        this.y = y;
+    public Coordinate(int row, int column) {
+        this.row = row;
+        this.column = column;
     }
 
-    public int getX() {
-        return x;
+    /**
+     * Get the row index of the coordinate.
+     * @return the row index
+     */
+    public int getRow() {
+        return row;
     }
 
-    public int getY() {
-        return y;
+    /**
+     * Get the column index of the coordinate.
+     * @return the column index
+     */
+    public int getColumn() {
+        return column;
     }
 
-    public Coordinate add(int dx, int dy) {
-        return new Coordinate(x + dx, y + dy);
+    /**
+     * Adds the given row and column to the current coordinate and
+     * returns a new coordinate.
+     * @param row row to be added
+     * @param column column to be added
+     * @return a new coordinate with the added row and column
+     */
+    public Coordinate add(int row, int column) {
+        return new Coordinate(this.row + row, this.column + column);
     }
 
+    /**
+     * Adds the given coordinate to the current coordinate and
+     * returns a new coordinate.
+     * @param other the coordinate to be added
+     * @return a new coordinate with the added row and column
+     */
     public Coordinate add(Coordinate other) {
-        return new Coordinate(x + other.x, y + other.y);
+        return new Coordinate(row + other.row, column + other.column);
     }
 
     @Override
     public String toString() {
-        return "(" + x +
-                ", " + y +
+        return "(" + row +
+                ", " + column +
                 ')';
     }
 
@@ -38,7 +63,7 @@ public class Coordinate {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Coordinate that = (Coordinate) o;
-        return x == that.x && y == that.y;
+        return row == that.row && column == that.column;
     }
 
     @Override

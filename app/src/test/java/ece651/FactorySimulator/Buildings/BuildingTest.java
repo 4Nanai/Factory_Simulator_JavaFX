@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Buildings;
 
+import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -125,7 +126,6 @@ public class BuildingTest {
         DataBuilder ab = new DataBuilder(data);
         List<Building> buildings = data.getBuildings();
         for (Building building : buildings) {
-            assertThrows(UnsupportedOperationException.class, building::getType);
             assertThrows(UnsupportedOperationException.class, () -> building.getMine(""));
             assertThrows(UnsupportedOperationException.class, () -> building.getRequest(0));
             assertThrows(UnsupportedOperationException.class, () -> building.getRecipe(""));
@@ -143,11 +143,11 @@ public class BuildingTest {
         for (Building building : buildings) {
             Type type = null;
             try {
-                type = building.getType();
+                if (building instanceof Factory factory) type = factory.getType();
             } catch (UnsupportedOperationException ignored) {}
             List<String> outputs = null;
             try {
-                outputs = building.getMineName();
+                if (building instanceof Mine mine) outputs = mine.getMineName();
             } catch (UnsupportedOperationException ignored) {}
             assertFalse(type == null && outputs == null);
             if (type != null) assertTrue(types.contains(type));
@@ -249,21 +249,31 @@ public class BuildingTest {
 
     @Test
     void testCoordinateData() throws IOException {
-        FactorySimulationData oldVersion = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        FactorySimulationData oldVersion = FactorySimulationData.loadJsonToData(TestUtility.doors2);
         for(Building b : oldVersion.getBuildings()) {
-            assertNull(b.getX());
-            assertNull(b.getY());
+            assertNull(b.getRow());
+            assertNull(b.getColumn());
         }
 
         FactorySimulationData fullCoords = TestUtility.getBuiltData("src/test/resources/ValidatorJsonFiles/doors2_full_coord.json", new EventQueue());
         for(Building b : fullCoords.getBuildings()) {
-            assertTrue(b.getX() > 0);
-            assertTrue(b.getY() > 0);
+            assertTrue(b.getRow() > 0);
+            assertTrue(b.getColumn() > 0);
         }
 
-        FactorySimulationData incompleteCoords = TestUtility.getBuiltData("src/test/resources/ValidatorJsonFiles/doors2_incomplete_coord.json", new EventQueue());
+        FactorySimulationData incompleteCoords = FactorySimulationData.loadJsonToData("src/test/resources/ValidatorJsonFiles/doors2_incomplete_coord.json");
+        BuildingBuilder bb = new BuildingBuilder(incompleteCoords, new EventQueue());
+        bb.build();
         Building b = incompleteCoords.getExactBuilding("Hw1");
-        assertEquals(3, b.getX());
-        assertNull(b.getY());
+        assertEquals(3, b.getRow());
+        assertNull(b.getColumn());
+    }
+
+    @Test
+    void testGetBuildingType() {
+        Building building = new Factory();
+        assertEquals("Factory", building.getBuildingType());
+        building = new Mine();
+        assertEquals("Mine", building.getBuildingType());
     }
 }

@@ -1,0 +1,621 @@
+{
+  "verbosity" : 0,
+  "buildings" : [ {
+    "type" : "door",
+    "readyRequests" : { },
+    "name" : "D",
+    "row" : 4,
+    "column" : 4,
+    "mine" : [ ],
+    "sources" : [ "Hw1", "Hw2", "W" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : "Hw",
+    "readyRequests" : { },
+    "name" : "Hw1",
+    "row" : 14,
+    "column" : 4,
+    "mine" : [ ],
+    "sources" : [ "M1", "M2" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : "Hw",
+    "readyRequests" : { },
+    "name" : "Hw2",
+    "row" : 4,
+    "column" : 14,
+    "mine" : [ ],
+    "sources" : [ "M1", "M2" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : null,
+    "readyRequests" : { },
+    "name" : "W",
+    "row" : 14,
+    "column" : 14,
+    "mine" : [ "wood" ],
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : null,
+    "readyRequests" : { },
+    "name" : "M1",
+    "row" : 23,
+    "column" : 14,
+    "mine" : [ "metal" ],
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : null,
+    "readyRequests" : { },
+    "name" : "M2",
+    "mine" : [ "metal" ],
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type": null,
+    "readyRequests": {},
+    "name": "M3",
+    "row": 10,
+    "column": 4,
+    "mine": ["metal"],
+    "sources": [],
+    "pending_request": [],
+    "waiting_request": [],
+    "working_request": [],
+    "resources": {},
+    "is_busy": false,
+    "current_time": 0,
+    "upstream_factories": [],
+    "request_selection_policy": {
+      "type": "DEFAULT",
+      "actual_policy": {
+        "type": "FIFO",
+        "policy_name": "fifo"
+      }
+    },
+    "source_selection_policy": {
+      "type": "DEFAULT",
+      "actual_policy": {
+        "type": "QLEN",
+        "policy_name": "qlen"
+      }
+    }
+  },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M4",
+      "row": 10,
+      "column": 13,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M5",
+      "row": 10,
+      "column": 22,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M6",
+      "row": 10,
+      "column": 31,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M7",
+      "row": 10,
+      "column": 40,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M8",
+      "row": 10,
+      "column": 49,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M9",
+      "row": 10,
+      "column": 58,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M10",
+      "row": 10,
+      "column": 67,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M11",
+      "row": 10,
+      "column": 76,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M12",
+      "row": 10,
+      "column": 85,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M13",
+      "row": 10,
+      "column": 94,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M14",
+      "row": 10,
+      "column": 103,
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "type": null,
+      "readyRequests": {},
+      "name": "M15",
+      "mine": ["metal"],
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    } ],
+  "types" : [ {
+    "name" : "door",
+    "recipes" : [ "door" ]
+  }, {
+    "name" : "Hw",
+    "recipes" : [ "handle", "hinge" ]
+  } ],
+  "recipes" : [ {
+    "output" : "door",
+    "ingredients" : {
+      "wood" : 1,
+      "handle" : 1,
+      "hinge" : 3
+    },
+    "latency" : 12
+  }, {
+    "output" : "handle",
+    "ingredients" : {
+      "metal" : 1
+    },
+    "latency" : 5
+  }, {
+    "output" : "hinge",
+    "ingredients" : {
+      "metal" : 1
+    },
+    "latency" : 1
+  }, {
+    "output" : "wood",
+    "ingredients" : { },
+    "latency" : 1
+  }, {
+    "output" : "metal",
+    "ingredients" : { },
+    "latency" : 1
+  } ],
+  "requests" : [ ],
+  "sequence_stepper" : {
+    "timestamp" : 0,
+    "observers" : [ ]
+  },
+  "uid_generator" : {
+    "uid" : 0
+  },
+  "default_recipe_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "FIFO",
+      "policy_name" : "fifo"
+    }
+  },
+  "default_source_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "QLEN",
+      "policy_name" : "qlen"
+    }
+  }
+}
