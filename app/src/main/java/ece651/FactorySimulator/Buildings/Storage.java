@@ -122,7 +122,9 @@ public class Storage extends Building {
 
         // Add request to the system's list and the source's pending queue
         data.addRequestToPendingList(newRequest);
-        selectedSource.addPendingRequest(newRequest.getUid());
+        // No need to add newRequest to the source's pending queue,
+        // as the method addRequestToPendingList() already does that.
+        // selectedSource.addPendingRequest(newRequest.getUid());
 
         // Increment the counter for requests made by this storage
         outstandingRequestsAmount++;
