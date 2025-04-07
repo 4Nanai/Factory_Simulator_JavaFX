@@ -140,12 +140,12 @@ public class Storage extends Building {
         // Request is FROM selectedSource TO this Storage building
         Request newRequest = new Request(itemTypeStored, this.name, selectedSource.getName(), latency, data);
 
-        // Add request to the system's list and the source's pending queue
-        data.addRequestToPendingList(newRequest);
-        // No need to add newRequest to the source's pending queue,
-        // as the method addRequestToPendingList() already does that.
-        // selectedSource.addPendingRequest(newRequest.getUid());
+        data.getRequests().add(newRequest);
+        data.getRequestMap().put(newRequest.getUid(), newRequest);
 
+        // Add the request UID directly to the SOURCE's pending queue
+        selectedSource.addPendingRequest(newRequest.getUid());
+        selectedSource.handlePendingRequest(); // call select source to handle the request manually
         // Increment the counter for requests made by this storage
         outstandingRequestsAmount++;
 
@@ -167,6 +167,25 @@ public class Storage extends Building {
         sourceSelectionResultEvent.setIngredientIndex(0);     // Only one type of "ingredient"
         sourceSelectionResultEvent.setIngredientName(itemTypeStored);
         return sourceSelectionResultEvent;
+    }
+
+    @Override
+    public void deliverResource() {
+        callUpstreamToDeliverResources();
+
+    }
+
+    /**
+     * Adds a resource to the storage's resources map
+     * And decrement outstanding requests by one if conditions met
+     * @param resourceName the name of the resource to add
+     */
+    @Override
+    public void addResource(String resourceName) {
+        super.addResource(resourceName);
+        if (resourceName.equals(itemTypeStored) && outstandingRequestsAmount > 0) {
+            outstandingRequestsAmount--;
+        }
     }
 
     // TODO: Override handlePendingRequest() - Handle requests *to* this storage.

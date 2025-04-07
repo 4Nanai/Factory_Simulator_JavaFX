@@ -138,14 +138,21 @@ class StorageTest {
 
     @Test
     void restockingTest() {
+        stepper.attach(s);
+        stepper.attach(data.getExactBuilding("M"));
         assertEquals(50, s.getRemainingCapacity());
         stepper.step();
         s.workWork();
         assertEquals(50, s.getRemainingCapacity());
         stepper.stepTo(34);
-        s.workWork();
-        assertEquals(49, s.getRemainingCapacity()); // get 1 metal from M
-        assertEquals(1, s.getOutstandingRequestsAmount());
+
+        assertEquals(49, s.getRemainingCapacity()); // request and get 1 metal from M
+        assertEquals(0, s.getOutstandingRequestsAmount());
+        stepper.step();
+        assertEquals(48, s.getRemainingCapacity()); // request 1 metal from M
+        //assertEquals(1, s.resources.get(item));
+        assertEquals(0, data.getExactBuilding("M").getWaitingQueueSize());
+        assertEquals(2, s.resources.get(item));
     }
 
     // Helper method to add a dummy request for testing purposes
