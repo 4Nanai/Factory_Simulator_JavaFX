@@ -808,7 +808,7 @@ public class Building implements ISteppable {
      * @param globalTime the global time of the simulation
      * @param sourceFactory the source factory that delivered the ingredient
      */
-    private void postIngredientDeliveredEvent(String recipeName, int globalTime, Building sourceFactory) {
+    protected void postIngredientDeliveredEvent(String recipeName, int globalTime, Building sourceFactory) {
         IngredientDeliveredEvent event = new IngredientDeliveredEvent(recipeName, this.name, sourceFactory.getName(), globalTime, sourceFactory.getReadyRequests());
         postEvent(event);
     }
@@ -824,7 +824,7 @@ public class Building implements ISteppable {
         postEvent(recipeSelectionEvent);
     }
 
-    private void postUserOrderCompleteEvent(int orderID, String itemName, int timestamp) {
+    protected void postUserOrderCompleteEvent(int orderID, String itemName, int timestamp) {
         EventBase userOrderCompletedEvent = new UserOrderCompleteEvent(orderID, itemName, timestamp);
         postEvent(userOrderCompletedEvent);
     }
