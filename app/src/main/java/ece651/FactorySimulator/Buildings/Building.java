@@ -2,6 +2,9 @@ package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.*;
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -23,18 +26,16 @@ import java.util.*;
         @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class)
 })
 
-public class Building implements ISteppable {
+public class Building implements ISteppable, IPlaceable {
     @JsonProperty("name")
     // The name of the building
     protected String name;
 
     @JsonProperty("row")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer row;
+    protected int row = -1;
 
     @JsonProperty("column")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer column;
+    protected int column = -1;
 
     @JsonProperty("sources")
     // The name of the sources
@@ -115,6 +116,9 @@ public class Building implements ISteppable {
 
     @JsonIgnore
     public Coordinate getCoordinate() {
+        if (this.row == -1 && this.column == -1) {
+            return null;
+        }
         return new Coordinate(this.row, this.column);
     }
 
@@ -281,16 +285,6 @@ public class Building implements ISteppable {
     @JsonIgnore
     public Boolean getDeliverable() {
         return deliverable;
-    }
-
-    /**
-     * Set if the building has delivered the resource.
-     *
-     * @param deliverable true if the building has delivered the resource, false otherwise
-     */
-    @JsonIgnore
-    public void setDeliverable(Boolean deliverable) {
-        this.deliverable = deliverable;
     }
 
     public void setEventQueue(IEventProducer eventQueue) {
@@ -703,7 +697,7 @@ public class Building implements ISteppable {
     @Override
     public void deliverResource() {
         // Set the building hasDelivered to true
-        this.setDeliverable(false);
+        this.deliverable = false;
         callUpstreamToDeliverResources();
         // Get global time
         int globalTime = data.getSequenceStepper().getTimestamp();
@@ -872,6 +866,16 @@ public class Building implements ISteppable {
         return sourceSelectionResultEvent;
     }
 
+    @Override
+    public void accept(IPlaceableVisitor visitor) {
+        visitor.visit(this);
+    }
+
+    @Override
+    public void addToBoard(SimulationBoard board) {
+        board.addPlaceable(this.getCoordinate(), this);
+    }
+
     /**
      * Returns a string representation of the building.
      *
@@ -879,7 +883,7 @@ public class Building implements ISteppable {
      */
     @Override
     public String toString() {
-        if (this.row != null && this.column != null) {
+        if (this.row != -1 && this.column != -1) {
             return "Building \"" + name + "\" at: " + new Coordinate(this.row, this.column);
         } else {
             return "Building \"" + name + "\" at: not placed yet";
@@ -897,4 +901,5 @@ public class Building implements ISteppable {
     public int hashCode() {
         return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, data);
     }
+
 }

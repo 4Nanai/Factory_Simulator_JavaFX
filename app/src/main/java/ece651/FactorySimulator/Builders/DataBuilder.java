@@ -28,6 +28,12 @@ public class DataBuilder {
      * Reconstructs the data with the correct types.
      */
     public void build() {
+        buildMetaData();
+        buildSimulationBoard();
+        buildPath();
+    }
+
+    private void buildMetaData() {
         buildRecipes();
         buildTypes();
         buildRequests();
@@ -35,6 +41,16 @@ public class DataBuilder {
         buildCoordinate();
         buildBuilding();
         buildStepper();
+    }
+
+    private void buildPath() {
+        PathBuilder pathBuilder = new PathBuilder(data);
+        pathBuilder.build();
+    }
+
+    private void buildSimulationBoard() {
+        SimulationBoardBuilder boardBuilder = new SimulationBoardBuilder(data);
+        boardBuilder.build();
     }
 
     private void buildStepper() {

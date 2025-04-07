@@ -234,5 +234,12 @@
       "type" : "QLEN",
       "policy_name" : "qlen"
     }
+  },
+  "board_width" : 35,
+  "board_height" : 35,
+  "simulation_board" : {
+    "width" : 35,
+    "height" : 35,
+    "paths" : [ ]
   }
 }

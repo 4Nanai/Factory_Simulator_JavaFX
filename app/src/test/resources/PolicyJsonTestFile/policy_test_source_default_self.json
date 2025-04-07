@@ -201,5 +201,12 @@
       "type" : "RECURSIVELAT",
       "policy_name" : "recursivelat"
     }
+  },
+  "board_width" : 30,
+  "board_height" : 30,
+  "simulation_board" : {
+    "width" : 30,
+    "height" : 30,
+    "paths" : [ ]
   }
 }

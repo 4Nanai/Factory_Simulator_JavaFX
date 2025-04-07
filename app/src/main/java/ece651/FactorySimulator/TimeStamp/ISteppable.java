@@ -9,7 +9,9 @@ public interface ISteppable {
 
     String getName();
 
-    void workWork();
+    default void workWork() {
+        // Default implementation does nothing
+    }
 
     void deliverResource();
 

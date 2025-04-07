@@ -66,4 +66,47 @@ class CoordinateTest {
         String differentClassObject = "Not a Coordinate";
         assertNotEquals(coord, differentClassObject);
     }
+
+    @Test
+    void testInvalidFromString() {
+        assertThrows(IllegalArgumentException.class, () -> Coordinate.fromString("invalid"));
+        assertEquals(new Coordinate(1, 1), Coordinate.fromString("(1, 1)"));
+    }
+
+    @Test
+    void coordinateSubtractionWithIntegers() {
+        Coordinate coord1 = new Coordinate(5, 10);
+        Coordinate result = coord1.subtract(3, 4);
+        assertEquals(new Coordinate(2, 6), result);
+    }
+
+    @Test
+    void coordinateSubtractionWithCoordinate() {
+        Coordinate coord1 = new Coordinate(5, 10);
+        Coordinate coord2 = new Coordinate(3, 4);
+        Coordinate result = coord1.subtract(coord2);
+        assertEquals(new Coordinate(2, 6), result);
+    }
+
+    @Test
+    void coordinateIsValid() {
+        Coordinate validCoord = new Coordinate(5, 10);
+        assertTrue(validCoord.isValid());
+
+        Coordinate invalidCoord = new Coordinate(-1, 10);
+        assertFalse(invalidCoord.isValid());
+    }
+
+    @Test
+    void coordinateFromStringValid() {
+        Coordinate coord = Coordinate.fromString("(5, 10)");
+        assertEquals(new Coordinate(5, 10), coord);
+    }
+
+    @Test
+    void coordinateFromStringInvalid() {
+        assertThrows(IllegalArgumentException.class, () -> Coordinate.fromString("invalid"));
+        assertThrows(IllegalArgumentException.class, () -> Coordinate.fromString("(5, 10, 15)"));
+        assertThrows(IllegalArgumentException.class, () -> Coordinate.fromString("(5)"));
+    }
 }

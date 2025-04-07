@@ -8,6 +8,8 @@ import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -81,5 +83,22 @@ class BuildingCoordinateBuilderTest {
         FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/BuildingPlacementTestFile/doors2_invalid_placement_of_size_100.json");
         BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(data);
         assertThrows(RuntimeException.class, builder::build);
+    }
+
+    @Test
+    void testTriggerLastReturnFalse() {
+        Building building1 = new Building();
+        building1.setCoordinate(new Coordinate(0, 0));
+        Building building2 = new Building();
+        building2.setCoordinate(new Coordinate(10, 10));
+        List<Building> placedBuildings = Arrays.asList(
+                building1,
+                building2
+        );
+        BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(new FactorySimulationData());
+        Coordinate newCoordinate = new Coordinate(30, 30);
+
+        boolean result = builder.validateCoordinate(placedBuildings, newCoordinate);
+        assertFalse(result, "Expected validateCoordinate to return false");
     }
 }

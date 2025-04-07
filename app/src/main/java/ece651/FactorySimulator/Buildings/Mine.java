@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Buildings;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
 
@@ -80,6 +81,11 @@ public class Mine extends Building{
     @Override
     protected void ingredientAssignment(Request request) {
         // No distribution for Mine
+    }
+
+    @Override
+    public void accept(IPlaceableVisitor visitor) {
+        visitor.visit(this);
     }
 
     @Override

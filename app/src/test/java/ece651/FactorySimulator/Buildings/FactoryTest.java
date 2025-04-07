@@ -2,8 +2,6 @@ package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.FactorySimulationDataTest;
-import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
@@ -36,5 +34,11 @@ class FactoryTest {
         assertEquals(0, D.pendingRequest.size());
         assertEquals(request.getUid(), D.waitingRequest.get(0));
         assertEquals(RequestStatus.WAITING, request.getStatus());
+    }
+
+    @Test
+    void testInvalidGetType() {
+        Factory factory = new Factory();
+        assertThrows(UnsupportedOperationException.class, factory::getType);
     }
 }

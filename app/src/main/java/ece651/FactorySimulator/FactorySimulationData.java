@@ -3,6 +3,8 @@ package ece651.FactorySimulator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
@@ -64,6 +66,13 @@ public class FactorySimulationData {
     private final Map<String, Recipe> recipeMap;
     @JsonIgnore
     private final Map<Integer, Request> requestMap;
+
+    @JsonProperty("board_width")
+    private int boardWidth = 0;
+    @JsonProperty("board_height")
+    private int boardHeight = 0;
+    @JsonProperty("simulation_board")
+    private SimulationBoard simulationBoard = null;
 
     @JsonProperty
     private int verbosity = 0;
@@ -258,6 +267,54 @@ public class FactorySimulationData {
         return !requests.isEmpty();
     }
 
+    /**
+     * Get the board width
+     * @return the board width
+     */
+    public int getBoardWidth() {
+        return boardWidth;
+    }
+
+    /**
+     * Set the board width
+     * @param boardWidth the board width
+     */
+    public void setBoardWidth(int boardWidth) {
+        this.boardWidth = boardWidth;
+    }
+
+    /**
+     * Get the board height
+     * @return the board height
+     */
+    public int getBoardHeight() {
+        return boardHeight;
+    }
+
+    /**
+     * Set the board height
+     * @param boardHeight the board height
+     */
+    public void setBoardHeight(int boardHeight) {
+        this.boardHeight = boardHeight;
+    }
+
+    /**
+     * Get the simulation board
+     * @return the simulation board
+     */
+    public SimulationBoard getSimulationBoard() {
+        return simulationBoard;
+    }
+
+    /**
+     * Set the simulation board
+     * @param simulationBoard the simulation board
+     */
+    public void setSimulationBoard(SimulationBoard simulationBoard) {
+        this.simulationBoard = simulationBoard;
+    }
+
     @Override
     public String toString() {
         StringBuilder buildings = new StringBuilder();
@@ -321,5 +378,16 @@ public class FactorySimulationData {
 
     public static FactorySimulationData loadJsonToData(String fileName) throws IOException {
         return JsonUtility.deserializeFile(fileName, FactorySimulationData.class);
+    }
+
+    @JsonIgnore
+    public Map<Coordinate, Building> getBuildingPlacements() {
+        Map<Coordinate, Building> buildingPlacements = new HashMap<>();
+        for (Building building : buildings) {
+            if (building.getCoordinate() != null) {
+                buildingPlacements.put(building.getCoordinate(), building);
+            }
+        }
+        return buildingPlacements;
     }
 }
