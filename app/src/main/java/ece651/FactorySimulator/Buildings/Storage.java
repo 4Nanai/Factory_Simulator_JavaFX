@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
 import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
 import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.RequestStatus;
 
 
 public class Storage extends Building {
@@ -38,6 +39,8 @@ public class Storage extends Building {
         return itemTypeStored;
     }
 
+    public int getOutstandingRequestsAmount() { return outstandingRequestsAmount; }
+
     /**
      * Calculates remaining storage capacity (R value in spec).
      * R = total capacity - items in storage - outstanding requests + request queue length.
@@ -70,9 +73,26 @@ public class Storage extends Building {
             createRestockRequest();
         }
 
-        // TODO: Add logic to process outgoing requests from the waitingRequest queue
-        // if resources.getOrDefault(itemTypeStored, 0) > 0.
+        // Storage then fulfills requests
+        int numItemInStock = resources.getOrDefault(itemTypeStored, 0);
 
+        while (!waitingRequest.isEmpty() && numItemInStock > 0) {
+            int uid = waitingRequest.get(0);
+            Request request = getRequest(uid);
+
+            // consume one item from stock
+            numItemInStock--;
+            resources.put(itemTypeStored, numItemInStock);
+
+            // add it to working queue
+            waitingRequest.remove(0);
+            request.setStatus(RequestStatus.WORKING);
+            workingRequest.add(uid);
+
+            // process it immediately
+            request.processRequest();
+            isBusy = true;
+        }
         currentTime = globalTime;
         callUpstreamToWork();
     }

@@ -1,8 +1,13 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Builders.DataBuilder;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.TestUtility;
+import ece651.FactorySimulator.TimeStamp.SequenceStepper;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -11,17 +16,31 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class StorageTest {
 
-    @Test
-    void loadStorageFromJSONTest() throws IOException {
-        // Load the test data with a Storage building
-        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.storage1);
+    private FactorySimulationData data;
+    private Storage s;
+    //private String sourceName;
+    private SequenceStepper stepper;
+    private String item;
+
+    @BeforeEach
+    void setUp() throws IOException {
+        data = FactorySimulationData.loadJsonToData(TestUtility.storage1);
         DataBuilder builder = new DataBuilder(data);
+        EventQueue eventQueue = new EventQueue();
+        builder.setEventProducer(eventQueue);
         builder.build();
-        
-        Building building = data.getExactBuilding("MetalStorage");
-        
-        assertTrue(building instanceof Storage);
-        Storage storage = (Storage) building;
+        Building notStorage = data.getExactBuilding("D");
+        assertFalse(notStorage instanceof Storage);
+        s = (Storage) data.getExactBuilding("MetalStorage");
+        s.currentTime = 0;
+        //sourceName = s.getSourcesName().get(0);
+        stepper = data.getSequenceStepper();
+        item = s.getItemTypeStored();
+    }
+
+    @Test
+    void loadStorageFromJSONTest() {
+        Storage storage = s;
         
         assertEquals("MetalStorage", storage.getName());
         assertEquals("Storage", storage.getBuildingType());
@@ -33,8 +52,111 @@ class StorageTest {
         assertEquals(1, storage.getSourcesName().size());
         assertEquals("M", storage.getSourcesName().get(0));
 
-        Building notStorage = data.getExactBuilding("D");
-        assertFalse(notStorage instanceof Storage);
+
+    }
+
+    @Test
+    void getRemainingCapacityTest() {
+        int capacity = s.getCapacity();
+        assertEquals(capacity, s.getRemainingCapacity()); // initially should be the same as capacity
+
+        String item = s.getItemTypeStored();
+
+        s.resources.put(item, 3);
+        assertEquals(47, s.getRemainingCapacity());
+
+        s.waitingRequest.add(123);
+        s.waitingRequest.add(124);
+        s.waitingRequest.add(125);
+        s.addResource(item);
+
+        assertEquals(3, s.waitingRequest.size());
+        assertEquals(capacity - 1, s.getRemainingCapacity()); // 50 - 4 - 0 + 3 = 49
+
+        s.resources.put(item, capacity);
+        s.waitingRequest.clear();
+        assertEquals(0, s.getRemainingCapacity());
+
+    }
+
+    // --- Tests for workWork ---
+
+    @Test
+    void workWork_NoAction_AlreadyWorked() {
+        int initialTime = stepper.getTimestamp(); // Should be 0
+        s.currentTime = initialTime;
+        int initialStock = 5;
+        s.resources.put(item, initialStock);
+
+
+        // Act
+        s.workWork(); // Should fetch globalTime = 0
+        addDummyRequestToWaitingList(s, 0);
+
+        // Assert: No changes because currentTime == globalTime
+        assertEquals(initialTime, s.currentTime);
+        assertEquals(initialStock, s.resources.getOrDefault(item, 0));
+        assertEquals(1, s.waitingRequest.size());
+
+        addDummyRequestToWaitingList(s, 1);
+        assertEquals(2, s.waitingRequest.size());
+        assertEquals(0, s.getOutstandingRequestsAmount());
+        assertFalse(s.isBusy);
+    }
+
+    @Test
+    void workWork_FulfillmentOnly_StockAvailable() {
+        // Arrange: Stock, waiting requests, ensure restocking doesn't happen
+
+        addDummyRequestToWaitingList(s, 0);
+        addDummyRequestToWaitingList(s, 1);
+        addDummyRequestToWaitingList(s, 2); // 3 requests waiting
+
+        // Make sure restocking won't happen
+        s.resources.put(item, s.getCapacity() + 3);
+        System.out.println(s.resources);
+        assertEquals(0, s.getRemainingCapacity());
+
+        // Act: Simulate step 1
+        stepper.step(); // Advance time to 1
+        s.workWork(); // storage.currentTime=0, globalTime=1
+
+        // Assert: FIFO fulfillment occurred
+        assertEquals(1, s.currentTime); // Time advanced
+        assertEquals(s.getCapacity() , s.resources.getOrDefault(item, 0));
+        assertEquals(0, s.waitingRequest.size()); // 0 request remaining (103)
+        assertEquals(3, s.workingRequest.size()); // 3 requests moved to working
+        assertTrue(s.workingRequest.contains(0));
+        assertTrue(s.workingRequest.contains(2));
+        assertTrue(s.isBusy); // Should be set busy
+        assertEquals(0, s.getOutstandingRequestsAmount()); // No restocking
+
+        // Assert status of processed requests (assuming processRequest makes them COMPLETED)
+        assertEquals(RequestStatus.COMPLETED, data.getExactRequest(0).getStatus());
+        assertEquals(RequestStatus.COMPLETED, data.getExactRequest(2).getStatus());
+    }
+
+    @Test
+    void restockingTest() {
+        assertEquals(50, s.getRemainingCapacity());
+        stepper.step();
+        s.workWork();
+        assertEquals(50, s.getRemainingCapacity());
+        stepper.stepTo(34);
+        s.workWork();
+        assertEquals(49, s.getRemainingCapacity()); // get 1 metal from M
+        assertEquals(1, s.getOutstandingRequestsAmount());
+    }
+
+    // Helper method to add a dummy request for testing purposes
+    private void addDummyRequestToWaitingList(Building building, int expectedUid) {
+        Request dummyRequest = new Request(item, "SomeOtherBuilding", building.getName(), 1, data);
+
+        assertEquals(expectedUid, dummyRequest.getUid());
+        data.getRequests().add(dummyRequest);
+        data.getRequestMap().put(dummyRequest.getUid(), dummyRequest);
+        //assertEquals("Request 0 : PENDING (Created at 0)",data.getRequestMap().get(dummyRequest.getUid()).toString());
+        building.waitingRequest.add(expectedUid);
     }
 
 }
