@@ -155,6 +155,58 @@ class StorageTest {
         assertEquals(2, s.resources.get(item));
     }
 
+    // --- Tests for handlePendingRequest ---
+
+    @Test
+    void handlePendingRequest_ValidItem() {
+        int validUid = addDummyRequestToData(item, "Ha", s.getName(), 0);
+        s.pendingRequest.add(validUid);
+        assertEquals(1, s.pendingRequest.size());
+        assertEquals(0, s.waitingRequest.size());
+
+        // Act
+        s.handlePendingRequest();
+
+        // Assert
+        assertEquals(0, s.pendingRequest.size(), "Pending queue should be empty");
+        assertEquals(1, s.waitingRequest.size(), "Waiting queue should have 1 item");
+        assertTrue(s.waitingRequest.contains(validUid), "Waiting queue should contain the valid UID");
+        assertEquals(RequestStatus.WAITING, data.getExactRequest(validUid).getStatus(), "Request status should be WAITING");
+    }
+
+    @Test
+    void handleThenWorkTest() {
+        int uid = addDummyRequestToData(item, "Ha", s.getName(), 0);
+        stepper.attach(s);
+        stepper.attach(data.getExactBuilding("M"));
+        stepper.stepTo(32);
+        assertEquals(0, s.waitingRequest.size());
+        assertEquals(0, s.pendingRequest.size());
+        s.addPendingRequest(uid);
+        s.handlePendingRequest();
+        assertEquals(1, s.waitingRequest.size());
+        assertEquals(51, s.getRemainingCapacity());
+        stepper.stepTo(33);
+        assertEquals(RequestStatus.WAITING, data.getExactRequest(uid).getStatus());
+
+        stepper.step();
+        // test simple delivery from MetalStorage to Ha
+        assertEquals("{metal=1}",data.getExactBuilding("Ha").getResources().toString());
+        assertEquals(1, data.getExactBuilding("Ha").resources.get("metal"));
+    }
+
+    // Helper method to add a dummy request object to FactorySimulationData
+    private int addDummyRequestToData(String recipeName, String sourceName, String targetName, int expectedUid) {
+        //Building b = data.getExactBuilding(sourceName);
+        Request dummyRequest = new Request(recipeName, sourceName, targetName, 1 , data);
+        assertEquals(expectedUid, dummyRequest.getUid());
+        data.getRequests().add(dummyRequest);
+
+        data.getRequestMap().put(expectedUid, dummyRequest);
+        return expectedUid;
+    }
+
+
     // Helper method to add a dummy request for testing purposes
     private void addDummyRequestToWaitingList(Building building, int expectedUid) {
         Request dummyRequest = new Request(item, "SomeOtherBuilding", building.getName(), 1, data);

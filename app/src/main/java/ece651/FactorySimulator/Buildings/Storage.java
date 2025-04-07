@@ -6,6 +6,7 @@ import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
 import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
+import ece651.FactorySimulator.Requests.UserRequest;
 
 
 public class Storage extends Building {
@@ -80,17 +81,16 @@ public class Storage extends Building {
             int uid = waitingRequest.get(0);
             Request request = getRequest(uid);
 
-            // consume one item from stock
-            numItemInStock--;
-            resources.put(itemTypeStored, numItemInStock);
-
             // add it to working queue
             waitingRequest.remove(0);
             request.setStatus(RequestStatus.WORKING);
             workingRequest.add(uid);
 
             // process it immediately
-            request.processRequest();
+            numItemInStock--;
+            resources.put(itemTypeStored, numItemInStock);
+            request.setStatus(RequestStatus.COMPLETED);
+
             isBusy = true;
         }
         currentTime = globalTime;
@@ -173,6 +173,39 @@ public class Storage extends Building {
     public void deliverResource() {
         callUpstreamToDeliverResources();
 
+        if (!deliverable) {
+            return;
+        }
+        deliverable = false;
+        // Check if the workingRequest list is empty
+        // If it is empty, return
+        if (workingRequest.isEmpty()) {
+            return;
+        }
+
+        int globalTime = data.getSequenceStepper().getTimestamp();
+        for (int i = workingRequest.size() - 1; i >= 0; i--) {
+            int uid = workingRequest.get(i);
+            Request request = getRequest(uid);
+
+            if (request.getStatus() == RequestStatus.COMPLETED) {
+                // remove this request
+                workingRequest.remove(i);
+                data.removeRequest(uid);
+
+                // check if it is  a UserRequest
+                if (request instanceof UserRequest) {
+                    postUserOrderCompleteEvent(uid, itemTypeStored, globalTime);
+                    continue;
+                }
+
+                Building source = data.getExactBuilding(request.getSourceFactoryName());
+                source.addResource(itemTypeStored);
+                postIngredientDeliveredEvent(itemTypeStored, globalTime, source);
+            }
+        }
+
+
     }
 
     /**
@@ -188,9 +221,19 @@ public class Storage extends Building {
         }
     }
 
-    // TODO: Override handlePendingRequest() - Handle requests *to* this storage.
-    // TODO: Override deliverResource() - Handle items arriving *from* sources (decrement outstandingRequestsAmount)
-    //       and items being delivered *to* requesters.
+    @Override
+    public void handlePendingRequest() {
+        int pendingSize = pendingRequest.size();
+        for (int i = 0; i < pendingSize; i++) {
+            int uid = pendingRequest.remove(0);
+            Request request = getRequest(uid);
+            request.setStatus(RequestStatus.WAITING);
+            waitingRequest.add(uid);
+        }
+    }
+
+
+
     // TODO: Override getWaitingQueueSize() - Implement qlen policy behavior.
     // TODO: Override calculateTotalLatency() - Implement simplelat policy behavior.
 }
