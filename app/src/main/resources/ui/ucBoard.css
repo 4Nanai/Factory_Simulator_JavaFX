@@ -1,0 +1,36 @@
+.board-scroll-pane {
+    -fx-background-color: #303030;
+    -fx-padding: 10;
+}
+
+.board-scroll-pane > .viewport {
+    -fx-background-color: #303030;
+}
+
+.board-grid {
+    -fx-background-color: #303030;
+    -fx-hgap: 2;
+    -fx-vgap: 2;
+}
+
+.tile {
+    -fx-background-color: #404040;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+}
+
+.tile-empty {
+    -fx-background-color: #404040;
+}
+
+.tile-building {
+    -fx-background-color: #6495ED;
+}
+
+.tile-road {
+    -fx-background-color: #8B4513;
+}
