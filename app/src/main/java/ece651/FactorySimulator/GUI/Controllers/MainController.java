@@ -1,9 +1,8 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
+import ece651.FactorySimulator.GUI.ControlPairs;
 import javafx.collections.FXCollections;
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;

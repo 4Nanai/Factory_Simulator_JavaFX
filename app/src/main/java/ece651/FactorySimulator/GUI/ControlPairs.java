@@ -1,4 +1,4 @@
-package ece651.FactorySimulator.GUI.Controllers;
+package ece651.FactorySimulator.GUI;
 
 import javafx.scene.Node;
 

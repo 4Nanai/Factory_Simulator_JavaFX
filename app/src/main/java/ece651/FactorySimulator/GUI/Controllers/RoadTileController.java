@@ -1,15 +1,15 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
+import ece651.FactorySimulator.GUI.ControlPairs;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
 
-public class RoadTileController {
+public class RoadTileController extends BaseTileController {
     // Enum for the different road directions
     public enum Direction {
         UP_IN, UP_OUT,
@@ -97,8 +97,8 @@ public class RoadTileController {
 
     public static ControlPairs<RoadTileController> createInstance() throws IOException {
         FXMLLoader loader = new FXMLLoader(RoadTileController.class.getResource("/ui/ucRoadTile.fxml"));
-        Node roadBlock = loader.load();
+        Node node = loader.load();
         RoadTileController controller = loader.getController();
-        return new ControlPairs<>(roadBlock, controller);
+        return new ControlPairs<>(node, controller);
     }
 }

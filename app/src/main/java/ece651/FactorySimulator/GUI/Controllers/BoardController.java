@@ -1,5 +1,10 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.GUI.BoardTileContent;
+import ece651.FactorySimulator.GUI.ControlPairs;
+import ece651.FactorySimulator.GUI.Events.OnTileClicked;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -9,6 +14,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 
+import java.awt.event.ActionEvent;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
@@ -27,7 +33,7 @@ public class BoardController {
     private double scrollLastX, scrollLastY;
     private boolean scrolling = false;
 
-    private Map<Long, ControlPairs<?>> tileMap = new HashMap<>();
+    private final Map<Long, ControlPairs<? extends BaseTileController>> tileMap = new HashMap<>();
 
     private boolean isValidCoord(int col, int row) {
         return col >= 0 && col < width && row >= 0 && row < height;
@@ -105,29 +111,39 @@ public class BoardController {
         boardGrid.setPickOnBounds(false);
     }
 
-    public <T> boolean putAt(int col, int row, ControlPairs<T> controlPair) {
+    public <T extends BaseTileController> boolean putAt(int col, int row, ControlPairs<T> controlPair) {
         if (!isValidCoord(col, row)) {
             return false;
         }
 
-        if(controlPair == null) {
-            Pane tile = new Pane();
-            tile.getStyleClass().add("tile");
-            tile.getStyleClass().add("tile-empty");
-            boardGrid.add(tile, col, row);
+        // Remove the existing tile
+        ControlPairs<? extends BaseTileController> existingTile = tileMap.remove(coordToKey(col, row));
+        if (existingTile != null) {
+            boardGrid.getChildren().remove(existingTile.getNode());
+            existingTile.getNode().setOnMouseClicked(null);
+        }
 
-            tileMap.put(coordToKey(col, row), new ControlPairs<>(tile, null));
+        Node newNode;
+        if (controlPair == null) {
+            newNode = new Pane();
+            newNode.getStyleClass().add("tile");
+            newNode.getStyleClass().add("tile-empty");
         }
         else {
-            boardGrid.getChildren().removeIf(node ->
-                    GridPane.getColumnIndex(node) == col && GridPane.getRowIndex(node) == row
-            );
-
-            Node node = controlPair.getNode();
-            boardGrid.add(node, col, row);
-
-            tileMap.put(coordToKey(col, row), controlPair);
+            newNode = controlPair.getNode();
         }
+
+        newNode.setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.PRIMARY) {
+                BoardTileContent<T> content = new BoardTileContent<>(new Coordinate(col, row), controlPair);
+                boardGrid.fireEvent(new OnTileClicked(content));
+            }
+        });
+
+        GridPane.setColumnIndex(newNode, col);
+        GridPane.setRowIndex(newNode, row);
+        boardGrid.getChildren().add(newNode);
+        tileMap.put(coordToKey(col, row), controlPair);
 
         return true;
     }
@@ -157,11 +173,19 @@ public class BoardController {
         return boardGrid;
     }
 
+    public void addOnTileClickedHandler(EventHandler<OnTileClicked> handler) {
+        boardGrid.addEventHandler(OnTileClicked.ON_TILE_CLICKED, handler);
+    }
+
+    public void removeOnTileClickedHandler(EventHandler<OnTileClicked> handler) {
+        boardGrid.removeEventHandler(OnTileClicked.ON_TILE_CLICKED, handler);
+    }
+
     public static ControlPairs<BoardController> createInstance(int width, int height) throws IOException {
-        FXMLLoader loader = new FXMLLoader(RoadTileController.class.getResource("/ui/ucBoard.fxml"));
+        FXMLLoader loader = new FXMLLoader(BoardController.class.getResource("/ui/ucBoard.fxml"));
         loader.setControllerFactory(param -> new BoardController(width, height));
-        Node roadBlock = loader.load();
+        Node node = loader.load();
         BoardController controller = loader.getController();
-        return new ControlPairs<>(roadBlock, controller);
+        return new ControlPairs<>(node, controller);
     }
 }

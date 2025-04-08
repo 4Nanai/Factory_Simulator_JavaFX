@@ -1,0 +1,56 @@
+.message-log-scroll {
+    -fx-background-color: rgba(0, 0, 0, 0.7);
+    -fx-background-radius: 5;
+}
+
+.message-log-scroll .viewport {
+    -fx-background-color: rgba(0, 0, 0, 0.7);
+    -fx-opacity: 0.5;
+}
+
+.message-log-scroll .scroll-bar:vertical {
+    -fx-pref-width: 10;
+    -fx-opacity: 0.8;
+}
+
+.collapsed-view {
+    -fx-background-color: rgba(0, 0, 0, 0.7);
+    -fx-background-radius: 5 5 0 0;
+    -fx-cursor: hand;
+    -fx-min-height: 30;
+}
+
+.floating-message-panel {
+    -fx-background-color: rgba(44, 44, 44, 0.5);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.6), 8, 0, 0, 0);
+    -fx-background-radius: 5px;
+    -fx-border-radius: 5px;
+}
+
+.message-log-content {
+    -fx-background-color: transparent;
+}
+
+.latest-message {
+    -fx-text-fill: white;
+}
+
+.log-message {
+    -fx-text-fill: white;
+}
+
+.message-info {
+    -fx-text-fill: #aaddff;
+}
+
+.message-warning {
+    -fx-text-fill: #ffcc00;
+}
+
+.message-error {
+    -fx-text-fill: #ff4444;
+}
+
+.message-panel {
+    -fx-background-color: transparent;
+}
