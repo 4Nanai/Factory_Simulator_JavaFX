@@ -25,7 +25,8 @@ import java.util.*;
 )
 @JsonSubTypes({
         @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Factory.class),
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class)
+        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class),
+        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Storage.class),
 })
 
 public class Building implements ISteppable, IPlaceable {
@@ -510,7 +511,7 @@ public class Building implements ISteppable, IPlaceable {
      * @param ingredient the name of the ingredient
      * @return the source building for the ingredient
      */
-    private Building findSource(String ingredient, SourceSelectionResultEvent sourceSelectionResultEvent) {
+    Building findSource(String ingredient, SourceSelectionResultEvent sourceSelectionResultEvent) {
         // Get the recipe of the ingredient
         List<Building> sources = getCorrespondingSources(ingredient);
 
@@ -797,7 +798,7 @@ public class Building implements ISteppable, IPlaceable {
      * post events to the eventQueue.
      * @param event the event to post
      */
-    private void postEvent(EventBase event) {
+    void postEvent(EventBase event) {
         if (eventQueue == null) {
             throw new UnsupportedOperationException(
                     "Cannot call postEvent() on a Building that has no Event Queue"
@@ -817,7 +818,7 @@ public class Building implements ISteppable, IPlaceable {
      * @param globalTime the global time of the simulation
      * @param sourceFactory the source factory that delivered the ingredient
      */
-    private void postIngredientDeliveredEvent(String recipeName, int globalTime, Building sourceFactory) {
+    protected void postIngredientDeliveredEvent(String recipeName, int globalTime, Building sourceFactory) {
         IngredientDeliveredEvent event = new IngredientDeliveredEvent(recipeName, this.name, sourceFactory.getName(), globalTime, sourceFactory.getReadyRequests());
         postEvent(event);
     }
@@ -833,7 +834,7 @@ public class Building implements ISteppable, IPlaceable {
         postEvent(recipeSelectionEvent);
     }
 
-    private void postUserOrderCompleteEvent(int orderID, String itemName, int timestamp) {
+    protected void postUserOrderCompleteEvent(int orderID, String itemName, int timestamp) {
         EventBase userOrderCompletedEvent = new UserOrderCompleteEvent(orderID, itemName, timestamp);
         postEvent(userOrderCompletedEvent);
     }

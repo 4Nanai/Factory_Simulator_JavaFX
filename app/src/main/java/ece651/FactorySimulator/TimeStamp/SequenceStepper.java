@@ -41,9 +41,6 @@ public class SequenceStepper {
      */
     public void step() {
         ++timestamp;
-//        for (ISteppable steppable : steppables) {
-//            steppable.handlePendingRequest();
-//        }
         for (ISteppable steppable : steppables) {
             steppable.workWork(timestamp);
         }

@@ -15,6 +15,8 @@ public class TestUtility {
     public static final String doors2_valid_but_weird_placement = "src/test/resources/BuildingPlacementTestFile/doors2_valid_but_weird_placement.json";
     public static final String door_simple_pipe_test = "src/test/resources/ResourcePipelineTestFile/door_simple_pipe_test.json";
     public static final String door_simple_pipe_test_save = "src/test/resources/ResourcePipelineTestFile/door_simple_pipe_test_save.json";
+    public static final String storage1 = "src/test/resources/StorageJsonFiles/simpleStorage.json";
+
 
 
     public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {
