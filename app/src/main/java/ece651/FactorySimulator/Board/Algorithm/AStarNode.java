@@ -1,10 +1,10 @@
 package ece651.FactorySimulator.Board.Algorithm;
 
 import ece651.FactorySimulator.Board.Coordinate;
-import org.w3c.dom.Node;
 
-// A node in the search
-// stores location and necessary info, can be used for reconstructing path
+/** A node in the search
+ * stores location and necessary info, can be used for reconstructing path
+ */
 public record AStarNode(
     Coordinate coordinate,
     // See Wikipedia on A*

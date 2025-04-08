@@ -2,13 +2,25 @@ package ece651.FactorySimulator.Board.Algorithm;
 
 import ece651.FactorySimulator.Board.Coordinate;
 
-// TODO: Should be implemented by Board or something
-// Minimal rectangle that circles the stuff on the board plus the empty grids around
+
+/**
+ * Minimal rectangle that circles the stuff on the board plus the empty grids around
+ */
 public interface DimensionProvider {
-    // See if coordinate is within our rectangle(empty grids included)
+    /**
+     * See if coordinate is within our rectangle(empty grids included)
+     * @param coordinate the coordinate to check
+     * @return true if within bound
+     */
     boolean isWithinBounds(Coordinate coordinate);
-    // Top left grid of the rectangle (always empty)
+
+    /**
+     * @return Top left(smallest row and column) grid of the rectangle (always empty)
+     */
     Coordinate getTopLeft();
-    // Bottom right grid of the rectangle (always empty)
+
+    /**
+     * @return Bottom Right(largest row and column) grid of the rectangle (always empty)
+     */
     Coordinate getBottomRight();
 }
