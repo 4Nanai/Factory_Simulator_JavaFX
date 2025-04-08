@@ -17,6 +17,7 @@ public record AStarNode(
     AStarNode parent) implements Comparable<AStarNode> {
 
 
+    // To use the priority queue
     @Override
     public int compareTo(AStarNode other) {
         return Integer.compare(this.g+this.h, other.g+other.h);
