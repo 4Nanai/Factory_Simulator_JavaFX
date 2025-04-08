@@ -17,7 +17,7 @@ import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class ResourcePipelineTest {
+class ResourcePipeTest {
     @Test
     void testToString() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltDataWithInputValidation(TestUtility.door_simple_pipe_test, new EventQueue());
@@ -32,13 +32,13 @@ class ResourcePipelineTest {
         Building W = data.getExactBuilding("W");
         // Use reflection to validate the private fields
         try {
-            Field resourcePipelinesField = Building.class.getDeclaredField("resourcePipelines");
+            Field resourcePipelinesField = Building.class.getDeclaredField("resourcePipes");
             resourcePipelinesField.setAccessible(true);
-            List<ResourcePipeline> resourcePipelines = (List<ResourcePipeline>) resourcePipelinesField.get(W);
-            if (resourcePipelines != null && !resourcePipelines.isEmpty()) {
-                ResourcePipeline firstPipeline = resourcePipelines.get(0);
-                assertEquals("Pipeline for wood to: D At: (2, 3)", firstPipeline.getName());
-                assertEquals("Pipeline for wood to: D At: (2, 3)", firstPipeline.toString());
+            List<ResourcePipe> resourcePipes = (List<ResourcePipe>) resourcePipelinesField.get(W);
+            if (resourcePipes != null && !resourcePipes.isEmpty()) {
+                ResourcePipe firstPipeline = resourcePipes.get(0);
+                assertEquals("Pipe for wood to: D At: (2, 3)", firstPipeline.getName());
+                assertEquals("Pipe for wood to: D At: (2, 3)", firstPipeline.toString());
             } else {
                 System.out.println("No ResourcePipelines found in Building W.");
             }
@@ -55,8 +55,8 @@ class ResourcePipelineTest {
 
     @Test
     void testEquals() {
-        ResourcePipeline pipeline1 = new ResourcePipeline();
-        ResourcePipeline pipeline2 = new ResourcePipeline();
+        ResourcePipe pipeline1 = new ResourcePipe();
+        ResourcePipe pipeline2 = new ResourcePipe();
         assertEquals(pipeline1, pipeline2);
         assertEquals(pipeline1.hashCode(), pipeline2.hashCode());
     }

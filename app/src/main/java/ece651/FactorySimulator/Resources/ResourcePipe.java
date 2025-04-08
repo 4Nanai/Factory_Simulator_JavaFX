@@ -12,15 +12,15 @@ import ece651.FactorySimulator.TimeStamp.ISteppable;
 
 import java.util.Objects;
 
-public class ResourcePipeline implements ISteppable {
+public class ResourcePipe implements ISteppable {
     @JsonProperty("path")
-    private Path pipelinePath;
+    private Path path;
 
     @JsonProperty("length")
-    private int pipelineLength = 0;
+    private int pipeLength = 0;
 
     @JsonProperty("latency")
-    private int pipelineLatency = 0;
+    private int pipeLatency = 0;
 
     @JsonProperty("position")
     private Coordinate currentPosition;
@@ -37,15 +37,15 @@ public class ResourcePipeline implements ISteppable {
     @JsonProperty("current_time")
     private int CURRENT_TIME = 0;
 
-    public ResourcePipeline() {}
+    public ResourcePipe() {}
 
-    public ResourcePipeline(Request request, Coordinate startPoint, Coordinate endPoint, FactorySimulationData data) {
+    public ResourcePipe(Request request, Coordinate startPoint, Coordinate endPoint, FactorySimulationData data) {
         SimulationBoard simulationBoard = data.getSimulationBoard();
         try {
-            this.pipelinePath = PathFinder.findShortestPath(simulationBoard, startPoint, endPoint);
-            this.pipelineLength = pipelinePath.getPathLength();
-            this.pipelineLatency = pipelineLength + 1;
-            this.currentPosition = pipelinePath.getStartPoint();
+            this.path = PathFinder.findShortestPath(simulationBoard, startPoint, endPoint);
+            this.pipeLength = path.getPathLength();
+            this.pipeLatency = pipeLength + 1;
+            this.currentPosition = path.getStartPoint();
         } catch (IllegalArgumentException ignored) {}
         this.destination = request.getSourceFactoryName();
         this.resource = request.getRecipeName();
@@ -64,12 +64,12 @@ public class ResourcePipeline implements ISteppable {
             return;
         }
         this.status = PipeStatus.IN_PROGRESS;
-        if (this.pipelineLatency > 0) {
-            this.pipelineLatency--;
-            if (this.pipelinePath != null && this.pipelineLatency > 0) this.currentPosition = this.pipelinePath.getPath().get(this.pipelineLength - this.pipelineLatency);
+        if (this.pipeLatency > 0) {
+            this.pipeLatency--;
+            if (this.path != null && this.pipeLatency > 0) this.currentPosition = this.path.getPath().get(this.pipeLength - this.pipeLatency);
         }
-        if (this.pipelineLatency == 0) {
-            if (this.pipelinePath != null) this.currentPosition = this.pipelinePath.getEndPoint();
+        if (this.pipeLatency == 0) {
+            if (this.path != null) this.currentPosition = this.path.getEndPoint();
             this.status = PipeStatus.ARRIVED;
         }
         this.CURRENT_TIME = GLOBAL_TIME;
@@ -90,17 +90,17 @@ public class ResourcePipeline implements ISteppable {
     @Override
     public boolean equals(Object object) {
         if (object == null || getClass() != object.getClass()) return false;
-        ResourcePipeline that = (ResourcePipeline) object;
-        return pipelineLength == that.pipelineLength && pipelineLatency == that.pipelineLatency && CURRENT_TIME == that.CURRENT_TIME && Objects.equals(pipelinePath, that.pipelinePath) && Objects.equals(currentPosition, that.currentPosition) && Objects.equals(destination, that.destination) && Objects.equals(resource, that.resource) && status == that.status;
+        ResourcePipe that = (ResourcePipe) object;
+        return pipeLength == that.pipeLength && pipeLatency == that.pipeLatency && CURRENT_TIME == that.CURRENT_TIME && Objects.equals(path, that.path) && Objects.equals(currentPosition, that.currentPosition) && Objects.equals(destination, that.destination) && Objects.equals(resource, that.resource) && status == that.status;
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(pipelinePath, pipelineLength, pipelineLatency, currentPosition, destination, resource, status, CURRENT_TIME);
+        return Objects.hash(path, pipeLength, pipeLatency, currentPosition, destination, resource, status, CURRENT_TIME);
     }
 
     @Override
     public String toString() {
-        return "Pipeline for " + this.resource + " to: " + this.destination + " At: " + currentPosition.toString();
+        return "Pipe for " + this.resource + " to: " + this.destination + " At: " + currentPosition.toString();
     }
 }
