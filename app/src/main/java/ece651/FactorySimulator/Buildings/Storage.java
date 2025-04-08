@@ -140,11 +140,7 @@ public class Storage extends Building {
         // Request is FROM selectedSource TO this Storage building
         Request newRequest = new Request(itemTypeStored, this.name, selectedSource.getName(), latency, data);
 
-        data.getRequests().add(newRequest);
-        data.getRequestMap().put(newRequest.getUid(), newRequest);
-
-        // Add the request UID directly to the SOURCE's pending queue
-        selectedSource.addPendingRequest(newRequest.getUid());
+        data.addRequestToPendingList(newRequest);
         selectedSource.handlePendingRequest(); // call select source to handle the request manually
         // Increment the counter for requests made by this storage
         outstandingRequestsAmount++;
