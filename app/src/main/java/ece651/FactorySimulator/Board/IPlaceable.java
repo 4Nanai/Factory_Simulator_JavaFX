@@ -2,15 +2,15 @@ package ece651.FactorySimulator.Board;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
-import ece651.FactorySimulator.Routes.IConnectable;
+import ece651.FactorySimulator.Board.Routes.IPassable;
 
 public interface IPlaceable {
     @JsonIgnore
-    default boolean isConnectable() {
+    default boolean isPassable() {
         return false;
     }
     @JsonIgnore
-    default IConnectable getConnectable() {
+    default IPassable getPassable() {
         return null;
     }
 

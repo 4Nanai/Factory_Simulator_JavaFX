@@ -1,4 +1,4 @@
-package ece651.FactorySimulator.Routes;
+package ece651.FactorySimulator.Board.Routes;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.SimulationBoard;
@@ -8,7 +8,7 @@ import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.util.Objects;
 
-public class Route implements IConnectable {
+public class Route implements IPassable {
     private Coordinate coordinate;
     private RouteFlow routeFlow;
     private int inDegree;
@@ -32,7 +32,7 @@ public class Route implements IConnectable {
     @Override
     public boolean canBeConnected(Coordinate sourceCoordinate) {
         if (sourceCoordinate.equals(coordinate)) {
-            throw new IllegalArgumentException("Cannot stack one route on itself\n");
+            return false;
         }
         Coordinate subtract = sourceCoordinate.subtract(coordinate);
         int RowDirection = subtract.getRow();
@@ -45,7 +45,7 @@ public class Route implements IConnectable {
 
         // Check if the source coordinate is adjacent to the current coordinate
         if (!isNORTH_IN && !isSOUTH_IN && !isEAST_IN && !isWEST_IN) {
-            throw new IllegalArgumentException("Cannot connect two non-adjacent Routes");
+            return false;
         }
 
         // Check if the source coordinate conflicts with the current route flow
@@ -144,7 +144,7 @@ public class Route implements IConnectable {
      * @param previousRoute the connectable to connect
      */
     @Override
-    public void connectPrevious(IConnectable previousRoute) {
+    public void connectPrevious(IPassable previousRoute) {
         if (inDegree == 3 && outDegree == 1) {
             throw new IllegalArgumentException("Cannot connect a route that create a dead node\n");
         }
@@ -205,7 +205,7 @@ public class Route implements IConnectable {
     }
 
     @Override
-    public IConnectable copyOf() {
+    public IPassable copyOf() {
         Route copy = new Route();
         copy.coordinate = this.coordinate;
         copy.routeFlow = new RouteFlow();
@@ -223,7 +223,7 @@ public class Route implements IConnectable {
     }
 
     @Override
-    public IConnectable getConnectable() {
+    public IPassable getPassable() {
         return this;
     }
 

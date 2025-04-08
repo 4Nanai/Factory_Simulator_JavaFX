@@ -1,5 +1,8 @@
 package ece651.FactorySimulator.Board;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 import java.util.Objects;
 
 /**
@@ -7,8 +10,15 @@ import java.util.Objects;
  * The coordinate is represented by a row and column index.
  */
 public class Coordinate {
+    @JsonProperty("row")
     private final int row;
+    @JsonProperty("column")
     private final int column;
+
+    public Coordinate() {
+        this.row = -1;
+        this.column = -1;
+    }
 
     public Coordinate(int row, int column) {
         this.row = row;
@@ -83,6 +93,7 @@ public class Coordinate {
         return new Coordinate(row - other.row, column - other.column);
     }
 
+    @JsonIgnore
     public boolean isValid() {
         return this.row >= 0 && this.column >= 0;
     }

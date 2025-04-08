@@ -2,6 +2,8 @@ package ece651.FactorySimulator.Routes;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.Routes.IPassable;
+import ece651.FactorySimulator.Board.Routes.Route;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -12,7 +14,7 @@ import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class IConnectableTest {
+class IPassableTest {
     @Test
     void testCast() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
@@ -27,11 +29,11 @@ class IConnectableTest {
         route43.addToBoard(simulationBoard);
         route32.addToBoard(simulationBoard);
         route34.addToBoard(simulationBoard);
-        IConnectable route33Connectable = getIConnectable(simulationBoard, route33);
-        IConnectable route23Connectable = getIConnectable(simulationBoard, route23);
-        IConnectable route43Connectable = getIConnectable(simulationBoard, route43);
-        IConnectable route32Connectable = getIConnectable(simulationBoard, route32);
-        IConnectable route34Connectable = getIConnectable(simulationBoard, route34);
+        IPassable route33Connectable = getIConnectable(simulationBoard, route33);
+        IPassable route23Connectable = getIConnectable(simulationBoard, route23);
+        IPassable route43Connectable = getIConnectable(simulationBoard, route43);
+        IPassable route32Connectable = getIConnectable(simulationBoard, route32);
+        IPassable route34Connectable = getIConnectable(simulationBoard, route34);
         assertTrue(route33Connectable.canBeConnected(route23Connectable.getCoordinate()));
         route33Connectable.connectPrevious(route23Connectable);
         assertTrue(route33Connectable.canBeConnected(route43Connectable.getCoordinate()));
@@ -47,10 +49,10 @@ class IConnectableTest {
         assertEquals(route33, route33Connectable);
     }
 
-    private static IConnectable getIConnectable(SimulationBoard simulationBoard, Route route33) {
+    private static IPassable getIConnectable(SimulationBoard simulationBoard, Route route33) {
         IPlaceable route33Placement = simulationBoard.getPlaceableAt(route33.getCoordinate());
-        assertTrue(route33Placement.isConnectable());
-        IConnectable route33Connectable = route33Placement.getConnectable();
+        assertTrue(route33Placement.isPassable());
+        IPassable route33Connectable = route33Placement.getPassable();
         return route33Connectable;
     }
 

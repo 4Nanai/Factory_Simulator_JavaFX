@@ -22,11 +22,11 @@ class IPlaceableTest {
             public void accept(IPlaceableVisitor visitor) {
             }
         };
-        assertFalse(placeable.isConnectable());
+        assertFalse(placeable.isPassable());
     }
 
     @Test
-    void placeableGetConnectableReturnsNullByDefault() {
+    void placeableGetPassableReturnsNullByDefault() {
         IPlaceable placeable = new IPlaceable() {
             @Override
             public Coordinate getCoordinate() {
@@ -41,6 +41,6 @@ class IPlaceableTest {
             public void accept(IPlaceableVisitor visitor) {
             }
         };
-        assertNull(placeable.getConnectable());
+        assertNull(placeable.getPassable());
     }
 }

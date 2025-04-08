@@ -43,7 +43,7 @@ class CLIEventVisitorTest {
         Request req2 = new Request("wood", null, "W", 123, data);
         data.addRequestToPendingList(req2);
         data.getExactBuilding("W").handlePendingRequest();
-        data.getExactBuilding("W").workWork();
+        data.getExactBuilding("W").workWork(1);
 
         List<RequestRecorder> recipeStatus = new ArrayList<>();
         Map<String, Integer> ingredients = new LinkedHashMap<>();
@@ -73,19 +73,21 @@ class CLIEventVisitorTest {
         while(queue.hasAny()) {
             queue.get().accept(visitor);
         }
-        String expected = "[ingredient assignment]: Recipe assigned to Source to deliver to Target\n" +
-                "[ingredient delivered]: Ingredient to Target from Source on cycle 114\n" +
-                "  0: Recipe1 is ready\n" +
-                "  1: Recipe2 is ready\n" +
-                "[recipe selection]: Factory has Policy on cycle 1919\n" +
-                "  0: is not ready, waiting on {wood, handle, 3x hinge}\n" +
-                "  1: is ready\n" +
-                "  Selecting 1\n" +
-                "[source selection]: Building (Policy) has request for Recipe on 810\n" +
-                "[Building:Recipe:0] For ingredient IngredientName\n" +
-                "  Factory1:1\n" +
-                "  Factory2:2\n" +
-                "  Selecting SelectedFactory\n";
+        String expected = """
+                          [ingredient assignment]: Recipe assigned to Source to deliver to Target
+                          [ingredient delivered]: Ingredient to Target from Source on cycle 114
+                            0: Recipe1 is ready
+                            1: Recipe2 is ready
+                          [recipe selection]: Factory has Policy on cycle 1919
+                            0: is not ready, waiting on {wood, handle, 3x hinge}
+                            1: is ready
+                            Selecting 1
+                          [source selection]: Building (Policy) has request for Recipe on 810
+                          [Building:Recipe:0] For ingredient IngredientName
+                            Factory1:1
+                            Factory2:2
+                            Selecting SelectedFactory
+                          """;
         String actual = os.toString();
         assertEquals(expected, actual);
     }

@@ -5,7 +5,7 @@ import ece651.FactorySimulator.Board.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Routes.IConnectable;
+import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
@@ -38,15 +38,15 @@ class PathBuilderTest {
         pathBuilder.build();
 
         // Check if the paths are built correctly
-        IConnectable route01 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(0, 1));
-        IConnectable route02 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(0, 2));
-        IConnectable route03 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(0, 3));
-        IConnectable route13 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(1, 3));
-        IConnectable route14 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(1, 4));
-        IConnectable route15 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(1, 5));
-        IConnectable route25 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(2, 5));
-        IConnectable route35 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(3, 5));
-        IConnectable route45 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(4, 5));
+        IPassable route01 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(0, 1));
+        IPassable route02 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(0, 2));
+        IPassable route03 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(0, 3));
+        IPassable route13 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(1, 3));
+        IPassable route14 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(1, 4));
+        IPassable route15 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(1, 5));
+        IPassable route25 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(2, 5));
+        IPassable route35 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(3, 5));
+        IPassable route45 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(4, 5));
         assertRouteCorrectness(route01, 1, 2);
         assertRouteCorrectness(route02, 1, 1);
         assertRouteCorrectness(route03, 1, 1);
@@ -91,15 +91,15 @@ class PathBuilderTest {
         pathBuilder.build();
 
         // Check if the paths are built correctly
-        IConnectable route01 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(0, 1));
-        IConnectable route02 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(0, 2));
-        IConnectable route03 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(0, 3));
-        IConnectable route13 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(1, 3));
-        IConnectable route14 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(1, 4));
-        IConnectable route15 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(1, 5));
-        IConnectable route25 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(2, 5));
-        IConnectable route35 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(3, 5));
-        IConnectable route45 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(4, 5));
+        IPassable route01 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(0, 1));
+        IPassable route02 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(0, 2));
+        IPassable route03 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(0, 3));
+        IPassable route13 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(1, 3));
+        IPassable route14 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(1, 4));
+        IPassable route15 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(1, 5));
+        IPassable route25 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(2, 5));
+        IPassable route35 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(3, 5));
+        IPassable route45 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(4, 5));
         assertRouteCorrectness(route01, 1, 2);
         assertRouteCorrectness(route02, 1, 1);
         assertRouteCorrectness(route03, 1, 1);
@@ -120,7 +120,7 @@ class PathBuilderTest {
         assertTrue(route45.getRouteDirection().isSOUTH_OUT());
     }
 
-    private static void assertRouteCorrectness(IConnectable route01, int indegree, int outDegree) {
+    private static void assertRouteCorrectness(IPassable route01, int indegree, int outDegree) {
         assertNotNull(route01);
         assertEquals(indegree, route01.getInDegree());
         assertEquals(outDegree, route01.getOutDegree());
@@ -145,11 +145,11 @@ class PathBuilderTest {
         pathBuilder.build();
 
         // Check if the paths are built correctly
-        IConnectable route14 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(1, 4));
-        IConnectable route24 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(2, 4));
-        IConnectable route34 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(3, 4));
-        IConnectable route32 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(3, 2));
-        IConnectable route33 = (IConnectable)simulationBoard.getPlaceableAt(new Coordinate(3, 3));
+        IPassable route14 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(1, 4));
+        IPassable route24 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(2, 4));
+        IPassable route34 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(3, 4));
+        IPassable route32 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(3, 2));
+        IPassable route33 = (IPassable)simulationBoard.getPlaceableAt(new Coordinate(3, 3));
         assertRouteCorrectness(route14, 0, 1);
         assertRouteCorrectness(route24, 1, 1);
         assertRouteCorrectness(route34, 2, 0);

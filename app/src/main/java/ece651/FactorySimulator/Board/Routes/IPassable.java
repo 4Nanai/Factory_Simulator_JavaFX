@@ -1,11 +1,11 @@
-package ece651.FactorySimulator.Routes;
+package ece651.FactorySimulator.Board.Routes;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 
-public interface IConnectable extends IPlaceable {
+public interface IPassable extends IPlaceable {
     /**
      * Check if the placeable can flow through the given coordinate.
      * @param sourceCoordinate the coordinate to check
@@ -18,7 +18,7 @@ public interface IConnectable extends IPlaceable {
      * @return true
      */
     @JsonIgnore
-    default boolean isConnectable() {
+    default boolean isPassable() {
         return true;
     }
 
@@ -26,7 +26,7 @@ public interface IConnectable extends IPlaceable {
      * Connect provided connectable to the current connectable.
      * @param connectable the connectable to connect
      */
-    void connectPrevious(IConnectable connectable);
+    void connectPrevious(IPassable connectable);
 
     /**
      * Update the route flow of the connectable.
@@ -67,5 +67,5 @@ public interface IConnectable extends IPlaceable {
      * Copy the connectable.
      * @return a copy of the connectable
      */
-    IConnectable copyOf();
+    IPassable copyOf();
 }

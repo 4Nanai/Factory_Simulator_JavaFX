@@ -14,6 +14,8 @@ import ece651.FactorySimulator.Recipes.ProcessedRecipe;
 import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.*;
+import ece651.FactorySimulator.Resources.PipeStatus;
+import ece651.FactorySimulator.Resources.ResourcePipeline;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 
 import java.util.*;
@@ -53,6 +55,9 @@ public class Building implements ISteppable, IPlaceable {
     // The list of working requests
     protected List<Integer> workingRequest = new ArrayList<>(1);
 
+    @JsonProperty("resource_pipeline")
+    protected List<ResourcePipeline> resourcePipelines = new ArrayList<>();
+
     @JsonProperty("resources")
     // The map of resources
     protected Map<String, Integer> resources = new HashMap<>();
@@ -78,7 +83,7 @@ public class Building implements ISteppable, IPlaceable {
     protected ISourceSelectionPolicy sourceSelectionPolicy = null;
 
     @JsonIgnore
-    protected Boolean deliverable = true;
+    protected Boolean isDeliverable = true;
 
     @JsonIgnore
     // The factory simulation data
@@ -283,8 +288,8 @@ public class Building implements ISteppable, IPlaceable {
      * @return true if the building has delivered the resource, false otherwise
      */
     @JsonIgnore
-    public Boolean getDeliverable() {
-        return deliverable;
+    public Boolean isDeliverable() {
+        return isDeliverable;
     }
 
     public void setEventQueue(IEventProducer eventQueue) {
@@ -558,25 +563,23 @@ public class Building implements ISteppable, IPlaceable {
      * If the request is ready, it processes it.
      */
     @Override
-    public void workWork() {
-        int globalTime = data.getSequenceStepper().getTimestamp();
-
+    public void workWork(int GLOBAL_TIME) {
         // Check if the building has already worked in this cycle
-        if (currentTime == globalTime) {
+        if (currentTime == GLOBAL_TIME) {
             return;
         }
 
         if (isBusy) {
             // work on the current request
-            processRequest(getRequest(workingRequest.get(0)), globalTime);
-            callUpstreamToWork();
+            processRequest(getRequest(workingRequest.get(0)), GLOBAL_TIME);
+            callUpstreamToWork(GLOBAL_TIME);
             return;
         }
 
         // Building is not busy
         // Check if there are any requests in the waiting list
         if (waitingRequest.isEmpty()) {
-            currentTime = globalTime;
+            currentTime = GLOBAL_TIME;
             return;
         }
 
@@ -586,9 +589,9 @@ public class Building implements ISteppable, IPlaceable {
         triggerRecipeSelectionEvent(request);
 
         // Check if the request is ready to be processed
-        if (checkReadyRequestExist(request)) processRequest(request, globalTime);
-        currentTime = globalTime;
-        callUpstreamToWork();
+        if (checkReadyRequestExist(request)) processRequest(request, GLOBAL_TIME);
+        currentTime = GLOBAL_TIME;
+        callUpstreamToWork(GLOBAL_TIME);
     }
 
     private void triggerRecipeSelectionEvent(Request request) {
@@ -670,11 +673,11 @@ public class Building implements ISteppable, IPlaceable {
     /**
      * Recursively calls workWork on upstream buildings to process requests.
      */
-    protected void callUpstreamToWork() {
+    protected void callUpstreamToWork(int GLOBAL_TIME) {
         // Recursively call workWork until one step is done
         for (String name : upstream) {
             Building building = data.getExactBuilding(name);
-            building.workWork();
+            building.workWork(GLOBAL_TIME);
         }
     }
 
@@ -695,15 +698,14 @@ public class Building implements ISteppable, IPlaceable {
      *
      */
     @Override
-    public void deliverResource() {
+    public void deliverResource(int GLOBAL_TIME) {
         // Set the building hasDelivered to true
-        this.deliverable = false;
-        callUpstreamToDeliverResources();
-        // Get global time
-        int globalTime = data.getSequenceStepper().getTimestamp();
+        this.isDeliverable = false;
+        callUpstreamToDeliverResources(GLOBAL_TIME);
         // Check if the workingRequest list is empty
         // If it is empty, return
         if (workingRequest.isEmpty()) {
+            if (!resourcePipelines.isEmpty()) stepPipes(GLOBAL_TIME);
             return;
         }
 
@@ -724,26 +726,40 @@ public class Building implements ISteppable, IPlaceable {
 
             // check if is UserRequest
             if (request instanceof UserRequest) {
-                // System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + globalTime);
-                postUserOrderCompleteEvent(requestUid, recipeName, globalTime);
+                // System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + GLOBAL_TIME);
+                postUserOrderCompleteEvent(requestUid, recipeName, GLOBAL_TIME);
                 return;
             }
 
-            // deliver resource to source factory
+            // attach new ResourcePipeline and step forward all pipelines
             Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
-            sourceFactory.addResource(recipeName);
-//            System.out.println("[ingredient delivered]: " + recipeName + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
+            resourcePipelines.add(new ResourcePipeline(request, this.getCoordinate(), sourceFactory.getCoordinate(), data));
+            stepPipes(GLOBAL_TIME);
 
             // publish ingredient delivered event
-            postIngredientDeliveredEvent(recipeName, globalTime, sourceFactory);
+            postIngredientDeliveredEvent(recipeName, GLOBAL_TIME, sourceFactory);
         }
 
+    }
+
+    private void stepPipes(int GLOBAL_TIME) {
+        Iterator<ResourcePipeline> iterator = this.resourcePipelines.iterator();
+        while (iterator.hasNext()) {
+            ResourcePipeline pipeline = iterator.next();
+            pipeline.deliverResource(GLOBAL_TIME);
+            if (pipeline.getStatus() == PipeStatus.ARRIVED) {
+                Building destination = data.getExactBuilding(pipeline.getDestination());
+                destination.addResource(pipeline.getResource());
+                // remove pipeline from the list
+                iterator.remove();
+            }
+        }
     }
 
     /**
      * Recursively calls deliverResource on upstream buildings to deliver resources.
      */
-    protected void callUpstreamToDeliverResources() {
+    protected void callUpstreamToDeliverResources(int GLOBAL_TIME) {
         if (upstream.isEmpty()) {
             return;
         }
@@ -751,19 +767,19 @@ public class Building implements ISteppable, IPlaceable {
         for (String name : upstream) {
             Building building = data.getExactBuilding(name);
             // Check if the building hasDelivered
-            if (!building.getDeliverable()) {
+            if (!building.isDeliverable()) {
                 continue;
             }
-            building.deliverResource();
+            building.deliverResource(GLOBAL_TIME);
         }
     }
 
     @Override
     public void resetDeliverable() {
-        this.deliverable = true;
+        this.isDeliverable = true;
         for (String name : upstream) {
             Building building = data.getExactBuilding(name);
-            if (building.getDeliverable()) {
+            if (building.isDeliverable()) {
                 continue;
             }
             building.resetDeliverable();
@@ -894,12 +910,12 @@ public class Building implements ISteppable, IPlaceable {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Building building = (Building) o;
-        return isBusy == building.isBusy && Objects.equals(name, building.name) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources);
+        return isBusy == building.isBusy && Objects.equals(name, building.name) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources) && Objects.equals(resourcePipelines, building.resourcePipelines);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, data);
+        return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, resourcePipelines);
     }
 
 }
