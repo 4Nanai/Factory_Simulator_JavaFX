@@ -222,6 +222,7 @@
     "status" : "READY",
     "latency" : 2
   } ],
+  "building_types" : [ ],
   "sequence_stepper" : {
     "timestamp" : 2,
     "observers" : [ "W", "M" ]

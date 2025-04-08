@@ -194,6 +194,7 @@
     "status" : "PENDING",
     "latency" : 12
   } ],
+  "building_types" : [ ],
   "sequence_stepper" : {
     "timestamp" : 4,
     "observers" : [ "D" ]

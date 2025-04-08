@@ -245,6 +245,7 @@
     "status" : "WAITING",
     "latency" : 1
   } ],
+  "building_types" : [ ],
   "sequence_stepper" : {
     "timestamp" : 5,
     "observers" : [ "D" ]
