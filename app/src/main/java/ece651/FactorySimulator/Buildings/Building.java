@@ -24,8 +24,8 @@ import java.util.*;
         defaultImpl = Building.class
 )
 @JsonSubTypes({
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Factory.class),
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class)
+        @JsonSubTypes.Type(value = Factory.class),
+        @JsonSubTypes.Type(value = Mine.class)
 })
 
 public class Building implements ISteppable, IPlaceable {

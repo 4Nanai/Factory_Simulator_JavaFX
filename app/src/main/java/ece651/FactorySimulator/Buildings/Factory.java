@@ -2,7 +2,9 @@ package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
+import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Types.Type;
 
 import java.util.Objects;
@@ -15,6 +17,15 @@ public class Factory extends Building{
 
     public Factory() {
         super();
+    }
+
+    public Factory(String factoryName, String typeName, Coordinate coordinate, FactorySimulationData data) {
+        super();
+        this.name = factoryName;
+        this.typeName = typeName;
+        this.row = coordinate.getRow();
+        this.column = coordinate.getColumn();
+        this.data = data;
     }
 
     /**

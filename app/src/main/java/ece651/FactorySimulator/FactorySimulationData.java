@@ -6,6 +6,7 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.BuildingFactory;
 import ece651.FactorySimulator.Buildings.BuildingType;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
@@ -40,8 +41,12 @@ public class FactorySimulationData {
     @JsonProperty("requests")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
+    // Building types that user can use to build buildings
     @JsonProperty("building_types")
     private final List<BuildingType> buildingTypes;
+    // Using BuildingTypes to construct buildings
+    @JsonIgnore
+    private final BuildingFactory buildingFactory;
 
     @JsonProperty("sequence_stepper")
     private final SequenceStepper sequenceStepper;
@@ -86,6 +91,7 @@ public class FactorySimulationData {
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
         this.buildingTypes = new ArrayList<>();
+        this.buildingFactory = new BuildingFactory();
         this.sequenceStepper = new SequenceStepper();
         this.uidGenerator = new UidGenerator();
         this.recipeSelectionPolicyMap = new HashMap<>();

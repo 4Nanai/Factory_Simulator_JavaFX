@@ -3,7 +3,9 @@ package ece651.FactorySimulator.Buildings;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
+import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
 
@@ -22,6 +24,14 @@ public class Mine extends Building{
         super();
     }
 
+    public Mine(String BuildingName, List<String> mineName, Coordinate coordinate, FactorySimulationData data) {
+        super();
+        this.name = BuildingName;
+        this.mineName = mineName;
+        this.row = coordinate.getRow();
+        this.column = coordinate.getColumn();
+        this.data = data;
+    }
 
     /**
      * Gets the mine name of the building.
