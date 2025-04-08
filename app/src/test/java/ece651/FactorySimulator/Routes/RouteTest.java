@@ -1,6 +1,9 @@
 package ece651.FactorySimulator.Routes;
 
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.Routes.IPassable;
+import ece651.FactorySimulator.Board.Routes.Route;
+import ece651.FactorySimulator.Board.Routes.RouteFlow;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -84,8 +87,8 @@ class RouteTest {
         route53.connectPrevious(route54);
         assertFalse(() -> route54.canBeConnected(route53.getCoordinate()));
         assertTrue(() -> route53.canBeConnected(new Coordinate(5, 2)));
-        assertThrows(IllegalArgumentException.class, () -> route53.canBeConnected(new Coordinate(4, 4)));
-        assertThrows(IllegalArgumentException.class, () -> route54.canBeConnected(route54.getCoordinate()));
+        assertFalse(route53.canBeConnected(new Coordinate(4, 4)));
+        assertFalse(route54.canBeConnected(route54.getCoordinate()));
         Route route56 = new Route(new Coordinate(5, 6), simulationBoard);
         assertThrows(IllegalArgumentException.class, () -> route56.connectPrevious(route54));
     }
@@ -159,15 +162,15 @@ class RouteTest {
     @Test
     void routeCannotFlowThroughNonAdjacentCoordinates() {
         Route route = new Route(new Coordinate(5, 5), null);
-        assertThrows(IllegalArgumentException.class, () -> route.canBeConnected(new Coordinate(5, 7)));
-        assertThrows(IllegalArgumentException.class, () -> route.canBeConnected(new Coordinate(7, 5)));
-        assertThrows(IllegalArgumentException.class, () -> route.canBeConnected(new Coordinate(4, 4)));
+        assertFalse(route.canBeConnected(new Coordinate(5, 7)));
+        assertFalse(route.canBeConnected(new Coordinate(7, 5)));
+        assertFalse(route.canBeConnected(new Coordinate(4, 4)));
     }
 
     @Test
     void routeCannotFlowThroughItself() {
         Route route = new Route(new Coordinate(5, 5), null);
-        assertThrows(IllegalArgumentException.class, () -> route.canBeConnected(new Coordinate(5, 5)));
+        assertFalse(route.canBeConnected(new Coordinate(5, 5)));
     }
 
     @Test

@@ -45,10 +45,10 @@ public class SequenceStepper {
 //            steppable.handlePendingRequest();
 //        }
         for (ISteppable steppable : steppables) {
-            steppable.workWork();
+            steppable.workWork(timestamp);
         }
         for (ISteppable steppable : steppables) {
-            steppable.deliverResource();
+            steppable.deliverResource(timestamp);
         }
         for (ISteppable steppable : steppables) {
             steppable.resetDeliverable();

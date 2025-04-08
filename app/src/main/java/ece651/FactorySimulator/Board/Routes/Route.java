@@ -1,4 +1,4 @@
-package ece651.FactorySimulator.Routes;
+package ece651.FactorySimulator.Board.Routes;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.SimulationBoard;
@@ -32,7 +32,7 @@ public class Route implements IPassable {
     @Override
     public boolean canBeConnected(Coordinate sourceCoordinate) {
         if (sourceCoordinate.equals(coordinate)) {
-            throw new IllegalArgumentException("Cannot stack one route on itself\n");
+            return false;
         }
         Coordinate subtract = sourceCoordinate.subtract(coordinate);
         int RowDirection = subtract.getRow();
@@ -45,7 +45,7 @@ public class Route implements IPassable {
 
         // Check if the source coordinate is adjacent to the current coordinate
         if (!isNORTH_IN && !isSOUTH_IN && !isEAST_IN && !isWEST_IN) {
-            throw new IllegalArgumentException("Cannot connect two non-adjacent Routes");
+            return false;
         }
 
         // Check if the source coordinate conflicts with the current route flow

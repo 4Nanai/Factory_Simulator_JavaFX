@@ -1,8 +1,8 @@
 package ece651.FactorySimulator.Board;
 
 import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Routes.IPassable;
-import ece651.FactorySimulator.Routes.RouteFlow;
+import ece651.FactorySimulator.Board.Routes.IPassable;
+import ece651.FactorySimulator.Board.Routes.RouteFlow;
 
 import java.util.*;
 

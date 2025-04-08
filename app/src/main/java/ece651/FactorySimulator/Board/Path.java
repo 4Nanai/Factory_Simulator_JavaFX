@@ -1,7 +1,7 @@
 package ece651.FactorySimulator.Board;
 
-import ece651.FactorySimulator.Routes.IPassable;
-import ece651.FactorySimulator.Routes.Route;
+import ece651.FactorySimulator.Board.Routes.IPassable;
+import ece651.FactorySimulator.Board.Routes.Route;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.util.Collections;
@@ -109,6 +109,34 @@ public class Path {
         }
 
         previousRoute.addToBoard(simulationBoard);
+    }
+
+    public static Path fromString(String pathString) {
+        String[] coordinates = pathString.split(" -> ");
+        Path path = new Path();
+        if (coordinates.length == 1) {
+            String[] parts = coordinates[0].replace("(", "").replace(")", "").split(",");
+            int x = Integer.parseInt(parts[0].trim());
+            int y = Integer.parseInt(parts[1].trim());
+            Coordinate coordinate = new Coordinate(x, y);
+            path.setStartPoint(coordinate);
+            path.setEndPoint(coordinate);
+        } else {
+            for (int i = 0; i < coordinates.length; i++) {
+                String[] parts = coordinates[i].replace("(", "").replace(")", "").split(",");
+                int x = Integer.parseInt(parts[0].trim());
+                int y = Integer.parseInt(parts[1].trim());
+                Coordinate coordinate = new Coordinate(x, y);
+                if (i == 0) {
+                    path.setStartPoint(coordinate);
+                } else if (i == coordinates.length - 1) {
+                    path.setEndPoint(coordinate);
+                } else {
+                    path.pushBack(coordinate);
+                }
+            }
+        }
+        return path;
     }
 
     @Override

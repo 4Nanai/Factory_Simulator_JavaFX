@@ -2,7 +2,7 @@ package ece651.FactorySimulator.Board;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
-import ece651.FactorySimulator.Routes.IPassable;
+import ece651.FactorySimulator.Board.Routes.IPassable;
 
 public interface IPlaceable {
     @JsonIgnore

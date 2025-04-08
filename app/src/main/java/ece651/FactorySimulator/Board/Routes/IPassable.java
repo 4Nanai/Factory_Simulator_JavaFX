@@ -1,4 +1,4 @@
-package ece651.FactorySimulator.Routes;
+package ece651.FactorySimulator.Board.Routes;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import ece651.FactorySimulator.Board.Coordinate;

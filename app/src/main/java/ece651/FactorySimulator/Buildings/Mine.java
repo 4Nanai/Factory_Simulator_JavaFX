@@ -37,13 +37,10 @@ public class Mine extends Building{
      * Mine step for FIFO (default) policy
      */
     @Override
-    public void workWork() {
-        // Get global time
-        int globalTime = data.getSequenceStepper().getTimestamp();
-
+    public void workWork(int GLOBAL_TIME) {
         if (isBusy) {
             // work on the current request
-            processRequest(getRequest(workingRequest.get(0)), globalTime); // process the request
+            processRequest(getRequest(workingRequest.get(0)), GLOBAL_TIME); // process the request
             return;
         }
         // Mine is not busy
@@ -51,7 +48,7 @@ public class Mine extends Building{
             this.isBusy = true; // set Mine status to busy
             Request request = this.recipeSelectionPolicy.applyRecipeSelectionPolicy(this);
             checkReadyRequestExist(request);
-            processRequest(request, globalTime); // process the request
+            processRequest(request, GLOBAL_TIME); // process the request
         }
     }
 
@@ -69,12 +66,12 @@ public class Mine extends Building{
     }
 
     @Override
-    protected void callUpstreamToWork() {
+    protected void callUpstreamToWork(int GLOBAL_TIME) {
         // No upstream work for Mine
     }
 
     @Override
-    protected void callUpstreamToDeliverResources() {
+    protected void callUpstreamToDeliverResources(int GLOBAL_TIME) {
         // No upstream delivery for Mine
     }
 

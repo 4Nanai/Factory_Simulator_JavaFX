@@ -145,8 +145,8 @@ public class MineTest {
         UserRequest request = new UserRequest("wood", "W", 1, data);
         data.addUserRequestToPendingList(request);
 
-        assertDoesNotThrow(W::callUpstreamToWork);
-        assertDoesNotThrow(W::callUpstreamToDeliverResources);
+        assertDoesNotThrow(() -> W.callUpstreamToWork(1));
+        assertDoesNotThrow(() -> W.callUpstreamToDeliverResources(1));
         assertDoesNotThrow(() -> W.ingredientAssignment(request));
 
         // test simulation step

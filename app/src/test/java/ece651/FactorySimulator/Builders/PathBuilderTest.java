@@ -5,7 +5,7 @@ import ece651.FactorySimulator.Board.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Routes.IPassable;
+import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
