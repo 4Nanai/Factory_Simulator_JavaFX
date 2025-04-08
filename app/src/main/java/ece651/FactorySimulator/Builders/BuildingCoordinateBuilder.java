@@ -123,7 +123,7 @@ public class BuildingCoordinateBuilder extends DataBuilder {
             maxColumn = Math.max(maxColumn, tried.getColumn());
         }
         // Update the maximum row and column values in the data
-        data.setBoardHeight(maxRow + MAX_DISTANCE);
-        data.setBoardWidth(maxColumn + MAX_DISTANCE);
+        data.setBoardHeight(maxRow + MAX_DISTANCE + 1);
+        data.setBoardWidth(maxColumn + MAX_DISTANCE + 1);
     }
 }
