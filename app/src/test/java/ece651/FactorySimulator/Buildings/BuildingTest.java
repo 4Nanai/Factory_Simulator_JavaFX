@@ -284,4 +284,10 @@ public class BuildingTest {
         Building D = data.getExactBuilding("D");
         assertThrows(IllegalArgumentException.class, D::addToData);
     }
+
+    @Test
+    void testCanProvideIngredient() {
+        Building building = new Building();
+        assertFalse(building.canProvideIngredient("ingredient"));
+    }
 }

@@ -134,6 +134,17 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     /**
+     * Check if the building can provide the recipe.
+     * @param recipeName the name of the recipe
+     * @return true if the building can provide the recipe, false otherwise
+     */
+    @JsonIgnore
+    public boolean canProvideIngredient(String recipeName) {
+        // Building cannot provide any recipe
+        return false;
+    }
+
+    /**
      * Gets the mine instance according to mine's name.
      * @param name the name of the mine
      * @return the mine instance

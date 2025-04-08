@@ -58,6 +58,16 @@ class BuildingFactoryTest {
     }
 
     @Test
+    void testBuildFactoryAndAddSourceToFactory() {
+        BuildingType factoryType = factoryBuildingType.get(0);
+        Factory factory = (Factory) assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factorySimulationData));
+        factory.addSourceToFactory("Hi");
+        factory.addSourceToFactory("Ha");
+        assertThrows(IllegalArgumentException.class, () -> factory.addSourceToFactory("myFactory"));
+        assertThrows(IllegalArgumentException.class, () -> factory.addSourceToFactory("D"));
+    }
+
+    @Test
     void testBuildMine() {
         BuildingType mineType = mineBuildingType.get(0);
         Building building = assertDoesNotThrow(() -> mineBuildingFactory.createMine("myMine", mineType, new Coordinate(1, 1), mineSimulationData));
@@ -78,5 +88,14 @@ class BuildingFactoryTest {
         JsonUtility.serializeToFile(BuildingTypeTest.doors1_build_mine_success, mineSimulationData);
         FactorySimulationData saveData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_mine_success, new EventQueue());
         assertEquals(mineSimulationData, saveData);
+    }
+
+    @Test
+    void testInvalidBuildingInfo() {
+        BuildingType factoryType = factoryBuildingType.get(0);
+        assertThrows(IllegalArgumentException.class, () -> factoryBuildingFactory.createFactory("InvalidFactory", factoryType, null, factorySimulationData));
+
+        BuildingType mineType = mineBuildingType.get(0);
+        assertThrows(IllegalArgumentException.class, () -> mineBuildingFactory.createMine("InvalidMine", mineType, null, mineSimulationData));
     }
 }

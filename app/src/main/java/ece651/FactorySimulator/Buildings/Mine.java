@@ -44,6 +44,17 @@ public class Mine extends Building{
     }
 
     /**
+     * Check if the current building can provide the recipe.
+     * @param recipeName the name of the recipe
+     * @return true if the building can provide the recipe, false otherwise
+     */
+    @Override
+    public boolean canProvideIngredient(String recipeName) {
+        // Check if the current Type can provide the recipe
+        return mineName.contains(recipeName);
+    }
+
+    /**
      * Mine step for FIFO (default) policy
      */
     @Override
