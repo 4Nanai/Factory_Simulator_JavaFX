@@ -133,6 +133,7 @@ public class Building implements ISteppable, IPlaceable {
         this.column = coordinate.getColumn();
     }
 
+    // TODO: Storage类中可能需要重写此方法
     /**
      * Check if the building can provide the recipe.
      * @param recipeName the name of the recipe

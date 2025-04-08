@@ -39,6 +39,7 @@ public class BuildingFactory {
             }
             throw new IllegalArgumentException("Invalid arguments for Mine:\nUsing <String buildingName, String[] mineName, Coordinate coordinate, FactorySimulationData data>");
         });
+        // TODO: 添加一个"Storage"到Storage构造方法的映射
         // add Storage and other buildings here
     }
 
@@ -82,5 +83,8 @@ public class BuildingFactory {
         return createBuilding("Mine", args);
     }
 
-    // TODO: add methods for creating other building types
+    // TODO: 实现createStorage方法
+    public Building createStorage(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
+        return null;
+    }
 }

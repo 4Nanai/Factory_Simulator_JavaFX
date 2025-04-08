@@ -28,6 +28,8 @@ public class BuildingTypeDeserializer extends JsonDeserializer<BuildingType> {
             if ("mine".equals(type)) {
                 buildingInfo = parser.getCodec().treeToValue(infoNode, MineInfo.class);
             }
+            // TODO: 新建一个StorageInfo类继承自BuildingInfo
+            // TODO: 在这里添加Storage的StorageInfo
             // add other subclass of BuildingInfo
         }
 

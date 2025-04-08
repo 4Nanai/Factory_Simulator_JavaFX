@@ -62,6 +62,11 @@ public class Factory extends Building{
         return currentType.getRecipesName().contains(recipeName);
     }
 
+    /**
+     * Find all buildings that can provide recipes for the current building.
+     * @return a list of building names that can provide recipes
+     */
+    // TODO: Storage类中可能能够重用此方法
     public List<String> findBuildingsProvidingRecipes() {
         Type currentType = this.getType();
         List<String> result = new ArrayList<>();
@@ -85,6 +90,11 @@ public class Factory extends Building{
         return result;
     }
 
+    /**
+     * Add a source building to the factory.
+     * @param sourceName the name of the source building
+     */
+    // TODO: Storage类中可能需要实现此方法
     public void addSourceToFactory(String sourceName) {
         if (findBuildingsProvidingRecipes().contains(sourceName)) {
             this.sourcesName.add(sourceName);
@@ -93,6 +103,10 @@ public class Factory extends Building{
         throw new IllegalArgumentException("Source building " + sourceName + " does not exist");
     }
 
+    /**
+     * Accept a visitor to visit the placeable.
+     * @param visitor the visitor to visit the placeable
+     */
     @Override
     public void accept(IPlaceableVisitor visitor) {
         visitor.visit(this);
