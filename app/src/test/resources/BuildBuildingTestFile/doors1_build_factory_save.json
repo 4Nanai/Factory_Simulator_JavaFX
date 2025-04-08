@@ -189,9 +189,9 @@
   "building_types" : [ {
     "name" : "Door Factory",
     "type" : "factory",
-    "info" : [ {
-      "recipes" : [ "door", "bolt" ]
-    } ]
+    "info" : {
+      "recipes" : [ "door" ]
+    }
   } ],
   "sequence_stepper" : {
     "timestamp" : 0,

@@ -93,7 +93,7 @@
     {
       "name" : "Door Factory",
       "type" : "factory",
-      "info" : {"recipes" : ["door","bolt"] }
+      "info" : {"recipes" : ["door"] }
     }
   ]
 }

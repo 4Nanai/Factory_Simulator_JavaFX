@@ -25,6 +25,9 @@ public class BuildingTypeDeserializer extends JsonDeserializer<BuildingType> {
             if ("factory".equals(type)) {
                 buildingInfo = parser.getCodec().treeToValue(infoNode, FactoryInfo.class);
             }
+            if ("mine".equals(type)) {
+                buildingInfo = parser.getCodec().treeToValue(infoNode, MineInfo.class);
+            }
             // add other subclass of BuildingInfo
         }
 

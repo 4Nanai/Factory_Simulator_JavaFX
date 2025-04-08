@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Buildings;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -13,22 +14,69 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BuildingFactoryTest {
-    private FactorySimulationData data;
-    private BuildingFactory buildingFactory;
-    private List<BuildingType> buildingType;
+    private FactorySimulationData factorySimulationData;
+    private BuildingFactory factoryBuildingFactory;
+    private List<BuildingType> factoryBuildingType;
+
+    private FactorySimulationData mineSimulationData;
+    private BuildingFactory mineBuildingFactory;
+    private List<BuildingType> mineBuildingType;
 
     @BeforeEach
     void setUp() throws IOException {
         // Initialize data with necessary values
-        data = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_factory, new EventQueue());
-        buildingFactory = data.getBuildingFactory();
-        buildingType = data.getBuildingTypes();
+        factorySimulationData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_factory, new EventQueue());
+        factoryBuildingFactory = factorySimulationData.getBuildingFactory();
+        factoryBuildingType = factorySimulationData.getBuildingTypes();
+
+        mineSimulationData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_mine, new EventQueue());
+        mineBuildingFactory = mineSimulationData.getBuildingFactory();
+        mineBuildingType = mineSimulationData.getBuildingTypes();
     }
 
     @Test
     void testBuildFactory() {
-        BuildingType factoryType = buildingType.get(0);
-        Building building = assertDoesNotThrow(() -> buildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), data));
-        assertTrue(data.getBuildingMap().containsKey(building.getName()));
+        BuildingType factoryType = factoryBuildingType.get(0);
+        Building building = assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factorySimulationData));
+        assertTrue(factorySimulationData.getBuildingMap().containsKey(building.getName()));
+    }
+
+    @Test
+    void testCreateFactoryWithInvalidBuildingType() {
+        BuildingType invalidType = new BuildingType("InvalidName", "InvalidType", null);
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> factoryBuildingFactory.createFactory("invalidFactory", invalidType, new Coordinate(1, 1), factorySimulationData));
+        assertEquals("Build Factory invalidFactory failed: buildingType is not Factory or buildingInfo is not FactoryInfo", exception.getMessage());
+    }
+
+    @Test
+    void testBuildFactoryAndSave() throws IOException {
+        BuildingType factoryType = factoryBuildingType.get(0);
+        assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factorySimulationData));
+        JsonUtility.serializeToFile(BuildingTypeTest.doors1_build_factory_success, factorySimulationData);
+        FactorySimulationData saveData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_factory_success, new EventQueue());
+        assertEquals(factorySimulationData, saveData);
+    }
+
+    @Test
+    void testBuildMine() {
+        BuildingType mineType = mineBuildingType.get(0);
+        Building building = assertDoesNotThrow(() -> mineBuildingFactory.createMine("myMine", mineType, new Coordinate(1, 1), mineSimulationData));
+        assertTrue(mineSimulationData.getBuildingMap().containsKey(building.getName()));
+    }
+
+    @Test
+    void testBuildMineWithInvalidBuildingType() {
+        BuildingType invalidType = new BuildingType("InvalidName", "InvalidType", null);
+        Exception exception = assertThrows(IllegalArgumentException.class, () -> mineBuildingFactory.createMine("invalidMine", invalidType, new Coordinate(1, 1), mineSimulationData));
+        assertEquals("Build Mine invalidMine failed: buildingType is not Mine or buildingInfo is not MineInfo", exception.getMessage());
+    }
+
+    @Test
+    void testBuildMineAndSave() throws IOException {
+        BuildingType mineType = mineBuildingType.get(0);
+        assertDoesNotThrow(() -> mineBuildingFactory.createMine("myMine", mineType, new Coordinate(1, 1), mineSimulationData));
+        JsonUtility.serializeToFile(BuildingTypeTest.doors1_build_mine_success, mineSimulationData);
+        FactorySimulationData saveData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_mine_success, new EventQueue());
+        assertEquals(mineSimulationData, saveData);
     }
 }

@@ -16,6 +16,16 @@ public class BuildingType {
     @JsonProperty("info")
     private BuildingInfo buildingInfo;
 
+    public BuildingType() {
+        // Default constructor for deserialization
+    }
+
+    public BuildingType(String name, String type, BuildingInfo buildingInfo) {
+        this.name = name;
+        this.type = type;
+        this.buildingInfo = buildingInfo;
+    }
+
     public void setName(String name) {
         this.name = name;
     }

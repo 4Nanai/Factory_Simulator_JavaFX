@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
+import static org.mockito.Mockito.mock;
 
 class EventBaseTest {
     @Test
@@ -46,5 +47,22 @@ class EventBaseTest {
         };
 
         assertDoesNotThrow(() -> event.accept(null));
+    }
+
+    @Test
+    void testEventBaseAcceptVisitor() {
+        EventBase eventBase = new EventBase() {
+            @Override
+            public void accept(IEventVisitor visitor) {
+
+            }
+
+            @Override
+            public int getVerbosity() {
+                return 0;
+            }
+        };
+        IEventVisitor visitor = mock(IEventVisitor.class);
+        eventBase.accept(visitor);
     }
 }

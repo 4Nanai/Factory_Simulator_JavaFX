@@ -2,6 +2,7 @@ package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Buildings.Info.FactoryInfo;
+import ece651.FactorySimulator.Buildings.Info.MineInfo;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Types.Type;
 
@@ -50,12 +51,9 @@ public class BuildingFactory {
      */
     private Building createBuilding(String type, Object... args) {
         Function<Object[], Building> constructor = buildingMap.get(type);
-        if (constructor != null) {
-            Building building = constructor.apply(args);
-            building.addToData();
-            return building;
-        }
-        throw new IllegalArgumentException("Unknown BuildingType: " + type);
+        Building building = constructor.apply(args);
+        building.addToData();
+        return building;
     }
 
     public Building createFactory(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
@@ -72,9 +70,16 @@ public class BuildingFactory {
         return createBuilding("Factory", args);
     }
 
-    public Building createMine(String buildingName, BuildingType buildingType, FactorySimulationData data) {
-        // TODO: parse buildingType to create a Mine
-        return createBuilding("Mine");
+    public Building createMine(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
+        Object[] args;
+        if (buildingType.getType().equalsIgnoreCase("Mine") &&
+                buildingType.getBuildingInfo() instanceof MineInfo mineInfo) {
+            String[] mineName = mineInfo.getMines().toArray(new String[0]);
+            args = new Object[] {buildingName, mineName, coordinate, data};
+        } else {
+            throw new IllegalArgumentException("Build Mine " + buildingName + " failed: buildingType is not Mine or buildingInfo is not MineInfo");
+        }
+        return createBuilding("Mine", args);
     }
 
     // TODO: add methods for creating other building types
