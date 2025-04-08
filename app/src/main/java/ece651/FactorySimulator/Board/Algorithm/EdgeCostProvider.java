@@ -12,4 +12,5 @@ import ece651.FactorySimulator.Board.Coordinate;
 //
 public interface EdgeCostProvider {
     int getCost(Coordinate from, Coordinate to);
+    int getCostFinalStep(Coordinate from, Coordinate to);
 }
