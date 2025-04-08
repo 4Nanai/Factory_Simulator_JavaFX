@@ -1,7 +1,9 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Buildings.Info.FactoryInfo;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Types.Type;
 
 import java.util.HashMap;
 import java.util.List;
@@ -46,20 +48,31 @@ public class BuildingFactory {
      * @param args the arguments for the constructor
      * @return the created Building instance
      */
-    public Building createBuilding(String type, Object... args) {
+    private Building createBuilding(String type, Object... args) {
         Function<Object[], Building> constructor = buildingMap.get(type);
         if (constructor != null) {
-            return constructor.apply(args);
+            Building building = constructor.apply(args);
+            building.addToData();
+            return building;
         }
         throw new IllegalArgumentException("Unknown BuildingType: " + type);
     }
 
-    public Building createFactory(String buildingName, BuildingType buildingType) {
-        // TODO: parse buildingType to create a Factory
-        return createBuilding("Factory");
+    public Building createFactory(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
+        Object[] args;
+        if (buildingType.getType().equalsIgnoreCase("Factory") &&
+                buildingType.getBuildingInfo() instanceof FactoryInfo factoryInfo) {
+            List<String> recipes = factoryInfo.getRecipes();
+            Type type = new Type(buildingName, recipes);
+            data.addTypeToData(type);
+            args = new Object[] {buildingName, type.getName(), coordinate, data};
+        } else {
+            throw new IllegalArgumentException("Build Factory " + buildingName + " failed: buildingType is not Factory or buildingInfo is not FactoryInfo");
+        }
+        return createBuilding("Factory", args);
     }
 
-    public Building createMine(String buildingName, BuildingType buildingType) {
+    public Building createMine(String buildingName, BuildingType buildingType, FactorySimulationData data) {
         // TODO: parse buildingType to create a Mine
         return createBuilding("Mine");
     }

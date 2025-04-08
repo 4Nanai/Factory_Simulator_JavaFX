@@ -5,7 +5,6 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import ece651.FactorySimulator.Buildings.Info.BuildingInfo;
 import ece651.FactorySimulator.Buildings.Info.BuildingTypeDeserializer;
 
-import java.util.List;
 import java.util.Objects;
 
 @JsonDeserialize(using = BuildingTypeDeserializer.class)
@@ -15,7 +14,7 @@ public class BuildingType {
     @JsonProperty("type")
     private String type;
     @JsonProperty("info")
-    private List<BuildingInfo> buildingInfoList;
+    private BuildingInfo buildingInfo;
 
     public void setName(String name) {
         this.name = name;
@@ -25,8 +24,8 @@ public class BuildingType {
         this.type = type;
     }
 
-    public void setBuildingInfoList(List<BuildingInfo> buildingInfoList) {
-        this.buildingInfoList = buildingInfoList;
+    public void setBuildingInfo(BuildingInfo buildingInfo) {
+        this.buildingInfo = buildingInfo;
     }
 
     public String getName() {
@@ -37,19 +36,19 @@ public class BuildingType {
         return type;
     }
 
-    public List<BuildingInfo> getBuildingInfoList() {
-        return buildingInfoList;
+    public BuildingInfo getBuildingInfo() {
+        return buildingInfo;
     }
 
     @Override
     public boolean equals(Object object) {
         if (object == null || getClass() != object.getClass()) return false;
         BuildingType that = (BuildingType) object;
-        return Objects.equals(name, that.name) && Objects.equals(type, that.type) && Objects.equals(buildingInfoList, that.buildingInfoList);
+        return Objects.equals(name, that.name) && Objects.equals(type, that.type) && Objects.equals(buildingInfo, that.buildingInfo);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, type, buildingInfoList);
+        return Objects.hash(name, type, buildingInfo);
     }
 }

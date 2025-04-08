@@ -277,4 +277,11 @@ public class BuildingTest {
         building = new Mine();
         assertEquals("Mine", building.getBuildingType());
     }
+
+    @Test
+    void testBuildingAlreadyExists() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        Building D = data.getExactBuilding("D");
+        assertThrows(IllegalArgumentException.class, D::addToData);
+    }
 }

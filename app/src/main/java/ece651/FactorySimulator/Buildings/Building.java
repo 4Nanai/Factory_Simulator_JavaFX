@@ -892,6 +892,14 @@ public class Building implements ISteppable, IPlaceable {
         board.addPlaceable(this.getCoordinate(), this);
     }
 
+    @JsonIgnore
+    public void addToData() {
+        if (data.getBuildingMap().containsKey(this.name)) {
+            throw new IllegalArgumentException("Building with name " + this.name + " already exists");
+        }
+        data.addBuildingToData(this);
+    }
+
     /**
      * Returns a string representation of the building.
      *

@@ -15,8 +15,8 @@ import static org.junit.jupiter.api.Assertions.*;
 
 class BuildingTypeTest {
     private FactorySimulationData data;
-    private static final String doors1_build_factory = "src/test/resources/BuildBuildingTestFile/doors1_build_factory.json";
-    private static final String doors1_build_factory_save = "src/test/resources/BuildBuildingTestFile/doors1_build_factory_save.json";
+    public static final String doors1_build_factory = "src/test/resources/BuildBuildingTestFile/doors1_build_factory.json";
+    public static final String doors1_build_factory_save = "src/test/resources/BuildBuildingTestFile/doors1_build_factory_save.json";
     @BeforeEach
     void setUp() throws IOException {
         data = TestUtility.getBuiltData(doors1_build_factory, new EventQueue());
@@ -28,9 +28,9 @@ class BuildingTypeTest {
         FactorySimulationData saveData = TestUtility.getBuiltData(doors1_build_factory_save, new EventQueue());
         assertNotNull(saveData.getBuildingTypes());
         BuildingType buildingType = saveData.getBuildingTypes().get(0);
-        assertNotNull(buildingType.getBuildingInfoList());
+        assertNotNull(buildingType.getBuildingInfo());
         assertTrue("factory".equalsIgnoreCase(buildingType.getType()));
-        BuildingInfo buildingInfo = buildingType.getBuildingInfoList().get(0);
+        BuildingInfo buildingInfo = buildingType.getBuildingInfo();
         assertEquals(FactoryInfo.class, buildingInfo.getClass());
     }
 }

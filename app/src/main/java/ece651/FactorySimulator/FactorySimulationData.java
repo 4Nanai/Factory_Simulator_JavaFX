@@ -283,6 +283,26 @@ public class FactorySimulationData {
     }
 
     /**
+     * Get building factory used to build a new customized building
+     * @return the building factory
+     */
+    public BuildingFactory getBuildingFactory() {
+        return buildingFactory;
+    }
+
+    @JsonIgnore
+    public void addTypeToData(Type type) {
+        this.types.add(type);
+        this.typeMap.put(type.getName(), type);
+    }
+
+    @JsonIgnore
+    public void addBuildingToData(Building building) {
+        this.buildings.add(building);
+        this.buildingMap.put(building.getName(), building);
+    }
+
+    /**
      * Get the board width
      * @return the board width
      */
