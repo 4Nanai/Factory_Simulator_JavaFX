@@ -743,7 +743,7 @@ public class Building implements ISteppable, IPlaceable {
 
     }
 
-    private void stepPipes(int GLOBAL_TIME) {
+    protected void stepPipes(int GLOBAL_TIME) {
         Iterator<ResourcePipe> iterator = this.resourcePipes.iterator();
         while (iterator.hasNext()) {
             ResourcePipe pipeline = iterator.next();
