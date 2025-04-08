@@ -1,5 +1,7 @@
 package ece651.FactorySimulator.Buildings;
 
+import ece651.FactorySimulator.Buildings.Info.BuildingInfo;
+import ece651.FactorySimulator.Buildings.Info.FactoryInfo;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.JsonUtility;
@@ -23,5 +25,12 @@ class BuildingTypeTest {
     @Test
     void testSave() throws IOException {
         JsonUtility.serializeToFile(doors1_build_factory_save, data);
+        FactorySimulationData saveData = TestUtility.getBuiltData(doors1_build_factory_save, new EventQueue());
+        assertNotNull(saveData.getBuildingTypes());
+        BuildingType buildingType = saveData.getBuildingTypes().get(0);
+        assertNotNull(buildingType.getBuildingInfoList());
+        assertTrue("factory".equalsIgnoreCase(buildingType.getType()));
+        BuildingInfo buildingInfo = buildingType.getBuildingInfoList().get(0);
+        assertEquals(FactoryInfo.class, buildingInfo.getClass());
     }
 }

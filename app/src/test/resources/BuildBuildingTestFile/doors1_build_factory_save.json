@@ -189,7 +189,7 @@
   "building_types" : [ {
     "name" : "Door Factory",
     "type" : "factory",
-    "buildingInfoList" : [ {
+    "info" : [ {
       "recipes" : [ "door", "bolt" ]
     } ]
   } ],

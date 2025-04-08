@@ -112,6 +112,11 @@ public class FactorySimulationData {
         return recipes;
     }
 
+    // Get list of building types
+    public List<BuildingType> getBuildingTypes() {
+        return buildingTypes;
+    }
+
     // Get list of requests
     public List<Request> getRequests() {
         return requests;

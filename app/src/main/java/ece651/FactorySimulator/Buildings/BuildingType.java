@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Buildings;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import ece651.FactorySimulator.Buildings.Info.BuildingInfo;
 import ece651.FactorySimulator.Buildings.Info.BuildingTypeDeserializer;
@@ -9,8 +10,11 @@ import java.util.Objects;
 
 @JsonDeserialize(using = BuildingTypeDeserializer.class)
 public class BuildingType {
+    @JsonProperty("name")
     private String name;
+    @JsonProperty("type")
     private String type;
+    @JsonProperty("info")
     private List<BuildingInfo> buildingInfoList;
 
     public void setName(String name) {
