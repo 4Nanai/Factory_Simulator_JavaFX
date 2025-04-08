@@ -4,7 +4,7 @@ import ece651.FactorySimulator.Board.Coordinate;
 
 
 /**
- * Minimal rectangle that circles the stuff on the board plus the empty grids around
+ * Minimal rectangle that circles the stuff on the board (preferably with a margin of 1)
  */
 public interface DimensionProvider {
     /**
@@ -15,12 +15,12 @@ public interface DimensionProvider {
     boolean isWithinBounds(Coordinate coordinate);
 
     /**
-     * @return Top left(smallest row and column) grid of the rectangle (always empty)
+     * @return Top left(smallest row and column) grid of the rectangle
      */
     Coordinate getTopLeft();
 
     /**
-     * @return Bottom Right(largest row and column) grid of the rectangle (always empty)
+     * @return Bottom Right(largest row and column) grid of the rectangle
      */
     Coordinate getBottomRight();
 }

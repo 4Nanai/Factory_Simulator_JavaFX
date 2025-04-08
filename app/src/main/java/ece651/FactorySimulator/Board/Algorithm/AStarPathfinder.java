@@ -56,7 +56,7 @@ public class AStarPathfinder {
     }
 
     /**
-     * Requires start and goal within bounds and not on edge for dimension provider
+     * Requires start and goal within bounds and preferably not on edge for dimension provider
      * calculates an optimal path
      * @param start Starting coordinate
      * @param goal ending coordinate

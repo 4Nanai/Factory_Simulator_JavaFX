@@ -11,11 +11,13 @@ public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvid
         this.board = board;
     }
 
-    //For the dimension provider methods, due to limitations with the SimulationBoard, we are representing the
-    //rectangle base on the board's width and
+    //For the dimension provider methods, we are representing a rectangle from (0,0) to  (height-1, width-1)
+    // relies on promises from SimulationBoard being respected (positive width height), everything within bounds
 
     @Override
     public boolean isWithinBounds(Coordinate coordinate) {
+//        return coordinate.getRow() >= 0 && coordinate.getColumn() >= 0
+//                && coordinate.getRow()<board.
         return false;
     }
 
