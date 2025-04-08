@@ -69,7 +69,14 @@ public class Storage extends Building {
         isBusy = false;
 
         // Check if periodic restocking request should be made
-        if (shouldMakeRequest(GLOBAL_TIME)) {
+        boolean timeForPeriodicalRequest = shouldMakeRequest(GLOBAL_TIME);
+
+        // Check if it needs to restock due to existing requests and 0 item in stock
+        boolean needDueToZeroStock = !waitingRequest.isEmpty()
+                && resources.getOrDefault(itemTypeStored, 0) == 0;
+
+
+        if (timeForPeriodicalRequest || needDueToZeroStock) {
             createRestockRequest();
         }
 
@@ -230,8 +237,27 @@ public class Storage extends Building {
         }
     }
 
+    @Override
+    public int getWaitingQueueSize() {
+        int numItemsInStock = resources.getOrDefault(itemTypeStored, 0);
+        if (numItemsInStock == 0) {
+            return waitingRequest.size();
+        } else {
+            return -numItemsInStock;
+        }
+    }
+
+    @Override
+    public int calculateTotalLatency() {
+        int numItemsInStock = resources.getOrDefault(itemTypeStored, 0);
+        if (numItemsInStock == 0) {
+            return calculateTotalLatency();
+        } else {
+            int latency = getIngredientLatency(itemTypeStored);
+            return -(latency * numItemsInStock);
+        }
+    }
 
 
-    // TODO: Override getWaitingQueueSize() - Implement qlen policy behavior.
-    // TODO: Override calculateTotalLatency() - Implement simplelat policy behavior.
+
 }
