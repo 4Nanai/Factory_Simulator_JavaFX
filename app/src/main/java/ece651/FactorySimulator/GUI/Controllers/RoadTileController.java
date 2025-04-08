@@ -8,6 +8,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 public class RoadTileController extends BaseTileController {
     // Enum for the different road directions
@@ -23,40 +25,54 @@ public class RoadTileController extends BaseTileController {
 
     // Direction indicators
     @FXML
-    private Text upIn;
+    private Text up_in;
     @FXML
-    private Text upOut;
+    private Text up_out;
     @FXML
-    private Text downIn;
+    private Text down_in;
     @FXML
-    private Text downOut;
+    private Text down_out;
     @FXML
-    private Text leftIn;
+    private Text left_in;
     @FXML
-    private Text leftOut;
+    private Text left_out;
     @FXML
-    private Text rightIn;
+    private Text right_in;
     @FXML
-    private Text rightOut;
+    private Text right_out;
+
+    private Map<Direction, Text> directionIndicators;
 
     // Placement mode flag
     private boolean inPlacementMode = false;
 
+    private void initiaizeDirectionIndicators() {
+        directionIndicators = new HashMap<>();
+        directionIndicators.put(Direction.UP_IN, up_in);
+        directionIndicators.put(Direction.UP_OUT, up_out);
+        directionIndicators.put(Direction.DOWN_IN, down_in);
+        directionIndicators.put(Direction.DOWN_OUT, down_out);
+        directionIndicators.put(Direction.LEFT_IN, left_in);
+        directionIndicators.put(Direction.LEFT_OUT, left_out);
+        directionIndicators.put(Direction.RIGHT_IN, right_in);
+        directionIndicators.put(Direction.RIGHT_OUT, right_out);
+    }
+
     @FXML
     public void initialize() {
+        initiaizeDirectionIndicators();
         deactivateAllDirections();
     }
 
-    // Methods to activate/deactivate direction indicators
     public void activateDirection(Direction direction) {
-        Text indicator = getIndicatorForDirection(direction);
+        Text indicator = directionIndicators.get(direction);
         if (indicator != null) {
             indicator.getStyleClass().add("active");
         }
     }
 
     public void deactivateDirection(Direction direction) {
-        Text indicator = getIndicatorForDirection(direction);
+        Text indicator = directionIndicators.get(direction);
         if (indicator != null) {
             indicator.getStyleClass().remove("active");
         }
@@ -79,20 +95,6 @@ public class RoadTileController extends BaseTileController {
 
     public boolean isInPlacementMode() {
         return inPlacementMode;
-    }
-
-    private Text getIndicatorForDirection(Direction direction) {
-        switch (direction) {
-            case UP_IN: return upIn;
-            case UP_OUT: return upOut;
-            case DOWN_IN: return downIn;
-            case DOWN_OUT: return downOut;
-            case LEFT_IN: return leftIn;
-            case LEFT_OUT: return leftOut;
-            case RIGHT_IN: return rightIn;
-            case RIGHT_OUT: return rightOut;
-            default: return null;
-        }
     }
 
     public static ControlPairs<RoadTileController> createInstance() throws IOException {
