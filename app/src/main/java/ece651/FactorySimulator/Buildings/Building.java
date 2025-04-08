@@ -15,7 +15,7 @@ import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.*;
 import ece651.FactorySimulator.Resources.PipeStatus;
-import ece651.FactorySimulator.Resources.ResourcePipeline;
+import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 
 import java.util.*;
@@ -56,7 +56,7 @@ public class Building implements ISteppable, IPlaceable {
     protected List<Integer> workingRequest = new ArrayList<>(1);
 
     @JsonProperty("resource_pipeline")
-    protected List<ResourcePipeline> resourcePipelines = new ArrayList<>();
+    protected List<ResourcePipe> resourcePipes = new ArrayList<>();
 
     @JsonProperty("resources")
     // The map of resources
@@ -705,7 +705,7 @@ public class Building implements ISteppable, IPlaceable {
         // Check if the workingRequest list is empty
         // If it is empty, return
         if (workingRequest.isEmpty()) {
-            if (!resourcePipelines.isEmpty()) stepPipes(GLOBAL_TIME);
+            if (!resourcePipes.isEmpty()) stepPipes(GLOBAL_TIME);
             return;
         }
 
@@ -733,7 +733,7 @@ public class Building implements ISteppable, IPlaceable {
 
             // attach new ResourcePipeline and step forward all pipelines
             Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
-            resourcePipelines.add(new ResourcePipeline(request, this.getCoordinate(), sourceFactory.getCoordinate(), data));
+            resourcePipes.add(new ResourcePipe(request, this.getCoordinate(), sourceFactory.getCoordinate(), data));
             stepPipes(GLOBAL_TIME);
 
             // publish ingredient delivered event
@@ -742,10 +742,10 @@ public class Building implements ISteppable, IPlaceable {
 
     }
 
-    private void stepPipes(int GLOBAL_TIME) {
-        Iterator<ResourcePipeline> iterator = this.resourcePipelines.iterator();
+    protected void stepPipes(int GLOBAL_TIME) {
+        Iterator<ResourcePipe> iterator = this.resourcePipes.iterator();
         while (iterator.hasNext()) {
-            ResourcePipeline pipeline = iterator.next();
+            ResourcePipe pipeline = iterator.next();
             pipeline.deliverResource(GLOBAL_TIME);
             if (pipeline.getStatus() == PipeStatus.ARRIVED) {
                 Building destination = data.getExactBuilding(pipeline.getDestination());
@@ -910,12 +910,12 @@ public class Building implements ISteppable, IPlaceable {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Building building = (Building) o;
-        return isBusy == building.isBusy && Objects.equals(name, building.name) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources) && Objects.equals(resourcePipelines, building.resourcePipelines);
+        return isBusy == building.isBusy && Objects.equals(name, building.name) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources) && Objects.equals(resourcePipes, building.resourcePipes);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, resourcePipelines);
+        return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, resourcePipes);
     }
 
 }
