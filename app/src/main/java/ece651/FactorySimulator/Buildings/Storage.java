@@ -7,6 +7,7 @@ import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.Resources.ResourcePipe;
 
 
 public class Storage extends Building {
@@ -193,7 +194,11 @@ public class Storage extends Building {
                 }
 
                 Building source = data.getExactBuilding(request.getSourceFactoryName());
-                source.addResource(itemTypeStored);
+                // source.addResource(itemTypeStored);
+                // Use resource pipe to deliver the resource
+                this.resourcePipes.add(new ResourcePipe(request, this.getCoordinate(), source.getCoordinate(), data));
+                stepPipes(GLOBAL_TIME);
+
                 postIngredientDeliveredEvent(itemTypeStored, GLOBAL_TIME, source);
             }
         }
