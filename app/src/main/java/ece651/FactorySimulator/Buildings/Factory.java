@@ -7,7 +7,6 @@ import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Types.Type;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 
@@ -69,23 +68,16 @@ public class Factory extends Building{
     // TODO: Storage类中可能能够重用此方法
     public List<String> findBuildingsProvidingRecipes() {
         Type currentType = this.getType();
-        List<String> result = new ArrayList<>();
+        List<String> result;
 
-        // Iterate through all recipes of the current type
-        for (String recipeName : currentType.getRecipesName()) {
-            // Get the ingredient names for the recipe
-            List<String> ingredients = getRecipe(recipeName).getIngredients();
-
-            // Check if any building can provide the required ingredients
-            for (String ingredient : ingredients) {
-                for (Building building : data.getBuildings()) {
-                    if (building.canProvideIngredient(ingredient) && !sourcesName.contains(building.name)) {
-                        result.add(building.name);
-                        break; // Stop checking once a building is found
-                    }
-                }
-            }
-        }
+        // Iterate through all recipes of the current type and find buildings providing required ingredients
+        result = currentType.getRecipesName().stream()
+            .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
+            .flatMap(ingredient -> data.getBuildings().stream()
+                .filter(building -> building.canProvideIngredient(ingredient) && !sourcesName.contains(building.name))
+                .map(Building::getName)
+            )
+            .toList();
 
         return result;
     }
