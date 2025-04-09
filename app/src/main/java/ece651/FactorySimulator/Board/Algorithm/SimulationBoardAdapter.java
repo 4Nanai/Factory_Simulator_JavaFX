@@ -30,7 +30,7 @@ public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvid
 
     @Override
     public Coordinate getBottomRight() {
-        return new Coordinate(board.getWidth() - 1, board.getHeight() - 1);
+        return new Coordinate(board.getHeight() - 1, board.getWidth() - 1);
     }
 
     @Override
@@ -66,8 +66,8 @@ public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvid
     @Override
     public int getCostFinalStep(Coordinate from, Coordinate to) {
         int candidate = getCost(from, to);
-        // if "to" has a building return 1
-        if (!board.getPlaceableAt(to).isPassable()){
+        // if "to" has a building return 1 (!= null to prevent null pointer error)
+        if (board.getPlaceableAt(to) != null && !(board.getPlaceableAt(to).isPassable())) {
             return 1;
         }
         return candidate;
