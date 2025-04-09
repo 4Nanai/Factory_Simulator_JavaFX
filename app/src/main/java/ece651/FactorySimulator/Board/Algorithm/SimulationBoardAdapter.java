@@ -1,6 +1,8 @@
 package ece651.FactorySimulator.Board.Algorithm;
 
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 
 public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvider{
@@ -16,29 +18,59 @@ public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvid
 
     @Override
     public boolean isWithinBounds(Coordinate coordinate) {
-//        return coordinate.getRow() >= 0 && coordinate.getColumn() >= 0
-//                && coordinate.getRow()<board.
-        return false;
+        return coordinate.getRow() >= 0 && coordinate.getColumn() >= 0
+                && coordinate.getRow()<board.getHeight() && coordinate.getColumn()<board.getWidth();
+
     }
 
     @Override
     public Coordinate getTopLeft() {
-        return null;
+        return new Coordinate(0,0);
     }
 
     @Override
     public Coordinate getBottomRight() {
-        return null;
+        return new Coordinate(board.getWidth() - 1, board.getHeight() - 1);
     }
 
     @Override
     public int getCost(Coordinate from, Coordinate to) {
-        return 0;
+        Coordinate dir = to.subtract(from);
+        // from to not neighbor
+        if (!AStarPathfinder.DIRECTIONS.contains(dir)) {
+            throw new IllegalArgumentException("Not a valid direction");
+        }
+        // out of bound penalty inf(doesn't matter)
+        if ((!isWithinBounds(to))||(!isWithinBounds(from))) {
+            return Integer.MAX_VALUE;
+        }
+        IPlaceable target = board.getPlaceableAt(to);
+        // empty grid penalty 1
+        if (target == null) {
+            return 1;
+        }
+        // not passable (building)
+        if (!target.isPassable()){
+            return Integer.MAX_VALUE;
+        }
+        // cast to passable
+        IPassable passable_target = target.getPassable();
+        if (passable_target.canBeConnected(from)){
+            return 0;
+        }
+        else {
+            return Integer.MAX_VALUE;
+        }
     }
 
     @Override
     public int getCostFinalStep(Coordinate from, Coordinate to) {
-        return 0;
+        int candidate = getCost(from, to);
+        // if "to" has a building return 1
+        if (!board.getPlaceableAt(to).isPassable()){
+            return 1;
+        }
+        return candidate;
     }
 
 }
