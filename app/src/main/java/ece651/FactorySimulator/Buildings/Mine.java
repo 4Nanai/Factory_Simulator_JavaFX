@@ -54,6 +54,12 @@ public class Mine extends Building{
         return mineName.contains(recipeName);
     }
 
+    @Override
+    public List<Building> checkSourceAvailableForIngredient(String recipeName) {
+        // Mine does not have any upstream buildings
+        return null;
+    }
+
     /**
      * Mine step for FIFO (default) policy
      */

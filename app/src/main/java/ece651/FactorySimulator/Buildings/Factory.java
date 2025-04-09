@@ -99,6 +99,18 @@ public class Factory extends Building{
     }
 
     /**
+     * Check that every ingredient in the current building has
+     * at least one source that can provide the ingredient.
+     *
+     * @return true if the building is ready to continue, false otherwise
+     */
+    @Override
+    public boolean isReadyToContinue() {
+        // TODO: 对所有原料调用checkSourceAvailableForIngredient检查返回空列表
+        return false;
+    }
+
+    /**
      * Accept a visitor to visit the placeable.
      * @param visitor the visitor to visit the placeable
      */

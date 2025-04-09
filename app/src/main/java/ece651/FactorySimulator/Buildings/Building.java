@@ -146,6 +146,30 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     /**
+     * Check if the building still need to connect to at least one source
+     * that can provide the recipe.
+     * @param recipeName the name of the recipe (ingredient)
+     * @return empty list if there is at least one source that can provide the recipe,
+     *         otherwise return the list of sources that can provide the recipe
+     */
+    @JsonIgnore
+    public List<Building> checkSourceAvailableForIngredient(String recipeName) {
+        // TODO: 检查某个原料是否已经有至少一个来源
+        // TODO: Storage类中可能需要重写此方法
+        return null;
+    }
+
+    /**
+     * Check that every ingredient in the current building has
+     * at least one source that can provide the ingredient.
+     * @return true if the building is ready to continue, false otherwise
+     */
+    @JsonIgnore
+    public boolean isReadyToContinue() {
+        return true;
+    }
+
+    /**
      * Gets the mine instance according to mine's name.
      * @param name the name of the mine
      * @return the mine instance
