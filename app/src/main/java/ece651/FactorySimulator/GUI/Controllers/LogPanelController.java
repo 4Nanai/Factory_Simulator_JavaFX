@@ -3,8 +3,11 @@ package ece651.FactorySimulator.GUI.Controllers;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import javafx.animation.TranslateTransition;
 import javafx.application.Platform;
+import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
+import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleBooleanProperty;
+import javafx.beans.property.SimpleDoubleProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Bounds;
@@ -29,6 +32,8 @@ public class LogPanelController extends BorderPane {
     @FXML
     private BorderPane collapsedView;
 
+    DoubleProperty parentHeight = new SimpleDoubleProperty();
+
     @FXML
     private Label latestMessageLabel;
 
@@ -43,11 +48,9 @@ public class LogPanelController extends BorderPane {
     @FXML
     private void initialize() {
         initializeMessagePanel();
-
-        collapsedView.setOnMouseClicked(e -> toggleExpansion());
-        collapsedView.prefHeightProperty().bind(latestMessageLabel.heightProperty().add(10));
-
         updateCollapsedLabelContent();
+        collapsedView.setOnMouseClicked(e -> toggleExpansion());
+        //collapsedView.prefHeightProperty().bind(latestMessageLabel.heightProperty().add(10));
     }
 
     private void initializeMessagePanel() {
@@ -84,14 +87,14 @@ public class LogPanelController extends BorderPane {
         floatingPanel.setMaxWidth(Double.MAX_VALUE);
 
         StackPane.setAlignment(floatingPanel, Pos.BOTTOM_CENTER);
-        StackPane.setMargin(floatingPanel, new Insets(0, 0, collapsedView.getHeight() + 10, 0));
+        //StackPane.setMargin(floatingPanel, new Insets(0, 0, collapsedView.getMinHeight(), 0));
 
         overlayContainer.getChildren().add(floatingPanel);
     }
 
     public void toggleExpansion() {
         if (expanded.get()) {
-            TranslateTransition transition = new TranslateTransition(Duration.millis(250), floatingPanel);
+            TranslateTransition transition = new TranslateTransition(Duration.millis(100), floatingPanel);
             transition.setToY(EXPANDED_HEIGHT);
             transition.setOnFinished(e -> {
                 floatingPanel.setVisible(false);
@@ -99,18 +102,17 @@ public class LogPanelController extends BorderPane {
             transition.play();
         } else {
             floatingPanel.setVisible(true);
+            scrollPane.setPrefHeight(EXPANDED_HEIGHT);
 
 //            Platform.runLater(() -> {
 //                Bounds bounds = collapsedView.localToScene(collapsedView.getBoundsInLocal());
 //                double bottomMargin = overlayContainer.getHeight() - bounds.getMinY();
-//                StackPane.setMargin(floatingPanel, new Insets(0, 0, bottomMargin, 0));
+//                StackPane.setMargin(floatingPanel, new Insets(0, 0, bottomMargin -20, 0));
 //            });
 
-            scrollPane.setPrefHeight(EXPANDED_HEIGHT);
-
-            TranslateTransition transition = new TranslateTransition(Duration.millis(250), floatingPanel);
+            TranslateTransition transition = new TranslateTransition(Duration.millis(100), floatingPanel);
             transition.setFromY(EXPANDED_HEIGHT);
-            transition.setToY(-(collapsedView.getHeight() - 10));
+            transition.setToY(-(collapsedView.getMinHeight() + 8));
             transition.play();
 
             scrollPane.setVvalue(1.0);

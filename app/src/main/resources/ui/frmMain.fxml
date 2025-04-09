@@ -1,48 +1,48 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.Button?>
-<?import javafx.scene.control.ComboBox?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.GridPane?>
-<?import javafx.scene.layout.HBox?>
-<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
-<VBox spacing="10" alignment="CENTER" xmlns="http://javafx.com/javafx"
-      xmlns:fx="http://javafx.com/fxml"
-      fx:controller="ece651.FactorySimulator.GUI.Controllers.MainController">
-    <padding>
-        <Insets top="20" right="20" bottom="20" left="20" />
-    </padding>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ece651.FactorySimulator.GUI.Controllers.MainController"
+            fx:id="mainContent">
 
-    <Label text="Road Block Test Grid (3x3)" style="-fx-font-size: 18px; -fx-font-weight: bold;" />
-
-    <!-- The 3x3 grid for road blocks -->
-    <GridPane fx:id="roadGrid" alignment="CENTER" hgap="5" vgap="5">
-        <!-- Road blocks will be added programmatically -->
-    </GridPane>
-
-    <VBox spacing="10" alignment="CENTER" style="-fx-padding: 15 0 0 0;">
-        <Label text="Controls" style="-fx-font-size: 16px; -fx-font-weight: bold;" />
-
-        <HBox spacing="10" alignment="CENTER">
-            <Label text="Selected Block:" />
-            <Label fx:id="selectedBlockLabel" text="None" />
+    <top>
+        <HBox styleClass="top-toolbar" maxHeight="50">
+            <HBox styleClass="left-toolbar" HBox.hgrow="NEVER">
+                <Label fx:id="lblCurrentStep" text="Current Step: 0" styleClass="step-label"/>
+                <Button fx:id="btnStep" text="Step" styleClass="action-button"/>
+                <Button fx:id="btnFinish" text="Finish" styleClass="action-button"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="right-toolbar" HBox.hgrow="NEVER">
+                <Button fx:id="btnBuilding" text="Building" styleClass="action-button"/>
+                <Button fx:id="btnRouting" text="Routing" styleClass="action-button"/>
+                <Button fx:id="btnLoad" text="Load" styleClass="action-button"/>
+                <Button fx:id="btnSave" text="Save" styleClass="action-button"/>
+                <Button fx:id="btnSettings" text="Settings" styleClass="action-button"/>
+            </HBox>
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
         </HBox>
+    </top>
 
-        <HBox spacing="10" alignment="CENTER">
-            <Label text="Direction:" />
-            <ComboBox fx:id="directionComboBox" prefWidth="150" />
-        </HBox>
+    <center>
+        <StackPane fx:id="boardContainer" styleClass="board-container" VBox.vgrow="ALWAYS"/>
+    </center>
 
-        <HBox spacing="10" alignment="CENTER">
-            <Button fx:id="activateButton" text="Activate Direction" onAction="#handleActivateDirection" disable="true" />
-            <Button fx:id="deactivateButton" text="Deactivate Direction" onAction="#handleDeactivateDirection" disable="true" />
+    <bottom>
+        <HBox fx:id="bottomStrip" styleClass="bottom-strip" maxHeight="50">
+            <StackPane fx:id="hintContainer" styleClass="hint-container" HBox.hgrow="ALWAYS">
+                <Label fx:id="lblHint" text="Operation hints will show here..." styleClass="hint-label"/>
+            </StackPane>
+            <StackPane fx:id="logPanelContainer" HBox.hgrow="ALWAYS"/>
+            <padding>
+                <Insets top="2" right="2" bottom="2" left="2"/>
+            </padding>
         </HBox>
-
-        <HBox spacing="10" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
-            <Button fx:id="placementModeButton" text="Toggle Placement Mode" onAction="#handleTogglePlacementMode" disable="true" />
-            <Button fx:id="resetButton" text="Reset All" onAction="#handleResetAll" />
-        </HBox>
-    </VBox>
-</VBox>
+    </bottom>
+</BorderPane>

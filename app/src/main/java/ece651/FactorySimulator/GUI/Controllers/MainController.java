@@ -1,131 +1,180 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
 import ece651.FactorySimulator.GUI.ControlPairs;
-import javafx.collections.FXCollections;
+import ece651.FactorySimulator.GUI.Events.OnTileClicked;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
-import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.StackPane;
+import javafx.scene.Node;
+import javafx.scene.layout.BorderPane;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.List;
 
 public class MainController {
 
     @FXML
-    private GridPane roadGrid;
-    @FXML
-    private Label selectedBlockLabel;
-    @FXML
-    private ComboBox<RoadTileController.Direction> directionComboBox;
-    @FXML
-    private Button activateButton;
-    @FXML
-    private Button deactivateButton;
-    @FXML
-    private Button placementModeButton;
-    @FXML
-    private Button resetButton;
-
-    private List<RoadTileController> roadControllers = new ArrayList<>();
-    private RoadTileController selectedController = null;
-    private int selectedRow = -1;
-    private int selectedCol = -1;
+    private BorderPane mainContent;
 
     @FXML
-    public void initialize() {
-        setupRoadGrid();
+    private Label lblCurrentStep;
 
-        directionComboBox.setItems(FXCollections.observableArrayList(RoadTileController.Direction.values()));
+    @FXML
+    private Button btnStep;
+
+    @FXML
+    private Button btnFinish;
+
+    @FXML
+    private Button btnBuilding;
+
+    @FXML
+    private Button btnRouting;
+
+    @FXML
+    private Button btnLoad;
+
+    @FXML
+    private Button btnSave;
+
+    @FXML
+    private Button btnSettings;
+
+    @FXML
+    private StackPane boardContainer;
+
+    @FXML
+    private Label lblHint;
+
+    @FXML
+    private StackPane hintContainer;
+
+    @FXML
+    private StackPane logPanelContainer;
+
+    @FXML
+    private HBox topToolbar;
+
+    @FXML
+    private HBox bottomStrip;
+
+    private ControlPairs<BoardController> boardPair;
+    private ControlPairs<LogPanelController> logPanelPair;
+
+    private int currentStep = 0;
+
+    @FXML
+    public void initialize() throws IOException {
+        setupPercentageBasedSizing();
+
+        boardPair = BoardController.createInstance(100, 50);
+        setBoardNode(boardPair.getNode());
+        logPanelPair = LogPanelController.createInstance();
+        setLogPanelNode(logPanelPair.getNode());
+
+        btnStep.setOnAction(this::onStepClicked);
+        btnFinish.setOnAction(this::onFinishClicked);
+        btnBuilding.setOnAction(this::onBuildingClicked);
+        btnRouting.setOnAction(this::onRoutingClicked);
+        btnLoad.setOnAction(this::onLoadClicked);
+        btnSave.setOnAction(this::onSaveClicked);
+        btnSettings.setOnAction(this::onSettingsClicked);
+        boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
     }
 
-    private void setupRoadGrid() {
-        for (int row = 0; row < 3; row++) {
-            for (int col = 0; col < 3; col++) {
-                try {
-                    ControlPairs<RoadTileController> tile = RoadTileController.createInstance();
-                    roadControllers.add(tile.getController());
+    private void setupPercentageBasedSizing() {
+        bottomStrip.widthProperty().addListener((obs, oldVal, newVal) -> {
+            double width = newVal.doubleValue();
+            double effectiveWidth = width - 20;
+            double halfWidth = effectiveWidth / 2;
 
-                    // Setup click handling for this road block
-                    final int finalRow = row;
-                    final int finalCol = col;
-                    tile.getNode().setOnMouseClicked(event -> selectRoadBlock(finalRow, finalCol, tile.getController()));
-
-                    // Add to the grid
-                    roadGrid.add(tile.getNode(), col, row);
-                } catch (IOException e) {
-                    e.printStackTrace();
-                }
-            }
-        }
+            hintContainer.setPrefWidth(halfWidth);
+            hintContainer.setMaxWidth(halfWidth);
+            logPanelContainer.setPrefWidth(halfWidth);
+            logPanelContainer.setMaxWidth(halfWidth);
+        });
     }
 
-    private void selectRoadBlock(int row, int col, RoadTileController controller) {
-        // Update selection
-        selectedController = controller;
-        selectedRow = row;
-        selectedCol = col;
-
-        // Update UI to reflect selection
-        selectedBlockLabel.setText("Row " + row + ", Col " + col);
-
-        // Enable the buttons now that a block is selected
-        activateButton.setDisable(false);
-        deactivateButton.setDisable(false);
-        placementModeButton.setDisable(false);
-
-        // Visual feedback - reset all blocks to normal first
-        for (RoadTileController ctrl : roadControllers) {
-            if (ctrl.isInPlacementMode()) {
-                ctrl.setPlacementMode(false);
-            }
-        }
+    private void updateStep(int step, boolean finished) {
+        lblCurrentStep.setText((finished ? "Simulation Finished" : "Current Step") + ": " + step);
     }
 
-    @FXML
-    public void handleActivateDirection() {
-        if (selectedController != null && directionComboBox.getValue() != null) {
-            selectedController.activateDirection(directionComboBox.getValue());
-        }
+    private void updateHint(String hint) {
+        lblHint.setText(hint);
     }
 
-    @FXML
-    public void handleDeactivateDirection() {
-        if (selectedController != null && directionComboBox.getValue() != null) {
-            selectedController.deactivateDirection(directionComboBox.getValue());
-        }
+    private void setBoardNode(Node boardNode) {
+        boardContainer.getChildren().clear();
+        boardContainer.getChildren().add(boardNode);
     }
 
-    @FXML
-    public void handleTogglePlacementMode() {
-        if (selectedController != null) {
-            boolean newState = !selectedController.isInPlacementMode();
-            selectedController.setPlacementMode(newState);
-
-            // Update the button text
-            placementModeButton.setText(newState ? "Disable Placement Mode" : "Enable Placement Mode");
-        }
+    private void setLogPanelNode(Node logPanelNode) {
+        logPanelContainer.getChildren().clear();
+        logPanelContainer.getChildren().add(logPanelNode);
     }
 
-    @FXML
-    public void handleResetAll() {
-        for (RoadTileController controller : roadControllers) {
-            controller.deactivateAllDirections();
-            controller.setPlacementMode(false);
-        }
+    private void log(LogPanelController.LogLevel level, String message) {
+        logPanelPair.getController().addMessage(level, message);
+    }
 
-        // Reset selection
-        selectedController = null;
-        selectedRow = -1;
-        selectedCol = -1;
-        selectedBlockLabel.setText("None");
+    public void setLogPanelOverlayContainer(StackPane overlayContainer) {
+        logPanelPair.getController().setOverlayContainer(overlayContainer);
+    }
 
-        // Reset UI controls
-        activateButton.setDisable(true);
-        deactivateButton.setDisable(true);
-        placementModeButton.setDisable(true);
-        placementModeButton.setText("Toggle Placement Mode");
+    public static ControlPairs<MainController> createInstance() throws IOException {
+        FXMLLoader loader = new FXMLLoader(MainController.class.getResource("/ui/frmMain.fxml"));
+        Node node = loader.load();
+        MainController controller = loader.getController();
+        return new ControlPairs<>(node, controller);
+    }
+
+
+    // ============= Application Logic ==============
+
+    private void onStepClicked(ActionEvent event) {
+        log(LogPanelController.LogLevel.INFO, "Step button clicked");
+        currentStep++;
+        updateStep(currentStep, false);
+    }
+
+    private void onFinishClicked(ActionEvent event) {
+        log(LogPanelController.LogLevel.INFO, "Finish button clicked");
+        updateStep(currentStep, true);
+    }
+
+    private void onBuildingClicked(ActionEvent event) {
+        log(LogPanelController.LogLevel.INFO, "Building button clicked");
+        updateHint("Select a tile to build on.");
+    }
+
+    private void onRoutingClicked(ActionEvent event) {
+        log(LogPanelController.LogLevel.INFO, "Routing button clicked");
+        updateHint("Select a tile to route.");
+    }
+
+    private void onLoadClicked(ActionEvent event) {
+        log(LogPanelController.LogLevel.INFO, "Load button clicked");
+        updateHint("Loading simulation...");
+    }
+
+    private void onSaveClicked(ActionEvent event) {
+        log(LogPanelController.LogLevel.INFO, "Save button clicked");
+        updateHint("Saving simulation...");
+    }
+
+    private void onSettingsClicked(ActionEvent event) {
+        log(LogPanelController.LogLevel.INFO, "Settings button clicked");
+        updateHint("Opening settings...");
+    }
+
+    private void onBoardTileClicked(OnTileClicked event) {
+        String msg = "Clicked on tile at " + event.getContent().getCoord().getColumn()
+                + ", " + event.getContent().getCoord().getRow() + " is "
+                + (event.getContent().getControlPairs() != null
+                ? event.getContent().getControlPairs().getController().getClass().toString() : "null");
+        log(LogPanelController.LogLevel.INFO, msg);
     }
 }
