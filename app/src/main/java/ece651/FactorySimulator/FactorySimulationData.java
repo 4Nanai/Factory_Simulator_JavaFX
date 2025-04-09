@@ -8,6 +8,7 @@ import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.BuildingFactory;
 import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.DefaultSourceSelectionPolicyAdaptor;
@@ -53,6 +54,9 @@ public class FactorySimulationData {
 
     @JsonProperty("uid_generator")
     private final UidGenerator uidGenerator;
+
+    @JsonIgnore
+    private IEventProducer eventQueue = null;
 
     @JsonProperty("default_recipe_selection_policy")
     private DefaultRecipeSelectionPolicyAdaptor defaultRecipeSelectionPolicy;
@@ -136,6 +140,16 @@ public class FactorySimulationData {
     // Get uid generator
     public UidGenerator getUidGenerator() {
         return uidGenerator;
+    }
+
+    // Get event queue
+    public IEventProducer getEventQueue() {
+        return eventQueue;
+    }
+
+    // Set event queue
+    public void setEventQueue(IEventProducer eventQueue) {
+        this.eventQueue = eventQueue;
     }
 
     // Get building by name

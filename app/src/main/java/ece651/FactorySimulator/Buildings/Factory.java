@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
+import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Types.Type;
 
@@ -27,6 +28,8 @@ public class Factory extends Building{
         this.row = coordinate.getRow();
         this.column = coordinate.getColumn();
         this.data = data;
+        this.eventQueue = data.getEventQueue();
+        BuildingBuilder.setDefaultPolicies(data, this);
     }
 
     /**
@@ -70,7 +73,7 @@ public class Factory extends Building{
         Type currentType = this.getType();
         List<String> result;
 
-        // Iterate through all recipes of the current type and find buildings providing required ingredients
+        // find buildings providing required ingredients
         result = currentType.getRecipesName().stream()
             .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
             .flatMap(ingredient -> data.getBuildings().stream()

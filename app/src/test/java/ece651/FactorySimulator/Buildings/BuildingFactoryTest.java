@@ -4,7 +4,9 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.JsonUtility;
+import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
+import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -61,10 +63,26 @@ class BuildingFactoryTest {
     void testBuildFactoryAndAddSourceToFactory() {
         BuildingType factoryType = factoryBuildingType.get(0);
         Factory factory = (Factory) assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factorySimulationData));
-        factory.addSourceToFactory("Hi");
-        factory.addSourceToFactory("Ha");
         assertThrows(IllegalArgumentException.class, () -> factory.addSourceToFactory("myFactory"));
         assertThrows(IllegalArgumentException.class, () -> factory.addSourceToFactory("D"));
+
+        UserRequest request = new UserRequest("door", "myFactory", 12, factorySimulationData);
+        assertThrows(IllegalArgumentException.class, () -> factorySimulationData.addUserRequestToPendingList(request));
+        assertDoesNotThrow(() -> factory.addSourceToFactory("Hi"));
+        assertDoesNotThrow(() -> factory.addSourceToFactory("Ha"));
+        assertDoesNotThrow(() -> factory.addSourceToFactory("W"));
+        assertDoesNotThrow(() -> factorySimulationData.addUserRequestToPendingList(request));
+
+        // Check if work successfully
+        SequenceStepper sequenceStepper = factorySimulationData.getSequenceStepper();
+        sequenceStepper.stepTo(6);
+        assertFalse(factory.isBusy);
+        sequenceStepper.stepTo(7);
+        assertTrue(factory.isBusy);
+        sequenceStepper.stepTo(17);
+        assertTrue(factory.isBusy);
+        sequenceStepper.stepTo(18);
+        assertFalse(factory.isBusy);
     }
 
     @Test
