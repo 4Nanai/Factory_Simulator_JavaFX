@@ -3,11 +3,15 @@ package ece651.FactorySimulator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.BuildingFactory;
 import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Buildings.Info.BuildingTypeMapDeserializer;
+import ece651.FactorySimulator.Buildings.Info.BuildingTypeMapSerializer;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
@@ -44,7 +48,9 @@ public class FactorySimulationData {
     private final List<Request> requests;
     // Building types that user can use to build buildings
     @JsonProperty("building_types")
-    private final List<BuildingType> buildingTypes;
+    @JsonDeserialize(using = BuildingTypeMapDeserializer.class)
+    @JsonSerialize(using = BuildingTypeMapSerializer.class)
+    private final Map<String, BuildingType> buildingTypes;
     // Using BuildingTypes to construct buildings
     @JsonIgnore
     private final BuildingFactory buildingFactory;
@@ -94,7 +100,7 @@ public class FactorySimulationData {
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
-        this.buildingTypes = new ArrayList<>();
+        this.buildingTypes = new HashMap<>();
         this.buildingFactory = new BuildingFactory();
         this.sequenceStepper = new SequenceStepper();
         this.uidGenerator = new UidGenerator();
@@ -123,7 +129,7 @@ public class FactorySimulationData {
     }
 
     // Get list of building types
-    public List<BuildingType> getBuildingTypes() {
+    public Map<String, BuildingType> getBuildingTypes() {
         return buildingTypes;
     }
 

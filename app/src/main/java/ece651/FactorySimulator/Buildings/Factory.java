@@ -123,7 +123,7 @@ public class Factory extends Building{
     }
 
     /**
-     * Check that every ingredient in the current building has
+     * Check that every ingredient needed in the current building has
      * at least one source that can provide the ingredient.
      *
      * @return true if the building is ready to continue, false otherwise

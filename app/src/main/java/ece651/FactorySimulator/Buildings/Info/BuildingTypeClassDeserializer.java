@@ -8,7 +8,7 @@ import ece651.FactorySimulator.Buildings.BuildingType;
 
 import java.io.IOException;
 
-public class BuildingTypeDeserializer extends JsonDeserializer<BuildingType> {
+public class BuildingTypeClassDeserializer extends JsonDeserializer<BuildingType> {
 
     @Override
     public BuildingType deserialize(JsonParser parser, DeserializationContext context) throws IOException {

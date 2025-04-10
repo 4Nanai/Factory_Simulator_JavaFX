@@ -35,7 +35,7 @@ class BuildingTypeTest {
         JsonUtility.serializeToFile(doors1_build_factory_save, factorySimulationData);
         FactorySimulationData saveData = TestUtility.getBuiltData(doors1_build_factory_save, new EventQueue());
         assertNotNull(saveData.getBuildingTypes());
-        BuildingType buildingType = saveData.getBuildingTypes().get(0);
+        BuildingType buildingType = saveData.getBuildingTypes().get("Door Factory");
         assertNotNull(buildingType.getBuildingInfo());
         assertTrue("factory".equalsIgnoreCase(buildingType.getType()));
         BuildingInfo buildingInfo = buildingType.getBuildingInfo();
