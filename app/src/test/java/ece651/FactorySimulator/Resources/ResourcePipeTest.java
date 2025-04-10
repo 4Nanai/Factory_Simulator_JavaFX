@@ -54,10 +54,18 @@ class ResourcePipeTest {
     }
 
     @Test
+    void testDeliverResource() {
+        ResourcePipe pipeline = new ResourcePipe();
+        assertDoesNotThrow(() -> pipeline.deliverResource(0));
+    }
+
+    @Test
     void testEquals() {
         ResourcePipe pipeline1 = new ResourcePipe();
         ResourcePipe pipeline2 = new ResourcePipe();
         assertEquals(pipeline1, pipeline2);
+        assertNotEquals(pipeline1, null);
+        assertNotEquals(pipeline1, new Object());
         assertEquals(pipeline1.hashCode(), pipeline2.hashCode());
     }
 }

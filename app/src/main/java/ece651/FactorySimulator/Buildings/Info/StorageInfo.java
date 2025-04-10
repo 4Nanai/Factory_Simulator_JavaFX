@@ -19,6 +19,13 @@ public class StorageInfo extends BuildingInfo {
         super("Storage");
     }
 
+    public StorageInfo(String itemTypeStored, int capacity, double priority) {
+        super("Storage");
+        this.itemTypeStored = itemTypeStored;
+        this.capacity = capacity;
+        this.priority = priority;
+    }
+
     public String getItemTypeStored() {
         return itemTypeStored;
     }
