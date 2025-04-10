@@ -114,6 +114,9 @@ public abstract class InputValidator {
         chain = new BuildingCoordinateIntegrityValidator(chain);
         chain = new CharacterValidator(chain);
         chain = new UniqueNameValidator(chain);
+        chain = new StorageCapacityValidator(chain);
+        chain = new StoragePriorityValidator(chain);
+        chain = new StorageRecipeMustDefineValidator(chain);
         return chain;
     }
 }
