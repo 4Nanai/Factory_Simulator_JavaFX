@@ -290,4 +290,37 @@ public class BuildingTest {
         Building building = new Building();
         assertFalse(building.canProvideIngredient("ingredient"));
     }
+
+    @Test
+    void testAddSourceToFactory() {
+        Building building = new Building();
+        assertDoesNotThrow(() -> building.addSourceToFactory("SourceA"));
+    }
+
+    @Test
+    void testFindBuildingsProvidingRecipes() {
+        Building building = new Building();
+        List<String> recipes = building.findBuildingsProvidingRecipes();
+        assertTrue(recipes.isEmpty());
+    }
+
+    @Test
+    void testCheckSourceAvailableForIngredient() {
+        Building building = new Building();
+        List<Building> sources = building.checkSourceAvailableForIngredient("IngredientA");
+        assertTrue(sources.isEmpty());
+    }
+
+    @Test
+    void testGetSourceAvailableForIngredient() {
+        Building building = new Building();
+        List<Building> sources = building.getSourceAvailableForIngredient("IngredientA");
+        assertTrue(sources.isEmpty());
+    }
+
+    @Test
+    void testIsReadyToContinue() {
+        Building building = new Building();
+        assertTrue(building.isReadyToContinue());
+    }
 }
