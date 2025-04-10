@@ -46,7 +46,10 @@ public class ResourcePipe implements ISteppable {
             this.pipeLength = path.getPathLength();
             this.pipeLatency = pipeLength + 1;
             this.currentPosition = path.getStartPoint();
-        } catch (IllegalArgumentException ignored) {}
+        } catch (IllegalArgumentException ignored) {
+            // Temporarily ignore the exception
+            // TODO: Exception will be thrown after completion of autowire logic
+        }
         this.destination = request.getSourceFactoryName();
         this.resource = request.getRecipeName();
     }

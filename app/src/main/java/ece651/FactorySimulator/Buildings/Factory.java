@@ -85,10 +85,35 @@ public class Factory extends Building{
      */
     @Override
     public void addSourceToFactory(String sourceName) {
-        if (findBuildingsProvidingRecipes().contains(sourceName)) {
-            this.sourcesName.add(sourceName);
-            return;
+        // Check if this building exists
+        if (data.getBuildingMap().containsKey(sourceName)) {
+            Building building = data.getExactBuilding(sourceName);
+            
+            // Scenario 1: It's a building that provides recipes for this factory
+            if (findBuildingsProvidingRecipes().contains(sourceName)) {
+                this.sourcesName.add(sourceName);
+                return;
+            }
+            
+            // Scenario 2: It's a Storage building - they can always be added as sources
+            if (building instanceof Storage) {
+                this.sourcesName.add(sourceName);
+                return;
+            }
+            
+            // Scenario 3: It's a different building that potentially provides ingredients
+            boolean canProvideAnyIngredient = getType().getRecipesName().stream()
+                .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
+                .anyMatch(building::canProvideIngredient);
+                
+            if (canProvideAnyIngredient) {
+                this.sourcesName.add(sourceName);
+                return;
+            }
+            
+            throw new IllegalArgumentException("Source building " + sourceName + " cannot provide needed ingredients");
         }
+        
         throw new IllegalArgumentException("Source building " + sourceName + " does not exist");
     }
 

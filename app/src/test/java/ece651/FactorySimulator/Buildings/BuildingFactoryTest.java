@@ -27,6 +27,14 @@ class BuildingFactoryTest {
 
     private FactorySimulationData factoryMineSimulationData;
     private Map<String, BuildingType> factoryMineBuildingFactoryMap;
+    
+    // Added for Storage testing
+    private FactorySimulationData storageSimulationData;
+    private BuildingFactory storageBuildingFactory;
+    private BuildingType storageType;
+    
+    public static final String doors1_build_storage = "src/test/resources/BuildBuildingTestFile/doors1_build_storage.json";
+    public static final String doors1_build_storage_success = "src/test/resources/BuildBuildingTestFile/doors1_build_storage_success.json";
 
     @BeforeEach
     void setUp() throws IOException {
@@ -43,6 +51,12 @@ class BuildingFactoryTest {
 
         factoryMineSimulationData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_factory_and_mine, new EventQueue());
         factoryMineBuildingFactoryMap = factoryMineSimulationData.getBuildingTypes();
+        
+        // Initialize Storage data
+        storageSimulationData = TestUtility.getBuiltData(doors1_build_storage, new EventQueue());
+        storageBuildingFactory = storageSimulationData.getBuildingFactory();
+        Map<String, BuildingType> storageBuildingType = storageSimulationData.getBuildingTypes();
+        storageType = storageBuildingType.get("Metal Storage");
     }
 
     @Test
@@ -179,5 +193,62 @@ class BuildingFactoryTest {
         factory.addSourceToFactory(mine.name);
         List<String> list2 = factory.findBuildingsProvidingRecipes();
         assertFalse(list2.contains(mine.getName()));
+    }
+
+    @Test
+    void testBuildStorage() {
+        Building building = assertDoesNotThrow(() -> storageBuildingFactory.createStorage("myStorage", storageType, new Coordinate(1, 1), storageSimulationData));
+        assertTrue(storageSimulationData.getBuildingMap().containsKey(building.getName()));
+        assertTrue(building instanceof Storage);
+        
+        // Test specific Storage properties
+        Storage storage = (Storage) building;
+        assertEquals("metal", storage.getItemTypeStored());
+        assertEquals(50, storage.getCapacity());
+        assertEquals(1.5, storage.getPriority());
+    }
+
+    @Test
+    void testCreateStorageWithInvalidBuildingType() {
+        BuildingType invalidType = new BuildingType("InvalidName", "InvalidType", null);
+        Exception exception = assertThrows(IllegalArgumentException.class, 
+            () -> storageBuildingFactory.createStorage("invalidStorage", invalidType, new Coordinate(1, 1), storageSimulationData));
+        assertEquals("Build Storage invalidStorage failed: buildingType is not Storage or buildingInfo is not StorageInfo", 
+            exception.getMessage());
+    }
+
+    @Test
+    void testBuildStorageAndSave() throws IOException {
+        assertDoesNotThrow(() -> storageBuildingFactory.createStorage("myStorage", storageType, new Coordinate(1, 1), storageSimulationData));
+        JsonUtility.serializeToFile(doors1_build_storage_success, storageSimulationData);
+        FactorySimulationData saveData = TestUtility.getBuiltData(doors1_build_storage_success, new EventQueue());
+        assertEquals(storageSimulationData, saveData);
+    }
+
+    @Test
+    void testStorageAndFactoryInteraction() {
+        // Create a storage building
+        Storage storage = (Storage) assertDoesNotThrow(() -> 
+            storageBuildingFactory.createStorage("myStorage", storageType, new Coordinate(1, 1), factoryMineSimulationData));
+        
+        // Create a factory building 
+        BuildingType factoryType = factoryMineBuildingFactoryMap.get("Door Factory");
+        Factory factory = (Factory) assertDoesNotThrow(() -> 
+            factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(2, 2), factoryMineSimulationData));
+        
+        // Add metal to storage
+        storage.addResource("metal");
+        storage.addResource("metal");
+        
+        // Check if factory can use storage as a source for metal
+        List<Building> metalProviders = factory.checkSourceAvailableForIngredient("metal");
+        assertTrue(metalProviders.contains(storage));
+        
+        // Add storage as a source to factory
+        assertDoesNotThrow(() -> factory.addSourceToFactory(storage.getName()));
+        
+        // After adding source, it should no longer appear in available buildings list
+        List<Building> updatedMetalProviders = factory.checkSourceAvailableForIngredient("metal");
+        assertFalse(updatedMetalProviders.contains(storage));
     }
 }
