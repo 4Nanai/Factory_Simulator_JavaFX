@@ -5,8 +5,8 @@ import ece651.FactorySimulator.Board.SimulationBoard;
 
 import java.util.*;
 public class AStarPathfinder {
-    private DimensionProvider dimProvider;
-    private EdgeCostProvider edgeCostProvider;
+    final private DimensionProvider dimProvider;
+    final private EdgeCostProvider edgeCostProvider;
 
     // 4 directions
     public static final List<Coordinate> DIRECTIONS = List.of(

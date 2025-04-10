@@ -7,7 +7,7 @@ import ece651.FactorySimulator.Board.SimulationBoard;
 
 public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvider{
 
-    private SimulationBoard board;
+    final private SimulationBoard board;
 
     public  SimulationBoardAdapter(SimulationBoard board) {
         this.board = board;
