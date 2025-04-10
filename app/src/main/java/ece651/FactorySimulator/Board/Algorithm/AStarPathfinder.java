@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Board.Algorithm;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Path;
+import ece651.FactorySimulator.Board.SimulationBoard;
 
 import java.util.*;
 public class AStarPathfinder {
@@ -30,6 +31,10 @@ public class AStarPathfinder {
         this.edgeCostProvider = edgeCostProvider;
     }
 
+    public AStarPathfinder(SimulationBoard board){
+        this(new SimulationBoardAdapter(board),new SimulationBoardAdapter(board));
+    }
+
     //TODO: complete this helper
     /**
      * Private method for making a path out of an AStarNode
@@ -43,6 +48,7 @@ public class AStarPathfinder {
         while (curr.parent() != null) {
             // don't do stuff first iteration, endPoint shouldn't be in a Path.path
             if (curr == node){
+                curr = curr.parent();
                 continue;
             }
             res.pushBack(curr.coordinate());

@@ -66,9 +66,9 @@ public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvid
     @Override
     public int getCostFinalStep(Coordinate from, Coordinate to) {
         int candidate = getCost(from, to);
-        // if "to" has a building return 1 (!= null to prevent null pointer error)
+        // if "to" has a building return 0 (!= null to prevent null pointer error)
         if (board.getPlaceableAt(to) != null && !(board.getPlaceableAt(to).isPassable())) {
-            return 1;
+            return 0; // 0 instead of 1 to prevent following along route away from building
         }
         return candidate;
     }

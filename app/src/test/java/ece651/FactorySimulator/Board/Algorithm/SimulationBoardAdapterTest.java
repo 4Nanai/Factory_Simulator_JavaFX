@@ -56,7 +56,7 @@ class SimulationBoardAdapterTest {
         Coordinate from = new Coordinate(1, 1);
 
         assertEquals(Integer.MAX_VALUE, adapter.getCost(from, to));
-        assertEquals(1, adapter.getCostFinalStep(from, to));
+        assertEquals(0, adapter.getCostFinalStep(from, to));
     }
 
     @Test
