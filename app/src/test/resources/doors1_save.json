@@ -194,6 +194,7 @@
     "status" : "PENDING",
     "latency" : 12
   } ],
+  "building_types" : [ ],
   "sequence_stepper" : {
     "timestamp" : 0,
     "observers" : [ ]
@@ -215,11 +216,11 @@
       "policy_name" : "qlen"
     }
   },
-  "board_width" : 30,
-  "board_height" : 30,
+  "board_width" : 31,
+  "board_height" : 31,
   "simulation_board" : {
-    "width" : 30,
-    "height" : 30,
+    "width" : 31,
+    "height" : 31,
     "paths" : [ ]
   }
 }
