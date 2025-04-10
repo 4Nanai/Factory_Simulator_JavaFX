@@ -251,7 +251,7 @@ public class Storage extends Building {
     public int calculateTotalLatency() {
         int numItemsInStock = resources.getOrDefault(itemTypeStored, 0);
         if (numItemsInStock == 0) {
-            return calculateTotalLatency();
+            return super.calculateTotalLatency();
         } else {
             int latency = getIngredientLatency(itemTypeStored);
             return -(latency * numItemsInStock);
