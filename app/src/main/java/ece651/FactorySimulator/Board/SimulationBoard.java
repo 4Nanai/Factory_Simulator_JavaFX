@@ -57,4 +57,12 @@ public class SimulationBoard {
     public void addPath(Path path) {
         paths.add(path);
     }
+
+    public int getWidth() {
+        return width;
+    }
+
+    public int getHeight() {
+        return height;
+    }
 }
