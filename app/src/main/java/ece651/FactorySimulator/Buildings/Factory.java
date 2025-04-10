@@ -68,21 +68,15 @@ public class Factory extends Building{
      * Find all buildings that can provide recipes for the current building.
      * @return a list of building names that can provide recipes
      */
+    @Override
     // TODO: Storage类中可能能够重用此方法
     public List<String> findBuildingsProvidingRecipes() {
-        Type currentType = this.getType();
-        List<String> result;
-
-        // find buildings providing required ingredients
-        result = currentType.getRecipesName().stream()
-            .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
-            .flatMap(ingredient -> data.getBuildings().stream()
-                .filter(building -> building.canProvideIngredient(ingredient) && !sourcesName.contains(building.name))
-                .map(Building::getName)
-            )
-            .toList();
-
-        return result;
+        List<String> result = getType().getRecipesName().stream()
+                .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
+                .flatMap(ingredient -> getSourceAvailableForIngredient(ingredient).stream().map(Building::getName))
+                .toList();
+        // Filter out the buildings that are already in the sourcesName list
+        return result.stream().filter(buildingName -> !sourcesName.contains(buildingName)).toList();
     }
 
     /**
@@ -108,18 +102,26 @@ public class Factory extends Building{
      */
     @Override
     public List<Building> checkSourceAvailableForIngredient(String ingredient) {
-        List<Building> result;
-
-        // find buildings providing required ingredients
-        result = data.getBuildings().stream()
-            .filter(building -> building.canProvideIngredient(ingredient))
-            .toList();
+        List<Building> result = getSourceAvailableForIngredient(ingredient);
 
         if (result.stream().anyMatch(building -> sourcesName.contains(building.getName()))) {
             result = List.of(); // return empty list
         }
 
         return result;
+    }
+
+    /**
+     * Get the list of buildings that can provide the recipe.
+     * @param ingredient the name of the recipe (ingredient)
+     * @return a list of buildings that can provide the recipe
+     */
+    @Override
+    public List<Building> getSourceAvailableForIngredient(String ingredient) {
+        // find buildings providing required ingredients
+        return data.getBuildings().stream()
+            .filter(building -> building.canProvideIngredient(ingredient))
+            .toList();
     }
 
     /**

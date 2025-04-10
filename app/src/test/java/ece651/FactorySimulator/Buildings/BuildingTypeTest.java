@@ -24,6 +24,9 @@ class BuildingTypeTest {
     public static final String doors1_build_mine_save = "src/test/resources/BuildBuildingTestFile/doors1_build_mine_save.json";
     public static final String doors1_build_mine_success = "src/test/resources/BuildBuildingTestFile/doors1_build_mine_success.json";
 
+    public static final String doors1_build_factory_and_mine = "src/test/resources/BuildBuildingTestFile/doors1_build_factory_and_mine.json";
+    public static final String doors1_build_factory_and_mine_success = "src/test/resources/BuildBuildingTestFile/doors1_build_factory_and_mine_success.json";
+
     @BeforeEach
     void setUp() throws IOException {
         factorySimulationData = TestUtility.getBuiltData(doors1_build_factory, new EventQueue());

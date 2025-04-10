@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.Map;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -18,26 +19,30 @@ import static org.junit.jupiter.api.Assertions.*;
 class BuildingFactoryTest {
     private FactorySimulationData factorySimulationData;
     private BuildingFactory factoryBuildingFactory;
-    private Map<String, BuildingType> factoryBuildingType;
     private BuildingType factoryType;
 
     private FactorySimulationData mineSimulationData;
     private BuildingFactory mineBuildingFactory;
-    private Map<String, BuildingType> mineBuildingType;
     private BuildingType mineType;
+
+    private FactorySimulationData factoryMineSimulationData;
+    private Map<String, BuildingType> factoryMineBuildingFactoryMap;
 
     @BeforeEach
     void setUp() throws IOException {
         // Initialize data with necessary values
         factorySimulationData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_factory, new EventQueue());
         factoryBuildingFactory = factorySimulationData.getBuildingFactory();
-        factoryBuildingType = factorySimulationData.getBuildingTypes();
+        Map<String, BuildingType> factoryBuildingType = factorySimulationData.getBuildingTypes();
         factoryType = factoryBuildingType.get("Door Factory");
 
         mineSimulationData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_mine, new EventQueue());
         mineBuildingFactory = mineSimulationData.getBuildingFactory();
-        mineBuildingType = mineSimulationData.getBuildingTypes();
+        Map<String, BuildingType> mineBuildingType = mineSimulationData.getBuildingTypes();
         mineType = mineBuildingType.get("Wood Mine");
+
+        factoryMineSimulationData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_factory_and_mine, new EventQueue());
+        factoryMineBuildingFactoryMap = factoryMineSimulationData.getBuildingTypes();
     }
 
     @Test
@@ -135,5 +140,44 @@ class BuildingFactoryTest {
         assertFalse(factory.isReadyToContinue());
         assertDoesNotThrow(() -> factory.addSourceToFactory("W"));
         assertTrue(factory.isReadyToContinue());
+    }
+
+    @Test
+    void testFactoryAndMine() {
+        BuildingType factoryType = factoryMineBuildingFactoryMap.get("Door Factory");
+        BuildingType mineType = factoryMineBuildingFactoryMap.get("Wood Mine");
+        Building factory = assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factoryMineSimulationData));
+        Building mine = assertDoesNotThrow(() -> mineBuildingFactory.createMine("myMine", mineType, new Coordinate(2, 2), factoryMineSimulationData));
+        assertTrue(factoryMineSimulationData.getBuildingMap().containsKey(factory.getName()));
+        assertTrue(factoryMineSimulationData.getBuildingMap().containsKey(mine.getName()));
+    }
+
+    @Test
+    void testFactoryAndMineSave() throws IOException {
+        BuildingType factoryType = factoryMineBuildingFactoryMap.get("Door Factory");
+        BuildingType mineType = factoryMineBuildingFactoryMap.get("Wood Mine");
+        Building factory = assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factoryMineSimulationData));
+        Building mine = assertDoesNotThrow(() -> mineBuildingFactory.createMine("myMine", mineType, new Coordinate(2, 2), factoryMineSimulationData));
+        factory.addSourceToFactory("Hi");
+        factory.addSourceToFactory("Ha");
+        List<String> buildingListForWood = factory.checkSourceAvailableForIngredient("wood").stream().map(Building::getName).toList();
+        assertTrue(buildingListForWood.contains("W"));
+        assertTrue(buildingListForWood.contains("myMine"));
+        factory.addSourceToFactory("W");
+        factory.addSourceToFactory("myMine");
+        JsonUtility.serializeToFile(BuildingTypeTest.doors1_build_factory_and_mine_success, factoryMineSimulationData);
+    }
+
+    @Test
+    void testFindBuildingsProvidingRecipes() {
+        BuildingType factoryType = factoryMineBuildingFactoryMap.get("Door Factory");
+        BuildingType mineType = factoryMineBuildingFactoryMap.get("Wood Mine");
+        Building factory = assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factoryMineSimulationData));
+        Building mine = assertDoesNotThrow(() -> mineBuildingFactory.createMine("myMine", mineType, new Coordinate(2, 2), factoryMineSimulationData));
+        List<String> list1 = factory.findBuildingsProvidingRecipes();
+        assertTrue(list1.contains(mine.getName()));
+        factory.addSourceToFactory(mine.name);
+        List<String> list2 = factory.findBuildingsProvidingRecipes();
+        assertFalse(list2.contains(mine.getName()));
     }
 }

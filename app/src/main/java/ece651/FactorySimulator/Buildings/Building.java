@@ -155,6 +155,15 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     /**
+     * Find all buildings that can provide recipes for the current building.
+     * @return a list of building names that can provide recipes
+     */
+    public List<String> findBuildingsProvidingRecipes() {
+        // Building does not have any recipes
+        return List.of();
+    }
+
+    /**
      * Check if the building still need to connect to at least one source
      * that can provide the recipe.
      * @param recipeName the name of the recipe (ingredient)
@@ -165,7 +174,14 @@ public class Building implements ISteppable, IPlaceable {
     public List<Building> checkSourceAvailableForIngredient(String recipeName) {
         // TODO: Storage类中可能需要重写此方法
         // Building does not have any ingredients
-        return null;
+        return List.of();
+    }
+
+    @JsonIgnore
+    public List<Building> getSourceAvailableForIngredient(String ingredient) {
+        // TODO: Storage类中可能需要重写此方法
+        // Building does not have any ingredients
+        return List.of();
     }
 
     /**
