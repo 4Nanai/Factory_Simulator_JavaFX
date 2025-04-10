@@ -9,11 +9,11 @@ public class AStarPathfinder {
     final private EdgeCostProvider edgeCostProvider;
 
     // 4 directions
-    public static final List<Coordinate> DIRECTIONS = List.of(
+    public static final List<Coordinate> DIRECTIONS = Collections.unmodifiableList(List.of(
             new Coordinate(0, 1),
             new Coordinate(1, 0),
             new Coordinate(0, -1),
-            new Coordinate(-1, 0)
+            new Coordinate(-1, 0))
     );
 
     /**
