@@ -146,6 +146,15 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     /**
+     * Add a source building to the factory.
+     * @param sourceName the name of the source building
+     */
+    // TODO: Storage类中可能需要重写此方法
+    public void addSourceToFactory(String sourceName) {
+        // Building cannot add any source
+    }
+
+    /**
      * Check if the building still need to connect to at least one source
      * that can provide the recipe.
      * @param recipeName the name of the recipe (ingredient)
@@ -154,8 +163,8 @@ public class Building implements ISteppable, IPlaceable {
      */
     @JsonIgnore
     public List<Building> checkSourceAvailableForIngredient(String recipeName) {
-        // TODO: 检查某个原料是否已经有至少一个来源
         // TODO: Storage类中可能需要重写此方法
+        // Building does not have any ingredients
         return null;
     }
 

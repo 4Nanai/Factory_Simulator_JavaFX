@@ -116,4 +116,28 @@ class BuildingFactoryTest {
         BuildingType mineType = mineBuildingType.get(0);
         assertThrows(IllegalArgumentException.class, () -> mineBuildingFactory.createMine("InvalidMine", mineType, null, mineSimulationData));
     }
+
+    @Test
+    void testCheckSourceAvailableForIngredient() {
+        BuildingType factoryType = factoryBuildingType.get(0);
+        Building factory = assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factorySimulationData));
+        assertEquals(0, factory.checkSourceAvailableForIngredient("InvalidIngredient").size());
+        assertEquals(factorySimulationData.getExactBuilding("Hi"), factory.checkSourceAvailableForIngredient("hinge").get(0));
+        assertEquals(factorySimulationData.getExactBuilding("Ha"), factory.checkSourceAvailableForIngredient("handle").get(0));
+        assertDoesNotThrow(() -> factory.addSourceToFactory("Hi"));
+        assertEquals(0, factory.checkSourceAvailableForIngredient("hinge").size());
+    }
+
+    @Test
+    void testIsReadyToContinue() {
+        BuildingType factoryType = factoryBuildingType.get(0);
+        Building factory = assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factorySimulationData));
+        assertFalse(factory.isReadyToContinue());
+        assertDoesNotThrow(() -> factory.addSourceToFactory("Hi"));
+        assertFalse(factory.isReadyToContinue());
+        assertDoesNotThrow(() -> factory.addSourceToFactory("Ha"));
+        assertFalse(factory.isReadyToContinue());
+        assertDoesNotThrow(() -> factory.addSourceToFactory("W"));
+        assertTrue(factory.isReadyToContinue());
+    }
 }

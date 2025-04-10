@@ -89,13 +89,37 @@ public class Factory extends Building{
      * Add a source building to the factory.
      * @param sourceName the name of the source building
      */
-    // TODO: Storage类中可能需要实现此方法
+    @Override
     public void addSourceToFactory(String sourceName) {
         if (findBuildingsProvidingRecipes().contains(sourceName)) {
             this.sourcesName.add(sourceName);
             return;
         }
         throw new IllegalArgumentException("Source building " + sourceName + " does not exist");
+    }
+
+    /**
+     * Check if the building still need to connect to at least one source
+     * that can provide the recipe.
+     *
+     * @param ingredient the name of the recipe (ingredient)
+     * @return empty list if there is at least one source that can provide the recipe,
+     * otherwise return the list of sources that can provide the recipe
+     */
+    @Override
+    public List<Building> checkSourceAvailableForIngredient(String ingredient) {
+        List<Building> result;
+
+        // find buildings providing required ingredients
+        result = data.getBuildings().stream()
+            .filter(building -> building.canProvideIngredient(ingredient))
+            .toList();
+
+        if (result.stream().anyMatch(building -> sourcesName.contains(building.getName()))) {
+            result = List.of(); // return empty list
+        }
+
+        return result;
     }
 
     /**
@@ -106,8 +130,13 @@ public class Factory extends Building{
      */
     @Override
     public boolean isReadyToContinue() {
-        // TODO: 对所有原料调用checkSourceAvailableForIngredient检查返回空列表
-        return false;
+        List<Building> result;
+
+        result = this.getType().getRecipesName().stream()
+                .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
+                .flatMap(ingredient -> checkSourceAvailableForIngredient(ingredient).stream())
+                .toList();
+        return result.isEmpty();
     }
 
     /**
