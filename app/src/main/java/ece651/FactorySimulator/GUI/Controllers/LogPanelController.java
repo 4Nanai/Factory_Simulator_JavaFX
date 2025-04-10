@@ -39,6 +39,8 @@ public class LogPanelController extends BorderPane {
 
     private final BooleanProperty expanded = new SimpleBooleanProperty(false);
     private final double EXPANDED_HEIGHT = 200;
+    private final int MAX_MESSAGE_COUNT = 50;
+    private int messageCount = 0;
 
     private VBox logContent;
     private ScrollPane scrollPane;
@@ -68,10 +70,11 @@ public class LogPanelController extends BorderPane {
 
     private void updateCollapsedLabelContent() {
         String clickIndicator = expanded.get() ? "▼" : "▲";
-        int messageCount = logContent.getChildren().size();
+        // If messageCount is greater than MAX_MESSAGE_COUNT, show the last message
         String lastMessage = messageCount == 0
                 ? "- No messages -"
-                : ((Label) logContent.getChildren().get(messageCount - 1)).getText();
+                : messageCount < MAX_MESSAGE_COUNT ? ((Label) logContent.getChildren().get(messageCount - 1)).getText()
+                : ((Label) logContent.getChildren().get(logContent.getChildren().size() - 1)).getText();
         latestMessageLabel.setText(clickIndicator + " [" + messageCount + "] " + lastMessage);
     }
 
@@ -128,7 +131,14 @@ public class LogPanelController extends BorderPane {
         messageLabel.getStyleClass().add("log-message");
         messageLabel.setWrapText(true);
 
+        // Check if the message count exceeds the limit
+        if (logContent.getChildren().size() >= MAX_MESSAGE_COUNT) {
+            logContent.getChildren().remove(0);
+        }
+
+        // Add the new message to the log content and increment the count
         logContent.getChildren().add(messageLabel);
+        messageCount++;
         updateCollapsedLabelContent();
 
         if (expanded.get()) {
