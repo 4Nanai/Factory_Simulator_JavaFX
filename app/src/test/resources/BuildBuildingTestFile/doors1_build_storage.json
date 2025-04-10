@@ -52,6 +52,11 @@
       "name" : "M",
       "mine" : "metal",
       "sources" : []
+    },
+    {
+      "name" : "B",
+      "mine" : "bolt",
+      "sources" : []
     }
   ],
   "recipes" : [
@@ -87,6 +92,11 @@
       "output" : "metal",
       "ingredients" : {},
       "latency" : 1
+    },
+    {
+      "output" : "bolt",
+      "ingredients" : {},
+      "latency" : 1
     }
   ],
   "building_types" : [
@@ -97,6 +107,15 @@
         "stores" : "metal", 
         "capacity" : 50,
         "priority" : 1.5
+      }
+    },
+    {
+      "name": "Bolt Storage (100)",
+      "type": "storage",
+      "info": {
+        "stores": "bolt",
+        "capacity": 100,
+        "priority": 1.7
       }
     }
   ]

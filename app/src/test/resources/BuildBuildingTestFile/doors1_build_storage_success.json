@@ -147,6 +147,35 @@
     "mine" : [ "metal" ]
   }, {
     "readyRequests" : { },
+    "name" : "B",
+    "row" : 25,
+    "column" : 25,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resource_pipeline" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
+    "mine" : [ "bolt" ]
+  }, {
+    "readyRequests" : { },
     "name" : "myStorage",
     "row" : 1,
     "column" : 1,
@@ -203,6 +232,10 @@
     "output" : "metal",
     "ingredients" : { },
     "latency" : 1
+  }, {
+    "output" : "bolt",
+    "ingredients" : { },
+    "latency" : 1
   } ],
   "requests" : [ ],
   "building_types" : [ {
@@ -212,6 +245,14 @@
       "stores" : "metal",
       "capacity" : 50,
       "priority" : 1.5
+    }
+  }, {
+    "name" : "Bolt Storage (100)",
+    "type" : "storage",
+    "info" : {
+      "stores" : "bolt",
+      "capacity" : 100,
+      "priority" : 1.7
     }
   } ],
   "sequence_stepper" : {
@@ -235,11 +276,11 @@
       "policy_name" : "qlen"
     }
   },
-  "board_width" : 31,
-  "board_height" : 31,
+  "board_width" : 36,
+  "board_height" : 36,
   "simulation_board" : {
-    "width" : 31,
-    "height" : 31,
+    "width" : 36,
+    "height" : 36,
     "paths" : [ ]
   }
 }

@@ -17,10 +17,10 @@ import static org.junit.jupiter.api.Assertions.*;
 class StorageBuildingFactoryTest {
     private FactorySimulationData storageSimulationData;
     private BuildingFactory storageBuildingFactory;
-    private BuildingType storageType;
+    private BuildingType metalStorageType;
+    private BuildingType boltStorageType;
 
     public static final String doors1_build_storage = "src/test/resources/BuildBuildingTestFile/doors1_build_storage.json";
-    public static final String doors1_build_storage_save = "src/test/resources/BuildBuildingTestFile/doors1_build_storage_save.json";
     public static final String doors1_build_storage_success = "src/test/resources/BuildBuildingTestFile/doors1_build_storage_success.json";
 
     @BeforeEach
@@ -29,12 +29,13 @@ class StorageBuildingFactoryTest {
         storageSimulationData = TestUtility.getBuiltData(doors1_build_storage, new EventQueue());
         storageBuildingFactory = storageSimulationData.getBuildingFactory();
         Map<String, BuildingType> storageBuildingType = storageSimulationData.getBuildingTypes();
-        storageType = storageBuildingType.get("Metal Storage");
+        metalStorageType = storageBuildingType.get("Metal Storage");
+        boltStorageType = storageBuildingType.get("Bolt Storage (100)");
     }
 
     @Test
     void testBuildStorage() {
-        Building building = assertDoesNotThrow(() -> storageBuildingFactory.createStorage("myStorage", storageType, new Coordinate(1, 1), storageSimulationData));
+        Building building = assertDoesNotThrow(() -> storageBuildingFactory.createStorage("myStorage", metalStorageType, new Coordinate(1, 1), storageSimulationData));
         assertTrue(storageSimulationData.getBuildingMap().containsKey(building.getName()));
         assertTrue(building instanceof Storage);
         
@@ -56,7 +57,7 @@ class StorageBuildingFactoryTest {
 
     @Test
     void testBuildStorageAndSave() throws IOException {
-        assertDoesNotThrow(() -> storageBuildingFactory.createStorage("myStorage", storageType, new Coordinate(1, 1), storageSimulationData));
+        assertDoesNotThrow(() -> storageBuildingFactory.createStorage("myStorage", metalStorageType, new Coordinate(1, 1), storageSimulationData));
         JsonUtility.serializeToFile(doors1_build_storage_success, storageSimulationData);
         FactorySimulationData saveData = TestUtility.getBuiltData(doors1_build_storage_success, new EventQueue());
         assertEquals(storageSimulationData, saveData);
@@ -65,7 +66,7 @@ class StorageBuildingFactoryTest {
     @Test
     void testStorageInvalidBuildingInfo() {
         assertThrows(IllegalArgumentException.class, 
-            () -> storageBuildingFactory.createStorage("InvalidStorage", storageType, null, storageSimulationData));
+            () -> storageBuildingFactory.createStorage("InvalidStorage", metalStorageType, null, storageSimulationData));
     }
 
     @Test
@@ -85,7 +86,7 @@ class StorageBuildingFactoryTest {
     @Test
     void testStorageCanProvideIngredient() {
         Storage storage = (Storage) assertDoesNotThrow(() -> 
-            storageBuildingFactory.createStorage("myStorage", storageType, new Coordinate(1, 1), storageSimulationData));
+            storageBuildingFactory.createStorage("myStorage", metalStorageType, new Coordinate(1, 1), storageSimulationData));
         
         // Storage can provide the itemTypeStored
         assertTrue(storage.canProvideIngredient("metal"));
@@ -97,7 +98,7 @@ class StorageBuildingFactoryTest {
     @Test
     void testStoragePolicyInteraction() {
         Storage storage = (Storage) assertDoesNotThrow(() -> 
-            storageBuildingFactory.createStorage("myStorage", storageType, new Coordinate(1, 1), storageSimulationData));
+            storageBuildingFactory.createStorage("myStorage", metalStorageType, new Coordinate(1, 1), storageSimulationData));
         
         // Add resources to storage
         storage.addResource("metal");
@@ -118,7 +119,7 @@ class StorageBuildingFactoryTest {
     @Test
     void testAddSourceToStorage() {
         Storage storage = (Storage) assertDoesNotThrow(() -> 
-            storageBuildingFactory.createStorage("myStorage", storageType, new Coordinate(1, 1), storageSimulationData));
+            storageBuildingFactory.createStorage("myStorage", metalStorageType, new Coordinate(1, 1), storageSimulationData));
         
         assertDoesNotThrow(() -> storage.addSourceToFactory("M"));
         assertTrue(storage.getSourcesName().contains("M"));
@@ -127,7 +128,7 @@ class StorageBuildingFactoryTest {
     @Test
     void testStorageRemainingCapacity() {
         Storage storage = (Storage) assertDoesNotThrow(() -> 
-            storageBuildingFactory.createStorage("myStorage", storageType, new Coordinate(1, 1), storageSimulationData));
+            storageBuildingFactory.createStorage("myStorage", metalStorageType, new Coordinate(1, 1), storageSimulationData));
         
         // Initially should be equal to capacity
         assertEquals(50, storage.getRemainingCapacity());
@@ -142,5 +143,80 @@ class StorageBuildingFactoryTest {
             storage.addResource("metal");
         }
         assertEquals(43, storage.getRemainingCapacity());
+    }
+
+    @Test
+    void testBuildBoltStorage() {
+        Building building = assertDoesNotThrow(() -> storageBuildingFactory.createStorage("boltStorage", boltStorageType, new Coordinate(2, 2), storageSimulationData));
+        assertTrue(storageSimulationData.getBuildingMap().containsKey(building.getName()));
+        assertTrue(building instanceof Storage);
+
+        // Test specific Storage properties
+        Storage storage = (Storage) building;
+        assertEquals("bolt", storage.getItemTypeStored());
+        assertEquals(100, storage.getCapacity());
+        assertEquals(1.7, storage.getPriority());
+    }
+
+    @Test
+    void testBoltStorageCanProvideIngredient() {
+        Storage storage = (Storage) assertDoesNotThrow(() ->
+            storageBuildingFactory.createStorage("boltStorage", boltStorageType, new Coordinate(2, 2), storageSimulationData));
+
+        // Storage can provide the itemTypeStored
+        assertTrue(storage.canProvideIngredient("bolt"));
+
+        // Storage cannot provide other ingredients
+        assertFalse(storage.canProvideIngredient("metal"));
+    }
+
+    @Test
+    void testBoltStorageRemainingCapacity() {
+        Storage storage = (Storage) assertDoesNotThrow(() ->
+            storageBuildingFactory.createStorage("boltStorage", boltStorageType, new Coordinate(2, 2), storageSimulationData));
+
+        // Initially should be equal to capacity
+        assertEquals(100, storage.getRemainingCapacity());
+
+        // Add items to storage
+        storage.addResource("bolt");
+        storage.addResource("bolt");
+        assertEquals(98, storage.getRemainingCapacity());
+
+        // Add more items
+        for (int i = 0; i < 10; i++) {
+            storage.addResource("bolt");
+        }
+        assertEquals(88, storage.getRemainingCapacity());
+    }
+
+    @Test
+    void testAddSourceToBoltStorage() {
+        Storage storage = (Storage) assertDoesNotThrow(() ->
+            storageBuildingFactory.createStorage("boltStorage", boltStorageType, new Coordinate(2, 2), storageSimulationData));
+
+        assertDoesNotThrow(() -> storage.addSourceToFactory("B"));
+        assertTrue(storage.sourcesName.contains("B"));
+    }
+
+    @Test
+    void testBoltStoragePolicyInteraction() {
+        Storage storage = (Storage) assertDoesNotThrow(() ->
+            storageBuildingFactory.createStorage("boltStorage", boltStorageType, new Coordinate(2, 2), storageSimulationData));
+
+        // Add resources to storage
+        storage.addResource("bolt");
+        storage.addResource("bolt");
+        storage.addResource("bolt");
+
+        // Test queue length calculation for qlen policy
+        assertEquals(-3, storage.getWaitingQueueSize());
+
+        // Test latency calculation for simplelat and recursivelat policies
+        assertEquals(-3, storage.calculateTotalLatency());
+
+        storage.getResources().put("bolt", 0);
+        assertEquals(0, storage.getWaitingQueueSize());
+        assertEquals(0, storage.calculateTotalLatency());
     }
 } 
