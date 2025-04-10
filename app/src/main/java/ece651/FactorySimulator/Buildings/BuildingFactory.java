@@ -1,0 +1,90 @@
+package ece651.FactorySimulator.Buildings;
+
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Buildings.Info.FactoryInfo;
+import ece651.FactorySimulator.Buildings.Info.MineInfo;
+import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Types.Type;
+
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Function;
+
+public class BuildingFactory {
+    private static final Map<String, Function<Object[], Building>> buildingMap = new HashMap<>();
+
+    public BuildingFactory() {
+        registerBuilding();
+    }
+
+    private static void registerBuilding() {
+        buildingMap.put("Factory", args -> {
+            if (args.length == 4 &&
+                    args[0] instanceof String factoryName &&
+                    args[1] instanceof String typeName &&
+                    args[2] instanceof Coordinate coordinate &&
+                    args[3] instanceof FactorySimulationData data) {
+                return new Factory(factoryName, typeName, coordinate, data);
+            }
+            throw new IllegalArgumentException("Invalid arguments for Factory");
+        });
+        buildingMap.put("Mine", args -> {
+            if (args.length == 4 &&
+                    args[0] instanceof String name &&
+                    args[1] instanceof String[] mineName &&
+                    args[2] instanceof Coordinate coordinate &&
+                    args[3] instanceof  FactorySimulationData data) {
+                return new Mine(name, List.of(mineName), coordinate, data);
+            }
+            throw new IllegalArgumentException("Invalid arguments for Mine:\nUsing <String buildingName, String[] mineName, Coordinate coordinate, FactorySimulationData data>");
+        });
+        // TODO: 添加一个"Storage"到Storage构造方法的映射
+        // add Storage and other buildings here
+    }
+
+    /**
+     * Creates a Building instance based on the type and arguments.
+     *
+     * @param type the type of the Building
+     * @param args the arguments for the constructor
+     * @return the created Building instance
+     */
+    private Building createBuilding(String type, Object... args) {
+        Function<Object[], Building> constructor = buildingMap.get(type);
+        Building building = constructor.apply(args);
+        building.addToData();
+        return building;
+    }
+
+    public Building createFactory(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
+        Object[] args;
+        if (buildingType.getType().equalsIgnoreCase("Factory") &&
+                buildingType.getBuildingInfo() instanceof FactoryInfo factoryInfo) {
+            List<String> recipes = factoryInfo.getRecipes();
+            Type type = new Type(buildingName, recipes);
+            data.addTypeToData(type);
+            args = new Object[] {buildingName, type.getName(), coordinate, data};
+        } else {
+            throw new IllegalArgumentException("Build Factory " + buildingName + " failed: buildingType is not Factory or buildingInfo is not FactoryInfo");
+        }
+        return createBuilding("Factory", args);
+    }
+
+    public Building createMine(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
+        Object[] args;
+        if (buildingType.getType().equalsIgnoreCase("Mine") &&
+                buildingType.getBuildingInfo() instanceof MineInfo mineInfo) {
+            String[] mineName = mineInfo.getMines().toArray(new String[0]);
+            args = new Object[] {buildingName, mineName, coordinate, data};
+        } else {
+            throw new IllegalArgumentException("Build Mine " + buildingName + " failed: buildingType is not Mine or buildingInfo is not MineInfo");
+        }
+        return createBuilding("Mine", args);
+    }
+
+    // TODO: 实现createStorage方法
+    public Building createStorage(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
+        return null;
+    }
+}
