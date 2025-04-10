@@ -161,7 +161,7 @@ public class Storage extends Building {
         }
 
         // Post the event containing scores and the chosen source
-        postEvent(event);
+        postSourceSelectionResultEvent(event, selectedSource);
 
         // Create the Request object
         int latency = getIngredientLatency(itemTypeStored);

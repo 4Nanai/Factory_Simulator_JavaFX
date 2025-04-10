@@ -10,8 +10,6 @@ import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
-import ece651.FactorySimulator.Recipes.ProcessedRecipe;
-import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.*;
 import ece651.FactorySimulator.Resources.PipeStatus;
@@ -591,18 +589,11 @@ public class Building implements ISteppable, IPlaceable {
      */
     public List<Building> getCorrespondingSources(String ingredient) {
         List<Building> sources = new ArrayList<>();
-        Recipe ingredientRecipe = data.getExactRecipe(ingredient);
 
         // Get the list of source buildings
         for (String sourceName : sourcesName) {
             Building source = data.getExactBuilding(sourceName);
-            boolean isFactoryWithProcessedRecipe = source instanceof Factory &&
-                    ingredientRecipe instanceof ProcessedRecipe &&
-                    ((Factory)source).getType().getRecipesName().contains(ingredient);
-            boolean isMineWithRawRecipe = source instanceof Mine &&
-                    ingredientRecipe instanceof RawRecipe &&
-                    ((Mine)source).getMineName().contains(ingredient);
-            if (isFactoryWithProcessedRecipe || isMineWithRawRecipe) {
+            if (source.canProvideIngredient(ingredient)) {
                 sources.add(source);
             }
         }
@@ -919,7 +910,7 @@ public class Building implements ISteppable, IPlaceable {
      * @param sourceSelectionResultEvent the source selection result event
      * @param target the target building
      */
-    private void postSourceSelectionResultEvent(SourceSelectionResultEvent sourceSelectionResultEvent, Building target) {
+    public void postSourceSelectionResultEvent(SourceSelectionResultEvent sourceSelectionResultEvent, Building target) {
         // Set source select event selected factory name
         sourceSelectionResultEvent.setSelectedFactoryName(target.getName());
         // Post the source selection event

@@ -455,4 +455,11 @@ class StreamCLITest {
         testCLIWithInputFile(TestUtility.doors1_valid_circular_dependency, input, expectedOutput, true,
                 (data) -> {});
     }
+
+    @Test
+    void testDoors1WithStorage() throws IOException {
+        String input = "verbose 2\nrequest 'door' from 'D'\nfinish\n";
+        String expectedOutput = new String(Files.readAllBytes(Paths.get("src/test/resources/StorageJsonFiles/simpleStorage_simulation_output.txt")));
+        testCLIWithInputFile(TestUtility.storage1, input, expectedOutput, true, data -> {});
+    }
 }
