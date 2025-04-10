@@ -60,6 +60,7 @@ public class DataBuilder {
 
     private void buildBuilding() {
         BuildingBuilder buildingBuilder = new BuildingBuilder(data, eventProducer);
+        this.data.setEventQueue(eventProducer);
         buildingBuilder.build();
     }
 

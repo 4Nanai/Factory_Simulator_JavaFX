@@ -277,4 +277,50 @@ public class BuildingTest {
         building = new Mine();
         assertEquals("Mine", building.getBuildingType());
     }
+
+    @Test
+    void testBuildingAlreadyExists() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        Building D = data.getExactBuilding("D");
+        assertThrows(IllegalArgumentException.class, D::addToData);
+    }
+
+    @Test
+    void testCanProvideIngredient() {
+        Building building = new Building();
+        assertFalse(building.canProvideIngredient("ingredient"));
+    }
+
+    @Test
+    void testAddSourceToFactory() {
+        Building building = new Building();
+        assertDoesNotThrow(() -> building.addSourceToFactory("SourceA"));
+    }
+
+    @Test
+    void testFindBuildingsProvidingRecipes() {
+        Building building = new Building();
+        List<String> recipes = building.findBuildingsProvidingRecipes();
+        assertTrue(recipes.isEmpty());
+    }
+
+    @Test
+    void testCheckSourceAvailableForIngredient() {
+        Building building = new Building();
+        List<Building> sources = building.checkSourceAvailableForIngredient("IngredientA");
+        assertTrue(sources.isEmpty());
+    }
+
+    @Test
+    void testGetSourceAvailableForIngredient() {
+        Building building = new Building();
+        List<Building> sources = building.getSourceAvailableForIngredient("IngredientA");
+        assertTrue(sources.isEmpty());
+    }
+
+    @Test
+    void testIsReadyToContinue() {
+        Building building = new Building();
+        assertTrue(building.isReadyToContinue());
+    }
 }

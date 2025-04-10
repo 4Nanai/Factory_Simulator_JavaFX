@@ -3,9 +3,16 @@ package ece651.FactorySimulator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.BuildingFactory;
+import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Buildings.Info.BuildingTypeMapDeserializer;
+import ece651.FactorySimulator.Buildings.Info.BuildingTypeMapSerializer;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.DefaultSourceSelectionPolicyAdaptor;
@@ -39,12 +46,23 @@ public class FactorySimulationData {
     @JsonProperty("requests")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
+    // Building types that user can use to build buildings
+    @JsonProperty("building_types")
+    @JsonDeserialize(using = BuildingTypeMapDeserializer.class)
+    @JsonSerialize(using = BuildingTypeMapSerializer.class)
+    private final Map<String, BuildingType> buildingTypes;
+    // Using BuildingTypes to construct buildings
+    @JsonIgnore
+    private final BuildingFactory buildingFactory;
 
     @JsonProperty("sequence_stepper")
     private final SequenceStepper sequenceStepper;
 
     @JsonProperty("uid_generator")
     private final UidGenerator uidGenerator;
+
+    @JsonIgnore
+    private IEventProducer eventQueue = null;
 
     @JsonProperty("default_recipe_selection_policy")
     private DefaultRecipeSelectionPolicyAdaptor defaultRecipeSelectionPolicy;
@@ -82,6 +100,8 @@ public class FactorySimulationData {
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
+        this.buildingTypes = new HashMap<>();
+        this.buildingFactory = new BuildingFactory();
         this.sequenceStepper = new SequenceStepper();
         this.uidGenerator = new UidGenerator();
         this.recipeSelectionPolicyMap = new HashMap<>();
@@ -108,6 +128,11 @@ public class FactorySimulationData {
         return recipes;
     }
 
+    // Get list of building types
+    public Map<String, BuildingType> getBuildingTypes() {
+        return buildingTypes;
+    }
+
     // Get list of requests
     public List<Request> getRequests() {
         return requests;
@@ -121,6 +146,16 @@ public class FactorySimulationData {
     // Get uid generator
     public UidGenerator getUidGenerator() {
         return uidGenerator;
+    }
+
+    // Get event queue
+    public IEventProducer getEventQueue() {
+        return eventQueue;
+    }
+
+    // Set event queue
+    public void setEventQueue(IEventProducer eventQueue) {
+        this.eventQueue = eventQueue;
     }
 
     // Get building by name
@@ -265,6 +300,26 @@ public class FactorySimulationData {
     @JsonIgnore
     public boolean hasAnyRequests() {
         return !requests.isEmpty();
+    }
+
+    /**
+     * Get building factory used to build a new customized building
+     * @return the building factory
+     */
+    public BuildingFactory getBuildingFactory() {
+        return buildingFactory;
+    }
+
+    @JsonIgnore
+    public void addTypeToData(Type type) {
+        this.types.add(type);
+        this.typeMap.put(type.getName(), type);
+    }
+
+    @JsonIgnore
+    public void addBuildingToData(Building building) {
+        this.buildings.add(building);
+        this.buildingMap.put(building.getName(), building);
     }
 
     /**
