@@ -2,8 +2,10 @@ package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
 import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
+import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.Requests.UserRequest;
@@ -27,6 +29,26 @@ public class Storage extends Building {
 
     public Storage() {
         super();
+    }
+
+    /**
+     * Constructor for creating a Storage building with all parameters.
+     * @param name The name of the storage building
+     * @param itemTypeStored The type of item this storage can hold
+     * @param capacity The maximum capacity of the storage
+     * @param priority The priority value for restocking frequency
+     * @param coordinate The location of the storage
+     * @param data The simulation data instance
+     */
+    public Storage(String name, String itemTypeStored, int capacity, double priority, Coordinate coordinate, FactorySimulationData data) {
+        super();
+        this.name = name;
+        this.itemTypeStored = itemTypeStored;
+        this.capacity = capacity;
+        this.priority = priority;
+        this.setCoordinate(coordinate);
+        this.setData(data);
+        this.outstandingRequestsAmount = 0;
     }
 
     public double getPriority() {
@@ -258,6 +280,20 @@ public class Storage extends Building {
         }
     }
 
+    @Override
+    public boolean canProvideIngredient(String recipeName) {
+        // Storage can provide only the item type it stores
+        return recipeName.equals(itemTypeStored);
+    }
 
+    @Override
+    public void addSourceToFactory(String sourceName) {
+        // Add the source to the sources list if not already present
+        if (!sourcesName.contains(sourceName)) {
+            sourcesName.add(sourceName);
+            // Update upstream set to ensure proper event propagation
+            upstream.add(sourceName);
+        }
+    }
 
 }

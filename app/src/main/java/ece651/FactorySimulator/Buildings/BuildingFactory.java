@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Buildings;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Buildings.Info.FactoryInfo;
 import ece651.FactorySimulator.Buildings.Info.MineInfo;
+import ece651.FactorySimulator.Buildings.Info.StorageInfo;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Types.Type;
 
@@ -39,8 +40,18 @@ public class BuildingFactory {
             }
             throw new IllegalArgumentException("Invalid arguments for Mine:\nUsing <String buildingName, String[] mineName, Coordinate coordinate, FactorySimulationData data>");
         });
-        // TODO: 添加一个"Storage"到Storage构造方法的映射
-        // add Storage and other buildings here
+        buildingMap.put("Storage", args -> {
+            if (args.length == 6 &&
+                    args[0] instanceof String name &&
+                    args[1] instanceof String itemType &&
+                    args[2] instanceof Integer capacity &&
+                    args[3] instanceof Double priority &&
+                    args[4] instanceof Coordinate coordinate &&
+                    args[5] instanceof FactorySimulationData data) {
+                return new Storage(name, itemType, capacity, priority, coordinate, data);
+            }
+            throw new IllegalArgumentException("Invalid arguments for Storage:\nUsing <String name, String itemType, Integer capacity, Double priority, Coordinate coordinate, FactorySimulationData data>");
+        });
     }
 
     /**
@@ -83,8 +94,17 @@ public class BuildingFactory {
         return createBuilding("Mine", args);
     }
 
-    // TODO: 实现createStorage方法
     public Building createStorage(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
-        return null;
+        Object[] args;
+        if (buildingType.getType().equalsIgnoreCase("Storage") &&
+                buildingType.getBuildingInfo() instanceof StorageInfo storageInfo) {
+            String itemType = storageInfo.getItemTypeStored();
+            int capacity = storageInfo.getCapacity();
+            double priority = storageInfo.getPriority();
+            args = new Object[] {buildingName, itemType, capacity, priority, coordinate, data};
+        } else {
+            throw new IllegalArgumentException("Build Storage " + buildingName + " failed: buildingType is not Storage or buildingInfo is not StorageInfo");
+        }
+        return createBuilding("Storage", args);
     }
 }
