@@ -71,5 +71,51 @@ class AStarPathfinderTest {
 
     }
 
+    @Test
+    void testReachableBuilding() {
+        SimulationBoard board = new SimulationBoard(6 ,6);
 
+        // Place a building with 4 routes flowing into it
+        board.addPlaceable(new Coordinate(3, 3), new Building());
+        Coordinate[] neighbors = {
+                new Coordinate(2, 3),
+                new Coordinate(4, 3),
+                new Coordinate(3, 2),
+                new Coordinate(3, 4)
+        };
+        for (Coordinate c : neighbors) {
+            board.addPath(new AStarPathfinder(board).astar(c, new Coordinate(3, 3)));
+        }
+
+        Coordinate start = new Coordinate(0, 0);
+        Coordinate goal = new Coordinate(3, 3);
+        AStarPathfinder pathfinder = new AStarPathfinder(board);
+        Path expected = Path.fromString("(0, 0) -> (0, 1) -> (1, 1) -> (1, 2) -> (2, 2) -> (3, 2) -> (3, 3)");
+        Path actual = pathfinder.astar(start, goal);
+        assertEquals(expected, actual);
+    }
+
+    @Test
+    void testAnotherReachableBuilding() {
+        SimulationBoard board = new SimulationBoard(6, 6);
+
+        board.addPlaceable(new Coordinate(3, 3), new Building());
+        Coordinate[] neighbors = {
+                new Coordinate(2, 3),
+                new Coordinate(4, 3),
+                new Coordinate(3, 2),
+                new Coordinate(3, 4)
+        };
+
+        for (Coordinate c : neighbors) {
+            board.addPath(new AStarPathfinder(board).astar(new Coordinate(3, 3), c));
+        }
+
+        Coordinate start = new Coordinate(0, 0);
+        Coordinate goal = new Coordinate(3, 3);
+        AStarPathfinder pathfinder = new AStarPathfinder(board);
+        Path expected = Path.fromString("(0, 0) -> (0, 1) -> (1, 1) -> (1, 2) -> (2, 2) -> (3, 2) -> (3, 3)");
+        Path actual = pathfinder.astar(start, goal);
+        assertEquals(expected, actual);
+    }
 }
