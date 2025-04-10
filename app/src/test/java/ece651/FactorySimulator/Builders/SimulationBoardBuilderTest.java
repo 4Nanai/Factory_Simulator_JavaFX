@@ -48,4 +48,6 @@ class SimulationBoardBuilderTest {
             assertEquals(placeable, buildingPlacement.get(coordinate));
         }
     }
+
+
 }

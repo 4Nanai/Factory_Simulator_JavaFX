@@ -3,10 +3,7 @@ package ece651.FactorySimulator.Board;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
+import java.util.*;
 
 public class SimulationBoard {
     @JsonIgnore
@@ -64,5 +61,17 @@ public class SimulationBoard {
 
     public int getHeight() {
         return height;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        SimulationBoard board = (SimulationBoard) object;
+        return width == board.width && height == board.height && Objects.equals(placeableMap, board.placeableMap) && Objects.equals(paths, board.paths);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(placeableMap, width, height, paths);
     }
 }

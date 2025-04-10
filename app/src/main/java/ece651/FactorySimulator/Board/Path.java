@@ -68,10 +68,6 @@ public class Path {
      * @param simulationBoard the simulation board to build the path in
      */
     public void buildInBoard(@NonNull SimulationBoard simulationBoard) {
-        if (path.isEmpty()) {
-            return;
-        }
-
         IPassable previousRoute = null;
 
         // Check and connect startPoint
