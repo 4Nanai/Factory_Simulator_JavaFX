@@ -4,7 +4,6 @@ import ece651.FactorySimulator.GUI.ControlPairs;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
-import javafx.scene.layout.StackPane;
 import javafx.scene.text.Text;
 
 import java.io.IOException;
@@ -20,8 +19,7 @@ public class RoadTileController extends BaseTileController {
         RIGHT_IN, RIGHT_OUT
     }
 
-    @FXML
-    private StackPane rootPane;
+
 
     // Direction indicators
     @FXML
@@ -43,8 +41,6 @@ public class RoadTileController extends BaseTileController {
 
     private Map<Direction, Text> directionIndicators;
 
-    // Placement mode flag
-    private boolean inPlacementMode = false;
 
     private void initiaizeDirectionIndicators() {
         directionIndicators = new HashMap<>();
@@ -82,19 +78,6 @@ public class RoadTileController extends BaseTileController {
         for (Direction direction : Direction.values()) {
             deactivateDirection(direction);
         }
-    }
-
-    public void setPlacementMode(boolean active) {
-        inPlacementMode = active;
-        if (active) {
-            rootPane.getStyleClass().add("placement-mode");
-        } else {
-            rootPane.getStyleClass().remove("placement-mode");
-        }
-    }
-
-    public boolean isInPlacementMode() {
-        return inPlacementMode;
     }
 
     public static ControlPairs<RoadTileController> createInstance() throws IOException {

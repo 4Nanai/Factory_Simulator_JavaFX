@@ -15,8 +15,7 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.util.*;
 
 public class BoardController {
 
@@ -34,12 +33,14 @@ public class BoardController {
 
     private final Map<Long, ControlPairs<? extends BaseTileController>> tileMap = new HashMap<>();
 
-    private boolean isValidCoord(int col, int row) {
-        return col >= 0 && col < width && row >= 0 && row < height;
+    private Set<Coordinate> highlightedCoords = new HashSet<>();
+
+    private boolean isValidCoord(Coordinate coord) {
+        return coord.getColumn() >= 0 && coord.getColumn() < width && coord.getRow() >= 0 && coord.getRow() < height;
     }
 
-    private long coordToKey(int col, int row) {
-        return ((long) col << 32) | row;
+    private long coordToKey(Coordinate coord) {
+        return ((long) coord.getColumn() << 32) | coord.getRow();
     }
 
     public BoardController(int width, int height) {
@@ -56,7 +57,7 @@ public class BoardController {
     private void setupBoard() {
         for (int row = 0; row < height; row++) {
             for (int col = 0; col < width; col++) {
-                putAt(col, row, null);
+                putAt(new Coordinate(row, col), null);
             }
         }
     }
@@ -110,13 +111,13 @@ public class BoardController {
         boardGrid.setPickOnBounds(false);
     }
 
-    public <T extends BaseTileController> boolean putAt(int col, int row, ControlPairs<T> controlPair) {
-        if (!isValidCoord(col, row)) {
+    public <T extends BaseTileController> boolean putAt(Coordinate coord, ControlPairs<T> controlPair) {
+        if (!isValidCoord(coord)) {
             return false;
         }
 
         // Remove the existing tile
-        ControlPairs<? extends BaseTileController> existingTile = tileMap.remove(coordToKey(col, row));
+        ControlPairs<? extends BaseTileController> existingTile = tileMap.remove(coordToKey(coord));
         if (existingTile != null) {
             boardGrid.getChildren().remove(existingTile.getNode());
             existingTile.getNode().setOnMouseClicked(null);
@@ -134,26 +135,26 @@ public class BoardController {
 
         newNode.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY) {
-                BoardTileContent<T> content = new BoardTileContent<>(new Coordinate(col, row), controlPair);
+                BoardTileContent<T> content = new BoardTileContent<>(coord, controlPair);
                 boardGrid.fireEvent(new OnTileClicked(content));
             }
         });
 
-        GridPane.setColumnIndex(newNode, col);
-        GridPane.setRowIndex(newNode, row);
+        GridPane.setColumnIndex(newNode, coord.getColumn());
+        GridPane.setRowIndex(newNode, coord.getRow());
         boardGrid.getChildren().add(newNode);
-        tileMap.put(coordToKey(col, row), controlPair);
+        tileMap.put(coordToKey(coord), controlPair);
 
         return true;
     }
 
     @SuppressWarnings("unchecked")
-    public <T> ControlPairs<T> getAt(int x, int y) {
-        if (!isValidCoord(x, y)) {
+    public <T> ControlPairs<T> getAt(Coordinate coord) {
+        if (!isValidCoord(coord)) {
             return null;
         }
 
-        return (ControlPairs<T>) tileMap.get(coordToKey(x, y));
+        return (ControlPairs<T>) tileMap.get(coordToKey(coord));
     }
 
     public int getBoardWidth() {
@@ -170,6 +171,51 @@ public class BoardController {
 
     public GridPane getBoardGrid() {
         return boardGrid;
+    }
+
+    public void setHighlight(Coordinate coord, boolean highlighted) {
+        if (!isValidCoord(coord)) {
+            return;
+        }
+
+        ControlPairs<? extends BaseTileController> tile = tileMap.get(coordToKey(coord));
+        if (tile != null) {
+            tile.getController().setHighlight(highlighted);
+        }
+        else {
+            Node emptyTile = boardGrid.getChildren().stream()
+                    .filter(node -> GridPane.getColumnIndex(node) == coord.getColumn()
+                            && GridPane.getRowIndex(node) == coord.getRow())
+                    .findFirst()
+                    .orElse(null);
+            if (emptyTile != null) {
+                if(highlighted) {
+                    emptyTile.getStyleClass().add("highlighted");
+                } else {
+                    emptyTile.getStyleClass().remove("highlighted");
+                }
+            }
+        }
+        if (highlighted) {
+            highlightedCoords.add(coord);
+        } else {
+            highlightedCoords.remove(coord);
+        }
+    }
+
+    public boolean isHighlighted(Coordinate coord) {
+        return highlightedCoords.contains(coord);
+    }
+
+    public Set<Coordinate> getHighlightedCoords() {
+        return Collections.unmodifiableSet(highlightedCoords);
+    }
+
+    public void clearHighlights() {
+        for (Coordinate coord : highlightedCoords) {
+            setHighlight(coord, false);
+        }
+        highlightedCoords.clear();
     }
 
     public void addOnTileClickedHandler(EventHandler<OnTileClicked> handler) {

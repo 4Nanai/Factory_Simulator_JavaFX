@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
+import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Events.OnTileClicked;
 import javafx.event.ActionEvent;
@@ -7,10 +8,13 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.Stage;
 
 import java.io.IOException;
 
@@ -61,10 +65,15 @@ public class MainController {
     @FXML
     private HBox bottomStrip;
 
+    private Stage primaryStage;
     private ControlPairs<BoardController> boardPair;
     private ControlPairs<LogPanelController> logPanelPair;
 
     private int currentStep = 0;
+
+    public MainController(Stage primaryStage) {
+        this.primaryStage = primaryStage;
+    }
 
     @FXML
     public void initialize() throws IOException {
@@ -76,6 +85,7 @@ public class MainController {
         setLogPanelNode(logPanelPair.getNode());
 
         btnStep.setOnAction(this::onStepClicked);
+        btnStep.setOnMouseClicked(this::onStepMouseClicked);
         btnFinish.setOnAction(this::onFinishClicked);
         btnBuilding.setOnAction(this::onBuildingClicked);
         btnRouting.setOnAction(this::onRoutingClicked);
@@ -83,6 +93,13 @@ public class MainController {
         btnSave.setOnAction(this::onSaveClicked);
         btnSettings.setOnAction(this::onSettingsClicked);
         boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
+
+        ControlPairs<BuildingTileController> buildingPair = BuildingTileController.createInstance("Hw");
+        boardPair.getController().putAt(new Coordinate(1, 1), buildingPair);
+        ControlPairs<RoadTileController> roadPair = RoadTileController.createInstance();
+        roadPair.getController().activateDirection(RoadTileController.Direction.DOWN_IN);
+        roadPair.getController().activateDirection(RoadTileController.Direction.UP_OUT);
+        boardPair.getController().putAt(new Coordinate(2, 2), roadPair);
     }
 
     private void setupPercentageBasedSizing() {
@@ -124,8 +141,9 @@ public class MainController {
         logPanelPair.getController().setOverlayContainer(overlayContainer);
     }
 
-    public static ControlPairs<MainController> createInstance() throws IOException {
+    public static ControlPairs<MainController> createInstance(Stage primaryStage) throws IOException {
         FXMLLoader loader = new FXMLLoader(MainController.class.getResource("/ui/frmMain.fxml"));
+        loader.setControllerFactory(param -> new MainController(primaryStage));
         Node node = loader.load();
         MainController controller = loader.getController();
         return new ControlPairs<>(node, controller);
@@ -138,6 +156,15 @@ public class MainController {
         log(LogPanelController.LogLevel.INFO, "Step button clicked");
         currentStep++;
         updateStep(currentStep, false);
+    }
+
+    private void onStepMouseClicked(MouseEvent event) {
+        if(event.getButton() == MouseButton.SECONDARY) {
+            StepMultipleController.show(primaryStage, (val) -> {
+                currentStep += val;
+                updateStep(currentStep, false);
+            });
+        }
     }
 
     private void onFinishClicked(ActionEvent event) {
@@ -176,5 +203,8 @@ public class MainController {
                 + (event.getContent().getControlPairs() != null
                 ? event.getContent().getControlPairs().getController().getClass().toString() : "null");
         log(LogPanelController.LogLevel.INFO, msg);
+
+        boardPair.getController().clearHighlights();
+        boardPair.getController().setHighlight(event.getContent().getCoord(), true);
     }
 }

@@ -26,11 +26,3 @@
 .tile-empty {
     -fx-background-color: #404040;
 }
-
-.tile-building {
-    -fx-background-color: #6495ED;
-}
-
-.tile-road {
-    -fx-background-color: #8B4513;
-}

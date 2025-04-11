@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.control.Label?>
+<StackPane fx:id="rootPane" styleClass="building-block"
+           xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ece651.FactorySimulator.GUI.Controllers.BuildingTileController"
+           alignment="CENTER">
+    <Label fx:id="buildingNameLabel" styleClass="building-name"/>
+</StackPane>

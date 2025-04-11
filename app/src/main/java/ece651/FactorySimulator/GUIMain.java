@@ -17,7 +17,7 @@ public class GUIMain extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
         // Initialize main form
-        ControlPairs<MainController> mainPair = MainController.createInstance();
+        ControlPairs<MainController> mainPair = MainController.createInstance(primaryStage);
 
         // Service for pop-up log panel
         StackPane root = new StackPane(mainPair.getNode());
@@ -28,7 +28,10 @@ public class GUIMain extends Application {
         scene.getStylesheets().add(getClass().getResource("/ui/frmMain.css").toExternalForm());
         scene.getStylesheets().add(getClass().getResource("/ui/ucLogPanel.css").toExternalForm());
         scene.getStylesheets().add(getClass().getResource("/ui/ucBoard.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("/ui/ucBuildingTile.css").toExternalForm());
         scene.getStylesheets().add(getClass().getResource("/ui/ucRoadTile.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("/ui/common.css").toExternalForm());
+        primaryStage.setTitle("Factory Simulator - ECE 651 Group 7");
         primaryStage.setScene(scene);
         primaryStage.show();
     }

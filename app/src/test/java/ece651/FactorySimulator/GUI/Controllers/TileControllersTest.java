@@ -17,7 +17,7 @@ import static org.junit.jupiter.api.Assertions.*;
 import static ece651.FactorySimulator.GUI.Controllers.RoadTileController.Direction;
 
 @ExtendWith(ApplicationExtension.class)
-public class RoadTileControllerTest {
+public class TileControllersTest {
 
     private RoadTileController controller;
     private StackPane rootPane;
@@ -79,13 +79,13 @@ public class RoadTileControllerTest {
     }
 
     @Test
-    void testPlacementMode() {
-        controller.setPlacementMode(true);
-        assertTrue(controller.isInPlacementMode());
-        assertTrue(rootPane.getStyleClass().contains("placement-mode"));
+    void testHighlight() {
+        controller.setHighlight(true);
+        assertTrue(controller.isHighlighted());
+        assertTrue(rootPane.getStyleClass().contains("highlighted"));
 
-        controller.setPlacementMode(false);
-        assertFalse(controller.isInPlacementMode());
-        assertFalse(rootPane.getStyleClass().contains("placement-mode"));
+        controller.setHighlight(false);
+        assertFalse(controller.isHighlighted());
+        assertFalse(rootPane.getStyleClass().contains("highlighted"));
     }
 }

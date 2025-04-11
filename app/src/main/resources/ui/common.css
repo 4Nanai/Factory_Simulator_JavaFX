@@ -1,0 +1,56 @@
+.highlighted {
+    -fx-background-color:
+            linear-gradient(
+                    rgba(173, 216, 230, 0.4),
+                    rgba(173, 216, 230, 0.4)
+            ),
+            #999999;
+    -fx-border-color: #add8e6;
+}
+
+.dialog-pane {
+    -fx-background-color: #f4f4f4;
+}
+
+.button {
+    -fx-background-color: #dddddd;
+    -fx-background-radius: 3px;
+    -fx-min-width: 70px;
+}
+
+.button:hover {
+    -fx-background-color: #cccccc;
+}
+
+.button:pressed {
+    -fx-background-color: #bbbbbb;
+}
+
+.button:disabled {
+    -fx-opacity: 0.6;
+}
+
+#okButton {
+    -fx-background-color: #4a86e8;
+    -fx-text-fill: white;
+}
+
+#okButton:hover {
+    -fx-background-color: #3a76d8;
+}
+
+#okButton:pressed {
+    -fx-background-color: #2a66c8;
+}
+
+.text-field {
+    -fx-background-color: white;
+    -fx-background-radius: 2px;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 2px;
+    -fx-padding: 5px;
+}
+
+.text-field:focused {
+    -fx-border-color: #4a86e8;
+}

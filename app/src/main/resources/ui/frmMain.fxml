@@ -12,9 +12,13 @@
     <top>
         <HBox styleClass="top-toolbar" maxHeight="50">
             <HBox styleClass="left-toolbar" HBox.hgrow="NEVER">
-                <Label fx:id="lblCurrentStep" text="Current Step: 0" styleClass="step-label"/>
-                <Button fx:id="btnStep" text="Step" styleClass="action-button"/>
+                <Button fx:id="btnStep" text="Step..." styleClass="action-button">
+                        <tooltip>
+                            <Tooltip text="Right click for multiple steps"/>
+                        </tooltip>
+                </Button>
                 <Button fx:id="btnFinish" text="Finish" styleClass="action-button"/>
+                <Label fx:id="lblCurrentStep" text="Current Step: 0" styleClass="step-label"/>
             </HBox>
             <Region HBox.hgrow="ALWAYS"/>
             <HBox styleClass="right-toolbar" HBox.hgrow="NEVER">
