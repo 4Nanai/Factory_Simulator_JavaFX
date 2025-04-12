@@ -96,6 +96,7 @@ public class MainController {
         setLogPanelNode(logPanelPair.getNode());
 
         initEntireBoard();
+        reevaluateStepAvailability();
 
         btnStep.setOnAction(this::onStepClicked);
         btnStepMultiple.setOnAction(this::onStepMultipleClicked);
@@ -168,6 +169,23 @@ public class MainController {
         logPanelPair.getController().setOverlayContainer(overlayContainer);
     }
 
+    private void reevaluateStepAvailability() {
+        // TODO: Update building ready logic
+        for(Building b : data.getBuildings()) {
+            if(!b.isReadyToContinue()) {
+                btnStep.setDisable(true);
+                btnStepMultiple.setDisable(true);
+                btnFinish.setDisable(true);
+                updateHint("Building " + b.getName() + " should be connected to a source.");
+                return;
+            }
+        }
+
+        btnStep.setDisable(false);
+        btnStepMultiple.setDisable(false);
+        btnFinish.setDisable(false);
+    }
+
     public static ControlPairs<MainController> createInstance(Stage primaryStage, FactorySimulationData data) throws IOException {
         FXMLLoader loader = new FXMLLoader(MainController.class.getResource("/ui/frmMain.fxml"));
         loader.setControllerFactory(param -> new MainController(primaryStage, data));
@@ -198,11 +216,6 @@ public class MainController {
     }
 
     private void onBuildingClicked(ActionEvent event) {
-        if(data.getBuildingTypes().keySet().isEmpty()) {
-            new Alert(Alert.AlertType.ERROR, "No building types available!").show();
-            return;
-        }
-
         Coordinate selectedCoord = boardPair.getController().getFirstHighlightedCoord();
         if(selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) == null) {
             AtomicReference<String> buildingName = new AtomicReference<>();
@@ -262,13 +275,16 @@ public class MainController {
     }
 
     private void onBoardTileClicked(OnTileClicked event) {
-        String msg = "Clicked on tile at " + event.getContent().getCoord().getColumn()
-                + ", " + event.getContent().getCoord().getRow() + " is "
-                + (event.getContent().getControlPairs() != null
-                ? event.getContent().getControlPairs().getController().getClass().toString() : "null");
-        log(LogPanelController.LogLevel.INFO, msg);
-
+        Coordinate selectedCoord = event.getContent().getCoord();
         boardPair.getController().clearHighlights();
-        boardPair.getController().setHighlight(event.getContent().getCoord(), true);
+        boardPair.getController().setHighlight(selectedCoord, true);
+
+        // Building enable: has buildable types, and no building at selected coord
+        boolean hasBuildableTypes = !data.getBuildingTypes().isEmpty();
+        boolean isEmptyCoord = data.getSimulationBoard().getPlaceableAt(selectedCoord) == null;
+        btnBuilding.setDisable(!(hasBuildableTypes && isEmptyCoord));
+
+        // Routing enable: selected coord is a building, and has at least one source to connect
+
     }
 }
