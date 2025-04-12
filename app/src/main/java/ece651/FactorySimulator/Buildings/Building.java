@@ -129,6 +129,11 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     @JsonIgnore
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    @JsonIgnore
     public void setCoordinate(Coordinate coordinate) {
         this.row = coordinate.getRow();
         this.column = coordinate.getColumn();

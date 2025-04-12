@@ -1,6 +1,6 @@
 .board-scroll-pane {
     -fx-background-color: #303030;
-    -fx-padding: 10;
+    -fx-padding: 30;
 }
 
 .board-scroll-pane > .viewport {

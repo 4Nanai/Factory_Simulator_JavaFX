@@ -2,13 +2,12 @@ package ece651.FactorySimulator.GUI;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.GUI.Controllers.BaseTileController;
-import ece651.FactorySimulator.GUI.Events.OnTileClicked;
+import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testfx.framework.junit5.ApplicationExtension;
-import org.testfx.framework.junit5.Start;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -28,7 +27,7 @@ class MiscModelsTest {
         assertEquals(coord, content.getCoord());
         assertEquals(controlPairs, content.getControlPairs());
 
-        OnTileClicked event = new OnTileClicked(content);
+        OnBoardClicked event = new OnBoardClicked(content);
         assertEquals(content, event.getContent());
     }
 }

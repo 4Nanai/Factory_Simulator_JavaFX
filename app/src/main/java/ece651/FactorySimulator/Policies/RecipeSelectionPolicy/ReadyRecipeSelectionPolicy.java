@@ -12,9 +12,11 @@ import java.util.Map;
  * This class implements the READY recipe selection policy.
  * It selects the oldest ready request in the queue to be processed.
  */
-public class ReadyRecipeSelectionPolicy implements IRecipeSelectionPolicy{
+public class ReadyRecipeSelectionPolicy implements IRecipeSelectionPolicy {
+    public static final String NAME = "ready";
+
     @JsonProperty("policy_name")
-    private String policyName = "ready";
+    private String policyName = NAME;
 
     @Override
     public String getPolicyName() {

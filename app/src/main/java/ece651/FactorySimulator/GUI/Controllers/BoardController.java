@@ -3,7 +3,7 @@ package ece651.FactorySimulator.GUI.Controllers;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.GUI.BoardTileContent;
 import ece651.FactorySimulator.GUI.ControlPairs;
-import ece651.FactorySimulator.GUI.Events.OnTileClicked;
+import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -63,6 +63,12 @@ public class BoardController {
     }
 
     private void setupDragToScroll() {
+        boardScrollPane.setOnMouseClicked(event -> {
+            if (event.getButton() == MouseButton.PRIMARY) {
+                boardGrid.fireEvent(new OnBoardClicked(OnBoardClicked.ON_BORDER_CLICKED, null));
+            }
+        });
+
         boardScrollPane.addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
             if (event.getButton() == MouseButton.MIDDLE) {
                 scrolling = true;
@@ -136,7 +142,8 @@ public class BoardController {
         newNode.setOnMouseClicked(event -> {
             if (event.getButton() == MouseButton.PRIMARY) {
                 BoardTileContent<T> content = new BoardTileContent<>(coord, controlPair);
-                boardGrid.fireEvent(new OnTileClicked(content));
+                boardGrid.fireEvent(new OnBoardClicked(OnBoardClicked.ON_TILE_CLICKED, content));
+                event.consume();
             }
         });
 
@@ -144,6 +151,7 @@ public class BoardController {
         GridPane.setRowIndex(newNode, coord.getRow());
         boardGrid.getChildren().add(newNode);
         tileMap.put(coordToKey(coord), controlPair);
+        setHighlight(coord, highlightedCoords.contains(coord));
 
         return true;
     }
@@ -222,12 +230,20 @@ public class BoardController {
         highlightedCoords.clear();
     }
 
-    public void addOnTileClickedHandler(EventHandler<OnTileClicked> handler) {
-        boardGrid.addEventHandler(OnTileClicked.ON_TILE_CLICKED, handler);
+    public void addOnTileClickedHandler(EventHandler<OnBoardClicked> handler) {
+        boardGrid.addEventHandler(OnBoardClicked.ON_TILE_CLICKED, handler);
     }
 
-    public void removeOnTileClickedHandler(EventHandler<OnTileClicked> handler) {
-        boardGrid.removeEventHandler(OnTileClicked.ON_TILE_CLICKED, handler);
+    public void addOnBorderClickedHandler(EventHandler<OnBoardClicked> handler) {
+        boardGrid.addEventHandler(OnBoardClicked.ON_BORDER_CLICKED, handler);
+    }
+
+    public void removeOnTileClickedHandler(EventHandler<OnBoardClicked> handler) {
+        boardGrid.removeEventHandler(OnBoardClicked.ON_TILE_CLICKED, handler);
+    }
+
+    public void removeOnBorderClickedHandler(EventHandler<OnBoardClicked> handler) {
+        boardGrid.removeEventHandler(OnBoardClicked.ON_BORDER_CLICKED, handler);
     }
 
     public static ControlPairs<BoardController> createInstance(int width, int height) throws IOException {

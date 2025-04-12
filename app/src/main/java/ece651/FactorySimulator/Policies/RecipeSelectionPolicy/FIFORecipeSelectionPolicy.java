@@ -11,9 +11,11 @@ import java.util.Map;
  * This class implements the FIFO recipe selection policy.
  * It selects the first request in the queue to be processed.
  */
-public class FIFORecipeSelectionPolicy implements IRecipeSelectionPolicy{
+public class FIFORecipeSelectionPolicy implements IRecipeSelectionPolicy {
+    public static final String NAME = "fifo";
+
     @JsonProperty("policy_name")
-    private String policyName = "fifo";
+    private String policyName = NAME;
 
     @Override
     public String getPolicyName() {

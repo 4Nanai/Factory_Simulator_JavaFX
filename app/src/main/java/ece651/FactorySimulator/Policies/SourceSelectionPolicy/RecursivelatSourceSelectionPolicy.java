@@ -16,10 +16,12 @@ import java.util.*;
  * It recursively selects the source building with the shortest latency to be used for processing.
  */
 public class RecursivelatSourceSelectionPolicy implements ISourceSelectionPolicy {
-    public static UidGenerator uidGenerator = new UidGenerator();
+    public static final String NAME = "recursivelat";
 
     @JsonProperty("policy_name")
-    private String policyName = "recursivelat";
+    private String policyName = NAME;
+
+    public static UidGenerator uidGenerator = new UidGenerator();
 
     @Override
     public String getPolicyName() {
