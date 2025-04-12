@@ -18,6 +18,8 @@ import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 
 import java.util.*;
+import java.util.stream.Collectors;
+
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.DEDUCTION,
         defaultImpl = Building.class
@@ -167,7 +169,7 @@ public class Building implements ISteppable, IPlaceable {
 
     // TODO: 返回所有还可以连接的source
     public List<String> findUnconnectedSource() {
-        return null;
+        return findBuildingsProvidingRecipes().stream().filter(s -> !isSourceConnected(s)).toList();
     }
 
     /**
