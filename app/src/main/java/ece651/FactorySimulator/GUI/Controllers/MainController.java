@@ -217,7 +217,7 @@ public class MainController {
                 Set.of("Recipe1", "Recipe2"),
                 "Recipe1",
                 Set.of("Source1", "Source2"),
-                SetBuildingPropertyController.DEFAULT_SOURCE_SELECTION_POLICY,
+                SetBuildingPropertyController.DEFAULT_SELECTION_POLICY,
                 s -> {
                     if(s.equals("Example2")) {
                         throw new IllegalArgumentException("Already exists");

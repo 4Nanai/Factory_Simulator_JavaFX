@@ -17,7 +17,7 @@ import java.util.function.Consumer;
 
 public class SetBuildingPropertyController {
 
-    public static final String DEFAULT_SOURCE_SELECTION_POLICY = "[Default]";
+    public static final String DEFAULT_SELECTION_POLICY = "[Default]";
 
     @FXML
     private TextField nameTextField;
@@ -62,22 +62,22 @@ public class SetBuildingPropertyController {
     private void initialize() {
         this.nameTextField.setText(buildingName);
 
-        this.recipeSeletionChoiceBox.getItems().add(DEFAULT_SOURCE_SELECTION_POLICY);
+        this.recipeSeletionChoiceBox.getItems().add(DEFAULT_SELECTION_POLICY);
         this.recipeSeletionChoiceBox.getItems().addAll(recipeSelectionPolicies);
         if(recipeSelectionPolicies.contains(currentRecipeSelectionPolicy)) {
             this.recipeSeletionChoiceBox.setValue(currentRecipeSelectionPolicy);
         }
         else {
-            this.recipeSeletionChoiceBox.setValue(DEFAULT_SOURCE_SELECTION_POLICY);
+            this.recipeSeletionChoiceBox.setValue(DEFAULT_SELECTION_POLICY);
         }
 
-        this.sourceSeletionChoiceBox.getItems().add(DEFAULT_SOURCE_SELECTION_POLICY);
+        this.sourceSeletionChoiceBox.getItems().add(DEFAULT_SELECTION_POLICY);
         this.sourceSeletionChoiceBox.getItems().addAll(sourceSelectionPolicies);
         if(sourceSelectionPolicies.contains(currentSourceSelectionPolicy)) {
             this.sourceSeletionChoiceBox.setValue(currentSourceSelectionPolicy);
         }
         else {
-            this.sourceSeletionChoiceBox.setValue(DEFAULT_SOURCE_SELECTION_POLICY);
+            this.sourceSeletionChoiceBox.setValue(DEFAULT_SELECTION_POLICY);
         }
 
         nameTextField.textProperty().addListener((observable, oldValue, newValue) -> {
