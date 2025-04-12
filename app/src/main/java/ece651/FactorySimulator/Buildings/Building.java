@@ -173,14 +173,24 @@ public class Building implements ISteppable, IPlaceable {
      *         otherwise return the list of sources that can provide the recipe
      */
     @JsonIgnore
-    public List<Building> checkSourceAvailableForIngredient(String recipeName) {
+    public boolean checkSourceAvailableForIngredient(String recipeName) {
         // TODO: Storage类中可能需要重写此方法
         // Building does not have any ingredients
+        return false;
+    }
+
+    /**
+     * Get source buildings for ingredient that have been connected to this building
+     * @param ingredient the name of the ingredient
+     * @return a list of source buildings that can provide the ingredient and connected
+     */
+    @JsonIgnore
+    public List<Building> getSourceConnectedForIngredient(String ingredient) {
         return List.of();
     }
 
     @JsonIgnore
-    public List<Building> getSourceAvailableForIngredient(String ingredient) {
+    public List<Building> getSourceProvidingIngredient(String ingredient) {
         // TODO: Storage类中可能需要重写此方法
         // Building does not have any ingredients
         return List.of();
@@ -195,6 +205,21 @@ public class Building implements ISteppable, IPlaceable {
     public boolean isSourceConnected(String sourceName) {
         try {
             PathFinder.findShortestPath(data.getSimulationBoard(), data.getExactBuilding(sourceName).getCoordinate(), this.getCoordinate());
+        } catch (Exception e) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Check if the source building is connected to the current building.
+     * @param sourceBuilding the source building
+     * @return true if the source is connected to building, false otherwise
+     */
+    @JsonIgnore
+    public boolean isSourceConnected(Building sourceBuilding) {
+        try {
+            PathFinder.findShortestPath(data.getSimulationBoard(), sourceBuilding.getCoordinate(), this.getCoordinate());
         } catch (Exception e) {
             return false;
         }

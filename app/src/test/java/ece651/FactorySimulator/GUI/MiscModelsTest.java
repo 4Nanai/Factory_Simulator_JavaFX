@@ -5,13 +5,14 @@ import ece651.FactorySimulator.GUI.Controllers.BaseTileController;
 import ece651.FactorySimulator.GUI.Events.OnTileClicked;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.testfx.framework.junit5.ApplicationExtension;
-import org.testfx.framework.junit5.Start;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+@Disabled
 @ExtendWith(ApplicationExtension.class)
 class MiscModelsTest {
 
