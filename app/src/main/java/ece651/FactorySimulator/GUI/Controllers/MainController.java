@@ -419,7 +419,7 @@ public class MainController {
                     connectSourceToBuildingManually(sourceBuilding, building);
                 }
                 log(LogPanelController.LogLevel.INFO, "Connected " + sourceBuildingName.get() + " to " + building.getName());
-                enableRoutingButton(selectedCoord);
+                if (!isRoutingMode) enableRoutingButton(selectedCoord);
             }
 
         }
@@ -485,9 +485,7 @@ public class MainController {
         btnSettings.setDisable(true);
     }
 
-    private void enableAllButtons() {
-        btnBuilding.setDisable(false);
-        btnRouting.setDisable(false);
+    private void enableControlButtons() {
         btnLoad.setDisable(false);
         btnSave.setDisable(false);
         btnSettings.setDisable(false);
@@ -499,7 +497,7 @@ public class MainController {
             boardPair.getController().removeOnTileClickedHandler(tileClickHandler); // Use the saved handler
             tileClickHandler = null; // Clear the reference
         }
-        enableAllButtons();
+        enableControlButtons();
         boardPair.getController().clearHighlights();
     }
 
@@ -509,12 +507,17 @@ public class MainController {
         boardPair.getController().setHighlight(event.getContent().getCoord(), true);
         lblCurrentHighlighted.setText(selectedCoord.toString());
 
+        if (!isRoutingMode) {
+            enableBuildingButton(selectedCoord);
+            enableRoutingButton(selectedCoord);
+        }
+    }
+
+    private void enableBuildingButton(Coordinate selectedCoord) {
         // Building enable: has buildable types, and no building at selected coord
         boolean hasBuildableTypes = !data.getBuildingTypes().isEmpty();
         boolean isEmptyCoord = data.getSimulationBoard().getPlaceableAt(selectedCoord) == null;
         btnBuilding.setDisable(!(hasBuildableTypes && isEmptyCoord));
-
-        enableRoutingButton(selectedCoord);
     }
 
     private void enableRoutingButton(Coordinate selectedCoord) {
