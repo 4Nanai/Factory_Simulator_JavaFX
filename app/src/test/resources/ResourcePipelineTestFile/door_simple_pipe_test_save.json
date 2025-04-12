@@ -40,11 +40,11 @@
     "working_request" : [ ],
     "resource_pipeline" : [ {
       "path" : {
-        "startPoint" : {
+        "start_point" : {
           "row" : 5,
           "column" : 5
         },
-        "endPoint" : {
+        "end_point" : {
           "row" : 0,
           "column" : 0
         },
@@ -76,7 +76,7 @@
           "row" : 0,
           "column" : 1
         } ],
-        "pathLength" : 9
+        "path_length" : 9
       },
       "length" : 9,
       "latency" : 5,
@@ -180,11 +180,11 @@
     "width" : 16,
     "height" : 16,
     "paths" : [ {
-      "startPoint" : {
+      "start_point" : {
         "row" : 5,
         "column" : 5
       },
-      "endPoint" : {
+      "end_point" : {
         "row" : 0,
         "column" : 0
       },
@@ -216,7 +216,7 @@
         "row" : 0,
         "column" : 1
       } ],
-      "pathLength" : 9
+      "path_length" : 9
     } ]
   }
 }
