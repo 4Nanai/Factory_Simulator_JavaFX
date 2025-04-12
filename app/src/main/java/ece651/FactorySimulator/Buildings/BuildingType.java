@@ -9,6 +9,10 @@ import java.util.Objects;
 
 @JsonDeserialize(using = BuildingTypeClassDeserializer.class)
 public class BuildingType {
+    public static final String TYPE_FACTORY = "factory";
+    public static final String TYPE_MINE = "mine";
+    public static final String TYPE_STORAGE = "storage";
+
     @JsonProperty("name")
     private String name;
     @JsonProperty("type")

@@ -211,6 +211,10 @@ public class BoardController {
         return Collections.unmodifiableSet(highlightedCoords);
     }
 
+    public Coordinate getFirstHighlightedCoord() {
+        return highlightedCoords.isEmpty() ? null : highlightedCoords.iterator().next();
+    }
+
     public void clearHighlights() {
         for (Coordinate coord : highlightedCoords) {
             setHighlight(coord, false);
