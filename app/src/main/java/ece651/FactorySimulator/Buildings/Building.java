@@ -18,7 +18,6 @@ import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 
 import java.util.*;
-import java.util.stream.Collectors;
 
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.DEDUCTION,
@@ -159,17 +158,18 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     /**
-     * Find all buildings that can provide recipes for the current building.
-     * @return a list of building names that can provide recipes
+     * Find buildings that can provide recipes for the current building that aren't included in sourceName.
+     * @return a list of building names that can provide recipes that aren't included in sourceName
      */
-    public List<String> findBuildingsProvidingRecipes() {
-        // Building does not have any recipes
+    public List<String> findUndocumentedBuildingsProvidingRecipes() {
+        // Building does not have any additional recipes
         return List.of();
     }
 
-    // TODO: 返回所有还可以连接的source
     public List<String> findUnconnectedSource() {
-        return findBuildingsProvidingRecipes().stream().filter(s -> !isSourceConnected(s)).toList();
+        List<String> sources = getSourcesName();
+        sources.addAll(findUndocumentedBuildingsProvidingRecipes());
+        return sources.stream().filter(s->!isSourceConnected(s)).toList();
     }
 
     /**

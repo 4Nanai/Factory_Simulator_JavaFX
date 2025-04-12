@@ -70,7 +70,7 @@ public class Factory extends Building{
      */
     @Override
     // TODO: Storage类中可能能够重用此方法
-    public List<String> findBuildingsProvidingRecipes() {
+    public List<String> findUndocumentedBuildingsProvidingRecipes() {
         List<String> result = getType().getRecipesName().stream()
                 .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
                 .flatMap(ingredient -> getSourceProvidingIngredient(ingredient).stream().map(Building::getName))
@@ -90,7 +90,7 @@ public class Factory extends Building{
             Building building = data.getExactBuilding(sourceName);
             
             // Scenario 1: It's a building that provides recipes for this factory
-            if (findBuildingsProvidingRecipes().contains(sourceName)) {
+            if (findUndocumentedBuildingsProvidingRecipes().contains(sourceName)) {
                 this.sourcesName.add(sourceName);
                 return;
             }

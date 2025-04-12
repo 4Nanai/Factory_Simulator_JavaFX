@@ -1,5 +1,7 @@
 package ece651.FactorySimulator.Buildings;
 
+import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
@@ -298,9 +300,9 @@ public class BuildingTest {
     }
 
     @Test
-    void testFindBuildingsProvidingRecipes() {
+    void testFindUndocumentedBuildingsProvidingRecipes() {
         Building building = new Building();
-        List<String> recipes = building.findBuildingsProvidingRecipes();
+        List<String> recipes = building.findUndocumentedBuildingsProvidingRecipes();
         assertTrue(recipes.isEmpty());
     }
 
@@ -316,5 +318,29 @@ public class BuildingTest {
     void testIsReadyToContinue() {
         Building building = new Building();
         assertTrue(building.isReadyToContinue());
+    }
+
+    @Test
+    void testFindUnconnectedSourceEmpty() {
+        Building building = new Building();
+        List<String> res = building.findUnconnectedSource();
+        assertTrue(res.isEmpty());
+    }
+
+    @Test
+    void testFindUnconnectedSourceNotEmpty() throws IOException{
+        EventQueue eventQueue = new EventQueue();
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, eventQueue);
+        Building W = data.getExactBuilding("W");
+        Building D = data.getExactBuilding("D");
+        Building Hi = data.getExactBuilding("Hi");
+        Building Ha = data.getExactBuilding("Ha");
+        SimulationBoard board = data.getSimulationBoard();
+        AStarPathfinder pathfinder = new AStarPathfinder(board);
+        pathfinder.astar(W.getCoordinate(), D.getCoordinate()).addToBoard(board);
+        List<String> unconnected = D.findUnconnectedSource();
+        assertTrue(D.isSourceConnected("W"));
+        assertTrue(unconnected.contains(Hi.getName()));
+        assertTrue(unconnected.contains(Ha.getName()));
     }
 }

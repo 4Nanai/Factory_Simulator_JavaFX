@@ -193,15 +193,15 @@ class BuildingFactoryTest {
     }
 
     @Test
-    void testFindBuildingsProvidingRecipes() {
+    void testFindUndocumentedBuildingsProvidingRecipes() {
         BuildingType factoryType = factoryMineBuildingFactoryMap.get("Door Factory");
         BuildingType mineType = factoryMineBuildingFactoryMap.get("Wood Mine");
         Building factory = assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factoryMineSimulationData));
         Building mine = assertDoesNotThrow(() -> mineBuildingFactory.createMine("myMine", mineType, new Coordinate(2, 2), factoryMineSimulationData));
-        List<String> list1 = factory.findBuildingsProvidingRecipes();
+        List<String> list1 = factory.findUndocumentedBuildingsProvidingRecipes();
         assertTrue(list1.contains(mine.getName()));
         factory.addSourceToFactory(mine.name);
-        List<String> list2 = factory.findBuildingsProvidingRecipes();
+        List<String> list2 = factory.findUndocumentedBuildingsProvidingRecipes();
         assertFalse(list2.contains(mine.getName()));
     }
 
