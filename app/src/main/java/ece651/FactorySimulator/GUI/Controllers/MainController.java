@@ -11,6 +11,7 @@ import ece651.FactorySimulator.GUI.Events.OnTileClicked;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
@@ -21,6 +22,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.Set;
+import java.util.concurrent.atomic.AtomicReference;
 
 public class MainController {
 
@@ -106,20 +108,24 @@ public class MainController {
         boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
     }
 
-    private void initEntireBoard() {
+    private void syncModelBoardToUIBoard(Coordinate coord) {
         SimulationBoard simulationBoard = data.getSimulationBoard();
         BoardController boardController = boardPair.getController();
-        for(Coordinate coord:  simulationBoard.getPlaceableMap().keySet()) {
-            IPlaceable item = simulationBoard.getPlaceableAt(coord);
-            if(item instanceof Building) {
-                ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance(((Building) item).getName());
-                boardController.putAt(coord, buildingTile);
-            }
-            else if(item instanceof IPassable) {
-                ControlPairs<RoadTileController> roadTile = RoadTileController.createInstance();
-                roadTile.getController().setRouteDirection(((IPassable) item).getRouteDirection());
-                boardController.putAt(coord, roadTile);
-            }
+        IPlaceable item = simulationBoard.getPlaceableAt(coord);
+        if(item instanceof Building) {
+            ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance(((Building) item).getName());
+            boardController.putAt(coord, buildingTile);
+        }
+        else if(item instanceof IPassable) {
+            ControlPairs<RoadTileController> roadTile = RoadTileController.createInstance();
+            roadTile.getController().setRouteDirection(((IPassable) item).getRouteDirection());
+            boardController.putAt(coord, roadTile);
+        }
+    }
+
+    private void initEntireBoard() {
+        for(Coordinate coord:  data.getSimulationBoard().getPlaceableMap().keySet()) {
+            syncModelBoardToUIBoard(coord);
         }
     }
 
@@ -192,8 +198,31 @@ public class MainController {
     }
 
     private void onBuildingClicked(ActionEvent event) {
-        log(LogPanelController.LogLevel.INFO, "Building button clicked");
-        updateHint("Select a tile to build on.");
+        if(data.getBuildingTypes().keySet().isEmpty()) {
+            new Alert(Alert.AlertType.ERROR, "No building types available!").show();
+            return;
+        }
+
+        Coordinate selectedCoord = boardPair.getController().getFirstHighlightedCoord();
+        if(selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) == null) {
+            AtomicReference<String> buildingName = new AtomicReference<>();
+            AtomicReference<String> buildingType = new AtomicReference<>();
+            BuildBuildingController.show(primaryStage,
+                    data.getBuildingTypes().keySet(),
+                    name -> {
+                        if(data.getBuildingMap().containsKey(name)) {
+                            throw new IllegalArgumentException("Already exists");
+                        }
+                        buildingName.set(name);
+                    },
+                    buildingType::set);
+            if(buildingName.get() != null && buildingType.get() != null) {
+                data.getBuildingFactory().create(buildingName.get(),
+                        data.getBuildingTypes().get(buildingType.get()),
+                        selectedCoord, data).addToBoard(data.getSimulationBoard());
+                syncModelBoardToUIBoard(selectedCoord);
+            }
+        }
     }
 
     private void onRoutingClicked(ActionEvent event) {

@@ -70,7 +70,7 @@ public class BuildingFactory {
 
     public Building createFactory(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
         Object[] args;
-        if (buildingType.getType().equalsIgnoreCase("Factory") &&
+        if (buildingType.getType().equalsIgnoreCase(BuildingType.TYPE_FACTORY) &&
                 buildingType.getBuildingInfo() instanceof FactoryInfo factoryInfo) {
             List<String> recipes = factoryInfo.getRecipes();
             Type type = new Type(buildingName, recipes);
@@ -84,7 +84,7 @@ public class BuildingFactory {
 
     public Building createMine(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
         Object[] args;
-        if (buildingType.getType().equalsIgnoreCase("Mine") &&
+        if (buildingType.getType().equalsIgnoreCase(BuildingType.TYPE_MINE) &&
                 buildingType.getBuildingInfo() instanceof MineInfo mineInfo) {
             String[] mineName = mineInfo.getMines().toArray(new String[0]);
             args = new Object[] {buildingName, mineName, coordinate, data};
@@ -96,7 +96,7 @@ public class BuildingFactory {
 
     public Building createStorage(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
         Object[] args;
-        if (buildingType.getType().equalsIgnoreCase("Storage") &&
+        if (buildingType.getType().equalsIgnoreCase(BuildingType.TYPE_STORAGE) &&
                 buildingType.getBuildingInfo() instanceof StorageInfo storageInfo) {
             String itemType = storageInfo.getItemTypeStored();
             int capacity = storageInfo.getCapacity();
@@ -106,5 +106,14 @@ public class BuildingFactory {
             throw new IllegalArgumentException("Build Storage " + buildingName + " failed: buildingType is not Storage or buildingInfo is not StorageInfo");
         }
         return createBuilding("Storage", args);
+    }
+
+    public Building create(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
+        return switch (buildingType.getType()) {
+            case BuildingType.TYPE_FACTORY -> createFactory(buildingName, buildingType, coordinate, data);
+            case BuildingType.TYPE_MINE -> createMine(buildingName, buildingType, coordinate, data);
+            case BuildingType.TYPE_STORAGE -> createStorage(buildingName, buildingType, coordinate, data);
+            default -> throw new IllegalArgumentException("Invalid building type: " + buildingType.getType());
+        };
     }
 }
