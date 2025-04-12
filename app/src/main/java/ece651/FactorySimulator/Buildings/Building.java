@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Buildings;
 import com.fasterxml.jackson.annotation.*;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.PathFinder;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.Core.*;
@@ -188,6 +189,21 @@ public class Building implements ISteppable, IPlaceable {
         // TODO: Storage类中可能需要重写此方法
         // Building does not have any ingredients
         return List.of();
+    }
+
+    /**
+     * Check if the source building is connected to the current building.
+     * @param sourceName the name of the source building
+     * @return true if the source is connected to building, false otherwise
+     */
+    @JsonIgnore
+    public boolean isSourceConnected(String sourceName) {
+        try {
+            PathFinder.findShortestPath(data.getSimulationBoard(), data.getExactBuilding(sourceName).getCoordinate(), this.getCoordinate());
+        } catch (Exception e) {
+            return false;
+        }
+        return true;
     }
 
     /**
