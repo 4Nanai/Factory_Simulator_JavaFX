@@ -1,6 +1,14 @@
 package ece651.FactorySimulator.Board;
 
+import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
+import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.EventQueue;
+import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.JsonUtility;
+import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -145,5 +153,28 @@ class PathTest {
         assertNotNull(board1.getPlaceableAt(new Coordinate(1, 1)));
         assertNotNull(board1.getPlaceableAt(new Coordinate(1, 2)));
         assertNotEquals(board, board1);
+    }
+
+    @Test
+    void testSimulationBoardWithData() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        AStarPathfinder pathfinder = new AStarPathfinder(simulationBoard);
+        Building d = data.getExactBuilding("D");
+        Building hi = data.getExactBuilding("Hi");
+        Building ha = data.getExactBuilding("Ha");
+        Building w = data.getExactBuilding("W");
+        Building m = data.getExactBuilding("M");
+        Path mTohi = pathfinder.astar(m.getCoordinate(), hi.getCoordinate());
+        Path mToha = pathfinder.astar(m.getCoordinate(), ha.getCoordinate());
+        Path wTod = pathfinder.astar(w.getCoordinate(), d.getCoordinate());
+        Path hiTod = pathfinder.astar(hi.getCoordinate(), d.getCoordinate());
+        Path haTod = pathfinder.astar(ha.getCoordinate(), d.getCoordinate());
+        mTohi.addToBoard(simulationBoard);
+        mToha.addToBoard(simulationBoard);
+        wTod.addToBoard(simulationBoard);
+        hiTod.addToBoard(simulationBoard);
+        haTod.addToBoard(simulationBoard);
+        JsonUtility.serializeToFile(TestUtility.doors1_with_route, simulationBoard);
     }
 }

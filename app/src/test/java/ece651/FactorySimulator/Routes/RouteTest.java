@@ -22,6 +22,8 @@ class RouteTest {
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
         SimulationBoard simulationBoard = data.getSimulationBoard();
         IPassable route1 = new Route(new Coordinate(5, 4), simulationBoard);
+        IPassable route2 = new Route(new Coordinate(5, 3), simulationBoard);
+        route1.connectPrevious(route2);
         assertNull(simulationBoard.getPlaceableAt(route1.getCoordinate()));
         route1.addToBoard(simulationBoard);
         assertEquals(route1, simulationBoard.getPlaceableAt(route1.getCoordinate()));
