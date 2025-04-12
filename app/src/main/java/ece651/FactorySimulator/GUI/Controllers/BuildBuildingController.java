@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
+import ece651.FactorySimulator.Utils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -7,7 +8,6 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ChoiceBox;
 import javafx.scene.control.TextField;
-import javafx.stage.Modality;
 import javafx.stage.Stage;
 import javafx.stage.Window;
 
@@ -91,17 +91,10 @@ public class BuildBuildingController {
             controller.nameCallback = nameCallback;
             controller.typeCallback = typeCallback;
 
-            Stage dialogStage = new Stage();
-            dialogStage.setTitle("Add new building");
-            dialogStage.initModality(Modality.APPLICATION_MODAL);
-            dialogStage.initOwner(owner);
-            dialogStage.setScene(scene);
-            dialogStage.setResizable(false);
+            Stage dialogStage = Utils.createModalDialog(owner, scene, "Add new building");
             controller.dialogStage = dialogStage;
-
-            //Platform.runLater(() -> controller.stepsTextField.requestFocus());
             dialogStage.showAndWait();
         }
-        catch (IOException e) {}
+        catch (IOException ignored) {}
     }
 }

@@ -20,7 +20,7 @@
             <Region HBox.hgrow="ALWAYS"/>
             <HBox styleClass="right-toolbar" HBox.hgrow="NEVER">
                 <Button fx:id="btnBuilding" text="Building" styleClass="toolbar-action-button" disable="true"/>
-                <Button fx:id="btnRouting" text="Routing" styleClass="toolbar-action-button"/>
+                <Button fx:id="btnRouting" text="Routing" styleClass="toolbar-action-button" disable="true"/>
                 <Button fx:id="btnLoad" text="Load" styleClass="toolbar-action-button"/>
                 <Button fx:id="btnSave" text="Save" styleClass="toolbar-action-button"/>
                 <Button fx:id="btnSettings" text="Settings" styleClass="toolbar-action-button"/>
