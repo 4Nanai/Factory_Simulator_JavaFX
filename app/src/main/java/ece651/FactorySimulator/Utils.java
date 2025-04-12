@@ -1,5 +1,10 @@
 package ece651.FactorySimulator;
 
+import javafx.scene.Scene;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.stage.Window;
+
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.FileWriter;
@@ -33,5 +38,15 @@ public class Utils {
 
     public static String removeStringLiteral(String argument) {
         return argument.substring(1, argument.length() - 1);
+    }
+
+    public static Stage createModalDialog(Window owner, Scene scene, String title) {
+        Stage dialogStage = new Stage();
+        dialogStage.setTitle(title);
+        dialogStage.initModality(Modality.APPLICATION_MODAL);
+        dialogStage.initOwner(owner);
+        dialogStage.setScene(scene);
+        dialogStage.setResizable(false);
+        return dialogStage;
     }
 }

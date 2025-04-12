@@ -5,6 +5,7 @@ import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.IVerbosityLimited;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
@@ -62,6 +63,9 @@ public class MainController {
 
     @FXML
     private StackPane boardContainer;
+
+    @FXML
+    private Label lblCurrentHighlighted;
 
     @FXML
     private Label lblHint;
@@ -177,7 +181,6 @@ public class MainController {
     }
 
     private void reevaluateStepAvailability() {
-        // TODO: Update building ready logic
         for(Building b : data.getBuildings()) {
             if(!b.isReadyToContinue()) {
                 btnStep.setDisable(true);
@@ -262,30 +265,50 @@ public class MainController {
 
     private void onSettingsClicked(ActionEvent event) {
         Coordinate selectedCoordinate = boardPair.getController().getFirstHighlightedCoord();
-        IPlaceable selectedPlaceable = data.getSimulationBoard().getPlaceableAt(selectedCoordinate);
-        if (selectedCoordinate == null || selectedPlaceable == null) {
-            // TODO: Show global config
+
+        if (selectedCoordinate == null) {
+            SetGlobalPropertyController.show(primaryStage,
+                    IVerbosityLimited.MAX_VERBOSITY,
+                    data.getVerbosity(),
+                    PolicyNameUtils.getSourcePolicyNames(),
+                    data.getDefaultSourceSelectionPolicy().getPolicyName(),
+                    PolicyNameUtils.getRecipePolicyNames(),
+                    data.getDefaultRecipeSelectionPolicy().getPolicyName(),
+                    verbosity -> data.setVerbosity(verbosity),
+                    sourcePolicyName -> {
+                        ISourceSelectionPolicy policy = PolicyNameUtils.getSourcePolicyFromName(sourcePolicyName);
+                        DefaultSourceSelectionPolicyAdaptor defaultPolicy = new DefaultSourceSelectionPolicyAdaptor();
+                        defaultPolicy.setActualPolicy(policy);
+                        data.setDefaultSourceSelectionPolicy(defaultPolicy);
+                    },
+                    recipePolicyName -> {
+                        IRecipeSelectionPolicy policy = PolicyNameUtils.getRecipePolicyFromName(recipePolicyName);
+                        DefaultRecipeSelectionPolicyAdaptor defaultPolicy = new DefaultRecipeSelectionPolicyAdaptor();
+                        defaultPolicy.setActualPolicy(policy);
+                        data.setDefaultRecipeSelectionPolicy(defaultPolicy);
+                    });
             return;
         }
 
+        IPlaceable selectedPlaceable = data.getSimulationBoard().getPlaceableAt(selectedCoordinate);
         if (!(selectedPlaceable instanceof Building)) {
             updateHint("Please select a building tile");
             return;
         }
         
         Building building = (Building) selectedPlaceable;
-        
-        // Get recipe policies
-        Set<String> recipePolicies = PolicyNameUtils.getRecipePolicyNames();
-        String currentRecipePolicy = building.getRecipeSelectionPolicy() instanceof DefaultRecipeSelectionPolicyAdaptor ?
-                SetBuildingPropertyController.DEFAULT_SELECTION_POLICY :
-                building.getRecipeSelectionPolicy().getPolicyName();
-        
+
         // Get source policies
         Set<String> sourcePolicies = PolicyNameUtils.getSourcePolicyNames();
         String currentSourcePolicy = building.getSourceSelectionPolicy() instanceof DefaultSourceSelectionPolicyAdaptor ?
                 SetBuildingPropertyController.DEFAULT_SELECTION_POLICY :
                 building.getSourceSelectionPolicy().getPolicyName();
+
+        // Get recipe policies
+        Set<String> recipePolicies = PolicyNameUtils.getRecipePolicyNames();
+        String currentRecipePolicy = building.getRecipeSelectionPolicy() instanceof DefaultRecipeSelectionPolicyAdaptor ?
+                SetBuildingPropertyController.DEFAULT_SELECTION_POLICY :
+                building.getRecipeSelectionPolicy().getPolicyName();
         
         SetBuildingPropertyController.show(primaryStage,
                 building.getName(),
@@ -300,23 +323,23 @@ public class MainController {
                     building.setName(newName);
                     syncModelBoardToUIBoard(selectedCoordinate);
                 },
-                policyName -> {
-                    if (!policyName.equals(SetBuildingPropertyController.DEFAULT_SELECTION_POLICY)) {
-                        building.setRecipeSelectionPolicy(PolicyNameUtils.getRecipePolicyFromName(policyName));
-                        log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s recipe policy set to: " + policyName);
-                    } else {
-                        building.setRecipeSelectionPolicy(data.getDefaultRecipeSelectionPolicy());
-                        log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s recipe policy set to default");
-                    }
-                },
-                policyName -> {
-                        if (!policyName.equals(SetBuildingPropertyController.DEFAULT_SELECTION_POLICY)) {
-                            building.setSourceSelectionPolicy(PolicyNameUtils.getSourcePolicyFromName(policyName));
-                            log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s source policy set to: " + policyName);
+                sourcePolicyName -> {
+                        if (!sourcePolicyName.equals(SetBuildingPropertyController.DEFAULT_SELECTION_POLICY)) {
+                            building.setSourceSelectionPolicy(PolicyNameUtils.getSourcePolicyFromName(sourcePolicyName));
+                            log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s source policy set to: " + sourcePolicyName);
                         } else {
                             building.setSourceSelectionPolicy(data.getDefaultSourceSelectionPolicy());
                             log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s source policy set to default");
                         }
+                },
+                recipePolicyName -> {
+                    if (!recipePolicyName.equals(SetBuildingPropertyController.DEFAULT_SELECTION_POLICY)) {
+                        building.setRecipeSelectionPolicy(PolicyNameUtils.getRecipePolicyFromName(recipePolicyName));
+                        log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s recipe policy set to: " + recipePolicyName);
+                    } else {
+                        building.setRecipeSelectionPolicy(data.getDefaultRecipeSelectionPolicy());
+                        log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s recipe policy set to default");
+                    }
                 });
     }
 
@@ -324,9 +347,11 @@ public class MainController {
         Coordinate selectedCoord = event.getContent().getCoord();
         boardPair.getController().clearHighlights();
         boardPair.getController().setHighlight(event.getContent().getCoord(), true);
+        lblCurrentHighlighted.setText(selectedCoord.toString());
     }
 
     private void onBoardBorderClicked(OnBoardClicked event) {
         boardPair.getController().clearHighlights();
+        lblCurrentHighlighted.setText("(-, -)");
     }
 }

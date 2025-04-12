@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
+import ece651.FactorySimulator.Utils;
 import javafx.application.Platform;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -68,14 +69,8 @@ public class StepMultipleController {
             StepMultipleController controller = loader.getController();
             controller.callback = callback;
 
-            Stage dialogStage = new Stage();
-            dialogStage.setTitle("Step multiple");
-            dialogStage.initModality(Modality.APPLICATION_MODAL);
-            dialogStage.initOwner(owner);
-            dialogStage.setScene(scene);
-            dialogStage.setResizable(false);
+            Stage dialogStage = Utils.createModalDialog(owner, scene, "Step multiple");
             controller.dialogStage = dialogStage;
-
             Platform.runLater(() -> controller.stepsTextField.requestFocus());
             dialogStage.showAndWait();
         }

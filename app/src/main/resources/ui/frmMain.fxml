@@ -38,7 +38,10 @@
     <bottom>
         <HBox fx:id="bottomStrip" styleClass="bottom-strip" maxHeight="50">
             <StackPane fx:id="hintContainer" styleClass="hint-container" HBox.hgrow="ALWAYS">
-                <Label fx:id="lblHint" text="Operation hints will show here..." styleClass="hint-label"/>
+                <HBox>
+                    <Label fx:id="lblCurrentHighlighted" text="(-, -)" styleClass="highlighted-label" HBox.hgrow="SOMETIMES"/>
+                    <Label fx:id="lblHint" text="Operation hints will show here..." styleClass="hint-label" HBox.hgrow="ALWAYS"/>
+                </HBox>
             </StackPane>
             <StackPane fx:id="logPanelContainer" HBox.hgrow="ALWAYS"/>
             <padding>

@@ -1,9 +1,10 @@
 package ece651.FactorySimulator.CLI.Commands;
 
+import ece651.FactorySimulator.Events.IVerbosityLimited;
 import ece651.FactorySimulator.FactorySimulationData;
 
 public class VerbosityCommand implements ICLICommand {
-    public static final int MAX_VERBOSITY = 2;
+
 
     @Override
     public String getKeyword() {
@@ -24,8 +25,8 @@ public class VerbosityCommand implements ICLICommand {
             throw new IllegalArgumentException("Argument error: verbosity must be an integer");
         }
 
-        if (verbosity < 0 || verbosity > MAX_VERBOSITY) {
-            throw new IllegalArgumentException("Argument error: steps must be between 0 and " + MAX_VERBOSITY + " inclusive");
+        if (verbosity < 0 || verbosity > IVerbosityLimited.MAX_VERBOSITY) {
+            throw new IllegalArgumentException("Argument error: steps must be between 0 and " + IVerbosityLimited.MAX_VERBOSITY + " inclusive");
         }
 
         data.setVerbosity(verbosity);

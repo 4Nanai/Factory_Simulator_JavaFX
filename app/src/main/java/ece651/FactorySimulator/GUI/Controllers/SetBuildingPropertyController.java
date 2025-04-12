@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
+import ece651.FactorySimulator.Utils;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -23,10 +24,10 @@ public class SetBuildingPropertyController {
     private TextField nameTextField;
 
     @FXML
-    private ChoiceBox<String> sourceSeletionChoiceBox;
+    private ChoiceBox<String> sourceSelectionChoiceBox;
 
     @FXML
-    private ChoiceBox<String> recipeSeletionChoiceBox;
+    private ChoiceBox<String> recipeSelectionChoiceBox;
 
     @FXML
     private Button okButton;
@@ -62,22 +63,22 @@ public class SetBuildingPropertyController {
     private void initialize() {
         this.nameTextField.setText(buildingName);
 
-        this.recipeSeletionChoiceBox.getItems().add(DEFAULT_SELECTION_POLICY);
-        this.recipeSeletionChoiceBox.getItems().addAll(recipeSelectionPolicies);
+        this.recipeSelectionChoiceBox.getItems().add(DEFAULT_SELECTION_POLICY);
+        this.recipeSelectionChoiceBox.getItems().addAll(recipeSelectionPolicies);
         if(recipeSelectionPolicies.contains(currentRecipeSelectionPolicy)) {
-            this.recipeSeletionChoiceBox.setValue(currentRecipeSelectionPolicy);
+            this.recipeSelectionChoiceBox.setValue(currentRecipeSelectionPolicy);
         }
         else {
-            this.recipeSeletionChoiceBox.setValue(DEFAULT_SELECTION_POLICY);
+            this.recipeSelectionChoiceBox.setValue(DEFAULT_SELECTION_POLICY);
         }
 
-        this.sourceSeletionChoiceBox.getItems().add(DEFAULT_SELECTION_POLICY);
-        this.sourceSeletionChoiceBox.getItems().addAll(sourceSelectionPolicies);
+        this.sourceSelectionChoiceBox.getItems().add(DEFAULT_SELECTION_POLICY);
+        this.sourceSelectionChoiceBox.getItems().addAll(sourceSelectionPolicies);
         if(sourceSelectionPolicies.contains(currentSourceSelectionPolicy)) {
-            this.sourceSeletionChoiceBox.setValue(currentSourceSelectionPolicy);
+            this.sourceSelectionChoiceBox.setValue(currentSourceSelectionPolicy);
         }
         else {
-            this.sourceSeletionChoiceBox.setValue(DEFAULT_SELECTION_POLICY);
+            this.sourceSelectionChoiceBox.setValue(DEFAULT_SELECTION_POLICY);
         }
 
         nameTextField.textProperty().addListener((observable, oldValue, newValue) -> {
@@ -95,12 +96,12 @@ public class SetBuildingPropertyController {
                 }
             }
 
-            if(!sourceSeletionChoiceBox.getValue().equals(currentSourceSelectionPolicy)) {
-                onSourceSelectionPolicyChanged.accept(sourceSeletionChoiceBox.getValue());
+            if(!sourceSelectionChoiceBox.getValue().equals(currentSourceSelectionPolicy)) {
+                onSourceSelectionPolicyChanged.accept(sourceSelectionChoiceBox.getValue());
             }
 
-            if(!recipeSeletionChoiceBox.getValue().equals(currentRecipeSelectionPolicy)) {
-                onRecipeSelectionPolicyChanged.accept(recipeSeletionChoiceBox.getValue());
+            if(!recipeSelectionChoiceBox.getValue().equals(currentRecipeSelectionPolicy)) {
+                onRecipeSelectionPolicyChanged.accept(recipeSelectionChoiceBox.getValue());
             }
 
             dialogStage.close();
@@ -118,8 +119,8 @@ public class SetBuildingPropertyController {
                             Set<String> recipeSelectionPolicies,
                             String currentRecipeSelectionPolicy,
                             Consumer<String> onBuildingNameChanged,
-                            Consumer<String> onRecipeSelectionPolicyChanged,
-                            Consumer<String> onSourceSelectionPolicyChanged) {
+                            Consumer<String> onSourceSelectionPolicyChanged,
+                            Consumer<String> onRecipeSelectionPolicyChanged) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     SetBuildingPropertyController.class.getResource("/ui/frmSetBuildingProperty.fxml"));
@@ -134,18 +135,11 @@ public class SetBuildingPropertyController {
                     SetBuildingPropertyController.class.getResource("/ui/common.css").toExternalForm());
             SetBuildingPropertyController controller = loader.getController();
             controller.onBuildingNameChanged = onBuildingNameChanged;
-            controller.onRecipeSelectionPolicyChanged = onRecipeSelectionPolicyChanged;
             controller.onSourceSelectionPolicyChanged = onSourceSelectionPolicyChanged;
+            controller.onRecipeSelectionPolicyChanged = onRecipeSelectionPolicyChanged;
 
-            Stage dialogStage = new Stage();
-            dialogStage.setTitle("Set Building Property");
-            dialogStage.initModality(Modality.APPLICATION_MODAL);
-            dialogStage.initOwner(owner);
-            dialogStage.setScene(scene);
-            dialogStage.setResizable(false);
+            Stage dialogStage = Utils.createModalDialog(owner, scene, "Set building property");
             controller.dialogStage = dialogStage;
-
-            //Platform.runLater(() -> controller.stepsTextField.requestFocus());
             dialogStage.showAndWait();
         }
         catch (IOException e) {}

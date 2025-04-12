@@ -102,7 +102,7 @@ public class Coordinate {
     public String toString() {
         return "(" + row +
                 ", " + column +
-                ')';
+                ")";
     }
 
     @Override

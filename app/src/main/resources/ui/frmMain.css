@@ -56,9 +56,16 @@
     -fx-padding: 5;
 }
 
+.highlighted-label {
+    -fx-font-size: 14px;
+    -fx-padding: 0 0 0 5;
+    -fx-text-fill: #333;
+    -fx-font-style: bold;
+}
+
 .hint-label {
     -fx-font-size: 14px;
-    -fx-padding: 0 20 0 5;
+    -fx-padding: 0 10 0 5;
     -fx-text-fill: #555;
     -fx-font-style: italic;
 }
