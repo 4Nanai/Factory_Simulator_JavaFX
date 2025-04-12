@@ -164,6 +164,11 @@ public class Building implements ISteppable, IPlaceable {
         return List.of();
     }
 
+    // TODO: 返回所有还可以连接的source
+    public List<String> findUnconnectedSource() {
+        return null;
+    }
+
     /**
      * Check if the building still need to connect to at least one source
      * that can provide the recipe.
