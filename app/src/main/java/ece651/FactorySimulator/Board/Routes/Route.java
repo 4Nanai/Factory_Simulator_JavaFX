@@ -156,25 +156,41 @@ public class Route implements IPassable {
         int colDiff = diff.getColumn();
 
         if (rowDiff == -1 && colDiff == 0) { // North
-            routeFlow.setNORTH_IN(true);
-            inDegree++;
-            previousRoute.getRouteDirection().setSOUTH_OUT(true);
-            previousRoute.addOutDegree();
+            if (!routeFlow.isNORTH_IN()) {
+                routeFlow.setNORTH_IN(true);
+                inDegree++;
+            }
+            if (!previousRoute.getRouteDirection().isSOUTH_OUT()) {
+                previousRoute.getRouteDirection().setSOUTH_OUT(true);
+                previousRoute.addOutDegree();
+            }
         } else if (rowDiff == 1 && colDiff == 0) { // South
-            routeFlow.setSOUTH_IN(true);
-            inDegree++;
-            previousRoute.getRouteDirection().setNORTH_OUT(true);
-            previousRoute.addOutDegree();
+            if (!routeFlow.isSOUTH_IN()) {
+                routeFlow.setSOUTH_IN(true);
+                inDegree++;
+            }
+            if (!previousRoute.getRouteDirection().isNORTH_OUT()) {
+                previousRoute.getRouteDirection().setNORTH_OUT(true);
+                previousRoute.addOutDegree();
+            }
         } else if (rowDiff == 0 && colDiff == -1) { // West
-            routeFlow.setWEST_IN(true);
-            inDegree++;
-            previousRoute.getRouteDirection().setEAST_OUT(true);
-            previousRoute.addOutDegree();
+            if (!routeFlow.isWEST_IN()) {
+                routeFlow.setWEST_IN(true);
+                inDegree++;
+            }
+            if (!previousRoute.getRouteDirection().isEAST_OUT()) {
+                previousRoute.getRouteDirection().setEAST_OUT(true);
+                previousRoute.addOutDegree();
+            }
         } else if (rowDiff == 0 && colDiff == 1) { // East
-            routeFlow.setEAST_IN(true);
-            inDegree++;
-            previousRoute.getRouteDirection().setWEST_OUT(true);
-            previousRoute.addOutDegree();
+            if (!routeFlow.isEAST_IN()) {
+                routeFlow.setEAST_IN(true);
+                inDegree++;
+            }
+            if (!previousRoute.getRouteDirection().isWEST_OUT()) {
+                previousRoute.getRouteDirection().setWEST_OUT(true);
+                previousRoute.addOutDegree();
+            }
         } else {
             throw new IllegalArgumentException("Routes must be adjacent in one of the four cardinal directions");
         }

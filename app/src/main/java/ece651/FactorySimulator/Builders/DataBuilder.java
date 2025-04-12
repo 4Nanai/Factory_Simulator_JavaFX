@@ -33,7 +33,7 @@ public class DataBuilder {
         buildPath();
     }
 
-    private void buildMetaData() {
+    public void buildMetaData() {
         buildRecipes();
         buildTypes();
         buildRequests();

@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Builders;
 
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.EventQueue;
@@ -10,6 +11,7 @@ import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -157,5 +159,36 @@ class PathBuilderTest {
         assertRouteCorrectness(route33, 1, 1);
         assertTrue(route34.getRouteDirection().isNORTH_IN());
         assertTrue(route34.getRouteDirection().isWEST_IN());
+    }
+
+    @Test
+    void testBuildDoors1WithRouteCorrectly() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        Path path1 = Path.fromString("(15, 15) -> (15, 14) -> (15, 13) -> (15, 12) -> (14, 12) -> (13, 12) -> (12, 12) -> (11, 12) -> (10, 12) -> (9, 12) -> (9, 11) -> (8, 11) -> (8, 10) -> (7, 10) -> (7, 9) -> (7, 8) -> (7, 7) -> (6, 7) -> (5, 7) -> (4, 7) -> (4, 6) -> (3, 6) -> (2, 6) -> (1, 6) -> (1, 5) -> (1, 4) -> (1, 3) -> (0, 3) -> (0, 2) -> (0, 1) -> (0, 0)");
+        Path path2 = Path.fromString("(10, 10) -> (9, 10) -> (8, 10) -> (8, 9) -> (8, 8) -> (7, 8) -> (6, 8) -> (5, 8) -> (4, 8) -> (3, 8) -> (2, 8) -> (1, 8) -> (0, 8) -> (0, 7) -> (0, 6) -> (0, 5) -> (0, 4) -> (0, 3) -> (0, 2) -> (0, 1) -> (0, 0)");
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        path1.addToBoard(simulationBoard);
+        path2.addToBoard(simulationBoard);
+        IPassable coord78 = (IPassable) simulationBoard.getPlaceableAt(new Coordinate(7, 8));
+        assertEquals(2, coord78.getInDegree());
+        assertEquals(2, coord78.getOutDegree());
+    }
+
+    @Test
+    void testBuildDoor1WithRouteStepByStep() throws IOException {
+        FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1_with_route);
+        DataBuilder dataBuilder = new DataBuilder(data);
+        dataBuilder.buildMetaData();
+        SimulationBoardBuilder simulationBoardBuilder = new SimulationBoardBuilder(data);
+        simulationBoardBuilder.build();
+
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        List<Path> paths = simulationBoard.getPaths();
+        paths.stream().limit(2).forEach(path -> path.buildInBoard(simulationBoard));
+        paths.get(2).buildInBoard(simulationBoard);
+        IPlaceable coord01 = simulationBoard.getPlaceableAt(new Coordinate(0, 1));
+        paths.get(3).buildInBoard(simulationBoard);
+
+        paths.get(4).buildInBoard(simulationBoard);
     }
 }
