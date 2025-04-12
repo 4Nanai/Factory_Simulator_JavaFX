@@ -191,6 +191,7 @@ public class Building implements ISteppable, IPlaceable {
      * @param sourceName the name of the source building
      * @return true if the source is connected to building, false otherwise
      */
+    @JsonIgnore
     public boolean isSourceConnected(String sourceName) {
         try {
             PathFinder.findShortestPath(data.getSimulationBoard(), data.getExactBuilding(sourceName).getCoordinate(), this.getCoordinate());
