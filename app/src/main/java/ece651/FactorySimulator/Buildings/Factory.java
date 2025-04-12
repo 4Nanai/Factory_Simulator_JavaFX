@@ -73,7 +73,7 @@ public class Factory extends Building{
     public List<String> findBuildingsProvidingRecipes() {
         List<String> result = getType().getRecipesName().stream()
                 .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
-                .flatMap(ingredient -> getSourceAvailableForIngredient(ingredient).stream().map(Building::getName))
+                .flatMap(ingredient -> getSourceProvidingIngredient(ingredient).stream().map(Building::getName))
                 .toList();
         // Filter out the buildings that are already in the sourcesName list
         return result.stream().filter(buildingName -> !sourcesName.contains(buildingName)).toList();
@@ -118,7 +118,7 @@ public class Factory extends Building{
     }
 
     /**
-     * Check if the building still need to connect to at least one source
+     * Check if the building has already connected to at least one source
      * that can provide the recipe.
      *
      * @param ingredient the name of the recipe (ingredient)
@@ -126,14 +126,10 @@ public class Factory extends Building{
      * otherwise return the list of sources that can provide the recipe
      */
     @Override
-    public List<Building> checkSourceAvailableForIngredient(String ingredient) {
-        List<Building> result = getSourceAvailableForIngredient(ingredient);
+    public boolean checkSourceAvailableForIngredient(String ingredient) {
+        List<Building> result = getSourceProvidingIngredient(ingredient);
 
-        if (result.stream().anyMatch(building -> sourcesName.contains(building.getName()))) {
-            result = List.of(); // return empty list
-        }
-
-        return result;
+        return result.stream().anyMatch(building -> isSourceConnected(building.getName()));
     }
 
     /**
@@ -142,11 +138,18 @@ public class Factory extends Building{
      * @return a list of buildings that can provide the recipe
      */
     @Override
-    public List<Building> getSourceAvailableForIngredient(String ingredient) {
+    public List<Building> getSourceProvidingIngredient(String ingredient) {
         // find buildings providing required ingredients
         return data.getBuildings().stream()
             .filter(building -> building.canProvideIngredient(ingredient))
             .toList();
+    }
+
+    @Override
+    public List<Building> getSourceConnectedForIngredient(String ingredient) {
+        return getSourceProvidingIngredient(ingredient).stream()
+                .filter(this::isSourceConnected)
+                .toList();
     }
 
     /**
@@ -157,13 +160,9 @@ public class Factory extends Building{
      */
     @Override
     public boolean isReadyToContinue() {
-        List<Building> result;
-
-        result = this.getType().getRecipesName().stream()
+        return getType().getRecipesName().stream()
                 .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
-                .flatMap(ingredient -> checkSourceAvailableForIngredient(ingredient).stream())
-                .toList();
-        return result.isEmpty();
+                .noneMatch(ingredient -> getSourceConnectedForIngredient(ingredient).isEmpty());
     }
 
     /**

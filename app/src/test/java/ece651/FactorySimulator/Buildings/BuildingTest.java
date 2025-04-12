@@ -304,17 +304,11 @@ public class BuildingTest {
         assertTrue(recipes.isEmpty());
     }
 
-    @Test
-    void testCheckSourceAvailableForIngredient() {
-        Building building = new Building();
-        List<Building> sources = building.checkSourceAvailableForIngredient("IngredientA");
-        assertTrue(sources.isEmpty());
-    }
 
     @Test
-    void testGetSourceAvailableForIngredient() {
+    void testGetSourceProvidingIngredient() {
         Building building = new Building();
-        List<Building> sources = building.getSourceAvailableForIngredient("IngredientA");
+        List<Building> sources = building.getSourceProvidingIngredient("IngredientA");
         assertTrue(sources.isEmpty());
     }
 
