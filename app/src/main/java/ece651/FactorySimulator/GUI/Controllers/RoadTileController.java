@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
+import ece651.FactorySimulator.Board.Routes.RouteFlow;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -60,18 +61,23 @@ public class RoadTileController extends BaseTileController {
         deactivateAllDirections();
     }
 
-    public void activateDirection(Direction direction) {
+    public void setDirectionIndicator(Direction direction, boolean isActive) {
         Text indicator = directionIndicators.get(direction);
         if (indicator != null) {
-            indicator.getStyleClass().add("active");
+            if (isActive) {
+                indicator.getStyleClass().add("active");
+            } else {
+                indicator.getStyleClass().remove("active");
+            }
         }
     }
 
+    public void activateDirection(Direction direction) {
+        setDirectionIndicator(direction, true);
+    }
+
     public void deactivateDirection(Direction direction) {
-        Text indicator = directionIndicators.get(direction);
-        if (indicator != null) {
-            indicator.getStyleClass().remove("active");
-        }
+        setDirectionIndicator(direction, false);
     }
 
     public void deactivateAllDirections() {
@@ -80,10 +86,26 @@ public class RoadTileController extends BaseTileController {
         }
     }
 
-    public static ControlPairs<RoadTileController> createInstance() throws IOException {
-        FXMLLoader loader = new FXMLLoader(RoadTileController.class.getResource("/ui/ucRoadTile.fxml"));
-        Node node = loader.load();
-        RoadTileController controller = loader.getController();
-        return new ControlPairs<>(node, controller);
+    public void setRouteDirection(RouteFlow directions) {
+        setDirectionIndicator(Direction.UP_IN, directions.isNORTH_IN());
+        setDirectionIndicator(Direction.UP_OUT, directions.isNORTH_OUT());
+        setDirectionIndicator(Direction.DOWN_IN, directions.isSOUTH_IN());
+        setDirectionIndicator(Direction.DOWN_OUT, directions.isSOUTH_OUT());
+        setDirectionIndicator(Direction.LEFT_IN, directions.isWEST_IN());
+        setDirectionIndicator(Direction.LEFT_OUT, directions.isWEST_OUT());
+        setDirectionIndicator(Direction.RIGHT_IN, directions.isEAST_IN());
+        setDirectionIndicator(Direction.RIGHT_OUT, directions.isEAST_OUT());
+    }
+
+    public static ControlPairs<RoadTileController> createInstance() {
+        try {
+            FXMLLoader loader = new FXMLLoader(RoadTileController.class.getResource("/ui/ucRoadTile.fxml"));
+            Node node = loader.load();
+            RoadTileController controller = loader.getController();
+            return new ControlPairs<>(node, controller);
+        }
+        catch (IOException e) {
+            return null;
+        }
     }
 }

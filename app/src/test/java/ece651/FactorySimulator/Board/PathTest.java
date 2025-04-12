@@ -175,6 +175,6 @@ class PathTest {
         wTod.addToBoard(simulationBoard);
         hiTod.addToBoard(simulationBoard);
         haTod.addToBoard(simulationBoard);
-        JsonUtility.serializeToFile(TestUtility.doors1_with_route, simulationBoard);
+        JsonUtility.serializeToFile(TestUtility.doors1_with_route, data);
     }
 }

@@ -23,11 +23,16 @@ public class BuildingTileController extends BaseTileController {
         buildingNameLabel.setText(buildingName);
     }
 
-    public static ControlPairs<BuildingTileController> createInstance(String buildingName) throws IOException {
-        FXMLLoader loader = new FXMLLoader(BuildingTileController.class.getResource("/ui/ucBuildingTile.fxml"));
-        loader.setControllerFactory(param -> new BuildingTileController(buildingName));
-        Node node = loader.load();
-        BuildingTileController controller = loader.getController();
-        return new ControlPairs<>(node, controller);
+    public static ControlPairs<BuildingTileController> createInstance(String buildingName) {
+        try {
+            FXMLLoader loader = new FXMLLoader(BuildingTileController.class.getResource("/ui/ucBuildingTile.fxml"));
+            loader.setControllerFactory(param -> new BuildingTileController(buildingName));
+            Node node = loader.load();
+            BuildingTileController controller = loader.getController();
+            return new ControlPairs<>(node, controller);
+        }
+        catch (IOException e) {
+            return null;
+        }
     }
 }

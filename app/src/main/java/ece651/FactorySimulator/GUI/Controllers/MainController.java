@@ -1,6 +1,10 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.Routes.IPassable;
+import ece651.FactorySimulator.Board.SimulationBoard;
+import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Events.OnTileClicked;
@@ -84,10 +88,12 @@ public class MainController {
     public void initialize() throws IOException {
         setupPercentageBasedSizing();
 
-        boardPair = BoardController.createInstance(100, 50);
+        boardPair = BoardController.createInstance(data.getBoardWidth(), data.getBoardHeight());
         setBoardNode(boardPair.getNode());
         logPanelPair = LogPanelController.createInstance();
         setLogPanelNode(logPanelPair.getNode());
+
+        initEntireBoard();
 
         btnStep.setOnAction(this::onStepClicked);
         btnStepMultiple.setOnAction(this::onStepMultipleClicked);
@@ -98,13 +104,23 @@ public class MainController {
         btnSave.setOnAction(this::onSaveClicked);
         btnSettings.setOnAction(this::onSettingsClicked);
         boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
+    }
 
-        ControlPairs<BuildingTileController> buildingPair = BuildingTileController.createInstance("Hw");
-        boardPair.getController().putAt(new Coordinate(1, 1), buildingPair);
-        ControlPairs<RoadTileController> roadPair = RoadTileController.createInstance();
-        roadPair.getController().activateDirection(RoadTileController.Direction.DOWN_IN);
-        roadPair.getController().activateDirection(RoadTileController.Direction.UP_OUT);
-        boardPair.getController().putAt(new Coordinate(2, 2), roadPair);
+    private void initEntireBoard() {
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        BoardController boardController = boardPair.getController();
+        for(Coordinate coord:  simulationBoard.getPlaceableMap().keySet()) {
+            IPlaceable item = simulationBoard.getPlaceableAt(coord);
+            if(item instanceof Building) {
+                ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance(((Building) item).getName());
+                boardController.putAt(coord, buildingTile);
+            }
+            else if(item instanceof IPassable) {
+                ControlPairs<RoadTileController> roadTile = RoadTileController.createInstance();
+                roadTile.getController().setRouteDirection(((IPassable) item).getRouteDirection());
+                boardController.putAt(coord, roadTile);
+            }
+        }
     }
 
     private void setupPercentageBasedSizing() {

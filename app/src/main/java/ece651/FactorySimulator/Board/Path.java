@@ -1,5 +1,7 @@
 package ece651.FactorySimulator.Board;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.Routes.Route;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -10,9 +12,13 @@ import java.util.Objects;
 import java.util.stream.Collectors;
 
 public class Path {
+    @JsonProperty("start_point")
     private Coordinate startPoint;
+    @JsonProperty("end_point")
     private Coordinate endPoint;
+    @JsonProperty("path")
     List<Coordinate> path;
+    @JsonProperty("path_length")
     int pathLength;
 
     public Path() {
