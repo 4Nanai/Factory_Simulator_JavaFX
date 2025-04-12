@@ -5,6 +5,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
+import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
@@ -31,6 +32,7 @@ public class Mine extends Building{
         this.row = coordinate.getRow();
         this.column = coordinate.getColumn();
         this.data = data;
+        BuildingBuilder.setDefaultPolicies(data, this);
     }
 
     /**

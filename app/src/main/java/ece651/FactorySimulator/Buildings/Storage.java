@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Buildings;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
 import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -51,6 +52,7 @@ public class Storage extends Building {
         this.setCoordinate(coordinate);
         this.setData(data);
         this.outstandingRequestsAmount = 0;
+        BuildingBuilder.setDefaultPolicies(data, this);
     }
 
     public double getPriority() {

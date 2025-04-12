@@ -254,6 +254,7 @@ public class MainController {
                         data.getBuildingTypes().get(buildingType.get()),
                         selectedCoord, data).addToBoard(data.getSimulationBoard());
                 syncModelBoardToUIBoard(selectedCoord);
+                btnBuilding.setDisable(true);
             }
         }
     }
@@ -390,6 +391,14 @@ public class MainController {
         boardPair.getController().clearHighlights();
         boardPair.getController().setHighlight(event.getContent().getCoord(), true);
         lblCurrentHighlighted.setText(selectedCoord.toString());
+
+        // Building enable: has buildable types, and no building at selected coord
+        boolean hasBuildableTypes = !data.getBuildingTypes().isEmpty();
+        boolean isEmptyCoord = data.getSimulationBoard().getPlaceableAt(selectedCoord) == null;
+        btnBuilding.setDisable(!(hasBuildableTypes && isEmptyCoord));
+
+        // Routing enable: selected coord is a building, and has at least one source to connect
+
     }
 
     private void onBoardBorderClicked(OnBoardClicked event) {

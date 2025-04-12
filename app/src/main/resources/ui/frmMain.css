@@ -60,7 +60,7 @@
     -fx-font-size: 14px;
     -fx-padding: 0 0 0 5;
     -fx-text-fill: #333;
-    -fx-font-style: bold;
+    -fx-font-weight: bold;
 }
 
 .hint-label {
