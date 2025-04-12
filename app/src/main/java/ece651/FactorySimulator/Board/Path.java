@@ -1,6 +1,5 @@
 package ece651.FactorySimulator.Board;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.Routes.Route;
@@ -88,7 +87,7 @@ public class Path {
         }
 
         for (Coordinate coordinate : path) {
-            IPassable currentRoute = new Route(coordinate, simulationBoard);
+            IPassable currentRoute =  simulationBoard.getPlaceableAt(coordinate) instanceof IPassable originalPassable ? originalPassable : new Route(coordinate, simulationBoard);
 
             if (previousRoute != null) {
                 currentRoute.connectPrevious(previousRoute);

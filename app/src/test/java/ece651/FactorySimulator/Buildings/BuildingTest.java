@@ -1,6 +1,8 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Builders.DataBuilder;
@@ -342,5 +344,14 @@ public class BuildingTest {
         assertTrue(D.isSourceConnected("W"));
         assertTrue(unconnected.contains(Hi.getName()));
         assertTrue(unconnected.contains(Ha.getName()));
+    }
+
+    @Test
+    void testAllBuildingReadyToContinue() throws IOException {
+        // (7, 8)
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1_with_route, new EventQueue());
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        IPlaceable placeableAt = simulationBoard.getPlaceableAt(new Coordinate(7, 8));
+        assertNotNull(placeableAt);
     }
 }
