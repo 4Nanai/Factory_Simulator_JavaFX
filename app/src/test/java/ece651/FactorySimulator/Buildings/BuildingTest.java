@@ -310,8 +310,9 @@ public class BuildingTest {
 
 
     @Test
-    void testGetSourceProvidingIngredient() {
-        Building building = new Building();
+    void testGetSourceProvidingIngredient() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        Building building = data.getExactBuilding("D");
         List<Building> sources = building.getSourceProvidingIngredient("IngredientA");
         assertTrue(sources.isEmpty());
     }

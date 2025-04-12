@@ -161,4 +161,12 @@ public class MineTest {
         assertRequestAccomplished(data, request);
         assertMineFinishAllOrder(W);
     }
+
+    @Test
+    void testSourceRelatedMethod() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1_with_route, new EventQueue());
+        Building w = data.getExactBuilding("W");
+        List<String> unconnectedSource = w.findUnconnectedSource();
+        assertTrue(unconnectedSource.isEmpty());
+    }
 }

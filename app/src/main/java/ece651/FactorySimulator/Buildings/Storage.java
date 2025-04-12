@@ -11,6 +11,8 @@ import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.Resources.ResourcePipe;
 
+import java.util.List;
+
 
 public class Storage extends Building {
     @JsonProperty("stores")
@@ -296,4 +298,14 @@ public class Storage extends Building {
         }
     }
 
+    /**
+     * Find all buildings that can provide ingredients for this building but not yet in the sourcesName list.
+     *
+     * @return a list of building names that can provide ingredients
+     */
+    @Override
+    public List<String> findUndocumentedBuildingsProvidingRecipes() {
+        // Filter out the buildings that are already in the sourcesName list
+        return getSourceProvidingIngredient(this.itemTypeStored).stream().map(Building::getName).filter(buildingName -> !sourcesName.contains(buildingName)).toList();
+    }
 }

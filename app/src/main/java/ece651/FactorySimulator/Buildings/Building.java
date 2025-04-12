@@ -157,20 +157,23 @@ public class Building implements ISteppable, IPlaceable {
      * Add a source building to the factory.
      * @param sourceName the name of the source building
      */
-    // TODO: Storage类中可能需要重写此方法
     public void addSourceToFactory(String sourceName) {
         // Building cannot add any source
     }
 
     /**
-     * Find buildings that can provide recipes for the current building that aren't included in sourceName.
-     * @return a list of building names that can provide recipes that aren't included in sourceName
+     * Find all buildings that can provide ingredients for this building but not yet in the sourcesName list.
+     * @return a list of building names that can provide ingredients
      */
     public List<String> findUndocumentedBuildingsProvidingRecipes() {
         // Building does not have any additional recipes
         return List.of();
     }
 
+    /**
+     * Find all possible sources that are not connected to the current building yet.
+     * @return a list of source names that are not connected to the current building
+     */
     public List<String> findUnconnectedSource() {
         List<String> sources = getSourcesName();
         sources.addAll(findUndocumentedBuildingsProvidingRecipes());
@@ -178,17 +181,15 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     /**
-     * Check if the building still need to connect to at least one source
+     * Check if the building has already connected to at least one source
      * that can provide the recipe.
-     * @param recipeName the name of the recipe (ingredient)
+     *
+     * @param ingredient the name of the recipe (ingredient)
      * @return empty list if there is at least one source that can provide the recipe,
-     *         otherwise return the list of sources that can provide the recipe
+     * otherwise return the list of sources that can provide the recipe
      */
-    @JsonIgnore
-    public boolean checkSourceAvailableForIngredient(String recipeName) {
-        // TODO: Storage类中可能需要重写此方法
-        // Building does not have any ingredients
-        return false;
+    public boolean checkSourceAvailableForIngredient(String ingredient) {
+        return getSourceProvidingIngredient(ingredient).stream().anyMatch(building -> isSourceConnected(building.getName()));
     }
 
     /**
@@ -196,16 +197,23 @@ public class Building implements ISteppable, IPlaceable {
      * @param ingredient the name of the ingredient
      * @return a list of source buildings that can provide the ingredient and connected
      */
-    @JsonIgnore
     public List<Building> getSourceConnectedForIngredient(String ingredient) {
-        return List.of();
+        return getSourceProvidingIngredient(ingredient).stream()
+                .filter(this::isSourceConnected)
+                .toList();
     }
 
+    /**
+     * Get the list of buildings that can provide the recipe.
+     * @param ingredient the name of the recipe (ingredient)
+     * @return a list of buildings that can provide the recipe
+     */
     @JsonIgnore
     public List<Building> getSourceProvidingIngredient(String ingredient) {
-        // TODO: Storage类中可能需要重写此方法
-        // Building does not have any ingredients
-        return List.of();
+        // find buildings providing required ingredients
+        return data.getBuildings().stream()
+                .filter(building -> building.canProvideIngredient(ingredient))
+                .toList();
     }
 
     /**

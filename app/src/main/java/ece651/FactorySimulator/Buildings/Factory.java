@@ -118,41 +118,6 @@ public class Factory extends Building{
     }
 
     /**
-     * Check if the building has already connected to at least one source
-     * that can provide the recipe.
-     *
-     * @param ingredient the name of the recipe (ingredient)
-     * @return empty list if there is at least one source that can provide the recipe,
-     * otherwise return the list of sources that can provide the recipe
-     */
-    @Override
-    public boolean checkSourceAvailableForIngredient(String ingredient) {
-        List<Building> result = getSourceProvidingIngredient(ingredient);
-
-        return result.stream().anyMatch(building -> isSourceConnected(building.getName()));
-    }
-
-    /**
-     * Get the list of buildings that can provide the recipe.
-     * @param ingredient the name of the recipe (ingredient)
-     * @return a list of buildings that can provide the recipe
-     */
-    @Override
-    public List<Building> getSourceProvidingIngredient(String ingredient) {
-        // find buildings providing required ingredients
-        return data.getBuildings().stream()
-            .filter(building -> building.canProvideIngredient(ingredient))
-            .toList();
-    }
-
-    @Override
-    public List<Building> getSourceConnectedForIngredient(String ingredient) {
-        return getSourceProvidingIngredient(ingredient).stream()
-                .filter(this::isSourceConnected)
-                .toList();
-    }
-
-    /**
      * Check that every ingredient needed in the current building has
      * at least one source that can provide the ingredient.
      *
