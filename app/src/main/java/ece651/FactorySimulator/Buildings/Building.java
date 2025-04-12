@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Buildings;
 import com.fasterxml.jackson.annotation.*;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.PathFinder;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.Core.*;
@@ -17,6 +18,7 @@ import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 
 import java.util.*;
+
 @JsonTypeInfo(
         use = JsonTypeInfo.Id.DEDUCTION,
         defaultImpl = Building.class
@@ -161,12 +163,18 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     /**
-     * Find all buildings that can provide recipes for the current building.
-     * @return a list of building names that can provide recipes
+     * Find buildings that can provide recipes for the current building that aren't included in sourceName.
+     * @return a list of building names that can provide recipes that aren't included in sourceName
      */
-    public List<String> findBuildingsProvidingRecipes() {
-        // Building does not have any recipes
+    public List<String> findUndocumentedBuildingsProvidingRecipes() {
+        // Building does not have any additional recipes
         return List.of();
+    }
+
+    public List<String> findUnconnectedSource() {
+        List<String> sources = getSourcesName();
+        sources.addAll(findUndocumentedBuildingsProvidingRecipes());
+        return sources.stream().filter(s->!isSourceConnected(s)).toList();
     }
 
     /**
@@ -177,17 +185,57 @@ public class Building implements ISteppable, IPlaceable {
      *         otherwise return the list of sources that can provide the recipe
      */
     @JsonIgnore
-    public List<Building> checkSourceAvailableForIngredient(String recipeName) {
+    public boolean checkSourceAvailableForIngredient(String recipeName) {
+        // TODO: Storage类中可能需要重写此方法
+        // Building does not have any ingredients
+        return false;
+    }
+
+    /**
+     * Get source buildings for ingredient that have been connected to this building
+     * @param ingredient the name of the ingredient
+     * @return a list of source buildings that can provide the ingredient and connected
+     */
+    @JsonIgnore
+    public List<Building> getSourceConnectedForIngredient(String ingredient) {
+        return List.of();
+    }
+
+    @JsonIgnore
+    public List<Building> getSourceProvidingIngredient(String ingredient) {
         // TODO: Storage类中可能需要重写此方法
         // Building does not have any ingredients
         return List.of();
     }
 
+    /**
+     * Check if the source building is connected to the current building.
+     * @param sourceName the name of the source building
+     * @return true if the source is connected to building, false otherwise
+     */
     @JsonIgnore
-    public List<Building> getSourceAvailableForIngredient(String ingredient) {
-        // TODO: Storage类中可能需要重写此方法
-        // Building does not have any ingredients
-        return List.of();
+    public boolean isSourceConnected(String sourceName) {
+        try {
+            PathFinder.findShortestPath(data.getSimulationBoard(), data.getExactBuilding(sourceName).getCoordinate(), this.getCoordinate());
+        } catch (Exception e) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * Check if the source building is connected to the current building.
+     * @param sourceBuilding the source building
+     * @return true if the source is connected to building, false otherwise
+     */
+    @JsonIgnore
+    public boolean isSourceConnected(Building sourceBuilding) {
+        try {
+            PathFinder.findShortestPath(data.getSimulationBoard(), sourceBuilding.getCoordinate(), this.getCoordinate());
+        } catch (Exception e) {
+            return false;
+        }
+        return true;
     }
 
     /**

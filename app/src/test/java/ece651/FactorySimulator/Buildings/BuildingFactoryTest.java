@@ -1,6 +1,8 @@
 package ece651.FactorySimulator.Buildings;
 
+import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.Path;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.JsonUtility;
@@ -137,11 +139,15 @@ class BuildingFactoryTest {
     @Test
     void testCheckSourceAvailableForIngredient() {
         Building factory = assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factorySimulationData));
-        assertEquals(0, factory.checkSourceAvailableForIngredient("InvalidIngredient").size());
-        assertEquals(factorySimulationData.getExactBuilding("Hi"), factory.checkSourceAvailableForIngredient("hinge").get(0));
-        assertEquals(factorySimulationData.getExactBuilding("Ha"), factory.checkSourceAvailableForIngredient("handle").get(0));
+        assertFalse(factory.checkSourceAvailableForIngredient("InvalidIngredient"));
+        assertFalse(factory.checkSourceAvailableForIngredient("hinge"));
+        assertFalse(factory.checkSourceAvailableForIngredient("handle"));
         assertDoesNotThrow(() -> factory.addSourceToFactory("Hi"));
-        assertEquals(0, factory.checkSourceAvailableForIngredient("hinge").size());
+        Coordinate hi = factorySimulationData.getExactBuilding("Hi").getCoordinate();
+        AStarPathfinder pathfinder = new AStarPathfinder(factorySimulationData.getSimulationBoard());
+        Path astar = pathfinder.astar(hi, factory.getCoordinate());
+        astar.addToBoard(factorySimulationData.getSimulationBoard());
+        assertTrue(factory.checkSourceAvailableForIngredient("hinge"));
     }
 
     @Test
@@ -153,6 +159,13 @@ class BuildingFactoryTest {
         assertDoesNotThrow(() -> factory.addSourceToFactory("Ha"));
         assertFalse(factory.isReadyToContinue());
         assertDoesNotThrow(() -> factory.addSourceToFactory("W"));
+        assertFalse(factory.isReadyToContinue());
+        AStarPathfinder pathfinder = new AStarPathfinder(factorySimulationData.getSimulationBoard());
+        pathfinder.astar(factorySimulationData.getExactBuilding("Hi").getCoordinate(), factory.getCoordinate()).addToBoard(factorySimulationData.getSimulationBoard());
+        assertFalse(factory.isReadyToContinue());
+        pathfinder.astar(factorySimulationData.getExactBuilding("Ha").getCoordinate(), factory.getCoordinate()).addToBoard(factorySimulationData.getSimulationBoard());
+        assertFalse(factory.isReadyToContinue());
+        pathfinder.astar(factorySimulationData.getExactBuilding("W").getCoordinate(), factory.getCoordinate()).addToBoard(factorySimulationData.getSimulationBoard());
         assertTrue(factory.isReadyToContinue());
     }
 
@@ -174,24 +187,21 @@ class BuildingFactoryTest {
         Building mine = assertDoesNotThrow(() -> mineBuildingFactory.createMine("myMine", mineType, new Coordinate(2, 2), factoryMineSimulationData));
         factory.addSourceToFactory("Hi");
         factory.addSourceToFactory("Ha");
-        List<String> buildingListForWood = factory.checkSourceAvailableForIngredient("wood").stream().map(Building::getName).toList();
-        assertTrue(buildingListForWood.contains("W"));
-        assertTrue(buildingListForWood.contains("myMine"));
         factory.addSourceToFactory("W");
         factory.addSourceToFactory("myMine");
         JsonUtility.serializeToFile(BuildingTypeTest.doors1_build_factory_and_mine_success, factoryMineSimulationData);
     }
 
     @Test
-    void testFindBuildingsProvidingRecipes() {
+    void testFindUndocumentedBuildingsProvidingRecipes() {
         BuildingType factoryType = factoryMineBuildingFactoryMap.get("Door Factory");
         BuildingType mineType = factoryMineBuildingFactoryMap.get("Wood Mine");
         Building factory = assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factoryMineSimulationData));
         Building mine = assertDoesNotThrow(() -> mineBuildingFactory.createMine("myMine", mineType, new Coordinate(2, 2), factoryMineSimulationData));
-        List<String> list1 = factory.findBuildingsProvidingRecipes();
+        List<String> list1 = factory.findUndocumentedBuildingsProvidingRecipes();
         assertTrue(list1.contains(mine.getName()));
         factory.addSourceToFactory(mine.name);
-        List<String> list2 = factory.findBuildingsProvidingRecipes();
+        List<String> list2 = factory.findUndocumentedBuildingsProvidingRecipes();
         assertFalse(list2.contains(mine.getName()));
     }
 
@@ -241,14 +251,13 @@ class BuildingFactoryTest {
         storage.addResource("metal");
         
         // Check if factory can use storage as a source for metal
-        List<Building> metalProviders = factory.checkSourceAvailableForIngredient("metal");
-        assertTrue(metalProviders.contains(storage));
+        assertFalse(factory.checkSourceAvailableForIngredient("metal"));
         
         // Add storage as a source to factory
         assertDoesNotThrow(() -> factory.addSourceToFactory(storage.getName()));
-        
+        AStarPathfinder pathfinder = new AStarPathfinder(factoryMineSimulationData.getSimulationBoard());
+        pathfinder.astar(storage.getCoordinate(), factory.getCoordinate()).addToBoard(factoryMineSimulationData.getSimulationBoard());
         // After adding source, it should no longer appear in available buildings list
-        List<Building> updatedMetalProviders = factory.checkSourceAvailableForIngredient("metal");
-        assertFalse(updatedMetalProviders.contains(storage));
+        assertTrue(factory.checkSourceAvailableForIngredient("metal"));
     }
 }
