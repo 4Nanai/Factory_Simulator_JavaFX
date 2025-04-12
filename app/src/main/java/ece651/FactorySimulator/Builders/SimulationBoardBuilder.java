@@ -15,9 +15,12 @@ public class SimulationBoardBuilder extends DataBuilder{
 
     @Override
     public void build() {
-        SimulationBoard simulationBoard = new SimulationBoard(data.getBoardWidth(), data.getBoardHeight());
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        if (simulationBoard == null) {
+            simulationBoard = new SimulationBoard(data.getBoardWidth(), data.getBoardHeight());
+            data.setSimulationBoard(simulationBoard);
+        }
         placeBuilding(simulationBoard, data);
-        data.setSimulationBoard(simulationBoard);
     }
 
     /**

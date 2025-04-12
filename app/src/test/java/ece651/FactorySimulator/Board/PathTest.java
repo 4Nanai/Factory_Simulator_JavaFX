@@ -1,6 +1,8 @@
 package ece651.FactorySimulator.Board;
 
 import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
+import ece651.FactorySimulator.Builders.DataBuilder;
+import ece651.FactorySimulator.Builders.PathBuilder;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -176,5 +178,9 @@ class PathTest {
         hiTod.addToBoard(simulationBoard);
         haTod.addToBoard(simulationBoard);
         JsonUtility.serializeToFile(TestUtility.doors1_with_route, data);
+        FactorySimulationData data1 = FactorySimulationData.loadJsonToData(TestUtility.doors1_with_route);
+        PathBuilder pathBuilder = new PathBuilder(data1);
+        DataBuilder builder = new DataBuilder(data1);
+        builder.build();
     }
 }
