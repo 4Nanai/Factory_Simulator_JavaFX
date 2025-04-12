@@ -117,6 +117,13 @@ public class BoardController {
         boardGrid.setPickOnBounds(false);
     }
 
+    /**
+     * Clears the tile map and removes all tiles from the board.
+     */
+    public void clearAll() {
+        // TODO: Implement this method to clear all tiles from the board
+    }
+
     public <T extends BaseTileController> boolean putAt(Coordinate coord, ControlPairs<T> controlPair) {
         if (!isValidCoord(coord)) {
             return false;
