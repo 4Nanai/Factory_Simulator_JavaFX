@@ -40,11 +40,13 @@
 }
 
 .direction-indicator {
+    -fx-opacity: 0;
     -fx-fill: #ffffff;
     -fx-font-size: 6px;
     -fx-font-weight: bold;
 }
 
 .direction-indicator.active {
+    -fx-opacity: 1;
     -fx-fill: #ff3333;
 }
