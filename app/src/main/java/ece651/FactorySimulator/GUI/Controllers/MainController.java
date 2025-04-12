@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Events.OnTileClicked;
 import javafx.event.ActionEvent;
@@ -71,10 +72,12 @@ public class MainController {
     private ControlPairs<BoardController> boardPair;
     private ControlPairs<LogPanelController> logPanelPair;
 
+    private FactorySimulationData data;
     private int currentStep = 0;
 
-    public MainController(Stage primaryStage) {
+    public MainController(Stage primaryStage, FactorySimulationData data) {
         this.primaryStage = primaryStage;
+        this.data = data;
     }
 
     @FXML
@@ -143,9 +146,9 @@ public class MainController {
         logPanelPair.getController().setOverlayContainer(overlayContainer);
     }
 
-    public static ControlPairs<MainController> createInstance(Stage primaryStage) throws IOException {
+    public static ControlPairs<MainController> createInstance(Stage primaryStage, FactorySimulationData data) throws IOException {
         FXMLLoader loader = new FXMLLoader(MainController.class.getResource("/ui/frmMain.fxml"));
-        loader.setControllerFactory(param -> new MainController(primaryStage));
+        loader.setControllerFactory(param -> new MainController(primaryStage, data));
         Node node = loader.load();
         MainController controller = loader.getController();
         return new ControlPairs<>(node, controller);

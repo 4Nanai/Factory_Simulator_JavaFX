@@ -14,10 +14,12 @@ import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class GUIMain extends Application {
+    private static FactorySimulationData staticData;
+
     @Override
     public void start(Stage primaryStage) throws Exception {
         // Initialize main form
-        ControlPairs<MainController> mainPair = MainController.createInstance(primaryStage);
+        ControlPairs<MainController> mainPair = MainController.createInstance(primaryStage, staticData);
 
         // Service for pop-up log panel
         StackPane root = new StackPane(mainPair.getNode());
@@ -36,7 +38,8 @@ public class GUIMain extends Application {
         primaryStage.show();
     }
 
-    public static void run() {
+    public static void run(FactorySimulationData data) {
+        staticData = data;
         launch();
     }
 }
