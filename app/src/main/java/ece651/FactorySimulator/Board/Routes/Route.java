@@ -145,9 +145,6 @@ public class Route implements IPassable {
      */
     @Override
     public void connectPrevious(IPassable previousRoute) {
-        if (inDegree == 3 && outDegree == 1) {
-            throw new IllegalArgumentException("Cannot connect a route that create a dead node\n");
-        }
         if (previousRoute.getCoordinate().equals(coordinate)) {
             throw new IllegalArgumentException("Cannot connect one route on itself\n");
         }
@@ -156,6 +153,10 @@ public class Route implements IPassable {
         int colDiff = diff.getColumn();
 
         if (rowDiff == -1 && colDiff == 0) { // North
+            // Check if the flow is conflicting
+            if (routeFlow.isNORTH_OUT()) {
+                throw new IllegalArgumentException("Cannot connect one route on itself\n");
+            }
             if (!routeFlow.isNORTH_IN()) {
                 routeFlow.setNORTH_IN(true);
                 inDegree++;
@@ -165,6 +166,10 @@ public class Route implements IPassable {
                 previousRoute.addOutDegree();
             }
         } else if (rowDiff == 1 && colDiff == 0) { // South
+            // Check if the flow is conflicting
+            if (routeFlow.isSOUTH_OUT()) {
+                throw new IllegalArgumentException("Cannot connect one route on itself\n");
+            }
             if (!routeFlow.isSOUTH_IN()) {
                 routeFlow.setSOUTH_IN(true);
                 inDegree++;
@@ -174,6 +179,10 @@ public class Route implements IPassable {
                 previousRoute.addOutDegree();
             }
         } else if (rowDiff == 0 && colDiff == -1) { // West
+            // Check if the flow is conflicting
+            if (routeFlow.isWEST_OUT()) {
+                throw new IllegalArgumentException("Cannot connect one route on itself\n");
+            }
             if (!routeFlow.isWEST_IN()) {
                 routeFlow.setWEST_IN(true);
                 inDegree++;
@@ -183,6 +192,10 @@ public class Route implements IPassable {
                 previousRoute.addOutDegree();
             }
         } else if (rowDiff == 0 && colDiff == 1) { // East
+            // Check if the flow is conflicting
+            if (routeFlow.isEAST_OUT()) {
+                throw new IllegalArgumentException("Cannot connect one route on itself\n");
+            }
             if (!routeFlow.isEAST_IN()) {
                 routeFlow.setEAST_IN(true);
                 inDegree++;

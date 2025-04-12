@@ -419,7 +419,7 @@ public class MainController {
                     connectSourceToBuildingManually(sourceBuilding, building);
                 }
                 log(LogPanelController.LogLevel.INFO, "Connected " + sourceBuildingName.get() + " to " + building.getName());
-                btnRouting.setDisable(true);
+                enableRoutingButton(selectedCoord);
             }
 
         }
@@ -448,8 +448,13 @@ public class MainController {
                 log(LogPanelController.LogLevel.ERROR, "Invalid coordinate selected.");
                 return;
             }
+            IPlaceable placeable = data.getSimulationBoard().getPlaceableAt(currentCoord);
 
             AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
+            if (placeable instanceof Building building && !building.equals(targetBuilding)) {
+                log(LogPanelController.LogLevel.ERROR, "Selected coordinate is not a valid destination.");
+                return;
+            }
             try {
                 Path path = pathfinder.astar(startCoord.get(), currentCoord);
                 path.addToBoard(data.getSimulationBoard());
@@ -457,9 +462,9 @@ public class MainController {
                 log(LogPanelController.LogLevel.INFO, "Path added from " + startCoord.get() + " to " + currentCoord);
             } catch (Exception e) {
                 log(LogPanelController.LogLevel.ERROR, "Failed to find path: " + e.getMessage());
+                return;
             }
 
-            IPlaceable placeable = data.getSimulationBoard().getPlaceableAt(currentCoord);
             if (placeable instanceof Building building && building.equals(targetBuilding)) {
                 log(LogPanelController.LogLevel.INFO, "Target building selected. Exiting routing mode.");
                 exitRoutingMode(); // Exit routing mode
@@ -509,6 +514,10 @@ public class MainController {
         boolean isEmptyCoord = data.getSimulationBoard().getPlaceableAt(selectedCoord) == null;
         btnBuilding.setDisable(!(hasBuildableTypes && isEmptyCoord));
 
+        enableRoutingButton(selectedCoord);
+    }
+
+    private void enableRoutingButton(Coordinate selectedCoord) {
         // Routing enable: selected coord is a building, and has at least one source to connect
         boolean canRoutingToBuilding = data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building && !building.findUnconnectedSource().isEmpty();
         btnRouting.setDisable(!canRoutingToBuilding);

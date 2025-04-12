@@ -159,8 +159,20 @@
     "is_busy" : false,
     "current_time" : 0,
     "upstream_factories" : [ ],
-    "request_selection_policy" : null,
-    "source_selection_policy" : null,
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
     "mine" : [ "wood" ]
   } ],
   "types" : [ {
