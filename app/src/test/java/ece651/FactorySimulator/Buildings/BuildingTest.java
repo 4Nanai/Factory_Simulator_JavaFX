@@ -251,8 +251,9 @@ public class BuildingTest {
     void testCoordinateData() throws IOException {
         FactorySimulationData oldVersion = FactorySimulationData.loadJsonToData(TestUtility.doors2);
         for(Building b : oldVersion.getBuildings()) {
-            assertNull(b.getRow());
-            assertNull(b.getColumn());
+            assertEquals(-1, b.getRow());
+            assertEquals(-1, b.getColumn());
+            assertNull(b.getCoordinate());
         }
 
         FactorySimulationData fullCoords = TestUtility.getBuiltData("src/test/resources/ValidatorJsonFiles/doors2_full_coord.json", new EventQueue());
@@ -266,7 +267,7 @@ public class BuildingTest {
         bb.build();
         Building b = incompleteCoords.getExactBuilding("Hw1");
         assertEquals(3, b.getRow());
-        assertNull(b.getColumn());
+        assertEquals(-1, b.getColumn());
     }
 
     @Test
@@ -275,5 +276,51 @@ public class BuildingTest {
         assertEquals("Factory", building.getBuildingType());
         building = new Mine();
         assertEquals("Mine", building.getBuildingType());
+    }
+
+    @Test
+    void testBuildingAlreadyExists() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        Building D = data.getExactBuilding("D");
+        assertThrows(IllegalArgumentException.class, D::addToData);
+    }
+
+    @Test
+    void testCanProvideIngredient() {
+        Building building = new Building();
+        assertFalse(building.canProvideIngredient("ingredient"));
+    }
+
+    @Test
+    void testAddSourceToFactory() {
+        Building building = new Building();
+        assertDoesNotThrow(() -> building.addSourceToFactory("SourceA"));
+    }
+
+    @Test
+    void testFindBuildingsProvidingRecipes() {
+        Building building = new Building();
+        List<String> recipes = building.findBuildingsProvidingRecipes();
+        assertTrue(recipes.isEmpty());
+    }
+
+    @Test
+    void testCheckSourceAvailableForIngredient() {
+        Building building = new Building();
+        List<Building> sources = building.checkSourceAvailableForIngredient("IngredientA");
+        assertTrue(sources.isEmpty());
+    }
+
+    @Test
+    void testGetSourceAvailableForIngredient() {
+        Building building = new Building();
+        List<Building> sources = building.getSourceAvailableForIngredient("IngredientA");
+        assertTrue(sources.isEmpty());
+    }
+
+    @Test
+    void testIsReadyToContinue() {
+        Building building = new Building();
+        assertTrue(building.isReadyToContinue());
     }
 }

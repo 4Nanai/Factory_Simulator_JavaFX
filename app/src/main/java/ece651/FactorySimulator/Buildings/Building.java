@@ -2,15 +2,18 @@ package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.*;
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
-import ece651.FactorySimulator.Recipes.ProcessedRecipe;
-import ece651.FactorySimulator.Recipes.RawRecipe;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.*;
+import ece651.FactorySimulator.Resources.PipeStatus;
+import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 
 import java.util.*;
@@ -20,21 +23,22 @@ import java.util.*;
 )
 @JsonSubTypes({
         @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Factory.class),
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class)
+        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class),
+        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Storage.class),
+        @JsonSubTypes.Type(value = Factory.class),
+        @JsonSubTypes.Type(value = Mine.class)
 })
 
-public class Building implements ISteppable {
+public class Building implements ISteppable, IPlaceable {
     @JsonProperty("name")
     // The name of the building
     protected String name;
 
     @JsonProperty("row")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer row;
+    protected int row = -1;
 
     @JsonProperty("column")
-    @JsonInclude(JsonInclude.Include.NON_NULL)
-    protected Integer column;
+    protected int column = -1;
 
     @JsonProperty("sources")
     // The name of the sources
@@ -51,6 +55,9 @@ public class Building implements ISteppable {
     @JsonProperty("working_request")
     // The list of working requests
     protected List<Integer> workingRequest = new ArrayList<>(1);
+
+    @JsonProperty("resource_pipeline")
+    protected List<ResourcePipe> resourcePipes = new ArrayList<>();
 
     @JsonProperty("resources")
     // The map of resources
@@ -77,7 +84,7 @@ public class Building implements ISteppable {
     protected ISourceSelectionPolicy sourceSelectionPolicy = null;
 
     @JsonIgnore
-    protected Boolean deliverable = true;
+    protected Boolean isDeliverable = true;
 
     @JsonIgnore
     // The factory simulation data
@@ -115,6 +122,9 @@ public class Building implements ISteppable {
 
     @JsonIgnore
     public Coordinate getCoordinate() {
+        if (this.row == -1 && this.column == -1) {
+            return null;
+        }
         return new Coordinate(this.row, this.column);
     }
 
@@ -122,6 +132,67 @@ public class Building implements ISteppable {
     public void setCoordinate(Coordinate coordinate) {
         this.row = coordinate.getRow();
         this.column = coordinate.getColumn();
+    }
+
+    // TODO: Storage类中可能需要重写此方法
+    /**
+     * Check if the building can provide the recipe.
+     * @param recipeName the name of the recipe
+     * @return true if the building can provide the recipe, false otherwise
+     */
+    @JsonIgnore
+    public boolean canProvideIngredient(String recipeName) {
+        // Building cannot provide any recipe
+        return false;
+    }
+
+    /**
+     * Add a source building to the factory.
+     * @param sourceName the name of the source building
+     */
+    // TODO: Storage类中可能需要重写此方法
+    public void addSourceToFactory(String sourceName) {
+        // Building cannot add any source
+    }
+
+    /**
+     * Find all buildings that can provide recipes for the current building.
+     * @return a list of building names that can provide recipes
+     */
+    public List<String> findBuildingsProvidingRecipes() {
+        // Building does not have any recipes
+        return List.of();
+    }
+
+    /**
+     * Check if the building still need to connect to at least one source
+     * that can provide the recipe.
+     * @param recipeName the name of the recipe (ingredient)
+     * @return empty list if there is at least one source that can provide the recipe,
+     *         otherwise return the list of sources that can provide the recipe
+     */
+    @JsonIgnore
+    public List<Building> checkSourceAvailableForIngredient(String recipeName) {
+        // TODO: Storage类中可能需要重写此方法
+        // Building does not have any ingredients
+        return List.of();
+    }
+
+    @JsonIgnore
+    public List<Building> getSourceAvailableForIngredient(String ingredient) {
+        // TODO: Storage类中可能需要重写此方法
+        // Building does not have any ingredients
+        return List.of();
+    }
+
+    /**
+     * Check that every ingredient needed in the current building has
+     * at least one source that can provide the ingredient.
+     * @return true if the building is ready to continue, false otherwise
+     */
+    @JsonIgnore
+    public boolean isReadyToContinue() {
+        return true;
     }
 
     /**
@@ -279,18 +350,8 @@ public class Building implements ISteppable {
      * @return true if the building has delivered the resource, false otherwise
      */
     @JsonIgnore
-    public Boolean getDeliverable() {
-        return deliverable;
-    }
-
-    /**
-     * Set if the building has delivered the resource.
-     *
-     * @param deliverable true if the building has delivered the resource, false otherwise
-     */
-    @JsonIgnore
-    public void setDeliverable(Boolean deliverable) {
-        this.deliverable = deliverable;
+    public Boolean isDeliverable() {
+        return isDeliverable;
     }
 
     public void setEventQueue(IEventProducer eventQueue) {
@@ -511,7 +572,7 @@ public class Building implements ISteppable {
      * @param ingredient the name of the ingredient
      * @return the source building for the ingredient
      */
-    private Building findSource(String ingredient, SourceSelectionResultEvent sourceSelectionResultEvent) {
+    Building findSource(String ingredient, SourceSelectionResultEvent sourceSelectionResultEvent) {
         // Get the recipe of the ingredient
         List<Building> sources = getCorrespondingSources(ingredient);
 
@@ -528,18 +589,11 @@ public class Building implements ISteppable {
      */
     public List<Building> getCorrespondingSources(String ingredient) {
         List<Building> sources = new ArrayList<>();
-        Recipe ingredientRecipe = data.getExactRecipe(ingredient);
 
         // Get the list of source buildings
         for (String sourceName : sourcesName) {
             Building source = data.getExactBuilding(sourceName);
-            boolean isFactoryWithProcessedRecipe = source instanceof Factory &&
-                    ingredientRecipe instanceof ProcessedRecipe &&
-                    ((Factory)source).getType().getRecipesName().contains(ingredient);
-            boolean isMineWithRawRecipe = source instanceof Mine &&
-                    ingredientRecipe instanceof RawRecipe &&
-                    ((Mine)source).getMineName().contains(ingredient);
-            if (isFactoryWithProcessedRecipe || isMineWithRawRecipe) {
+            if (source.canProvideIngredient(ingredient)) {
                 sources.add(source);
             }
         }
@@ -564,25 +618,23 @@ public class Building implements ISteppable {
      * If the request is ready, it processes it.
      */
     @Override
-    public void workWork() {
-        int globalTime = data.getSequenceStepper().getTimestamp();
-
+    public void workWork(int GLOBAL_TIME) {
         // Check if the building has already worked in this cycle
-        if (currentTime == globalTime) {
+        if (currentTime == GLOBAL_TIME) {
             return;
         }
 
         if (isBusy) {
             // work on the current request
-            processRequest(getRequest(workingRequest.get(0)), globalTime);
-            callUpstreamToWork();
+            processRequest(getRequest(workingRequest.get(0)), GLOBAL_TIME);
+            callUpstreamToWork(GLOBAL_TIME);
             return;
         }
 
         // Building is not busy
         // Check if there are any requests in the waiting list
         if (waitingRequest.isEmpty()) {
-            currentTime = globalTime;
+            currentTime = GLOBAL_TIME;
             return;
         }
 
@@ -592,9 +644,9 @@ public class Building implements ISteppable {
         triggerRecipeSelectionEvent(request);
 
         // Check if the request is ready to be processed
-        if (checkReadyRequestExist(request)) processRequest(request, globalTime);
-        currentTime = globalTime;
-        callUpstreamToWork();
+        if (checkReadyRequestExist(request)) processRequest(request, GLOBAL_TIME);
+        currentTime = GLOBAL_TIME;
+        callUpstreamToWork(GLOBAL_TIME);
     }
 
     private void triggerRecipeSelectionEvent(Request request) {
@@ -676,11 +728,11 @@ public class Building implements ISteppable {
     /**
      * Recursively calls workWork on upstream buildings to process requests.
      */
-    protected void callUpstreamToWork() {
+    protected void callUpstreamToWork(int GLOBAL_TIME) {
         // Recursively call workWork until one step is done
         for (String name : upstream) {
             Building building = data.getExactBuilding(name);
-            building.workWork();
+            building.workWork(GLOBAL_TIME);
         }
     }
 
@@ -701,15 +753,14 @@ public class Building implements ISteppable {
      *
      */
     @Override
-    public void deliverResource() {
+    public void deliverResource(int GLOBAL_TIME) {
         // Set the building hasDelivered to true
-        this.setDeliverable(false);
-        callUpstreamToDeliverResources();
-        // Get global time
-        int globalTime = data.getSequenceStepper().getTimestamp();
+        this.isDeliverable = false;
+        callUpstreamToDeliverResources(GLOBAL_TIME);
         // Check if the workingRequest list is empty
         // If it is empty, return
         if (workingRequest.isEmpty()) {
+            if (!resourcePipes.isEmpty()) stepPipes(GLOBAL_TIME);
             return;
         }
 
@@ -730,26 +781,40 @@ public class Building implements ISteppable {
 
             // check if is UserRequest
             if (request instanceof UserRequest) {
-                // System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + globalTime);
-                postUserOrderCompleteEvent(requestUid, recipeName, globalTime);
+                // System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + GLOBAL_TIME);
+                postUserOrderCompleteEvent(requestUid, recipeName, GLOBAL_TIME);
                 return;
             }
 
-            // deliver resource to source factory
+            // attach new ResourcePipeline and step forward all pipelines
             Building sourceFactory = data.getExactBuilding(request.getSourceFactoryName());
-            sourceFactory.addResource(recipeName);
-//            System.out.println("[ingredient delivered]: " + recipeName + " to " + request.getSourceFactoryName() + " from " + this.name + " on cycle " + globalTime);
+            resourcePipes.add(new ResourcePipe(request, this.getCoordinate(), sourceFactory.getCoordinate(), data));
+            stepPipes(GLOBAL_TIME);
 
             // publish ingredient delivered event
-            postIngredientDeliveredEvent(recipeName, globalTime, sourceFactory);
+            postIngredientDeliveredEvent(recipeName, GLOBAL_TIME, sourceFactory);
         }
 
+    }
+
+    protected void stepPipes(int GLOBAL_TIME) {
+        Iterator<ResourcePipe> iterator = this.resourcePipes.iterator();
+        while (iterator.hasNext()) {
+            ResourcePipe pipeline = iterator.next();
+            pipeline.deliverResource(GLOBAL_TIME);
+            if (pipeline.getStatus() == PipeStatus.ARRIVED) {
+                Building destination = data.getExactBuilding(pipeline.getDestination());
+                destination.addResource(pipeline.getResource());
+                // remove pipeline from the list
+                iterator.remove();
+            }
+        }
     }
 
     /**
      * Recursively calls deliverResource on upstream buildings to deliver resources.
      */
-    protected void callUpstreamToDeliverResources() {
+    protected void callUpstreamToDeliverResources(int GLOBAL_TIME) {
         if (upstream.isEmpty()) {
             return;
         }
@@ -757,19 +822,19 @@ public class Building implements ISteppable {
         for (String name : upstream) {
             Building building = data.getExactBuilding(name);
             // Check if the building hasDelivered
-            if (!building.getDeliverable()) {
+            if (!building.isDeliverable()) {
                 continue;
             }
-            building.deliverResource();
+            building.deliverResource(GLOBAL_TIME);
         }
     }
 
     @Override
     public void resetDeliverable() {
-        this.deliverable = true;
+        this.isDeliverable = true;
         for (String name : upstream) {
             Building building = data.getExactBuilding(name);
-            if (building.getDeliverable()) {
+            if (building.isDeliverable()) {
                 continue;
             }
             building.resetDeliverable();
@@ -787,7 +852,7 @@ public class Building implements ISteppable {
      * post events to the eventQueue.
      * @param event the event to post
      */
-    private void postEvent(EventBase event) {
+    void postEvent(EventBase event) {
         if (eventQueue == null) {
             throw new UnsupportedOperationException(
                     "Cannot call postEvent() on a Building that has no Event Queue"
@@ -807,7 +872,7 @@ public class Building implements ISteppable {
      * @param globalTime the global time of the simulation
      * @param sourceFactory the source factory that delivered the ingredient
      */
-    private void postIngredientDeliveredEvent(String recipeName, int globalTime, Building sourceFactory) {
+    protected void postIngredientDeliveredEvent(String recipeName, int globalTime, Building sourceFactory) {
         IngredientDeliveredEvent event = new IngredientDeliveredEvent(recipeName, this.name, sourceFactory.getName(), globalTime, sourceFactory.getReadyRequests());
         postEvent(event);
     }
@@ -823,7 +888,7 @@ public class Building implements ISteppable {
         postEvent(recipeSelectionEvent);
     }
 
-    private void postUserOrderCompleteEvent(int orderID, String itemName, int timestamp) {
+    protected void postUserOrderCompleteEvent(int orderID, String itemName, int timestamp) {
         EventBase userOrderCompletedEvent = new UserOrderCompleteEvent(orderID, itemName, timestamp);
         postEvent(userOrderCompletedEvent);
     }
@@ -845,7 +910,7 @@ public class Building implements ISteppable {
      * @param sourceSelectionResultEvent the source selection result event
      * @param target the target building
      */
-    private void postSourceSelectionResultEvent(SourceSelectionResultEvent sourceSelectionResultEvent, Building target) {
+    public void postSourceSelectionResultEvent(SourceSelectionResultEvent sourceSelectionResultEvent, Building target) {
         // Set source select event selected factory name
         sourceSelectionResultEvent.setSelectedFactoryName(target.getName());
         // Post the source selection event
@@ -872,6 +937,24 @@ public class Building implements ISteppable {
         return sourceSelectionResultEvent;
     }
 
+    @Override
+    public void accept(IPlaceableVisitor visitor) {
+        visitor.visit(this);
+    }
+
+    @Override
+    public void addToBoard(SimulationBoard board) {
+        board.addPlaceable(this.getCoordinate(), this);
+    }
+
+    @JsonIgnore
+    public void addToData() {
+        if (data.getBuildingMap().containsKey(this.name)) {
+            throw new IllegalArgumentException("Building with name " + this.name + " already exists");
+        }
+        data.addBuildingToData(this);
+    }
+
     /**
      * Returns a string representation of the building.
      *
@@ -879,7 +962,7 @@ public class Building implements ISteppable {
      */
     @Override
     public String toString() {
-        if (this.row != null && this.column != null) {
+        if (this.row != -1 && this.column != -1) {
             return "Building \"" + name + "\" at: " + new Coordinate(this.row, this.column);
         } else {
             return "Building \"" + name + "\" at: not placed yet";
@@ -890,11 +973,12 @@ public class Building implements ISteppable {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         Building building = (Building) o;
-        return isBusy == building.isBusy && Objects.equals(name, building.name) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources);
+        return isBusy == building.isBusy && Objects.equals(name, building.name) && Objects.equals(sourcesName, building.sourcesName) && Objects.equals(pendingRequest, building.pendingRequest) && Objects.equals(waitingRequest, building.waitingRequest) && Objects.equals(workingRequest, building.workingRequest) && Objects.equals(resources, building.resources) && Objects.equals(resourcePipes, building.resourcePipes);
     }
 
     @Override
     public int hashCode() {
-        return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, data);
+        return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, resourcePipes);
     }
+
 }

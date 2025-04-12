@@ -3,6 +3,9 @@ package ece651.FactorySimulator.Buildings;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
+import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
 
@@ -21,6 +24,14 @@ public class Mine extends Building{
         super();
     }
 
+    public Mine(String BuildingName, List<String> mineName, Coordinate coordinate, FactorySimulationData data) {
+        super();
+        this.name = BuildingName;
+        this.mineName = mineName;
+        this.row = coordinate.getRow();
+        this.column = coordinate.getColumn();
+        this.data = data;
+    }
 
     /**
      * Gets the mine name of the building.
@@ -33,16 +44,24 @@ public class Mine extends Building{
     }
 
     /**
+     * Check if the current building can provide the recipe.
+     * @param recipeName the name of the recipe
+     * @return true if the building can provide the recipe, false otherwise
+     */
+    @Override
+    public boolean canProvideIngredient(String recipeName) {
+        // Check if the current Type can provide the recipe
+        return mineName.contains(recipeName);
+    }
+
+    /**
      * Mine step for FIFO (default) policy
      */
     @Override
-    public void workWork() {
-        // Get global time
-        int globalTime = data.getSequenceStepper().getTimestamp();
-
+    public void workWork(int GLOBAL_TIME) {
         if (isBusy) {
             // work on the current request
-            processRequest(getRequest(workingRequest.get(0)), globalTime); // process the request
+            processRequest(getRequest(workingRequest.get(0)), GLOBAL_TIME); // process the request
             return;
         }
         // Mine is not busy
@@ -50,7 +69,7 @@ public class Mine extends Building{
             this.isBusy = true; // set Mine status to busy
             Request request = this.recipeSelectionPolicy.applyRecipeSelectionPolicy(this);
             checkReadyRequestExist(request);
-            processRequest(request, globalTime); // process the request
+            processRequest(request, GLOBAL_TIME); // process the request
         }
     }
 
@@ -68,18 +87,23 @@ public class Mine extends Building{
     }
 
     @Override
-    protected void callUpstreamToWork() {
+    protected void callUpstreamToWork(int GLOBAL_TIME) {
         // No upstream work for Mine
     }
 
     @Override
-    protected void callUpstreamToDeliverResources() {
+    protected void callUpstreamToDeliverResources(int GLOBAL_TIME) {
         // No upstream delivery for Mine
     }
 
     @Override
     protected void ingredientAssignment(Request request) {
         // No distribution for Mine
+    }
+
+    @Override
+    public void accept(IPlaceableVisitor visitor) {
+        visitor.visit(this);
     }
 
     @Override

@@ -10,6 +10,7 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
+    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
@@ -35,6 +36,7 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
+    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
@@ -60,6 +62,7 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
+    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
@@ -84,6 +87,7 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
+    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
@@ -109,6 +113,7 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
+    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
@@ -166,6 +171,7 @@
     "latency" : 1
   } ],
   "requests" : [ ],
+  "building_types" : [ ],
   "sequence_stepper" : {
     "timestamp" : 0,
     "observers" : [ ]
@@ -186,5 +192,12 @@
       "type" : "QLEN",
       "policy_name" : "qlen"
     }
+  },
+  "board_width" : 31,
+  "board_height" : 31,
+  "simulation_board" : {
+    "width" : 31,
+    "height" : 31,
+    "paths" : [ ]
   }
 }

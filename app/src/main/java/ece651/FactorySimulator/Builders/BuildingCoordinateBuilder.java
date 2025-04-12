@@ -16,7 +16,7 @@ public class BuildingCoordinateBuilder extends DataBuilder {
         super(data);
     }
 
-    private boolean validateCoordinate(List<Building> placedBuildings, Coordinate coordinate) {
+    boolean validateCoordinate(List<Building> placedBuildings, Coordinate coordinate) {
         int row = coordinate.getRow();
         int column = coordinate.getColumn();
         // Must be at least MIN_DISTANCE away from all other buildings in BOTH dimensions
@@ -90,12 +90,17 @@ public class BuildingCoordinateBuilder extends DataBuilder {
     public void build() {
         List<Building> placedBuildings = new ArrayList<>();
         List<Building> notPlacedBuildings = new ArrayList<>();
+        // Record the maximum row and column values
+        int maxRow = 0;
+        int maxColumn = 0;
 
         for (Building building : data.getBuildings()) {
-            if (building.getRow() != null && building.getColumn() != null) {
+            if (building.getCoordinate() != null) {
                 placedBuildings.add(building);
-                validateCoordinate(placedBuildings, new Coordinate(9, 9));
-            } else if (building.getRow() == null && building.getColumn() == null) {
+                // Update maxRow and maxColumn
+                maxRow = Math.max(maxRow, building.getRow());
+                maxColumn = Math.max(maxColumn, building.getColumn());
+            } else if (building.getCoordinate() == null) {
                 notPlacedBuildings.add(building);
             }
         }
@@ -113,6 +118,12 @@ public class BuildingCoordinateBuilder extends DataBuilder {
             Coordinate tried = bfsPlaceBuilding(placedBuildings, building);
             building.setCoordinate(tried);
             placedBuildings.add(building);
+            // Update maxRow and maxColumn
+            maxRow = Math.max(maxRow, tried.getRow());
+            maxColumn = Math.max(maxColumn, tried.getColumn());
         }
+        // Update the maximum row and column values in the data
+        data.setBoardHeight(maxRow + MAX_DISTANCE + 1);
+        data.setBoardWidth(maxColumn + MAX_DISTANCE + 1);
     }
 }

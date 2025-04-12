@@ -11,5 +11,10 @@ package ece651.FactorySimulator.Requests;
  * </ul>
  */
 public enum RequestStatus {
-    PENDING, WAITING, READY, WORKING, COMPLETED
+    PENDING, // Request is successfully initialized
+    WAITING, // Request is waiting for resources
+    READY, // Needed resources are ENOUGH but not yet processed
+    WORKING, // Request is being processed
+    COMPLETED, // Process is completed
+    DELIVERED // Resource is delivered to the destination
 }

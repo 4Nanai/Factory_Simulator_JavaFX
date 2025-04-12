@@ -9,9 +9,13 @@ public interface ISteppable {
 
     String getName();
 
-    void workWork();
+    default void workWork(int GLOBAL_TIME) {
+        // Default implementation does nothing
+    }
 
-    void deliverResource();
+    void deliverResource(int GLOBAL_TIME);
 
-    void resetDeliverable();
+    default void resetDeliverable() {
+        // Default implementation does nothing
+    }
 }

@@ -18,13 +18,13 @@ class JsonUtilityTest {
     @Test
     void testInvalidDeserialize() {
         String json = "{\"name\":}"; // invalid JSON
-        assertThrows(JsonProcessingException.class, () -> {JsonUtility.deserialize(json, FactorySimulationData.class);});
+        assertThrows(JsonProcessingException.class, () -> JsonUtility.deserialize(json, FactorySimulationData.class));
     }
 
     @Test
     void testInvalidSerialize() {
         Object invalidObject = new Object(); // invalid object
-        assertThrows(JsonProcessingException.class, () -> {JsonUtility.serialize(invalidObject);});
+        assertThrows(JsonProcessingException.class, () -> JsonUtility.serialize(invalidObject));
     }
 
     @Test
