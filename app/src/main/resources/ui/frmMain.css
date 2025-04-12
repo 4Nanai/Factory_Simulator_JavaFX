@@ -27,8 +27,8 @@
     -fx-padding: 0 20 0 5;
 }
 
-.action-button {
-    -fx-min-width: 80px;
+.toolbar-action-button {
+    -fx-min-width: 50px;
     -fx-min-height: 30px;
     -fx-font-size: 13px;
     -fx-background-radius: 4;
@@ -36,7 +36,7 @@
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);
 }
 
-.action-button:hover {
+.toolbar-action-button:hover {
     -fx-background-color: #c0c0c0;
 }
 

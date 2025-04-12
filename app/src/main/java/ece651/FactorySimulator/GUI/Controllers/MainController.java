@@ -8,8 +8,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.input.MouseButton;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
@@ -17,6 +15,7 @@ import javafx.scene.layout.BorderPane;
 import javafx.stage.Stage;
 
 import java.io.IOException;
+import java.util.Set;
 
 public class MainController {
 
@@ -28,6 +27,9 @@ public class MainController {
 
     @FXML
     private Button btnStep;
+
+    @FXML
+    private Button btnStepMultiple;
 
     @FXML
     private Button btnFinish;
@@ -85,7 +87,7 @@ public class MainController {
         setLogPanelNode(logPanelPair.getNode());
 
         btnStep.setOnAction(this::onStepClicked);
-        btnStep.setOnMouseClicked(this::onStepMouseClicked);
+        btnStepMultiple.setOnAction(this::onStepMultipleClicked);
         btnFinish.setOnAction(this::onFinishClicked);
         btnBuilding.setOnAction(this::onBuildingClicked);
         btnRouting.setOnAction(this::onRoutingClicked);
@@ -158,13 +160,11 @@ public class MainController {
         updateStep(currentStep, false);
     }
 
-    private void onStepMouseClicked(MouseEvent event) {
-        if(event.getButton() == MouseButton.SECONDARY) {
-            StepMultipleController.show(primaryStage, (val) -> {
-                currentStep += val;
-                updateStep(currentStep, false);
-            });
-        }
+    private void onStepMultipleClicked(ActionEvent event) {
+        StepMultipleController.show(primaryStage, (val) -> {
+            currentStep += val;
+            updateStep(currentStep, false);
+        });
     }
 
     private void onFinishClicked(ActionEvent event) {
@@ -193,8 +193,24 @@ public class MainController {
     }
 
     private void onSettingsClicked(ActionEvent event) {
-        log(LogPanelController.LogLevel.INFO, "Settings button clicked");
-        updateHint("Opening settings...");
+        SetBuildingPropertyController.show(primaryStage,
+                "Example",
+                Set.of("Recipe1", "Recipe2"),
+                "Recipe1",
+                Set.of("Source1", "Source2"),
+                SetBuildingPropertyController.DEFAULT_SOURCE_SELECTION_POLICY,
+                s -> {
+                    if(s.equals("Example2")) {
+                        throw new IllegalArgumentException("Already exists");
+                    }
+                    log(LogPanelController.LogLevel.INFO, "New building name: " + s);
+                },
+                s -> {
+                    log(LogPanelController.LogLevel.INFO, "New recipe policy: " + s);
+                },
+                s -> {
+                    log(LogPanelController.LogLevel.INFO, "New source policy: " + s);
+                });
     }
 
     private void onBoardTileClicked(OnTileClicked event) {

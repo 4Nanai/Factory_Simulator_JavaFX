@@ -69,13 +69,11 @@ public class StepMultipleController {
             controller.callback = callback;
 
             Stage dialogStage = new Stage();
-            dialogStage.setTitle("Step multiple...");
+            dialogStage.setTitle("Step multiple");
             dialogStage.initModality(Modality.APPLICATION_MODAL);
             dialogStage.initOwner(owner);
             dialogStage.setScene(scene);
             dialogStage.setResizable(false);
-            dialogStage.setWidth(250);
-            dialogStage.setHeight(150);
             controller.dialogStage = dialogStage;
 
             Platform.runLater(() -> controller.stepsTextField.requestFocus());

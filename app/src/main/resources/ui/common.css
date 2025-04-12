@@ -30,16 +30,16 @@
     -fx-opacity: 0.6;
 }
 
-#okButton {
+.primary-button {
     -fx-background-color: #4a86e8;
     -fx-text-fill: white;
 }
 
-#okButton:hover {
+.primary-button:hover {
     -fx-background-color: #3a76d8;
 }
 
-#okButton:pressed {
+.primary-button:pressed {
     -fx-background-color: #2a66c8;
 }
 
