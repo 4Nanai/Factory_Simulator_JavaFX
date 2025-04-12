@@ -4,25 +4,33 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
+import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
+import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Policies.PolicyNameUtils;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.*;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
+import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.Set;
 import java.util.Map;
@@ -86,12 +94,14 @@ public class MainController {
     private ControlPairs<BoardController> boardPair;
     private ControlPairs<LogPanelController> logPanelPair;
 
+    private final IEventProducer eventProducer;
     private FactorySimulationData data;
     private int currentStep = 0;
 
     private final Map<Long, ControlPairs<? extends BaseTileController>> tileMap = new HashMap<>();
 
-    public MainController(Stage primaryStage, FactorySimulationData data) {
+    public MainController(Stage primaryStage, IEventProducer eventProducer, FactorySimulationData data) {
+        this.eventProducer = eventProducer;
         this.primaryStage = primaryStage;
         this.data = data;
     }
@@ -196,9 +206,9 @@ public class MainController {
         btnFinish.setDisable(false);
     }
 
-    public static ControlPairs<MainController> createInstance(Stage primaryStage, FactorySimulationData data) throws IOException {
+    public static ControlPairs<MainController> createInstance(Stage primaryStage, IEventProducer eventProducer, FactorySimulationData data) throws IOException {
         FXMLLoader loader = new FXMLLoader(MainController.class.getResource("/ui/frmMain.fxml"));
-        loader.setControllerFactory(param -> new MainController(primaryStage, data));
+        loader.setControllerFactory(param -> new MainController(primaryStage, eventProducer, data));
         Node node = loader.load();
         MainController controller = loader.getController();
         return new ControlPairs<>(node, controller);
@@ -254,13 +264,45 @@ public class MainController {
     }
 
     private void onLoadClicked(ActionEvent event) {
-        log(LogPanelController.LogLevel.INFO, "Load button clicked");
-        updateHint("Loading simulation...");
+        FileChooser openFileDialog = new FileChooser();
+        openFileDialog.setTitle("Load Simulation");
+        openFileDialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON files (*.json)", "*.json"));
+        File selected = openFileDialog.showOpenDialog(primaryStage);
+
+        if(selected != null) {
+            StringBuilder json = new StringBuilder();
+            try (FileReader fileReader = new FileReader(selected)) {
+                BufferedReader bufferedReader = new BufferedReader(fileReader);
+                while (bufferedReader.ready()) {
+                    json.append(bufferedReader.readLine());
+                }
+                JsonUtility.deserializeInPlace(json.toString(), data);
+                DataBuilder dataBuilder = new DataBuilder(data);
+                dataBuilder.setEventProducer(eventProducer);
+                dataBuilder.build();
+
+                initEntireBoard();
+                reevaluateStepAvailability();
+            } catch (Exception e) {
+                new Alert(Alert.AlertType.ERROR, "Failed to load simulation: " + e.getMessage()).showAndWait();
+            }
+        }
     }
 
     private void onSaveClicked(ActionEvent event) {
-        log(LogPanelController.LogLevel.INFO, "Save button clicked");
-        updateHint("Saving simulation...");
+        FileChooser saveFileDialog = new FileChooser();
+        saveFileDialog.setTitle("Save Simulation");
+        saveFileDialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON files (*.json)", "*.json"));
+        File selected = saveFileDialog.showSaveDialog(primaryStage);
+
+        if (selected != null) {
+            try {
+                data.saveJsonToFile(selected.getAbsolutePath());
+            }
+            catch(Exception e) {
+                new Alert(Alert.AlertType.ERROR, "Failed to save simulation: " + e.getMessage()).showAndWait();
+            }
+        }
     }
 
     private void onSettingsClicked(ActionEvent event) {

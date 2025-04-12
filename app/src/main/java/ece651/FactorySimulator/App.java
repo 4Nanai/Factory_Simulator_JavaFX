@@ -58,7 +58,7 @@ public class App {
             cli.run();
         }
         else {
-            GUIMain.run(data);
+            GUIMain.run(eventQueue, data);
         }
     }
 }

@@ -1,25 +1,21 @@
 package ece651.FactorySimulator;
 
-import ece651.FactorySimulator.GUI.Controllers.BoardController;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.GUI.ControlPairs;
-import ece651.FactorySimulator.GUI.Controllers.LogPanelController;
 import ece651.FactorySimulator.GUI.Controllers.MainController;
-import ece651.FactorySimulator.GUI.Controllers.RoadTileController;
 import javafx.application.Application;
-import javafx.scene.Parent;
 import javafx.scene.Scene;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.StackPane;
-import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
 public class GUIMain extends Application {
-    private static FactorySimulationData staticData;
+    private static IEventProducer eventProducer;
+    private static FactorySimulationData data;
 
     @Override
     public void start(Stage primaryStage) throws Exception {
         // Initialize main form
-        ControlPairs<MainController> mainPair = MainController.createInstance(primaryStage, staticData);
+        ControlPairs<MainController> mainPair = MainController.createInstance(primaryStage, eventProducer, data);
 
         // Service for pop-up log panel
         StackPane root = new StackPane(mainPair.getNode());
@@ -38,8 +34,9 @@ public class GUIMain extends Application {
         primaryStage.show();
     }
 
-    public static void run(FactorySimulationData data) {
-        staticData = data;
+    public static void run(IEventProducer eventProducer, FactorySimulationData data) {
+        GUIMain.eventProducer = eventProducer;
+        GUIMain.data = data;
         launch();
     }
 }
