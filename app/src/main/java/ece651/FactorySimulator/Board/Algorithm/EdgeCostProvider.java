@@ -5,7 +5,8 @@ import ece651.FactorySimulator.Board.Coordinate;
 /**
  * provides the weight associated with a edge between grid nodes.
  * in our particular case: 1 for edge between normal neighboring nodes.
- * 0 for edge stepping into existing route from a proper direction.
+ * 0 for edge stepping into existing route from a proper direction (updated behavior, if not already connected, and
+ * stepping from an existing route, there is still a penalty of 1).
  * infinity for stepping into existing route from an improper direction/stepping into building (normally)
  * for the final step version, stepping into building gives no penalty
  * throw Illegal argument if from and to are not neighbors
