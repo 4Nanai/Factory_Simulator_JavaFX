@@ -44,6 +44,19 @@ public class StreamCLI {
         SetCommand setCommand = new SetCommand(this.data.getRecipeSelectionPolicyMap().keySet(),
                 this.data.getSourceSelectionPolicyMap().keySet());
         commands.put(setCommand.getKeyword(), setCommand);
+        
+        // Add new commands
+        BuildCommand buildCommand = new BuildCommand();
+        commands.put(buildCommand.getKeyword(), buildCommand);
+        
+        RenameCommand renameCommand = new RenameCommand();
+        commands.put(renameCommand.getKeyword(), renameCommand);
+        
+        AutoRouteCommand autoRouteCommand = new AutoRouteCommand();
+        commands.put(autoRouteCommand.getKeyword(), autoRouteCommand);
+        
+        ManualRouteCommand manualRouteCommand = new ManualRouteCommand();
+        commands.put(manualRouteCommand.getKeyword(), manualRouteCommand);
     }
 
     public void run() {
