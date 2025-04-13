@@ -130,16 +130,10 @@ public class MainController {
 
     @FXML
     public void initialize() throws IOException {
-        setupPercentageBasedSizing();
-
-        boardPair = BoardController.createInstance(data.getBoardWidth(), data.getBoardHeight());
-        setBoardNode(boardPair.getNode());
         logPanelPair = LogPanelController.createInstance();
         setLogPanelNode(logPanelPair.getNode());
 
-        initEntireBoard();
-        updateHint("Ready");
-        syncStepsReevaluateAvailability();
+        newBoard();
 
         btnStep.setOnAction(this::onStepClicked);
         btnStepMultiple.setOnAction(this::onStepMultipleClicked);
@@ -150,9 +144,21 @@ public class MainController {
         btnLoad.setOnAction(this::onLoadClicked);
         btnSave.setOnAction(this::onSaveClicked);
         btnSettings.setOnAction(this::onSettingsClicked);
+    }
+
+    private void newBoard() throws IOException {
+        boardPair = BoardController.createInstance(data.getBoardWidth(), data.getBoardHeight());
+        setBoardNode(boardPair.getNode());
+        setupPercentageBasedSizing();
+
+        initEntireBoard();
+
         boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
         boardPair.getController().addOnBorderClickedHandler(this::onBoardBorderClicked);
         boardPair.getController().getBoardGrid().addEventHandler(OnTileRightClicked.TILE_RIGHT_CLICKED, this::onTileRightClicked);
+
+        updateHint("Ready");
+        syncStepsReevaluateAvailability();
     }
 
     private void syncModelBoardToUIBoard(Coordinate coord) {
@@ -382,7 +388,7 @@ public class MainController {
                 dataBuilder.setEventProducer(eventQueue);
                 dataBuilder.build();
 
-                initialize();
+                newBoard();
             } catch (Exception e) {
                 new Alert(Alert.AlertType.ERROR, "Failed to load simulation: " + e.getMessage()).showAndWait();
             }
