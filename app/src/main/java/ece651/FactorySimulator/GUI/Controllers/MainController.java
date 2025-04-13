@@ -8,7 +8,10 @@ import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Events.IEventProducer;
+import ece651.FactorySimulator.Buildings.Factory;
+import ece651.FactorySimulator.Events.CLIEventVisitor;
+import ece651.FactorySimulator.Events.Core.EventBase;
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.GUI.ControlPairs;
@@ -17,6 +20,8 @@ import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Policies.PolicyNameUtils;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.*;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.*;
+import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Requests.UserRequest;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -32,10 +37,8 @@ import javafx.stage.FileChooser;
 import javafx.stage.Stage;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileReader;
-import java.io.IOException;
+import java.io.*;
+import java.util.List;
 import java.util.Set;
 import java.util.Map;
 import java.util.HashMap;
@@ -58,6 +61,9 @@ public class MainController {
 
     @FXML
     private Button btnFinish;
+
+    @FXML
+    private Button btnRequest;
 
     @FXML
     private Button btnBuilding;
@@ -99,16 +105,18 @@ public class MainController {
     private ControlPairs<BoardController> boardPair;
     private ControlPairs<LogPanelController> logPanelPair;
 
-    private final IEventProducer eventProducer;
+    private final EventQueue eventQueue;
     private FactorySimulationData data;
-    private int currentStep = 0;
 
+    private final ByteArrayOutputStream eventMemoryStream = new ByteArrayOutputStream();
+    private final PrintStream eventPrintStream = new PrintStream(eventMemoryStream);
+    private final CLIEventVisitor eventVisitor = new CLIEventVisitor(eventPrintStream);
     private boolean isRoutingMode = false;
     private EventHandler<OnBoardClicked> tileClickHandler;
     private final Map<Long, ControlPairs<? extends BaseTileController>> tileMap = new HashMap<>();
 
-    public MainController(Stage primaryStage, IEventProducer eventProducer, FactorySimulationData data) {
-        this.eventProducer = eventProducer;
+    public MainController(Stage primaryStage, EventQueue eventQueue, FactorySimulationData data) {
+        this.eventQueue = eventQueue;
         this.primaryStage = primaryStage;
         this.data = data;
     }
@@ -123,11 +131,13 @@ public class MainController {
         setLogPanelNode(logPanelPair.getNode());
 
         initEntireBoard();
-        reevaluateStepAvailability();
+        updateHint("Ready");
+        syncStepsReevaluateAvailability();
 
         btnStep.setOnAction(this::onStepClicked);
         btnStepMultiple.setOnAction(this::onStepMultipleClicked);
         btnFinish.setOnAction(this::onFinishClicked);
+        btnRequest.setOnAction(this::onRequestClicked);
         btnBuilding.setOnAction(this::onBuildingClicked);
         btnRouting.setOnAction(this::onRoutingClicked);
         btnLoad.setOnAction(this::onLoadClicked);
@@ -206,23 +216,51 @@ public class MainController {
         logPanelPair.getController().setOverlayContainer(overlayContainer);
     }
 
-    private void reevaluateStepAvailability() {
+    private void updateReadyHint() {
+        if(data.hasAnyRequests()) {
+            updateHint("Ready");
+        } else {
+            if(data.getSequenceStepper().getTimestamp() == 0) {
+                updateHint("No active requests");
+            }
+            else {
+                updateHint("Simulation finished");
+            }
+        }
+    }
+
+    private boolean syncStepsReevaluateAvailability() {
+        updateStep(data.getSequenceStepper().getTimestamp(),
+                data.getSequenceStepper().getTimestamp() != 0 && !data.hasAnyRequests());
+
+        // Prioritize the check of building disconnections
         for(Building b : data.getBuildings()) {
             if(!b.isReadyToContinue()) {
                 btnStep.setDisable(true);
                 btnStepMultiple.setDisable(true);
                 btnFinish.setDisable(true);
                 updateHint("Building " + b.getName() + " should be connected to a source.");
-                return;
+                return false;
             }
+        }
+
+        // If no more requests, we are done
+        if(!data.hasAnyRequests()) {
+            btnStep.setDisable(true);
+            btnStepMultiple.setDisable(true);
+            btnFinish.setDisable(true);
+            updateReadyHint();
+            return false;
         }
 
         btnStep.setDisable(false);
         btnStepMultiple.setDisable(false);
         btnFinish.setDisable(false);
+        updateReadyHint();
+        return true;
     }
 
-    public static ControlPairs<MainController> createInstance(Stage primaryStage, IEventProducer eventProducer, FactorySimulationData data) throws IOException {
+    public static ControlPairs<MainController> createInstance(Stage primaryStage, EventQueue eventProducer, FactorySimulationData data) throws IOException {
         FXMLLoader loader = new FXMLLoader(MainController.class.getResource("/ui/frmMain.fxml"));
         loader.setControllerFactory(param -> new MainController(primaryStage, eventProducer, data));
         Node node = loader.load();
@@ -233,22 +271,65 @@ public class MainController {
 
     // ============= Application Logic ==============
 
+    private void syncNewEvents() {
+
+        while(eventQueue.hasAny()) {
+            EventBase event = eventQueue.get();
+            if(event.getVerbosity() <= data.getVerbosity()) {
+                event.accept(eventVisitor);
+            }
+        }
+
+        String[] events = eventMemoryStream.toString()
+                .split(System.lineSeparator());
+        eventMemoryStream.reset();
+
+        for(String event : events) {
+            log(LogPanelController.LogLevel.INFO, event);
+        }
+    }
+
     private void onStepClicked(ActionEvent event) {
-        log(LogPanelController.LogLevel.INFO, "Step button clicked");
-        currentStep++;
-        updateStep(currentStep, false);
+        if(syncStepsReevaluateAvailability()) {
+            data.getSequenceStepper().step();
+            syncNewEvents();
+            syncStepsReevaluateAvailability();
+        }
     }
 
     private void onStepMultipleClicked(ActionEvent event) {
         StepMultipleController.show(primaryStage, (val) -> {
-            currentStep += val;
-            updateStep(currentStep, false);
+            for(int i = 0; i < val; i++) {
+                if(!data.hasAnyRequests()) {
+                    break;
+                }
+                data.getSequenceStepper().step();
+            }
+            syncNewEvents();
+            syncStepsReevaluateAvailability();
         });
     }
 
     private void onFinishClicked(ActionEvent event) {
-        log(LogPanelController.LogLevel.INFO, "Finish button clicked");
-        updateStep(currentStep, true);
+        if(syncStepsReevaluateAvailability()) {
+            while(data.hasAnyRequests()) {
+                data.getSequenceStepper().step();
+            }
+            syncNewEvents();
+            syncStepsReevaluateAvailability();
+        }
+    }
+
+    private void onRequestClicked(ActionEvent event) {
+        Factory selectedBuilding = (Factory) data.getSimulationBoard().getPlaceableAt(boardPair.getController().getFirstHighlightedCoord());
+        List<String> recipes = data.getExactType(selectedBuilding.getTypeName()).getRecipesName();
+        RequestController.show(primaryStage, recipes, recipeName -> {
+            Recipe recipe = data.getExactRecipe(recipeName);
+            UserRequest request = new UserRequest(recipeName, selectedBuilding.getName(), recipe.getLatency(), data);
+            data.addUserRequestToPendingList(request);
+            log(LogPanelController.LogLevel.INFO, "Request added: " + recipeName + " to " + selectedBuilding.getName());
+            syncStepsReevaluateAvailability();
+        });
     }
 
     private void onBuildingClicked(ActionEvent event) {
@@ -290,11 +371,12 @@ public class MainController {
                 }
                 JsonUtility.deserializeInPlace(json.toString(), data);
                 DataBuilder dataBuilder = new DataBuilder(data);
-                dataBuilder.setEventProducer(eventProducer);
+                dataBuilder.setEventProducer(eventQueue);
                 dataBuilder.build();
 
                 initEntireBoard();
-                reevaluateStepAvailability();
+                updateHint("Ready");
+                syncStepsReevaluateAvailability();
             } catch (Exception e) {
                 new Alert(Alert.AlertType.ERROR, "Failed to load simulation: " + e.getMessage()).showAndWait();
             }
@@ -422,7 +504,7 @@ public class MainController {
                         enableRoutingButton(selectedCoord);
                     }
                     updateHint("Ready");
-                    reevaluateStepAvailability();
+                    syncStepsReevaluateAvailability();
                 } else {
                     connectSourceToBuildingManually(sourceBuilding, building);
                 }
@@ -501,7 +583,7 @@ public class MainController {
         enableControlButtons();
         boardPair.getController().clearHighlights();
         updateHint("Ready");
-        reevaluateStepAvailability();
+        syncStepsReevaluateAvailability();
     }
 
     private void onBoardTileClicked(OnBoardClicked event) {
@@ -511,9 +593,17 @@ public class MainController {
         lblCurrentHighlighted.setText(selectedCoord.toString());
 
         if (!isRoutingMode) {
+            enableRequestButton(selectedCoord);
             enableBuildingButton(selectedCoord);
             enableRoutingButton(selectedCoord);
         }
+    }
+
+    private void enableRequestButton(Coordinate selectedCoord) {
+        // Request enable: selected coord is a factory
+        boolean isFactory = data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building
+                && building.isFactory();
+        btnRequest.setDisable(!isFactory);
     }
 
     private void enableBuildingButton(Coordinate selectedCoord) {

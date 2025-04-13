@@ -1,5 +1,6 @@
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Controllers.MainController;
@@ -9,13 +10,13 @@ import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
 
 public class GUIMain extends Application {
-    private static IEventProducer eventProducer;
+    private static EventQueue eventQueue;
     private static FactorySimulationData data;
 
     @Override
     public void start(Stage primaryStage) throws Exception {
         // Initialize main form
-        ControlPairs<MainController> mainPair = MainController.createInstance(primaryStage, eventProducer, data);
+        ControlPairs<MainController> mainPair = MainController.createInstance(primaryStage, eventQueue, data);
 
         // Service for pop-up log panel
         StackPane root = new StackPane(mainPair.getNode());
@@ -34,8 +35,8 @@ public class GUIMain extends Application {
         primaryStage.show();
     }
 
-    public static void run(IEventProducer eventProducer, FactorySimulationData data) {
-        GUIMain.eventProducer = eventProducer;
+    public static void run(EventQueue eventQueue, FactorySimulationData data) {
+        GUIMain.eventQueue = eventQueue;
         GUIMain.data = data;
         launch();
     }

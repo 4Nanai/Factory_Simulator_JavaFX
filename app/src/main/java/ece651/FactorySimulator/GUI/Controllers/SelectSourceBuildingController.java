@@ -31,7 +31,7 @@ public class SelectSourceBuildingController {
     @FXML
     private Stage dialogStage;
 
-    private List<String> availableSourceNames;
+    private final List<String> availableSourceNames;
 
     private Consumer<String> sourceNameCallback;
 
@@ -75,7 +75,7 @@ public class SelectSourceBuildingController {
             controller.sourceNameCallback = sourceNameCallback;
             controller.autoRoutingCallback = autoRoutingCallback;
 
-            Stage dialogStage = Utils.createModalDialog(owner, scene, "Select Source Building");
+            Stage dialogStage = Utils.createModalDialog(owner, scene, "Set source building");
             controller.dialogStage = dialogStage;
             dialogStage.showAndWait();
         } catch (IOException ignored) {}

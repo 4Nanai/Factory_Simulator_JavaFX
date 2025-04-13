@@ -19,6 +19,7 @@
             </HBox>
             <Region HBox.hgrow="ALWAYS"/>
             <HBox styleClass="right-toolbar" HBox.hgrow="NEVER">
+                <Button fx:id="btnRequest" text="Request" styleClass="toolbar-action-button" disable="true"/>
                 <Button fx:id="btnBuilding" text="Building" styleClass="toolbar-action-button" disable="true"/>
                 <Button fx:id="btnRouting" text="Routing" styleClass="toolbar-action-button" disable="true"/>
                 <Button fx:id="btnLoad" text="Load" styleClass="toolbar-action-button"/>
