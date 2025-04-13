@@ -4,10 +4,13 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.GUI.BoardTileContent;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
+import ece651.FactorySimulator.GUI.Events.OnTileRightClicked;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
+import javafx.scene.control.ContextMenu;
+import javafx.scene.control.MenuItem;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -31,16 +34,14 @@ public class BoardController {
     private double scrollLastX, scrollLastY;
     private boolean scrolling = false;
 
-    private final Map<Long, ControlPairs<? extends BaseTileController>> tileMap = new HashMap<>();
+    private final Map<Coordinate, ControlPairs<? extends BaseTileController>> tileMap = new HashMap<>();
 
     private Set<Coordinate> highlightedCoords = new HashSet<>();
 
+    private ContextMenu activeContextMenu = null;
+
     private boolean isValidCoord(Coordinate coord) {
         return coord.getColumn() >= 0 && coord.getColumn() < width && coord.getRow() >= 0 && coord.getRow() < height;
-    }
-
-    private long coordToKey(Coordinate coord) {
-        return ((long) coord.getColumn() << 32) | coord.getRow();
     }
 
     public BoardController(int width, int height) {
@@ -133,7 +134,7 @@ public class BoardController {
         }
 
         // Remove the existing tile
-        ControlPairs<? extends BaseTileController> existingTile = tileMap.remove(coordToKey(coord));
+        ControlPairs<? extends BaseTileController> existingTile = tileMap.remove(coord);
         if (existingTile != null) {
             boardGrid.getChildren().remove(existingTile.getNode());
             existingTile.getNode().setOnMouseClicked(null);
@@ -154,13 +155,17 @@ public class BoardController {
                 BoardTileContent<T> content = new BoardTileContent<>(coord, controlPair);
                 boardGrid.fireEvent(new OnBoardClicked(OnBoardClicked.ON_TILE_CLICKED, content));
                 event.consume();
+            } else if (event.getButton() == MouseButton.SECONDARY) {
+                BoardTileContent<T> content = new BoardTileContent<>(coord, controlPair);
+                boardGrid.fireEvent(new OnTileRightClicked(content, event.getScreenX(), event.getScreenY()));
+                event.consume();
             }
         });
 
         GridPane.setColumnIndex(newNode, coord.getColumn());
         GridPane.setRowIndex(newNode, coord.getRow());
         boardGrid.getChildren().add(newNode);
-        tileMap.put(coordToKey(coord), controlPair);
+        tileMap.put(coord, controlPair);
         setHighlight(coord, highlightedCoords.contains(coord));
 
         return true;
@@ -172,7 +177,7 @@ public class BoardController {
             return null;
         }
 
-        return (ControlPairs<T>) tileMap.get(coordToKey(coord));
+        return (ControlPairs<T>) tileMap.get(coord);
     }
 
     public int getBoardWidth() {
@@ -196,7 +201,7 @@ public class BoardController {
             return;
         }
 
-        ControlPairs<? extends BaseTileController> tile = tileMap.get(coordToKey(coord));
+        ControlPairs<? extends BaseTileController> tile = tileMap.get(coord);
         if (tile != null) {
             tile.getController().setHighlight(highlighted);
         }
