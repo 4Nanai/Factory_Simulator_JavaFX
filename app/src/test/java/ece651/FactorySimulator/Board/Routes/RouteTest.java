@@ -224,4 +224,14 @@ class RouteTest {
         Route route2 = new Route(new Coordinate(5, 6), null);
         assertNotEquals(route1.hashCode(), route2.hashCode());
     }
+
+    @Test
+    void connectPreviousConflictingDirection() {
+        Route route33 = new Route(new Coordinate(3, 3), null);
+        Route route23 = new Route(new Coordinate(2, 3), null);
+        Route route43 = new Route(new Coordinate(4, 3), null);
+        Route route32 = new Route(new Coordinate(3, 2), null);
+        Route route34 = new Route(new Coordinate(3, 4), null);
+        route33.routeflow
+    }
 }
