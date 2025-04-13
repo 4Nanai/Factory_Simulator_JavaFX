@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -218,4 +219,9 @@ class StorageTest {
         building.waitingRequest.add(expectedUid);
     }
 
+    @Test
+    void testFindUndocumentedBuildingsProvidingRecipes() {
+        List<String> undocumentedBuildingsProvidingRecipes = s.findUndocumentedBuildingsProvidingRecipes();
+        assertTrue(undocumentedBuildingsProvidingRecipes.isEmpty());
+    }
 }

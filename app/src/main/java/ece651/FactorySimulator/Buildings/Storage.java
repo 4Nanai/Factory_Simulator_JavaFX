@@ -308,6 +308,6 @@ public class Storage extends Building {
     @Override
     public List<String> findUndocumentedBuildingsProvidingRecipes() {
         // Filter out the buildings that are already in the sourcesName list
-        return getSourceProvidingIngredient(this.itemTypeStored).stream().map(Building::getName).filter(buildingName -> !sourcesName.contains(buildingName)).toList();
+        return getSourceProvidingIngredient(this.itemTypeStored).stream().map(Building::getName).filter(buildingName -> !sourcesName.contains(buildingName) && !buildingName.equals(this.name)).toList();
     }
 }
