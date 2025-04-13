@@ -1,4 +1,4 @@
-package ece651.FactorySimulator.Routes;
+package ece651.FactorySimulator.Board.Routes;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Routes.IPassable;
@@ -232,6 +232,15 @@ class RouteTest {
         Route route43 = new Route(new Coordinate(4, 3), null);
         Route route32 = new Route(new Coordinate(3, 2), null);
         Route route34 = new Route(new Coordinate(3, 4), null);
-        route33.routeflow
+        RouteFlow outFlow = new RouteFlow();
+        outFlow.setEAST_OUT(true);
+        outFlow.setSOUTH_OUT(true);
+        outFlow.setWEST_OUT(true);
+        outFlow.setNORTH_OUT(true);
+        route33.routeFlow = outFlow;
+        assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route23));
+        assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route43));
+        assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route32));
+        assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route34));
     }
 }
