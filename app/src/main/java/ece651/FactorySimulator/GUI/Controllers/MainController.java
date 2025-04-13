@@ -11,8 +11,10 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.GUI.BoardTileContent;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
+import ece651.FactorySimulator.GUI.Events.OnTileRightClicked;
 import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Policies.PolicyNameUtils;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.*;
@@ -21,9 +23,9 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.Label;
+import javafx.scene.control.*;
+import javafx.scene.input.MouseButton;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
@@ -95,6 +97,11 @@ public class MainController {
     @FXML
     private HBox bottomStrip;
 
+    /**
+     * Popup menu to select options for a tile.
+     */
+    private ContextMenu activeContextMenu = null;
+
     private Stage primaryStage;
     private ControlPairs<BoardController> boardPair;
     private ControlPairs<LogPanelController> logPanelPair;
@@ -135,17 +142,17 @@ public class MainController {
         btnSettings.setOnAction(this::onSettingsClicked);
         boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
         boardPair.getController().addOnBorderClickedHandler(this::onBoardBorderClicked);
+        boardPair.getController().getBoardGrid().addEventHandler(OnTileRightClicked.TILE_RIGHT_CLICKED, this::onTileRightClicked);
     }
 
     private void syncModelBoardToUIBoard(Coordinate coord) {
         SimulationBoard simulationBoard = data.getSimulationBoard();
         BoardController boardController = boardPair.getController();
         IPlaceable item = simulationBoard.getPlaceableAt(coord);
-        if(item instanceof Building) {
+        if (item instanceof Building) {
             ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance(((Building) item).getName());
             boardController.putAt(coord, buildingTile);
-        }
-        else if(item instanceof IPassable) {
+        } else if (item instanceof IPassable) {
             ControlPairs<RoadTileController> roadTile = RoadTileController.createInstance();
             roadTile.getController().setRouteDirection(((IPassable) item).getRouteDirection());
             boardController.putAt(coord, roadTile);
@@ -162,7 +169,7 @@ public class MainController {
 
     private void initEntireBoard() {
         boardPair.getController().resetBoard();
-        for(Coordinate coord:  data.getSimulationBoard().getPlaceableMap().keySet()) {
+        for (Coordinate coord : data.getSimulationBoard().getPlaceableMap().keySet()) {
             syncModelBoardToUIBoard(coord);
         }
     }
@@ -207,8 +214,8 @@ public class MainController {
     }
 
     private void reevaluateStepAvailability() {
-        for(Building b : data.getBuildings()) {
-            if(!b.isReadyToContinue()) {
+        for (Building b : data.getBuildings()) {
+            if (!b.isReadyToContinue()) {
                 btnStep.setDisable(true);
                 btnStepMultiple.setDisable(true);
                 btnFinish.setDisable(true);
@@ -253,19 +260,19 @@ public class MainController {
 
     private void onBuildingClicked(ActionEvent event) {
         Coordinate selectedCoord = boardPair.getController().getFirstHighlightedCoord();
-        if(selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) == null) {
+        if (selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) == null) {
             AtomicReference<String> buildingName = new AtomicReference<>();
             AtomicReference<String> buildingType = new AtomicReference<>();
             BuildBuildingController.show(primaryStage,
                     data.getBuildingTypes().keySet(),
                     name -> {
-                        if(data.getBuildingMap().containsKey(name)) {
+                        if (data.getBuildingMap().containsKey(name)) {
                             throw new IllegalArgumentException("Already exists");
                         }
                         buildingName.set(name);
                     },
                     buildingType::set);
-            if(buildingName.get() != null && buildingType.get() != null) {
+            if (buildingName.get() != null && buildingType.get() != null) {
                 data.getBuildingFactory().create(buildingName.get(),
                         data.getBuildingTypes().get(buildingType.get()),
                         selectedCoord, data).addToBoard(data.getSimulationBoard());
@@ -281,7 +288,7 @@ public class MainController {
         openFileDialog.getExtensionFilters().add(new FileChooser.ExtensionFilter("JSON files (*.json)", "*.json"));
         File selected = openFileDialog.showOpenDialog(primaryStage);
 
-        if(selected != null) {
+        if (selected != null) {
             StringBuilder json = new StringBuilder();
             try (FileReader fileReader = new FileReader(selected)) {
                 BufferedReader bufferedReader = new BufferedReader(fileReader);
@@ -310,8 +317,7 @@ public class MainController {
         if (selected != null) {
             try {
                 data.saveJsonToFile(selected.getAbsolutePath());
-            }
-            catch(Exception e) {
+            } catch (Exception e) {
                 new Alert(Alert.AlertType.ERROR, "Failed to save simulation: " + e.getMessage()).showAndWait();
             }
         }
@@ -349,7 +355,7 @@ public class MainController {
             updateHint("Please select a building tile");
             return;
         }
-        
+
         Building building = (Building) selectedPlaceable;
 
         // Get source policies
@@ -363,7 +369,7 @@ public class MainController {
         String currentRecipePolicy = building.getRecipeSelectionPolicy() instanceof DefaultRecipeSelectionPolicyAdaptor ?
                 SetBuildingPropertyController.DEFAULT_SELECTION_POLICY :
                 building.getRecipeSelectionPolicy().getPolicyName();
-        
+
         SetBuildingPropertyController.show(primaryStage,
                 building.getName(),
                 sourcePolicies,
@@ -371,20 +377,20 @@ public class MainController {
                 recipePolicies,
                 currentRecipePolicy,
                 newName -> {
-                    if(data.getBuildingMap().containsKey(newName)) {
+                    if (data.getBuildingMap().containsKey(newName)) {
                         throw new IllegalArgumentException("Building name already exists");
                     }
                     building.setName(newName);
                     syncModelBoardToUIBoard(selectedCoordinate);
                 },
                 sourcePolicyName -> {
-                        if (!sourcePolicyName.equals(SetBuildingPropertyController.DEFAULT_SELECTION_POLICY)) {
-                            building.setSourceSelectionPolicy(PolicyNameUtils.getSourcePolicyFromName(sourcePolicyName));
-                            log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s source policy set to: " + sourcePolicyName);
-                        } else {
-                            building.setSourceSelectionPolicy(data.getDefaultSourceSelectionPolicy());
-                            log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s source policy set to default");
-                        }
+                    if (!sourcePolicyName.equals(SetBuildingPropertyController.DEFAULT_SELECTION_POLICY)) {
+                        building.setSourceSelectionPolicy(PolicyNameUtils.getSourcePolicyFromName(sourcePolicyName));
+                        log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s source policy set to: " + sourcePolicyName);
+                    } else {
+                        building.setSourceSelectionPolicy(data.getDefaultSourceSelectionPolicy());
+                        log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s source policy set to default");
+                    }
                 },
                 recipePolicyName -> {
                     if (!recipePolicyName.equals(SetBuildingPropertyController.DEFAULT_SELECTION_POLICY)) {
@@ -399,6 +405,7 @@ public class MainController {
 
     /**
      * Called when the routing button is clicked.
+     *
      * @param event The action event.
      */
     private void onRoutingClicked(ActionEvent event) {
@@ -534,5 +541,48 @@ public class MainController {
         btnBuilding.setDisable(true);
         btnRouting.setDisable(true);
         lblCurrentHighlighted.setText("(-, -)");
+    }
+
+    private void showPopupMenu(double x, double y, Coordinate coord) {
+        // Close any existing popup
+        if (activeContextMenu != null) {
+            activeContextMenu.hide();
+        }
+
+        // Create a new ContextMenu
+        ContextMenu contextMenu = new ContextMenu();
+
+        MenuItem infoItem = new MenuItem("Building Info");
+        infoItem.setOnAction(e -> {
+            Building building = (Building) data.getSimulationBoard().getPlaceableAt(coord);
+            log(LogPanelController.LogLevel.INFO, "Current Building: " + building.getName());
+        });
+        if (data.getSimulationBoard().getPlaceableAt(coord) instanceof Building) {
+            infoItem.setDisable(false);
+        } else {
+            infoItem.setDisable(true);
+        }
+        MenuItem actionItem = new MenuItem("Perform Action");
+        actionItem.setOnAction(e -> {
+            log(LogPanelController.LogLevel.INFO, "Action performed on tile at " + coord);
+        });
+
+        contextMenu.getItems().addAll(infoItem, actionItem);
+
+        // Show the context menu
+        contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
+
+        // Update the activeContextMenu
+        activeContextMenu = contextMenu;
+
+        // Clear the reference when the menu is hidden
+        contextMenu.setOnHidden(e -> activeContextMenu = null);
+    }
+
+    private void onTileRightClicked(OnTileRightClicked event) {
+        Coordinate coord = event.getContent().getCoord();
+        if (coord != null) {
+            showPopupMenu(event.getScreenX(), event.getScreenY(), coord);
+        }
     }
 }

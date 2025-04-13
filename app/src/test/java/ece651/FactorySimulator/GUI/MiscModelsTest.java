@@ -5,6 +5,7 @@ import ece651.FactorySimulator.GUI.Controllers.BaseTileController;
 import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.scene.input.MouseButton;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -29,7 +30,7 @@ class MiscModelsTest {
         assertEquals(coord, content.getCoord());
         assertEquals(controlPairs, content.getControlPairs());
 
-        OnBoardClicked event = new OnBoardClicked(OnBoardClicked.ON_TILE_CLICKED, content);
+        OnBoardClicked event = new OnBoardClicked(OnBoardClicked.ON_TILE_CLICKED, content, MouseButton.PRIMARY);
         assertEquals(content, event.getContent());
     }
 }
