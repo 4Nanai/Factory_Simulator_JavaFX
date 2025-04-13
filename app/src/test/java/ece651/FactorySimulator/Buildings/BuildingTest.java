@@ -355,4 +355,11 @@ public class BuildingTest {
         IPlaceable placeableAt = simulationBoard.getPlaceableAt(new Coordinate(7, 8));
         assertNotNull(placeableAt);
     }
+
+    @Test
+    void testSetName(){
+        Building dummy = new Building();
+        dummy.setName("Dummy");
+        assertEquals("Dummy", dummy.getName());
+    }
 }
