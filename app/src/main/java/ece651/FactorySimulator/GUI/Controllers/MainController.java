@@ -28,6 +28,7 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
@@ -99,11 +100,6 @@ public class MainController {
 
     @FXML
     private HBox bottomStrip;
-
-    /**
-     * Popup menu to select options for a tile.
-     */
-    private ContextMenu activeContextMenu = null;
 
     private Stage primaryStage;
     private ControlPairs<BoardController> boardPair;
@@ -584,10 +580,6 @@ public class MainController {
      * @param coord Coordinate of the tile that was clicked
      */
     private void showPopupMenu(double x, double y, Coordinate coord) {
-        if (activeContextMenu != null) {
-            activeContextMenu.hide();
-        }
-
         ContextMenu contextMenu = new ContextMenu();
 
         MenuItem infoItem = new MenuItem("Building Info");
@@ -611,14 +603,24 @@ public class MainController {
 
         contextMenu.getItems().addAll(infoItem, actionItem);
 
+        contextMenu.setAutoHide(true);
+
+        EventHandler<MouseEvent> mouseEventHandler = event -> {
+            double mouseX = event.getScreenX();
+            double mouseY = event.getScreenY();
+
+            if (mouseX < contextMenu.getX() || mouseX > contextMenu.getX() + contextMenu.getWidth()
+                    || mouseY < contextMenu.getY() || mouseY > contextMenu.getY() + contextMenu.getHeight()) {
+                contextMenu.hide();
+            }
+        };
+
+        boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+        contextMenu.setOnHidden(event -> {
+            boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+        });
         // Show the context menu
         contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
-
-        // Update the activeContextMenu
-        activeContextMenu = contextMenu;
-
-        // Clear the reference when the menu is hidden
-        contextMenu.setOnHidden(e -> activeContextMenu = null);
     }
 
     private void onTileRightClicked(OnTileRightClicked event) {

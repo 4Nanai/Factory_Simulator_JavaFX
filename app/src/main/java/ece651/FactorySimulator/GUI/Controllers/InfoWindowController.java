@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.Mine;
 import ece651.FactorySimulator.Buildings.Storage;
+import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
@@ -76,17 +77,22 @@ public class InfoWindowController {
             infoStage.setX(x);
             infoStage.setY(y);
 
-            owner.getScene().addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
-                // Get the mouse click coordinates
+            // Define the EventFilter
+            EventHandler<MouseEvent> eventFilter = event -> {
                 double mouseX = event.getScreenX();
                 double mouseY = event.getScreenY();
 
-                // Check if the mouse click is outside the infoStage
                 if (mouseX < infoStage.getX() || mouseX > infoStage.getX() + infoStage.getWidth()
                         || mouseY < infoStage.getY() || mouseY > infoStage.getY() + infoStage.getHeight()) {
                     infoStage.close();
                 }
-            });
+            };
+
+            // Add the EventFilter to the owner's scene
+            owner.getScene().addEventFilter(MouseEvent.MOUSE_PRESSED, eventFilter);
+
+            // Remove the EventFilter when the infoStage is closed
+            infoStage.setOnHidden(event -> owner.getScene().removeEventFilter(MouseEvent.MOUSE_PRESSED, eventFilter));
 
             infoStage.show();
         } catch (IOException e) {
