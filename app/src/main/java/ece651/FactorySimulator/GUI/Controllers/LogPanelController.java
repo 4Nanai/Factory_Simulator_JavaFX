@@ -2,15 +2,12 @@ package ece651.FactorySimulator.GUI.Controllers;
 
 import ece651.FactorySimulator.GUI.ControlPairs;
 import javafx.animation.TranslateTransition;
-import javafx.application.Platform;
-import javafx.beans.binding.Bindings;
 import javafx.beans.property.BooleanProperty;
 import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.geometry.Bounds;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
@@ -39,7 +36,7 @@ public class LogPanelController extends BorderPane {
 
     private final BooleanProperty expanded = new SimpleBooleanProperty(false);
     private final double EXPANDED_HEIGHT = 200;
-    private final int MAX_MESSAGE_COUNT = 50;
+    private final int MAX_MESSAGE_COUNT = 500;
     private int messageCount = 0;
 
     private VBox logContent;

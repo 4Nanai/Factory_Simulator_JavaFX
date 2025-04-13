@@ -289,8 +289,10 @@ public class MainController {
         String[] events = eventMemoryStream.toString()
                 .split(System.lineSeparator());
         eventMemoryStream.reset();
-
         for(String event : events) {
+            if (event.isEmpty()) {
+                continue;
+            }
             log(LogPanelController.LogLevel.INFO, event);
         }
     }
