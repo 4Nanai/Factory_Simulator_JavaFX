@@ -260,4 +260,13 @@ class BuildingFactoryTest {
         // After adding source, it should no longer appear in available buildings list
         assertTrue(factory.checkSourceAvailableForIngredient("metal"));
     }
+
+    @Test
+    void testCreateThrows() {
+        assertDoesNotThrow(()->factoryBuildingFactory.create("Door Factory", factoryType, new Coordinate(1, 1), factoryMineSimulationData));
+        assertDoesNotThrow(()->mineBuildingFactory.create("Wood Mine", mineType, new Coordinate(2, 2), factoryMineSimulationData));
+        assertDoesNotThrow(() ->storageBuildingFactory.create("myStorage", storageType, new Coordinate(3, 3), storageSimulationData));
+        BuildingType brokenType = new BuildingType("BrokenType", "BrokenType", null);
+        assertThrows(IllegalArgumentException.class, ()-> factoryBuildingFactory.create("Broken", brokenType,new Coordinate(4, 4),factorySimulationData));
+    }
 }
