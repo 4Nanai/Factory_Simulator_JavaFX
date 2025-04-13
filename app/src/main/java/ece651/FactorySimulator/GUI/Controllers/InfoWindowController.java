@@ -7,23 +7,27 @@ import ece651.FactorySimulator.Buildings.Storage;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Orientation;
+import javafx.geometry.Pos;
 import javafx.scene.Scene;
 import javafx.scene.control.Label;
+import javafx.scene.control.Separator;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 import javafx.stage.StageStyle;
 
 import java.io.IOException;
+import java.util.List;
 import java.util.function.Consumer;
 
 public class InfoWindowController {
 
     @FXML
-    private VBox dynamicInfoRegion;
-    @FXML
-    private VBox dynamicDisplayRegion;
+    private VBox dynamicInfoVBox;
     @FXML
     private Label buildingName;
     @FXML
@@ -32,26 +36,124 @@ public class InfoWindowController {
     private Consumer<InfoWindowController> contentCallback;
 
     public void setBuildingInfo(Building building) {
-        dynamicInfoRegion.getChildren().clear();
-        dynamicDisplayRegion.getChildren().clear();
         this.buildingName.setText(building.getName());
         this.buildingType.setText(building.getBuildingType());
         if (building instanceof Factory factory) {
-            Label type = new Label("Type");
-            dynamicInfoRegion.getChildren().add(type);
-            Label typeContent = new Label(factory.getTypeName());
-            dynamicDisplayRegion.getChildren().add(typeContent);
+            setFactoryInfo(factory);
         } else if (building instanceof Storage storage) {
-            Label storedType = new Label("Stored Type");
-            dynamicInfoRegion.getChildren().add(storedType);
-            Label storedTypeContent = new Label(storage.getItemTypeStored());
-            dynamicDisplayRegion.getChildren().add(storedTypeContent);
+            setStorageInfo(storage);
         } else if (building instanceof Mine mine) {
-            Label mineName = new Label("Mine Name");
-            dynamicInfoRegion.getChildren().add(mineName);
-            Label mineNameContent = new Label(mine.getMineName().toString());
-            dynamicDisplayRegion.getChildren().add(mineNameContent);
+            setMineInfo(mine);
         }
+    }
+
+    private void setMineInfo(Mine mine) {
+        Label mineName = getInfoLabel("Mine Name");
+        HBox multiElementHBox = getMultiElementHBox(mine.getMineName());
+        HBox mineNameContent = new HBox();
+        setupHBox(mineNameContent);
+        mineNameContent.getChildren().addAll(mineName, multiElementHBox);
+        dynamicInfoVBox.getChildren().add(mineNameContent);
+    }
+
+    private void setStorageInfo(Storage storage) {
+        Label storedType = getInfoLabel("Stored Type");
+        Label storedTypeContent = new Label(storage.getItemTypeStored());
+        setupContentLabel(storedTypeContent);
+        HBox storedTypeHBox = new HBox();
+        setupHBox(storedTypeHBox);
+        storedTypeHBox.getChildren().addAll(storedType, storedTypeContent);
+
+        Label capacityInfo = getInfoLabel("Storage");
+        Label capacityContent = new Label(String.valueOf(storage.getCapacity()));
+        setupContentLabel(capacityContent);
+        HBox capacityHBox = new HBox();
+        setupHBox(capacityHBox);
+        capacityHBox.getChildren().addAll(capacityInfo, capacityContent);
+
+        Label priorityInfo = getInfoLabel("Priority");
+        Label priorityContent = new Label(String.valueOf(storage.getPriority()));
+        setupContentLabel(priorityContent);
+        HBox priorityHBox = new HBox();
+        setupHBox(priorityHBox);
+        priorityHBox.getChildren().addAll(priorityInfo, priorityContent);
+
+        Result sourceConnectionInfo = getSourceConnectionInfo(storage);
+
+        dynamicInfoVBox.getChildren().addAll(storedTypeHBox, capacityHBox, priorityHBox, sourceConnectionInfo.unconnectedSourceHBox(), sourceConnectionInfo.recordedSourceHBox());
+    }
+
+    private static Result getSourceConnectionInfo(Building building) {
+        Label connectedSourceLabel = getInfoLabel("Source Unconnected");
+        List<String> unconnectedSource = building.findUnconnectedSource();
+        HBox unconnectedSourceContent = getMultiElementHBox(unconnectedSource);
+
+        HBox unconnectedSourceHBox = new HBox();
+        setupHBox(unconnectedSourceHBox);
+        unconnectedSourceHBox.getChildren().addAll(connectedSourceLabel, unconnectedSourceContent);
+
+        Label recordedSourceLabel = getInfoLabel("Source Recorded");
+        List<String> recordedSource = building.getSourcesName();
+        HBox recordedSourceContent = getMultiElementHBox(recordedSource);
+
+        HBox recordedSourceHBox = new HBox();
+        setupHBox(recordedSourceHBox);
+        recordedSourceHBox.getChildren().addAll(recordedSourceLabel, recordedSourceContent);
+        return new Result(unconnectedSourceHBox, recordedSourceHBox);
+    }
+
+    private record Result(HBox unconnectedSourceHBox, HBox recordedSourceHBox) {
+    }
+
+    private void setFactoryInfo(Factory factory) {
+        Label info = getInfoLabel("Type");
+        Label content = new Label(factory.getTypeName());
+        setupContentLabel(content);
+        HBox typeHBox = new HBox();
+        setupHBox(typeHBox);
+        typeHBox.getChildren().addAll(info, content);
+
+        Result sourceConnectionInfo = getSourceConnectionInfo(factory);
+
+        dynamicInfoVBox.getChildren().addAll(typeHBox, sourceConnectionInfo.unconnectedSourceHBox(), sourceConnectionInfo.recordedSourceHBox());
+    }
+
+    private static HBox getMultiElementHBox(List<String> textList) {
+        HBox contentBox = new HBox();
+        contentBox.setSpacing(8);
+        for (int i = 0; i < textList.size(); i++) {
+            String sourceName = textList.get(i);
+            Label label = new Label(sourceName);
+            contentBox.getChildren().add(label);
+            if (i < textList.size() - 1) {
+                Separator separator = new Separator();
+                separator.setOrientation(Orientation.VERTICAL);
+                contentBox.getChildren().add(separator);
+            }
+        }
+        return contentBox;
+    }
+
+    private static void setupHBox(HBox typeHBox) {
+        typeHBox.setAlignment(Pos.CENTER_LEFT);
+        typeHBox.setSpacing(40);
+        typeHBox.getStyleClass().add("hbox-bordered");
+    }
+
+    private static void setupContentLabel(Label content) {
+        content.setMaxWidth(Double.MAX_VALUE);
+        content.setAlignment(Pos.CENTER_RIGHT);
+        HBox.setHgrow(content, Priority.ALWAYS);
+    }
+
+
+
+    private static Label getInfoLabel(String text) {
+        Label info = new Label(text);
+        info.setMaxWidth(Double.MAX_VALUE);
+        info.setAlignment(Pos.CENTER_LEFT);
+        HBox.setHgrow(info, Priority.ALWAYS);
+        return info;
     }
 
     public void setContentCallback(Consumer<InfoWindowController> callback) {

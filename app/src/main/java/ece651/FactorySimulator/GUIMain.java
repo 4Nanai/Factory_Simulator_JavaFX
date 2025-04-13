@@ -1,7 +1,6 @@
 package ece651.FactorySimulator;
 
 import ece651.FactorySimulator.Events.EventQueue;
-import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Controllers.MainController;
 import javafx.application.Application;
@@ -30,6 +29,7 @@ public class GUIMain extends Application {
         scene.getStylesheets().add(getClass().getResource("/ui/ucBuildingTile.css").toExternalForm());
         scene.getStylesheets().add(getClass().getResource("/ui/ucRoadTile.css").toExternalForm());
         scene.getStylesheets().add(getClass().getResource("/ui/common.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("/ui/frmPopupMenu.css").toExternalForm());
         primaryStage.setTitle("Factory Simulator - ECE 651 Group 7");
         primaryStage.setScene(scene);
         primaryStage.show();

@@ -597,7 +597,7 @@ public class MainController {
         MenuItem actionItem = new MenuItem("Properties");
         actionItem.setOnAction(e -> {
             setBuildingPolicy(coord);
-            log(LogPanelController.LogLevel.INFO, "Change building info at: " + coord);
+            log(LogPanelController.LogLevel.INFO, "Change building settings at: " + coord);
         });
         actionItem.setDisable(!(data.getSimulationBoard().getPlaceableAt(coord) instanceof Building));
 

@@ -1,38 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.Insets?>
-<?import javafx.scene.control.*?>
+<?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.*?>
-<BorderPane blendMode="DARKEN" style="-fx-background-color: white; -fx-padding: 10; -fx-border-color: black; -fx-background-radius: 11; -fx-border-width: 2; -fx-border-radius: 10; -fx-background-insets: 1; -fx-border-insets: 1;" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ece651.FactorySimulator.GUI.Controllers.InfoWindowController">
+<?import java.net.URL?>
+<BorderPane blendMode="DARKEN" styleClass="border-pane-style" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ece651.FactorySimulator.GUI.Controllers.InfoWindowController">
+    <stylesheets>
+        <URL value="@infoWindow.css"/>
+    </stylesheets>
     <center>
-        <VBox BorderPane.alignment="CENTER" spacing="10.0">
-            <HBox alignment="CENTER" spacing="10.0">
-                <VBox alignment="CENTER_LEFT" spacing="10.0" HBox.hgrow="ALWAYS">
-                    <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
-                    </padding>
-                    <Label text="Building Name"/>
-                    <Label text="Building Type"/>
-                </VBox>
-                <VBox alignment="CENTER_RIGHT" spacing="10.0" HBox.hgrow="ALWAYS">
-                    <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
-                    </padding>
-                    <Label fx:id="buildingName"/>
-                    <Label fx:id="buildingType"/>
-                </VBox>
+        <VBox BorderPane.alignment="CENTER" spacing="10.0" fx:id="dynamicInfoVBox">
+            <HBox alignment="CENTER_LEFT" spacing="40.0" styleClass="hbox-bordered">
+                <Label text="Building Name" HBox.hgrow="ALWAYS" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+                <Label fx:id="buildingName" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
             </HBox>
-            <HBox alignment="CENTER" spacing="10.0">
-                <VBox alignment="CENTER_LEFT" spacing="10.0" fx:id="dynamicInfoRegion" HBox.hgrow="ALWAYS">
-                    <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
-                    </padding>
-                </VBox>
-                <VBox alignment="CENTER_RIGHT" spacing="10.0" fx:id="dynamicDisplayRegion" HBox.hgrow="ALWAYS">
-                    <padding>
-                        <Insets bottom="10.0" left="10.0" right="10.0" top="10.0"/>
-                    </padding>
-                </VBox>
+            <HBox alignment="CENTER_LEFT" spacing="40.0" styleClass="hbox-bordered">
+                <Label text="Building Type" HBox.hgrow="ALWAYS" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+                <Label fx:id="buildingType" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
             </HBox>
         </VBox>
     </center>
