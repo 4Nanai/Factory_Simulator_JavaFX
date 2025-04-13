@@ -76,10 +76,14 @@ public class InfoWindowController {
             infoStage.setX(x);
             infoStage.setY(y);
 
-            // Add a global mouse click listener to the owner's scene
-            owner.getScene().addEventFilter(MouseEvent.MOUSE_CLICKED, event -> {
-                // Check if the click is outside the bounds of the infoStage
-                if (!infoStage.isFocused() && !infoStage.getScene().getRoot().contains(event.getSceneX() - infoStage.getX(), event.getSceneY() - infoStage.getY())) {
+            owner.getScene().addEventFilter(MouseEvent.MOUSE_PRESSED, event -> {
+                // Get the mouse click coordinates
+                double mouseX = event.getScreenX();
+                double mouseY = event.getScreenY();
+
+                // Check if the mouse click is outside the infoStage
+                if (mouseX < infoStage.getX() || mouseX > infoStage.getX() + infoStage.getWidth()
+                        || mouseY < infoStage.getY() || mouseY > infoStage.getY() + infoStage.getHeight()) {
                     infoStage.close();
                 }
             });
