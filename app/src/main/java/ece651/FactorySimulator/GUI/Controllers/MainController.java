@@ -14,7 +14,6 @@ import ece651.FactorySimulator.Events.Core.EventBase;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.Events.IVerbosityLimited;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.GUI.BoardTileContent;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
 import ece651.FactorySimulator.GUI.Events.OnTileRightClicked;
@@ -29,8 +28,6 @@ import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.*;
-import javafx.scene.input.MouseButton;
-import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
@@ -587,20 +584,20 @@ public class MainController {
      * @param coord Coordinate of the tile that was clicked
      */
     private void showPopupMenu(double x, double y, Coordinate coord) {
-        // Close any existing popup
         if (activeContextMenu != null) {
             activeContextMenu.hide();
         }
 
-        // Create a new ContextMenu
         ContextMenu contextMenu = new ContextMenu();
 
-        // Add menu items
-        // Info item to show building info
         MenuItem infoItem = new MenuItem("Building Info");
         infoItem.setOnAction(e -> {
             Building building = (Building) data.getSimulationBoard().getPlaceableAt(coord);
-            log(LogPanelController.LogLevel.INFO, "Current Building: " + building.getName());
+            if (building != null) {
+                InfoWindowController.show(primaryStage, x, y, controller -> {
+                    controller.setBuildingInfo(building);
+                });
+            }
         });
         infoItem.setDisable(!(data.getSimulationBoard().getPlaceableAt(coord) instanceof Building));
 
