@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Buildings;
 
+import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -223,5 +224,19 @@ class StorageTest {
     void testFindUndocumentedBuildingsProvidingRecipes() {
         List<String> undocumentedBuildingsProvidingRecipes = s.findUndocumentedBuildingsProvidingRecipes();
         assertTrue(undocumentedBuildingsProvidingRecipes.isEmpty());
+    }
+
+    @Test
+    void testIsReadyToContinue() {
+        assertFalse(s.isReadyToContinue());
+        AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
+        pathfinder.astar(data.getExactBuilding("M").getCoordinate(), s.getCoordinate()).addToBoard(data.getSimulationBoard());
+        assertTrue(s.isReadyToContinue());
+    }
+    @Test
+    void testGetSourceConnectedForIngredient() {
+        String ingredient = "metal";
+        List<Building> sources = s.getSourceConnectedForIngredient(ingredient);
+        assertTrue(sources.isEmpty());
     }
 }

@@ -310,4 +310,26 @@ public class Storage extends Building {
         // Filter out the buildings that are already in the sourcesName list
         return getSourceProvidingIngredient(this.itemTypeStored).stream().map(Building::getName).filter(buildingName -> !sourcesName.contains(buildingName) && !buildingName.equals(this.name)).toList();
     }
+
+    /**
+     * Check that every ingredient needed in the current building has
+     * at least one source that can provide the ingredient.
+     *
+     * @return true if the building is ready to continue, false otherwise
+     */
+    @Override
+    public boolean isReadyToContinue() {
+        return !getSourceConnectedForIngredient(this.itemTypeStored).isEmpty();
+    }
+
+    /**
+     * Get the list of buildings that can provide the recipe.
+     *
+     * @param ingredient the name of the recipe (ingredient)
+     * @return a list of buildings that can provide the recipe
+     */
+    @Override
+    public List<Building> getSourceProvidingIngredient(String ingredient) {
+        return super.getSourceProvidingIngredient(ingredient).stream().filter(building -> !building.getName().equals(this.name)).toList();
+    }
 }
