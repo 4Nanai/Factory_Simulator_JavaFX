@@ -89,7 +89,7 @@ public class Factory extends Building{
         if (data.getBuildingMap().containsKey(sourceName)) {
             Building building = data.getExactBuilding(sourceName);
             
-            // Scenario 1: It's a building that provides recipes for this factory
+            // Scenario 1: It's a building that provides recipes for this factory that hasn't been added
             if (findUndocumentedBuildingsProvidingRecipes().contains(sourceName)) {
                 this.sourcesName.add(sourceName);
                 return;
@@ -100,17 +100,12 @@ public class Factory extends Building{
                 this.sourcesName.add(sourceName);
                 return;
             }
-            
-            // Scenario 3: It's a different building that potentially provides ingredients
-            boolean canProvideAnyIngredient = getType().getRecipesName().stream()
-                .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
-                .anyMatch(building::canProvideIngredient);
-                
-            if (canProvideAnyIngredient) {
-                this.sourcesName.add(sourceName);
+
+            // Scenario 3: do nothing if source already added
+            if (this.sourcesName.contains(sourceName)) {
                 return;
             }
-            
+
             throw new IllegalArgumentException("Source building " + sourceName + " cannot provide needed ingredients");
         }
         

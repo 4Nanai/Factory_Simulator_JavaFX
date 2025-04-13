@@ -88,11 +88,15 @@ class BuildingFactoryTest {
         Factory factory = (Factory) assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factorySimulationData));
         assertThrows(IllegalArgumentException.class, () -> factory.addSourceToFactory("myFactory"));
         assertThrows(IllegalArgumentException.class, () -> factory.addSourceToFactory("D"));
+        // test trying to add building that doesn't exist
+        assertThrows(IllegalArgumentException.class, () -> factory.addSourceToFactory("MadeUpName"));
 
         UserRequest request = new UserRequest("door", "myFactory", 12, factorySimulationData);
         assertThrows(IllegalArgumentException.class, () -> factorySimulationData.addUserRequestToPendingList(request));
         assertDoesNotThrow(() -> factory.addSourceToFactory("Hi"));
         assertDoesNotThrow(() -> factory.addSourceToFactory("Ha"));
+        assertDoesNotThrow(() -> factory.addSourceToFactory("W"));
+        // test adding source already added
         assertDoesNotThrow(() -> factory.addSourceToFactory("W"));
         assertDoesNotThrow(() -> factorySimulationData.addUserRequestToPendingList(request));
 
