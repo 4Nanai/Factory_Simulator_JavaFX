@@ -27,17 +27,23 @@ public class BuildCommand implements ICLICommand {
      */
     @Override
     public boolean execute(String[] args, FactorySimulationData data) {
-        if (args.length != 4 || Utils.isStringLiteral(args[0])
-            || Utils.isStringLiteral(args[1])
-            || Utils.isAt(args, 2, "at") ) {
+        if (args.length != 4 
+                || !Utils.isStringLiteral(args[0])
+                || !Utils.isStringLiteral(args[1]) 
+                || !Utils.isAt(args, 2, "at")) {
             throw new IllegalArgumentException("Syntax error: build '<name>' '<type>' at <coordinate>");
         }
 
-        String buildingName = Utils.removeStringLiteral(args[1]);
-        String buildingType = Utils.removeStringLiteral(args[2]);
+        String buildingName = Utils.removeStringLiteral(args[0]);
+        String buildingType = Utils.removeStringLiteral(args[1]);
 
         if (data.getBuildingMap().containsKey(buildingName)) {
             throw new IllegalArgumentException("The building name " + buildingName + " already exists");
+        }
+        
+        // Check if building type exists
+        if (!data.getBuildingTypes().containsKey(buildingType)) {
+            throw new IllegalArgumentException("Building type '" + buildingType + "' does not exist");
         }
 
         // Parse coordinate

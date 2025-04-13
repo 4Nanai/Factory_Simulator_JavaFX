@@ -18,7 +18,7 @@ public class ManualRouteCommand implements ICLICommand {
      */
     @Override
     public String getKeyword() {
-        return "";
+        return "manualroute";
     }
 
     /**
