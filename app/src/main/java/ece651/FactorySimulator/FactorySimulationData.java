@@ -53,16 +53,16 @@ public class FactorySimulationData {
     private final Map<String, BuildingType> buildingTypes;
     // Using BuildingTypes to construct buildings
     @JsonIgnore
-    private final BuildingFactory buildingFactory;
+    private BuildingFactory buildingFactory;
 
     @JsonProperty("sequence_stepper")
-    private final SequenceStepper sequenceStepper;
+    private SequenceStepper sequenceStepper;
 
     @JsonProperty("uid_generator")
-    private final UidGenerator uidGenerator;
+    private UidGenerator uidGenerator;
 
     @JsonIgnore
-    private IEventProducer eventQueue = null;
+    private IEventProducer eventQueue;
 
     @JsonProperty("default_recipe_selection_policy")
     private DefaultRecipeSelectionPolicyAdaptor defaultRecipeSelectionPolicy;
@@ -110,6 +110,29 @@ public class FactorySimulationData {
         this.typeMap = new HashMap<>();
         this.recipeMap = new HashMap<>();
         this.requestMap = new HashMap<>();
+    }
+
+    /**
+     * Clear all data for updating new simulation
+     */
+    public void clearData() {
+        this.buildings.clear();
+        this.types.clear();
+        this.recipes.clear();
+        this.requests.clear();
+        this.buildingTypes.clear();
+        this.buildingFactory = new BuildingFactory();
+        this.sequenceStepper = new SequenceStepper();
+        this.uidGenerator = new UidGenerator();
+        this.recipeSelectionPolicyMap.clear();
+        this.sourceSelectionPolicyMap.clear();
+        this.buildingMap.clear();
+        this.typeMap.clear();
+        this.recipeMap.clear();
+        this.requestMap.clear();
+        this.boardHeight = 0;
+        this.boardWidth = 0;
+        this.simulationBoard = null;
     }
 
     // Getters

@@ -288,13 +288,13 @@ public class MainController {
                 while (bufferedReader.ready()) {
                     json.append(bufferedReader.readLine());
                 }
+                data.clearData();
                 JsonUtility.deserializeInPlace(json.toString(), data);
                 DataBuilder dataBuilder = new DataBuilder(data);
                 dataBuilder.setEventProducer(eventProducer);
                 dataBuilder.build();
 
-                initEntireBoard();
-                reevaluateStepAvailability();
+                initialize();
             } catch (Exception e) {
                 new Alert(Alert.AlertType.ERROR, "Failed to load simulation: " + e.getMessage()).showAndWait();
             }

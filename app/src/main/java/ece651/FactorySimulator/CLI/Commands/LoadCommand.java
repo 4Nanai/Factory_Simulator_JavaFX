@@ -29,6 +29,7 @@ public class LoadCommand implements ICLICommand {
             while (bufferedReader.ready()) {
                 json.append(bufferedReader.readLine());
             }
+            data.clearData();
             JsonUtility.deserializeInPlace(json.toString(), data);
             DataBuilder dataBuilder = new DataBuilder(data);
             dataBuilder.setEventProducer(eventProducer);
