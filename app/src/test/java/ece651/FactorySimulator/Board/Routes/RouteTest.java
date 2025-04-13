@@ -1,4 +1,4 @@
-package ece651.FactorySimulator.Routes;
+package ece651.FactorySimulator.Board.Routes;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Routes.IPassable;
@@ -223,5 +223,24 @@ class RouteTest {
         Route route1 = new Route(new Coordinate(5, 5), null);
         Route route2 = new Route(new Coordinate(5, 6), null);
         assertNotEquals(route1.hashCode(), route2.hashCode());
+    }
+
+    @Test
+    void connectPreviousConflictingDirection() {
+        Route route33 = new Route(new Coordinate(3, 3), null);
+        Route route23 = new Route(new Coordinate(2, 3), null);
+        Route route43 = new Route(new Coordinate(4, 3), null);
+        Route route32 = new Route(new Coordinate(3, 2), null);
+        Route route34 = new Route(new Coordinate(3, 4), null);
+        RouteFlow outFlow = new RouteFlow();
+        outFlow.setEAST_OUT(true);
+        outFlow.setSOUTH_OUT(true);
+        outFlow.setWEST_OUT(true);
+        outFlow.setNORTH_OUT(true);
+        route33.routeFlow = outFlow;
+        assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route23));
+        assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route43));
+        assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route32));
+        assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route34));
     }
 }

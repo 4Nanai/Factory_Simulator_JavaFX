@@ -10,7 +10,7 @@ import java.util.Objects;
 
 public class Route implements IPassable {
     private Coordinate coordinate;
-    private RouteFlow routeFlow;
+    RouteFlow routeFlow;
     private int inDegree;
     private int outDegree;
 
@@ -155,7 +155,7 @@ public class Route implements IPassable {
         if (rowDiff == -1 && colDiff == 0) { // North
             // Check if the flow is conflicting
             if (routeFlow.isNORTH_OUT()) {
-                throw new IllegalArgumentException("Cannot connect one route on itself\n");
+                throw new IllegalArgumentException("Cannot connect to route with conflicting direction\n");
             }
             if (!routeFlow.isNORTH_IN()) {
                 routeFlow.setNORTH_IN(true);
@@ -168,7 +168,7 @@ public class Route implements IPassable {
         } else if (rowDiff == 1 && colDiff == 0) { // South
             // Check if the flow is conflicting
             if (routeFlow.isSOUTH_OUT()) {
-                throw new IllegalArgumentException("Cannot connect one route on itself\n");
+                throw new IllegalArgumentException("Cannot connect to route with conflicting direction\n");
             }
             if (!routeFlow.isSOUTH_IN()) {
                 routeFlow.setSOUTH_IN(true);
@@ -181,7 +181,7 @@ public class Route implements IPassable {
         } else if (rowDiff == 0 && colDiff == -1) { // West
             // Check if the flow is conflicting
             if (routeFlow.isWEST_OUT()) {
-                throw new IllegalArgumentException("Cannot connect one route on itself\n");
+                throw new IllegalArgumentException("Cannot connect to route with conflicting direction\n");
             }
             if (!routeFlow.isWEST_IN()) {
                 routeFlow.setWEST_IN(true);
@@ -194,7 +194,7 @@ public class Route implements IPassable {
         } else if (rowDiff == 0 && colDiff == 1) { // East
             // Check if the flow is conflicting
             if (routeFlow.isEAST_OUT()) {
-                throw new IllegalArgumentException("Cannot connect one route on itself\n");
+                throw new IllegalArgumentException("Cannot connect to route with conflicting direction\n");
             }
             if (!routeFlow.isEAST_IN()) {
                 routeFlow.setEAST_IN(true);
