@@ -30,7 +30,7 @@ class MiscModelsTest {
         assertEquals(coord, content.getCoord());
         assertEquals(controlPairs, content.getControlPairs());
 
-        OnBoardClicked event = new OnBoardClicked(OnBoardClicked.ON_TILE_CLICKED, content, MouseButton.PRIMARY);
+        OnBoardClicked event = new OnBoardClicked(OnBoardClicked.ON_TILE_CLICKED, content);
         assertEquals(content, event.getContent());
     }
 }
