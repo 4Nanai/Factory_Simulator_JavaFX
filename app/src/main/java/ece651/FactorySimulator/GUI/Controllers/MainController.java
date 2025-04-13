@@ -376,7 +376,6 @@ public class MainController {
                 dataBuilder.build();
 
                 initialize();
-                updateHint("Ready");
             } catch (Exception e) {
                 new Alert(Alert.AlertType.ERROR, "Failed to load simulation: " + e.getMessage()).showAndWait();
             }
