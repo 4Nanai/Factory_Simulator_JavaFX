@@ -103,6 +103,8 @@ public class MainController {
     private FactorySimulationData data;
     private int currentStep = 0;
 
+    private boolean isRoutingMode = false;
+    private EventHandler<OnBoardClicked> tileClickHandler;
     private final Map<Long, ControlPairs<? extends BaseTileController>> tileMap = new HashMap<>();
 
     public MainController(Stage primaryStage, IEventProducer eventProducer, FactorySimulationData data) {
@@ -151,7 +153,6 @@ public class MainController {
     }
 
     private void syncPathToUIBoard(Path path) {
-        BoardController boardController = boardPair.getController();
         syncModelBoardToUIBoard(path.getStartPoint());
         for (Coordinate coord : path.getPath()) {
             syncModelBoardToUIBoard(coord);
@@ -416,19 +417,18 @@ public class MainController {
                     Path path = pathfinder.astar(sourceBuilding.getCoordinate(), building.getCoordinate());
                     path.addToBoard(data.getSimulationBoard());
                     syncPathToUIBoard(path);
+                    log(LogPanelController.LogLevel.INFO, "Auto-routed " + sourceBuildingName.get() + " to " + building.getName());
+                    if (!isRoutingMode) {
+                        enableRoutingButton(selectedCoord);
+                    }
+                    updateHint("Ready");
+                    reevaluateStepAvailability();
                 } else {
                     connectSourceToBuildingManually(sourceBuilding, building);
                 }
-                log(LogPanelController.LogLevel.INFO, "Connected " + sourceBuildingName.get() + " to " + building.getName());
-                if (!isRoutingMode) enableRoutingButton(selectedCoord);
             }
-
         }
     }
-
-    private boolean isRoutingMode = false; // Routing mode flag
-
-    private EventHandler<OnBoardClicked> tileClickHandler; // Field to store the handler
 
     private void connectSourceToBuildingManually(@NonNull Building sourceBuilding, @NonNull Building targetBuilding) {
         isRoutingMode = true;
@@ -438,7 +438,7 @@ public class MainController {
         boardPair.getController().clearHighlights();
         boardPair.getController().setHighlight(startCoord.get(), true);
 
-        log(LogPanelController.LogLevel.INFO, "Select the ending coordinate for the path.");
+        updateHint("Select the ending coordinate for the path.");
 
         // Define and save the handler
         tileClickHandler = event -> {
@@ -446,32 +446,32 @@ public class MainController {
 
             Coordinate currentCoord = event.getContent().getCoord();
             if (currentCoord == null) {
-                log(LogPanelController.LogLevel.ERROR, "Invalid coordinate selected.");
+                updateHint("Invalid coordinate selected.");
                 return;
             }
             IPlaceable placeable = data.getSimulationBoard().getPlaceableAt(currentCoord);
 
             AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
             if (placeable instanceof Building building && !building.equals(targetBuilding)) {
-                log(LogPanelController.LogLevel.ERROR, "Selected coordinate is not a valid destination.");
+                updateHint("Selected coordinate is not a valid destination.");
                 return;
             }
             try {
                 Path path = pathfinder.astar(startCoord.get(), currentCoord);
                 path.addToBoard(data.getSimulationBoard());
                 syncPathToUIBoard(path);
-                log(LogPanelController.LogLevel.INFO, "Path added from " + startCoord.get() + " to " + currentCoord);
             } catch (Exception e) {
-                log(LogPanelController.LogLevel.ERROR, "Failed to find path: " + e.getMessage());
+                updateHint("Failed to find path: " + e.getMessage());
                 return;
             }
 
             if (placeable instanceof Building building && building.equals(targetBuilding)) {
-                log(LogPanelController.LogLevel.INFO, "Target building selected. Exiting routing mode.");
-                exitRoutingMode(); // Exit routing mode
+                updateHint("Target building selected. Exiting routing mode.");
+                log(LogPanelController.LogLevel.INFO, "Manual-routed " + sourceBuilding.getName() + " to " + targetBuilding.getName());
+                exitManualRoutingMode();
             } else {
                 startCoord.set(currentCoord);
-                log(LogPanelController.LogLevel.INFO, "Intermediate coordinate selected. Continue selecting.");
+                updateHint("Intermediate coordinate selected. Continue selecting.");
             }
         };
 
@@ -492,14 +492,16 @@ public class MainController {
         btnSettings.setDisable(false);
     }
 
-    private void exitRoutingMode() {
+    private void exitManualRoutingMode() {
         isRoutingMode = false;
         if (tileClickHandler != null) {
-            boardPair.getController().removeOnTileClickedHandler(tileClickHandler); // Use the saved handler
-            tileClickHandler = null; // Clear the reference
+            boardPair.getController().removeOnTileClickedHandler(tileClickHandler);
+            tileClickHandler = null;
         }
         enableControlButtons();
         boardPair.getController().clearHighlights();
+        updateHint("Ready");
+        reevaluateStepAvailability();
     }
 
     private void onBoardTileClicked(OnBoardClicked event) {
