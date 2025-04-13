@@ -160,7 +160,7 @@ public class MainController {
     }
 
     private void initEntireBoard() {
-        boardPair.getController().clearAll();
+        boardPair.getController().resetBoard();
         for(Coordinate coord:  data.getSimulationBoard().getPlaceableMap().keySet()) {
             syncModelBoardToUIBoard(coord);
         }

@@ -118,10 +118,13 @@ public class BoardController {
     }
 
     /**
-     * Clears the tile map and removes all tiles from the board.
+     * Resets the board by clearing all tiles and reinitializing the board.
      */
-    public void clearAll() {
-        // TODO: Implement this method to clear all tiles from the board
+    public void resetBoard() {
+        tileMap.clear();
+        boardGrid.getChildren().clear();
+
+        setupBoard();
     }
 
     public <T extends BaseTileController> boolean putAt(Coordinate coord, ControlPairs<T> controlPair) {

@@ -4,9 +4,12 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
 import java.util.Arrays;
 import java.util.List;
@@ -72,10 +75,13 @@ class BuildingCoordinateBuilderTest {
     @Test
     void testPlaceWeirdBuilding() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2_valid_but_weird_placement, new EventQueue());
-        BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(data);
-        assertDoesNotThrow(builder::build);
+        String json = JsonUtility.serialize(data);
+        JsonUtility.deserializeInPlace(json, data);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
         Building lastBuilding = data.getBuildings().get(data.getBuildings().size() - 1);
         assertEquals(new Coordinate(9, 9), lastBuilding.getCoordinate());
+
     }
 
     @Test
