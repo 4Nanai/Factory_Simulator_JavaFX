@@ -13,7 +13,7 @@ import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class BuildingTypeTest {
+public class BuildingTypeTest {
     private FactorySimulationData factorySimulationData;
     private FactorySimulationData mineSimulationData;
     public static final String doors1_build_factory = "src/test/resources/BuildBuildingTestFile/doors1_build_factory.json";
