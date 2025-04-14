@@ -4,10 +4,15 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.TestUtility;
 import org.junit.jupiter.api.Test;
 
+import java.io.BufferedReader;
+import java.io.FileReader;
 import java.io.IOException;
+import java.util.Arrays;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -70,10 +75,13 @@ class BuildingCoordinateBuilderTest {
     @Test
     void testPlaceWeirdBuilding() throws IOException {
         FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2_valid_but_weird_placement, new EventQueue());
-        BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(data);
-        assertDoesNotThrow(builder::build);
+        String json = JsonUtility.serialize(data);
+        JsonUtility.deserializeInPlace(json, data);
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
         Building lastBuilding = data.getBuildings().get(data.getBuildings().size() - 1);
         assertEquals(new Coordinate(9, 9), lastBuilding.getCoordinate());
+
     }
 
     @Test
@@ -81,5 +89,22 @@ class BuildingCoordinateBuilderTest {
         FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/BuildingPlacementTestFile/doors2_invalid_placement_of_size_100.json");
         BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(data);
         assertThrows(RuntimeException.class, builder::build);
+    }
+
+    @Test
+    void testTriggerLastReturnFalse() {
+        Building building1 = new Building();
+        building1.setCoordinate(new Coordinate(0, 0));
+        Building building2 = new Building();
+        building2.setCoordinate(new Coordinate(10, 10));
+        List<Building> placedBuildings = Arrays.asList(
+                building1,
+                building2
+        );
+        BuildingCoordinateBuilder builder = new BuildingCoordinateBuilder(new FactorySimulationData());
+        Coordinate newCoordinate = new Coordinate(30, 30);
+
+        boolean result = builder.validateCoordinate(placedBuildings, newCoordinate);
+        assertFalse(result, "Expected validateCoordinate to return false");
     }
 }

@@ -13,8 +13,10 @@ import java.util.Map;
  * It selects the source building with the current working request remained latency to be used for processing.
  */
 public class SimplelatSourceSelectionPolicy implements ISourceSelectionPolicy {
+    public static final String NAME = "simplelat";
+
     @JsonProperty("policy_name")
-    private String policyName = "simplelat";
+    private String policyName = NAME;
 
     @Override
     public String getPolicyName() {

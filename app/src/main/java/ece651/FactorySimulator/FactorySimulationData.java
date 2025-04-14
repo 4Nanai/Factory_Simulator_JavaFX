@@ -3,7 +3,16 @@ package ece651.FactorySimulator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.BuildingFactory;
+import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Buildings.Info.BuildingTypeMapDeserializer;
+import ece651.FactorySimulator.Buildings.Info.BuildingTypeMapSerializer;
+import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.DefaultSourceSelectionPolicyAdaptor;
@@ -37,12 +46,23 @@ public class FactorySimulationData {
     @JsonProperty("requests")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
+    // Building types that user can use to build buildings
+    @JsonProperty("building_types")
+    @JsonDeserialize(using = BuildingTypeMapDeserializer.class)
+    @JsonSerialize(using = BuildingTypeMapSerializer.class)
+    private final Map<String, BuildingType> buildingTypes;
+    // Using BuildingTypes to construct buildings
+    @JsonIgnore
+    private BuildingFactory buildingFactory;
 
     @JsonProperty("sequence_stepper")
-    private final SequenceStepper sequenceStepper;
+    private SequenceStepper sequenceStepper;
 
     @JsonProperty("uid_generator")
-    private final UidGenerator uidGenerator;
+    private UidGenerator uidGenerator;
+
+    @JsonIgnore
+    private IEventProducer eventQueue;
 
     @JsonProperty("default_recipe_selection_policy")
     private DefaultRecipeSelectionPolicyAdaptor defaultRecipeSelectionPolicy;
@@ -65,6 +85,13 @@ public class FactorySimulationData {
     @JsonIgnore
     private final Map<Integer, Request> requestMap;
 
+    @JsonProperty("board_width")
+    private int boardWidth = 0;
+    @JsonProperty("board_height")
+    private int boardHeight = 0;
+    @JsonProperty("simulation_board")
+    private SimulationBoard simulationBoard = null;
+
     @JsonProperty
     private int verbosity = 0;
 
@@ -73,6 +100,8 @@ public class FactorySimulationData {
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
+        this.buildingTypes = new HashMap<>();
+        this.buildingFactory = new BuildingFactory();
         this.sequenceStepper = new SequenceStepper();
         this.uidGenerator = new UidGenerator();
         this.recipeSelectionPolicyMap = new HashMap<>();
@@ -81,6 +110,29 @@ public class FactorySimulationData {
         this.typeMap = new HashMap<>();
         this.recipeMap = new HashMap<>();
         this.requestMap = new HashMap<>();
+    }
+
+    /**
+     * Clear all data for updating new simulation
+     */
+    public void clearData() {
+        this.buildings.clear();
+        this.types.clear();
+        this.recipes.clear();
+        this.requests.clear();
+        this.buildingTypes.clear();
+        this.buildingFactory = new BuildingFactory();
+        this.sequenceStepper = new SequenceStepper();
+        this.uidGenerator = new UidGenerator();
+        this.recipeSelectionPolicyMap.clear();
+        this.sourceSelectionPolicyMap.clear();
+        this.buildingMap.clear();
+        this.typeMap.clear();
+        this.recipeMap.clear();
+        this.requestMap.clear();
+        this.boardHeight = 0;
+        this.boardWidth = 0;
+        this.simulationBoard = null;
     }
 
     // Getters
@@ -99,6 +151,11 @@ public class FactorySimulationData {
         return recipes;
     }
 
+    // Get list of building types
+    public Map<String, BuildingType> getBuildingTypes() {
+        return buildingTypes;
+    }
+
     // Get list of requests
     public List<Request> getRequests() {
         return requests;
@@ -112,6 +169,16 @@ public class FactorySimulationData {
     // Get uid generator
     public UidGenerator getUidGenerator() {
         return uidGenerator;
+    }
+
+    // Get event queue
+    public IEventProducer getEventQueue() {
+        return eventQueue;
+    }
+
+    // Set event queue
+    public void setEventQueue(IEventProducer eventQueue) {
+        this.eventQueue = eventQueue;
     }
 
     // Get building by name
@@ -258,6 +325,74 @@ public class FactorySimulationData {
         return !requests.isEmpty();
     }
 
+    /**
+     * Get building factory used to build a new customized building
+     * @return the building factory
+     */
+    public BuildingFactory getBuildingFactory() {
+        return buildingFactory;
+    }
+
+    @JsonIgnore
+    public void addTypeToData(Type type) {
+        this.types.add(type);
+        this.typeMap.put(type.getName(), type);
+    }
+
+    @JsonIgnore
+    public void addBuildingToData(Building building) {
+        this.buildings.add(building);
+        this.buildingMap.put(building.getName(), building);
+    }
+
+    /**
+     * Get the board width
+     * @return the board width
+     */
+    public int getBoardWidth() {
+        return boardWidth;
+    }
+
+    /**
+     * Set the board width
+     * @param boardWidth the board width
+     */
+    public void setBoardWidth(int boardWidth) {
+        this.boardWidth = boardWidth;
+    }
+
+    /**
+     * Get the board height
+     * @return the board height
+     */
+    public int getBoardHeight() {
+        return boardHeight;
+    }
+
+    /**
+     * Set the board height
+     * @param boardHeight the board height
+     */
+    public void setBoardHeight(int boardHeight) {
+        this.boardHeight = boardHeight;
+    }
+
+    /**
+     * Get the simulation board
+     * @return the simulation board
+     */
+    public SimulationBoard getSimulationBoard() {
+        return simulationBoard;
+    }
+
+    /**
+     * Set the simulation board
+     * @param simulationBoard the simulation board
+     */
+    public void setSimulationBoard(SimulationBoard simulationBoard) {
+        this.simulationBoard = simulationBoard;
+    }
+
     @Override
     public String toString() {
         StringBuilder buildings = new StringBuilder();
@@ -321,5 +456,16 @@ public class FactorySimulationData {
 
     public static FactorySimulationData loadJsonToData(String fileName) throws IOException {
         return JsonUtility.deserializeFile(fileName, FactorySimulationData.class);
+    }
+
+    @JsonIgnore
+    public Map<Coordinate, Building> getBuildingPlacements() {
+        Map<Coordinate, Building> buildingPlacements = new HashMap<>();
+        for (Building building : buildings) {
+            if (building.getCoordinate() != null) {
+                buildingPlacements.put(building.getCoordinate(), building);
+            }
+        }
+        return buildingPlacements;
     }
 }

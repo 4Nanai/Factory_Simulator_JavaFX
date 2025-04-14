@@ -12,9 +12,11 @@ import java.util.Map;
  * This class implements the QLEN (Queue Length) source selection policy.
  * It selects the source building with the shortest queue length to be used for processing.
  */
-public class QlenSourceSelectionPolicy implements ISourceSelectionPolicy{
+public class QlenSourceSelectionPolicy implements ISourceSelectionPolicy {
+    public static final String NAME = "qlen";
+
     @JsonProperty("policy_name")
-    private String policyName = "qlen";
+    private String policyName = NAME;
 
     @Override
     public String getPolicyName() {

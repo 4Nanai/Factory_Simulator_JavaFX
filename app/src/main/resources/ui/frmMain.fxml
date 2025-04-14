@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ece651.FactorySimulator.GUI.Controllers.MainController"
+            fx:id="mainContent">
+
+    <top>
+        <HBox styleClass="top-toolbar" maxHeight="50">
+            <HBox styleClass="left-toolbar" HBox.hgrow="NEVER">
+                <Button fx:id="btnStep" text="▶1" styleClass="toolbar-action-button"/>
+                <Button fx:id="btnStepMultiple" text="▶N" styleClass="toolbar-action-button"/>
+                <Button fx:id="btnFinish" text="▶▶" styleClass="toolbar-action-button"/>
+                <Label fx:id="lblCurrentStep" text="Current Step: 0" styleClass="step-label"/>
+            </HBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <HBox styleClass="right-toolbar" HBox.hgrow="NEVER">
+                <Button fx:id="btnRequest" text="Request" styleClass="toolbar-action-button" disable="true"/>
+                <Button fx:id="btnBuilding" text="Building" styleClass="toolbar-action-button" disable="true"/>
+                <Button fx:id="btnRouting" text="Routing" styleClass="toolbar-action-button" disable="true"/>
+                <Button fx:id="btnLoad" text="Load" styleClass="toolbar-action-button"/>
+                <Button fx:id="btnSave" text="Save" styleClass="toolbar-action-button"/>
+                <Button fx:id="btnSettings" text="Settings" styleClass="toolbar-action-button"/>
+            </HBox>
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane fx:id="boardContainer" styleClass="board-container" VBox.vgrow="ALWAYS"/>
+    </center>
+
+    <bottom>
+        <HBox fx:id="bottomStrip" styleClass="bottom-strip" maxHeight="50">
+            <StackPane fx:id="hintContainer" styleClass="hint-container" HBox.hgrow="ALWAYS">
+                <HBox>
+                    <Label fx:id="lblCurrentHighlighted" text="(-, -)" styleClass="highlighted-label" HBox.hgrow="SOMETIMES"/>
+                    <Label fx:id="lblHint" text="Operation hints will show here..." styleClass="hint-label" HBox.hgrow="ALWAYS"/>
+                </HBox>
+            </StackPane>
+            <StackPane fx:id="logPanelContainer" HBox.hgrow="ALWAYS"/>
+            <padding>
+                <Insets top="2" right="2" bottom="2" left="2"/>
+            </padding>
+        </HBox>
+    </bottom>
+</BorderPane>

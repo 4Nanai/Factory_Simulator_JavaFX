@@ -3,7 +3,6 @@ package ece651.FactorySimulator.Buildings;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.FactorySimulationDataTest;
 import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RequestStatus;
@@ -14,7 +13,6 @@ import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
 import java.util.List;
-import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -147,8 +145,8 @@ public class MineTest {
         UserRequest request = new UserRequest("wood", "W", 1, data);
         data.addUserRequestToPendingList(request);
 
-        assertDoesNotThrow(W::callUpstreamToWork);
-        assertDoesNotThrow(W::callUpstreamToDeliverResources);
+        assertDoesNotThrow(() -> W.callUpstreamToWork(1));
+        assertDoesNotThrow(() -> W.callUpstreamToDeliverResources(1));
         assertDoesNotThrow(() -> W.ingredientAssignment(request));
 
         // test simulation step
@@ -162,5 +160,13 @@ public class MineTest {
         assertEquals(RequestStatus.COMPLETED, request.getStatus());
         assertRequestAccomplished(data, request);
         assertMineFinishAllOrder(W);
+    }
+
+    @Test
+    void testSourceRelatedMethod() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1_with_route, new EventQueue());
+        Building w = data.getExactBuilding("W");
+        List<String> unconnectedSource = w.findUnconnectedSource();
+        assertTrue(unconnectedSource.isEmpty());
     }
 }

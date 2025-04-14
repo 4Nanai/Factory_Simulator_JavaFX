@@ -1,5 +1,9 @@
 package ece651.FactorySimulator.Buildings;
 
+import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
@@ -251,8 +255,9 @@ public class BuildingTest {
     void testCoordinateData() throws IOException {
         FactorySimulationData oldVersion = FactorySimulationData.loadJsonToData(TestUtility.doors2);
         for(Building b : oldVersion.getBuildings()) {
-            assertNull(b.getRow());
-            assertNull(b.getColumn());
+            assertEquals(-1, b.getRow());
+            assertEquals(-1, b.getColumn());
+            assertNull(b.getCoordinate());
         }
 
         FactorySimulationData fullCoords = TestUtility.getBuiltData("src/test/resources/ValidatorJsonFiles/doors2_full_coord.json", new EventQueue());
@@ -266,7 +271,7 @@ public class BuildingTest {
         bb.build();
         Building b = incompleteCoords.getExactBuilding("Hw1");
         assertEquals(3, b.getRow());
-        assertNull(b.getColumn());
+        assertEquals(-1, b.getColumn());
     }
 
     @Test
@@ -275,5 +280,86 @@ public class BuildingTest {
         assertEquals("Factory", building.getBuildingType());
         building = new Mine();
         assertEquals("Mine", building.getBuildingType());
+    }
+
+    @Test
+    void testBuildingAlreadyExists() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        Building D = data.getExactBuilding("D");
+        assertThrows(IllegalArgumentException.class, D::addToData);
+    }
+
+    @Test
+    void testCanProvideIngredient() {
+        Building building = new Building();
+        assertFalse(building.canProvideIngredient("ingredient"));
+    }
+
+    @Test
+    void testAddSourceToFactory() {
+        Building building = new Building();
+        assertDoesNotThrow(() -> building.addSourceToFactory("SourceA"));
+    }
+
+    @Test
+    void testFindUndocumentedBuildingsProvidingRecipes() {
+        Building building = new Building();
+        List<String> recipes = building.findUndocumentedBuildingsProvidingRecipes();
+        assertTrue(recipes.isEmpty());
+    }
+
+
+    @Test
+    void testGetSourceProvidingIngredient() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        Building building = data.getExactBuilding("D");
+        List<Building> sources = building.getSourceProvidingIngredient("IngredientA");
+        assertTrue(sources.isEmpty());
+    }
+
+    @Test
+    void testIsReadyToContinue() {
+        Building building = new Building();
+        assertTrue(building.isReadyToContinue());
+    }
+
+    @Test
+    void testFindUnconnectedSourceEmpty() {
+        Building building = new Building();
+        List<String> res = building.findUnconnectedSource();
+        assertTrue(res.isEmpty());
+    }
+
+    @Test
+    void testFindUnconnectedSourceNotEmpty() throws IOException{
+        EventQueue eventQueue = new EventQueue();
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, eventQueue);
+        Building W = data.getExactBuilding("W");
+        Building D = data.getExactBuilding("D");
+        Building Hi = data.getExactBuilding("Hi");
+        Building Ha = data.getExactBuilding("Ha");
+        SimulationBoard board = data.getSimulationBoard();
+        AStarPathfinder pathfinder = new AStarPathfinder(board);
+        pathfinder.astar(W.getCoordinate(), D.getCoordinate()).addToBoard(board);
+        List<String> unconnected = D.findUnconnectedSource();
+        assertTrue(D.isSourceConnected("W"));
+        assertTrue(unconnected.contains(Hi.getName()));
+        assertTrue(unconnected.contains(Ha.getName()));
+    }
+
+    @Test
+    void testAllBuildingReadyToContinue() throws IOException {
+        // (7, 8)
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1_with_route, new EventQueue());
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        IPlaceable placeableAt = simulationBoard.getPlaceableAt(new Coordinate(7, 8));
+        assertNotNull(placeableAt);
+    }
+
+    @Test
+    void testSetName(){
+        Building dummy = new Building();
+        dummy.setName("Dummy");
+        assertEquals("Dummy", dummy.getName());
     }
 }

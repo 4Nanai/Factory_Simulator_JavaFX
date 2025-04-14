@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.*?>
+<?import java.net.URL?>
+<BorderPane blendMode="DARKEN" styleClass="border-pane-style" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ece651.FactorySimulator.GUI.Controllers.InfoWindowController">
+    <stylesheets>
+        <URL value="@infoWindow.css"/>
+    </stylesheets>
+    <center>
+        <VBox BorderPane.alignment="CENTER" spacing="10.0" fx:id="dynamicInfoVBox">
+            <HBox alignment="CENTER_LEFT" spacing="40.0" styleClass="hbox-bordered">
+                <Label text="Building Name" HBox.hgrow="ALWAYS" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+                <Label fx:id="buildingName" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+            </HBox>
+            <HBox alignment="CENTER_LEFT" spacing="40.0" styleClass="hbox-bordered">
+                <Label text="Building Type" HBox.hgrow="ALWAYS" maxWidth="Infinity" alignment="CENTER_LEFT"/>
+                <Label fx:id="buildingType" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS" maxWidth="Infinity" />
+            </HBox>
+        </VBox>
+    </center>
+</BorderPane>

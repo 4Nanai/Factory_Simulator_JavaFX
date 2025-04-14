@@ -6,7 +6,6 @@ import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.JsonUtility;
 
 import java.io.BufferedReader;
-import java.io.FileNotFoundException;
 import java.io.FileReader;
 import java.io.IOException;
 
@@ -30,6 +29,7 @@ public class LoadCommand implements ICLICommand {
             while (bufferedReader.ready()) {
                 json.append(bufferedReader.readLine());
             }
+            data.clearData();
             JsonUtility.deserializeInPlace(json.toString(), data);
             DataBuilder dataBuilder = new DataBuilder(data);
             dataBuilder.setEventProducer(eventProducer);

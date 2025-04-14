@@ -12,8 +12,10 @@ import java.util.Map;
  * It selects the request with the shortest processing time to be processed first.
  */
 public class SJFRecipeSelectionPolicy implements IRecipeSelectionPolicy {
+    public static final String NAME = "sjf";
+
     @JsonProperty("policy_name")
-    private String policyName = "sjf";
+    private String policyName = NAME;
 
     @Override
     public String getPolicyName() {

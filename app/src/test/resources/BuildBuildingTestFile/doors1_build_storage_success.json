@@ -1,0 +1,298 @@
+{
+  "verbosity" : 0,
+  "buildings" : [ {
+    "type" : "door",
+    "readyRequests" : { },
+    "name" : "D",
+    "row" : 0,
+    "column" : 0,
+    "sources" : [ "W", "Hi", "Ha" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resource_pipeline" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : "handle",
+    "readyRequests" : { },
+    "name" : "Ha",
+    "row" : 5,
+    "column" : 5,
+    "sources" : [ "M" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resource_pipeline" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : "hinge",
+    "readyRequests" : { },
+    "name" : "Hi",
+    "row" : 10,
+    "column" : 10,
+    "sources" : [ "M" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resource_pipeline" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "readyRequests" : { },
+    "name" : "W",
+    "row" : 15,
+    "column" : 15,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resource_pipeline" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
+    "mine" : [ "wood" ]
+  }, {
+    "readyRequests" : { },
+    "name" : "M",
+    "row" : 20,
+    "column" : 20,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resource_pipeline" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
+    "mine" : [ "metal" ]
+  }, {
+    "readyRequests" : { },
+    "name" : "B",
+    "row" : 25,
+    "column" : 25,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resource_pipeline" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
+    "mine" : [ "bolt" ]
+  }, {
+    "readyRequests" : { },
+    "name" : "myStorage",
+    "row" : 1,
+    "column" : 1,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resource_pipeline" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
+    "stores" : "metal",
+    "capacity" : 50,
+    "priority" : 1.5
+  } ],
+  "types" : [ {
+    "name" : "door",
+    "recipes" : [ "door" ]
+  }, {
+    "name" : "handle",
+    "recipes" : [ "handle" ]
+  }, {
+    "name" : "hinge",
+    "recipes" : [ "hinge" ]
+  } ],
+  "recipes" : [ {
+    "output" : "door",
+    "ingredients" : {
+      "wood" : 1,
+      "handle" : 1,
+      "hinge" : 3
+    },
+    "latency" : 12
+  }, {
+    "output" : "handle",
+    "ingredients" : {
+      "metal" : 1
+    },
+    "latency" : 5
+  }, {
+    "output" : "hinge",
+    "ingredients" : {
+      "metal" : 1
+    },
+    "latency" : 1
+  }, {
+    "output" : "wood",
+    "ingredients" : { },
+    "latency" : 1
+  }, {
+    "output" : "metal",
+    "ingredients" : { },
+    "latency" : 1
+  }, {
+    "output" : "bolt",
+    "ingredients" : { },
+    "latency" : 1
+  } ],
+  "requests" : [ ],
+  "building_types" : [ {
+    "name" : "Metal Storage",
+    "type" : "storage",
+    "info" : {
+      "stores" : "metal",
+      "capacity" : 50,
+      "priority" : 1.5
+    }
+  }, {
+    "name" : "Bolt Storage (100)",
+    "type" : "storage",
+    "info" : {
+      "stores" : "bolt",
+      "capacity" : 100,
+      "priority" : 1.7
+    }
+  } ],
+  "sequence_stepper" : {
+    "timestamp" : 0,
+    "observers" : [ ]
+  },
+  "uid_generator" : {
+    "uid" : 0
+  },
+  "default_recipe_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "FIFO",
+      "policy_name" : "fifo"
+    }
+  },
+  "default_source_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "QLEN",
+      "policy_name" : "qlen"
+    }
+  },
+  "board_width" : 36,
+  "board_height" : 36,
+  "simulation_board" : {
+    "width" : 36,
+    "height" : 36,
+    "paths" : [ ]
+  }
+}

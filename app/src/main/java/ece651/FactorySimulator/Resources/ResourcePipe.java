@@ -1,0 +1,109 @@
+package ece651.FactorySimulator.Resources;
+
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.Path;
+import ece651.FactorySimulator.Board.PathFinder;
+import ece651.FactorySimulator.Board.SimulationBoard;
+import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.TimeStamp.ISteppable;
+
+import java.util.Objects;
+
+public class ResourcePipe implements ISteppable {
+    @JsonProperty("path")
+    private Path path;
+
+    @JsonProperty("length")
+    private int pipeLength = 0;
+
+    @JsonProperty("latency")
+    private int pipeLatency = 0;
+
+    @JsonProperty("position")
+    private Coordinate currentPosition;
+
+    @JsonProperty("destination")
+    private String destination;
+
+    @JsonProperty("resource")
+    private String resource;
+
+    @JsonProperty("status")
+    private PipeStatus status = PipeStatus.INITIALIZED;
+
+    @JsonProperty("current_time")
+    private int CURRENT_TIME = 0;
+
+    public ResourcePipe() {}
+
+    public ResourcePipe(Request request, Coordinate startPoint, Coordinate endPoint, FactorySimulationData data) {
+        SimulationBoard simulationBoard = data.getSimulationBoard();
+        try {
+            this.path = PathFinder.findShortestPath(simulationBoard, startPoint, endPoint);
+            this.pipeLength = path.getPathLength();
+            this.pipeLatency = pipeLength + 1;
+            this.currentPosition = path.getStartPoint();
+        } catch (IllegalArgumentException ignored) {
+            // Temporarily ignore the exception
+            // TODO: Exception will be thrown after completion of autowire logic
+        }
+        this.destination = request.getSourceFactoryName();
+        this.resource = request.getRecipeName();
+    }
+
+
+    @Override
+    @JsonIgnore
+    public String getName() {
+        return this.toString();
+    }
+
+    @Override
+    public void deliverResource(int GLOBAL_TIME) {
+        if (this.CURRENT_TIME == GLOBAL_TIME) {
+            return;
+        }
+        this.status = PipeStatus.IN_PROGRESS;
+        if (this.pipeLatency > 0) {
+            this.pipeLatency--;
+            if (this.path != null && this.pipeLatency > 0) this.currentPosition = this.path.getPath().get(this.pipeLength - this.pipeLatency);
+        }
+        if (this.pipeLatency == 0) {
+            if (this.path != null) this.currentPosition = this.path.getEndPoint();
+            this.status = PipeStatus.ARRIVED;
+        }
+        this.CURRENT_TIME = GLOBAL_TIME;
+    }
+
+    public PipeStatus getStatus() {
+        return status;
+    }
+
+    public String getDestination() {
+        return destination;
+    }
+
+    public String getResource() {
+        return resource;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        if (object == null || getClass() != object.getClass()) return false;
+        ResourcePipe that = (ResourcePipe) object;
+        return pipeLength == that.pipeLength && pipeLatency == that.pipeLatency && CURRENT_TIME == that.CURRENT_TIME && Objects.equals(path, that.path) && Objects.equals(currentPosition, that.currentPosition) && Objects.equals(destination, that.destination) && Objects.equals(resource, that.resource) && status == that.status;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(path, pipeLength, pipeLatency, currentPosition, destination, resource, status, CURRENT_TIME);
+    }
+
+    @Override
+    public String toString() {
+        return "Pipe for " + this.resource + " to: " + this.destination + " At: " + currentPosition.toString();
+    }
+}

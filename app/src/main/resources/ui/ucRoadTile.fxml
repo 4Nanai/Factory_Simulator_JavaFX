@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<StackPane fx:id="rootPane" styleClass="road-block"
+           xmlns="http://javafx.com/javafx"
+           xmlns:fx="http://javafx.com/fxml"
+           fx:controller="ece651.FactorySimulator.GUI.Controllers.RoadTileController">
+    <AnchorPane fx:id="anchorPane" styleClass="anchor-container">
+        <!-- Top edge indicators -->
+        <VBox spacing="1" alignment="CENTER" styleClass="direction-container, top-container"
+              AnchorPane.topAnchor="2.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+            <Text fx:id="up_out" text="&lt;" styleClass="direction-indicator" rotate="90"/>
+            <Text fx:id="up_in" text="&gt;" styleClass="direction-indicator" rotate="90"/>
+        </VBox>
+
+        <!-- Left edge indicators -->
+        <HBox spacing="1" alignment="CENTER" styleClass="direction-container, left-container"
+              AnchorPane.leftAnchor="2.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+            <Text fx:id="left_out" text="&lt;" styleClass="direction-indicator"/>
+            <Text fx:id="left_in" text="&gt;" styleClass="direction-indicator"/>
+        </HBox>
+
+        <!-- Right edge indicators -->
+        <HBox spacing="1" alignment="CENTER" styleClass="direction-container, right-container"
+              AnchorPane.rightAnchor="2.0" AnchorPane.topAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+            <Text fx:id="right_in" text="&lt;" styleClass="direction-indicator"/>
+            <Text fx:id="right_out" text="&gt;" styleClass="direction-indicator"/>
+        </HBox>
+
+        <!-- Bottom edge indicators -->
+        <VBox spacing="1" alignment="CENTER" styleClass="direction-container, bottom-container"
+              AnchorPane.bottomAnchor="2.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
+            <Text fx:id="down_in" text="&lt;" styleClass="direction-indicator" rotate="90"/>
+            <Text fx:id="down_out" text="&gt;" styleClass="direction-indicator" rotate="90"/>
+        </VBox>
+    </AnchorPane>
+</StackPane>

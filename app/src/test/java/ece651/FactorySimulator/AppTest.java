@@ -13,28 +13,31 @@ import java.io.PrintStream;
 import static org.junit.jupiter.api.Assertions.*;
 
 class AppTest {
-    private void testCLIMain(String[] args, String input, String expectedOutput) throws IOException {
+    private void testCLIMain(String[] args, String input, String expectedOutput, String expectedError) throws IOException {
         ByteArrayOutputStream outContent = new ByteArrayOutputStream();
+        ByteArrayOutputStream errContent = new ByteArrayOutputStream();
         System.setOut(new PrintStream(outContent));
+        System.setErr(new PrintStream(errContent));
         System.setIn(new ByteArrayInputStream(input.getBytes()));
         App.main(args);
         assertEquals(expectedOutput, outContent.toString());
+        assertEquals(expectedError, errContent.toString());
     }
 
     @Test
-    void testMainNoFilePath() {
-        assertThrows(IllegalArgumentException.class, () -> testCLIMain(new String[0], "", ""));
+    void testMainNoFilePath() throws IOException {
+        testCLIMain(new String[]{"-nw"}, "", "", "Usage: app [-nw] <input_file>\n");
     }
 
     @Test
-    void testMainInvalidFilePath() {
-        assertThrows(IOException.class, () ->testCLIMain(new String[]{"\\/\\/\\/"}, "",  ""));
+    void testMainInvalidFilePath() throws IOException {
+        testCLIMain(new String[]{"-nw", "\\/\\/\\/"}, "", "", "Error loading file: \\/\\/\\ (No such file or directory)\n");
     }
 
     @Test
     void testMain() throws IOException {
-        testCLIMain(new String[]{TestUtility.doors2}, "request 'door' from 'D'\nfinish\n",
+        testCLIMain(new String[]{"-nw", TestUtility.doors2}, "request 'door' from 'D'\nfinish\n",
                 "0>0>[order complete] Order 0 completed (door) at time 19\n" +
-                "Simulation completed at time-step 19\n");
+                "Simulation completed at time-step 19\n", "");
     }
 }

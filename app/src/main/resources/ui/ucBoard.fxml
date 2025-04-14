@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.GridPane?>
+
+<ScrollPane fx:id="boardScrollPane" styleClass="board-scroll-pane"
+            xmlns="http://javafx.com/javafx/16"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="ece651.FactorySimulator.GUI.Controllers.BoardController">
+    <content>
+        <GridPane fx:id="boardGrid" styleClass="board-grid" />
+    </content>
+</ScrollPane>

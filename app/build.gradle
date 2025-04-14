@@ -9,7 +9,14 @@
 plugins {
     // Apply the application plugin to add support for building a CLI application in Java.
     id 'application'
+    id 'org.openjfx.javafxplugin' version '0.0.13'
 }
+
+javafx {
+    version = "19.0.2.1"
+    modules = ['javafx.controls', 'javafx.fxml']
+}
+
 
 repositories {
     // Use Maven Central for resolving dependencies.
@@ -17,13 +24,17 @@ repositories {
 }
 
 dependencies {
-    // Use JUnit Jupiter for testing.
     testImplementation 'org.junit.jupiter:junit-jupiter:5.7.2'
     testImplementation 'org.junit.platform:junit-platform-launcher:1.6.2'
     testImplementation 'org.mockito:mockito-core:3+'
-    // This dependency is used by the application.
     implementation 'com.google.guava:guava:30.1.1-jre'
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.12.5'
+    testImplementation "org.mockito:mockito-core:2.+"
+    testImplementation 'org.junit.platform:junit-platform-launcher:1.6.2'
+    testImplementation "org.testfx:testfx-core:4.0.16-alpha"
+    testImplementation "org.testfx:testfx-junit5:4.0.16-alpha"
+    testImplementation group: 'org.hamcrest', name: 'hamcrest', version: '2.1'
+    testImplementation 'org.testfx:openjfx-monocle:jdk-12.0.1+2'
 }
 
 compileJava {
@@ -51,14 +62,15 @@ test {
         exceptionFormat = 'full'
     }
 }
-clover{
+
+clover {
     compiler {
         sourceCompatibility = 16
         targetCompatibility = 16
         additionalArgs = "-g:lines,source,vars"
     }
     report {
-        xml=true
+        xml = true
         html = true
     }
 }

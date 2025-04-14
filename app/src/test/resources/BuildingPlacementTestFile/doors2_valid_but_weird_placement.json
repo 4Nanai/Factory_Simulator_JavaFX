@@ -88,7 +88,6 @@
       }
     }
   }, {
-    "type" : null,
     "readyRequests" : { },
     "name" : "W",
     "row" : 14,
@@ -117,7 +116,6 @@
       }
     }
   }, {
-    "type" : null,
     "readyRequests" : { },
     "name" : "M1",
     "row" : 23,
@@ -146,7 +144,6 @@
       }
     }
   }, {
-    "type" : null,
     "readyRequests" : { },
     "name" : "M2",
     "mine" : [ "metal" ],

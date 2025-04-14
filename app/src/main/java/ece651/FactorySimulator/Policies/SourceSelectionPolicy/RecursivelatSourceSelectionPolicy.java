@@ -2,6 +2,7 @@ package ece651.FactorySimulator.Policies.SourceSelectionPolicy;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.Storage;
 import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.RecipeWrappedRequest;
@@ -15,10 +16,12 @@ import java.util.*;
  * It recursively selects the source building with the shortest latency to be used for processing.
  */
 public class RecursivelatSourceSelectionPolicy implements ISourceSelectionPolicy {
-    public static UidGenerator uidGenerator = new UidGenerator();
+    public static final String NAME = "recursivelat";
 
     @JsonProperty("policy_name")
-    private String policyName = "recursivelat";
+    private String policyName = NAME;
+
+    public static UidGenerator uidGenerator = new UidGenerator();
 
     @Override
     public String getPolicyName() {
@@ -201,6 +204,62 @@ public class RecursivelatSourceSelectionPolicy implements ISourceSelectionPolicy
 
     static int estimate(RecipeWrappedRequest request, Building building, IngredientUsageTracker usage, List<PathNode> path) {
         int current_uid = path.get(path.size() -1).uid();
+        
+        // Special case for Storage building
+        if (building instanceof Storage storage) {
+            String itemRequested = request.getRecipeName();
+            
+            // Check if this is the item the storage stores
+            if (itemRequested.equals(storage.getItemTypeStored())) {
+                // Check if item is in stock (accounting for reservations)
+                int alreadyUsed = usage.getTotalUsage(building, itemRequested);
+                int inStock = building.getResources().getOrDefault(itemRequested, 0) - alreadyUsed;
+                
+                if (inStock > 0) {
+                    // Item is in stock, can be delivered immediately
+                    Map<String, Integer> storageUsage = new HashMap<>();
+                    storageUsage.put(itemRequested, 1); // Use 1 item from storage
+                    usage.recordUsage(building, current_uid, storageUsage, path);
+                    return 0; // Storage delivers immediately if item is in stock
+                } else {
+                    // Item not in stock, check sources
+                    List<BuildingLatencyPair> sourceLatencies = new ArrayList<>();
+                    int newUniqueID = uidGenerator.getUid();
+                    
+                    for (Building source : building.getCorrespondingSources(itemRequested)) {
+                        List<PathNode> newPath = new ArrayList<>(path);
+                        newPath.add(new PathNode(source, newUniqueID));
+                        int estimatedTime = estimate(
+                            new RecipeWrappedRequest(itemRequested, building.getIngredientLatency(itemRequested)), 
+                            source, 
+                            usage, 
+                            newPath
+                        );
+                        sourceLatencies.add(new BuildingLatencyPair(source, estimatedTime));
+                    }
+                    
+                    if (sourceLatencies.isEmpty()) {
+                        return Integer.MAX_VALUE; // No sources available
+                    }
+                    
+                    // Find minimum latency source
+                    sourceLatencies.sort(Comparator.comparingInt(BuildingLatencyPair::latency));
+                    BuildingLatencyPair bestSource = sourceLatencies.get(0);
+                    
+                    // Discard reservations for unused sources
+                    for (int i = 1; i < sourceLatencies.size(); i++) {
+                        Building unusedBuilding = sourceLatencies.get(i).building();
+                        usage.undoUsage(unusedBuilding, newUniqueID);
+                    }
+                    
+                    // Return the minimum latency
+                    return bestSource.latency();
+                }
+            }
+            // If storage doesn't store the requested item, estimate time as a regular building
+        }
+        
+        // Original implementation for non-Storage buildings
         Recipe recipe = building.getRecipe(request.getRecipeName());
         if (building.isWorkingOnIngredient(request) && !usage.isOperationRecorded(building, current_uid)){
             usage.recordUsage(building, current_uid, recipe.getIngredientsMap(),path);
@@ -233,7 +292,7 @@ public class RecursivelatSourceSelectionPolicy implements ISourceSelectionPolicy
                 time += latencies.subList(0, used).stream().mapToInt(BuildingLatencyPair::latency).max().orElse(0);
                 // Delete all unused paths
                 for (int i = used; i < latencies.size(); i++) {
-                    Building unusedbuilding = latencies.get(i).building();;
+                    Building unusedbuilding = latencies.get(i).building();
                     usage.undoUsage(unusedbuilding, newUniqueID);
                 }
                 remaining -= used;

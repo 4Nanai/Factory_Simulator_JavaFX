@@ -50,7 +50,7 @@ public class BuildingBuilder extends DataBuilder {
         }
     }
 
-    private static void setDefaultPolicies(FactorySimulationData data, Building building) {
+    public static void setDefaultPolicies(FactorySimulationData data, Building building) {
         // Check Recipe Selection Policies
         if (building.getRecipeSelectionPolicy() == null) {
             building.setRecipeSelectionPolicy(data.getDefaultRecipeSelectionPolicy());

@@ -1,0 +1,50 @@
+/* Main Menu Container Style */
+.context-menu {
+    -fx-background-color: #303030;
+    -fx-background-radius: 11;
+    -fx-background-insets: 1;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-border-insets: 1;
+    -fx-padding: 10;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.3), 10, 0.5, 0, 0);
+}
+
+/* Menu item styles */
+.menu-item {
+    -fx-padding: 8 15;
+    -fx-background-radius: 5;
+}
+
+/* Menu item hover effect */
+.menu-item:focused, .menu-item:hover {
+    -fx-background-color: #4f4d4d;
+    -fx-text-fill: white;
+}
+
+/* Menu item text styles */
+.menu-item > .label {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+}
+
+/* Menu item icon container */
+.menu-item > .graphic-container {
+    -fx-padding: 0 5 0 0;
+}
+
+/* menu separator */
+.context-menu .separator {
+    -fx-padding: 3 0;
+}
+
+/* Disable menu item styles */
+.menu-item:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* Disable menu item text styles */
+.menu-item:disabled > .label {
+    -fx-text-fill: #afafaf;
+}
