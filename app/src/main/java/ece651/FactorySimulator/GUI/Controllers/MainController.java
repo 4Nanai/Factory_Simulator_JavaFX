@@ -239,16 +239,7 @@ public class MainController {
         updateStep(data.getSequenceStepper().getTimestamp(),
                 data.getSequenceStepper().getTimestamp() != 0 && !data.hasAnyRequests());
 
-        // Prioritize the check of building disconnections
-        for(Building b : data.getBuildings()) {
-            if(!b.isReadyToContinue()) {
-                btnStep.setDisable(true);
-                btnStepMultiple.setDisable(true);
-                btnFinish.setDisable(true);
-                updateHint("Building " + b.getName() + " should be connected to a source.");
-                return false;
-            }
-        }
+        if (!allBuildingsReadyToProcess()) return false;
 
         // If no more requests, we are done
         if(!data.hasAnyRequests()) {
@@ -263,6 +254,20 @@ public class MainController {
         btnStepMultiple.setDisable(false);
         btnFinish.setDisable(false);
         updateReadyHint();
+        return true;
+    }
+
+    private boolean allBuildingsReadyToProcess() {
+        // Prioritize the check of building disconnections
+        for(Building b : data.getBuildings()) {
+            if(!b.isReadyToContinue()) {
+                btnStep.setDisable(true);
+                btnStepMultiple.setDisable(true);
+                btnFinish.setDisable(true);
+                updateHint("Building " + b.getName() + " should be connected to a source.");
+                return false;
+            }
+        }
         return true;
     }
 
@@ -337,6 +342,7 @@ public class MainController {
             data.addUserRequestToPendingList(request);
             log(LogPanelController.LogLevel.INFO, "Request added: " + recipeName + " to " + selectedBuilding.getName());
             syncStepsReevaluateAvailability();
+            syncNewEvents();
         });
     }
 
@@ -552,7 +558,7 @@ public class MainController {
         // Request enable: selected coord is a factory
         boolean isFactory = data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building
                 && building.isFactory();
-        btnRequest.setDisable(!isFactory);
+        btnRequest.setDisable(!isFactory || !allBuildingsReadyToProcess());
     }
 
     private void enableBuildingButton(Coordinate selectedCoord) {
