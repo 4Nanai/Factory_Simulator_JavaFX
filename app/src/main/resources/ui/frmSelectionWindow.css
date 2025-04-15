@@ -5,11 +5,13 @@
 
 .choice-box {
     -fx-background-color: #303030;
+    -fx-pref-width: 120;
+    -fx-max-width: 150;
     -fx-text-fill: white;
     -fx-background-radius: 11;
     -fx-border-color: white;
     -fx-border-width: 2;
-    -fx-border-radius: 10;
+    -fx-border-radius: 12;
     -fx-padding: 3;
 }
 
@@ -28,11 +30,11 @@
 /* ChoiceBox dropdown menu */
 .context-menu {
     -fx-background-color: #303030;
-    -fx-background-radius: 11;
+    -fx-background-radius: 12;
     -fx-background-insets: 1;
     -fx-border-color: white;
     -fx-border-width: 2;
-    -fx-border-radius: 10;
+    -fx-border-radius: 12;
     -fx-border-insets: 1;
     -fx-padding: 3;
 }
@@ -47,4 +49,46 @@
 .menu-item:focused, .menu-item:hover {
     -fx-background-color: #4f4d4d;
     -fx-text-fill: white;
+}
+
+/* CheckBox basic */
+.check-box {
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-padding: 5;
+}
+
+/* CheckBox frame */
+.check-box .box {
+    -fx-background-color: #303030;
+    -fx-background-radius: 3;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 3;
+    -fx-padding: 3;
+}
+
+/* CheckBox hover */
+.check-box:hover .box {
+    -fx-background-color: #4f4d4d;
+}
+
+/* CheckBox selected */
+.check-box:selected .mark {
+    -fx-background-color: white;
+}
+
+/* CheckBox focused */
+.check-box:focused .box {
+    -fx-border-color: #4a86e8;
+}
+
+/* CheckBox disabled state */
+.check-box:disabled {
+    -fx-opacity: 0.6;
+}
+
+/* CheckBox disabled text state */
+.check-box:selected .box {
+    -fx-border-color: #4a86e8;
 }
