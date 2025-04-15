@@ -92,3 +92,63 @@
 .check-box:selected .box {
     -fx-border-color: #4a86e8;
 }
+
+/*!* Slider 基本样式 *!*/
+/*.slider {*/
+/*    -fx-padding: 10;*/
+/*}*/
+
+/* Slider 轨道样式 */
+.slider .track {
+    -fx-background-color: #303030;
+    -fx-background-radius: 5;
+    -fx-border-color: white;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-pref-height: 8;
+}
+
+/* Slider 滑块样式 */
+.slider .thumb {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: white;
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+    -fx-pref-height: 15;
+    -fx-pref-width: 15;
+}
+
+/* Slider 滑块悬停效果 */
+.slider .thumb:hover {
+    -fx-background-color: #e0e0e0;
+}
+
+/* Slider 滑块按下效果 */
+.slider .thumb:pressed {
+    -fx-background-color: #4a86e8;
+}
+
+/*!* Slider 获得焦点时的样式 *!*/
+/*.slider:focused .thumb {*/
+/*    -fx-border-color: #4a86e8;*/
+/*}*/
+
+/* Slider 已填充部分的轨道样式 */
+.slider .colored-track {
+    -fx-background-color: #4a86e8;
+    -fx-background-radius: 5;
+}
+
+/* Slider 刻度线样式 */
+.slider .axis {
+    -fx-tick-label-fill: white;
+    -fx-tick-length: 5;
+    -fx-minor-tick-length: 2;
+    -fx-tick-label-font-size: 12;
+}
+
+/* Slider 禁用状态 */
+.slider:disabled {
+    -fx-opacity: 0.6;
+}
