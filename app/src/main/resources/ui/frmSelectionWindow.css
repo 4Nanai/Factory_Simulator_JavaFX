@@ -37,6 +37,7 @@
     -fx-border-radius: 12;
     -fx-border-insets: 1;
     -fx-padding: 3;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.5, 0, 0);
 }
 
 /* ChoiceBox menu item styles */
@@ -45,11 +46,11 @@
     -fx-background-radius: 10;
 }
 
-/* ChoiceBox menu item hover effect */
-.menu-item:focused, .menu-item:hover {
-    -fx-background-color: #4f4d4d;
-    -fx-text-fill: white;
-}
+/*!* ChoiceBox menu item hover effect *!*/
+/*.menu-item:focused, .menu-item:hover {*/
+/*    -fx-background-color: #4f4d4d;*/
+/*    -fx-text-fill: white;*/
+/*}*/
 
 /* CheckBox basic */
 .check-box {
@@ -93,12 +94,7 @@
     -fx-border-color: #4a86e8;
 }
 
-/*!* Slider 基本样式 *!*/
-/*.slider {*/
-/*    -fx-padding: 10;*/
-/*}*/
-
-/* Slider 轨道样式 */
+/* Slider slider */
 .slider .track {
     -fx-background-color: #303030;
     -fx-background-radius: 5;
@@ -108,7 +104,7 @@
     -fx-pref-height: 8;
 }
 
-/* Slider 滑块样式 */
+/* Slider thumb */
 .slider .thumb {
     -fx-background-color: white;
     -fx-background-radius: 10;
@@ -119,28 +115,23 @@
     -fx-pref-width: 15;
 }
 
-/* Slider 滑块悬停效果 */
+/* Slider hover */
 .slider .thumb:hover {
     -fx-background-color: #e0e0e0;
 }
 
-/* Slider 滑块按下效果 */
+/* Slider pressed */
 .slider .thumb:pressed {
     -fx-background-color: #4a86e8;
 }
 
-/*!* Slider 获得焦点时的样式 *!*/
-/*.slider:focused .thumb {*/
-/*    -fx-border-color: #4a86e8;*/
-/*}*/
-
-/* Slider 已填充部分的轨道样式 */
+/* Slider slider filled */
 .slider .colored-track {
     -fx-background-color: #4a86e8;
     -fx-background-radius: 5;
 }
 
-/* Slider 刻度线样式 */
+/* Slider tick */
 .slider .axis {
     -fx-tick-label-fill: white;
     -fx-tick-length: 5;
@@ -148,7 +139,56 @@
     -fx-tick-label-font-size: 12;
 }
 
-/* Slider 禁用状态 */
+/* Slider disabled status */
 .slider:disabled {
     -fx-opacity: 0.6;
+}
+
+
+/* 基本按钮样式 */
+.button {
+    -fx-background-color: #303030;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-background-radius: 10;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-padding: 5 15;
+}
+
+/* 按钮悬停效果 */
+.button:hover {
+    -fx-background-color: #4f4d4d;
+}
+
+/* 按钮按下效果 */
+.button:pressed {
+    -fx-background-color: #1f1f1f;
+}
+
+/* 按钮获得焦点时的样式 */
+.button:focused {
+    -fx-border-color: #4a86e8;
+}
+
+/* OK 按钮特殊样式（primary-button） */
+.primary-button {
+    -fx-background-color: #4a86e8;
+    -fx-border-color: #4a86e8;
+}
+
+/* OK 按钮悬停效果 */
+.primary-button:hover {
+    -fx-background-color: #3a76d8;
+}
+
+/* OK 按钮按下效果 */
+.primary-button:pressed {
+    -fx-background-color: #2a66c8;
+}
+
+/* 禁用状态 */
+.button:disabled {
+    -fx-opacity: 0.5;
 }
