@@ -34,6 +34,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.FileChooser;
+import javafx.stage.PopupWindow;
 import javafx.stage.Stage;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
@@ -613,7 +614,18 @@ public class MainController {
 
         contextMenu.setAutoHide(true);
 
-        EventHandler<MouseEvent> mouseEventHandler = event -> {
+        EventHandler<MouseEvent> mouseEventHandler = getHidePopupEventHandler(contextMenu);
+
+        boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+        contextMenu.setOnHidden(event -> {
+            boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+        });
+        // Show the context menu
+        contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
+    }
+
+    public static EventHandler<MouseEvent> getHidePopupEventHandler(PopupWindow contextMenu) {
+        return event -> {
             double mouseX = event.getScreenX();
             double mouseY = event.getScreenY();
 
@@ -622,13 +634,6 @@ public class MainController {
                 contextMenu.hide();
             }
         };
-
-        boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
-        contextMenu.setOnHidden(event -> {
-            boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
-        });
-        // Show the context menu
-        contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
     }
 
     private void onTileRightClicked(OnTileRightClicked event) {
