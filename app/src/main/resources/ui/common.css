@@ -9,7 +9,15 @@
 }
 
 .dialog-pane {
-    -fx-background-color: #f4f4f4;
+    -fx-background-color: #303030;
+    -fx-padding: 10;
+    -fx-border-color: white;
+    -fx-background-radius: 11;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-background-insets: 1;
+    -fx-border-insets: 1;
+    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.3), 10, 0.5, 0, 0);
 }
 
 .button {
@@ -44,13 +52,32 @@
 }
 
 .text-field {
-    -fx-background-color: white;
-    -fx-background-radius: 2px;
-    -fx-border-color: #cccccc;
-    -fx-border-radius: 2px;
+    -fx-background-color: #656565;
+    -fx-text-fill: white;
+    -fx-background-radius: 11;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
     -fx-padding: 5px;
 }
 
 .text-field:focused {
     -fx-border-color: #4a86e8;
+}
+
+.choice-box {
+    -fx-background-color: #303030;
+    -fx-text-fill: white;
+    -fx-background-radius: 11;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+}
+
+.choice-box:hover {
+    -fx-background-color: #4f4d4d;
+}
+
+.choice-box .arrow {
+    -fx-background-color: white;
 }
