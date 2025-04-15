@@ -3,11 +3,13 @@
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.GridPane?>
 
+<?import java.lang.String?>
 <ScrollPane fx:id="boardScrollPane" styleClass="board-scroll-pane"
             xmlns="http://javafx.com/javafx/16"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ece651.FactorySimulator.GUI.Controllers.BoardController">
-    <content>
-        <GridPane fx:id="boardGrid" styleClass="board-grid" />
-    </content>
+    <stylesheets>
+        <String fx:value="/ui/ucBoard.css"/>
+    </stylesheets>
+    <GridPane fx:id="boardGrid" styleClass="board-grid"/>
 </ScrollPane>

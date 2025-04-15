@@ -1,13 +1,3 @@
-.highlighted {
-    -fx-background-color:
-            linear-gradient(
-                    rgba(173, 216, 230, 0.4),
-                    rgba(173, 216, 230, 0.4)
-            ),
-            #999999;
-    -fx-border-color: #add8e6;
-}
-
 .dialog-pane {
     -fx-background-color: #303030;
     -fx-padding: 10;

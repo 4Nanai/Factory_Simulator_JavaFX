@@ -4,11 +4,15 @@
 <?import javafx.scene.layout.*?>
 <?import javafx.geometry.Insets?>
 
+<?import java.lang.String?>
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="ece651.FactorySimulator.GUI.Controllers.MainController"
             fx:id="mainContent">
 
+    <stylesheets>
+        <String fx:value="/ui/frmMain.css"/>
+    </stylesheets>
     <top>
         <HBox styleClass="top-toolbar" maxHeight="50">
             <HBox styleClass="left-toolbar" HBox.hgrow="NEVER">
@@ -40,7 +44,7 @@
         <HBox fx:id="bottomStrip" styleClass="bottom-strip" maxHeight="50">
             <StackPane fx:id="hintContainer" styleClass="hint-container" HBox.hgrow="ALWAYS">
                 <HBox>
-                    <Label fx:id="lblCurrentHighlighted" text="(-, -)" styleClass="highlighted-label" HBox.hgrow="SOMETIMES"/>
+                    <Label fx:id="lblCurrentHighlighted" text="(-, -)" styleClass="current-highlighted-label" HBox.hgrow="SOMETIMES"/>
                     <Label fx:id="lblHint" text="Operation hints will show here..." styleClass="hint-label" HBox.hgrow="ALWAYS"/>
                 </HBox>
             </StackPane>
