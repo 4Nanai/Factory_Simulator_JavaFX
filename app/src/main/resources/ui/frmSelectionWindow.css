@@ -2,3 +2,49 @@
     -fx-text-fill: white;
     -fx-font-size: 14px;
 }
+
+.choice-box {
+    -fx-background-color: #303030;
+    -fx-text-fill: white;
+    -fx-background-radius: 11;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-padding: 3;
+}
+
+.choice-box:hover {
+    -fx-background-color: #4f4d4d;
+}
+
+.choice-box .arrow {
+    -fx-background-color: white;
+}
+
+.choice-box:focused {
+    -fx-border-color: #4a86e8;
+}
+
+/* ChoiceBox dropdown menu */
+.context-menu {
+    -fx-background-color: #303030;
+    -fx-background-radius: 11;
+    -fx-background-insets: 1;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-border-insets: 1;
+    -fx-padding: 3;
+}
+
+/* ChoiceBox menu item styles */
+.menu-item {
+    -fx-padding: 8 3;
+    -fx-background-radius: 10;
+}
+
+/* ChoiceBox menu item hover effect */
+.menu-item:focused, .menu-item:hover {
+    -fx-background-color: #4f4d4d;
+    -fx-text-fill: white;
+}

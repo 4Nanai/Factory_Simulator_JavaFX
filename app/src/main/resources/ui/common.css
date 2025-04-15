@@ -64,20 +64,3 @@
 .text-field:focused {
     -fx-border-color: #4a86e8;
 }
-
-.choice-box {
-    -fx-background-color: #303030;
-    -fx-text-fill: white;
-    -fx-background-radius: 11;
-    -fx-border-color: white;
-    -fx-border-width: 2;
-    -fx-border-radius: 10;
-}
-
-.choice-box:hover {
-    -fx-background-color: #4f4d4d;
-}
-
-.choice-box .arrow {
-    -fx-background-color: white;
-}
