@@ -668,7 +668,7 @@ public class MainController {
                     if (data.getBuildingMap().containsKey(newName)) {
                         throw new IllegalArgumentException("Building name already exists");
                     }
-                    building.setName(newName);
+                    building.updateBuildingName(newName);
                     syncModelBoardToUIBoard(buildingCoordinate);
                 },
                 sourcePolicyName -> {
