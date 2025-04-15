@@ -64,3 +64,59 @@
 .text-field:focused {
     -fx-border-color: #4a86e8;
 }
+
+/* 滚动条整体样式 */
+.scroll-bar {
+    -fx-background-color: transparent;
+    -fx-pref-width: 12;
+    -fx-pref-height: 12;
+}
+
+/* 滚动条轨道样式 */
+.scroll-bar .track {
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+    -fx-background-radius: 6;
+}
+
+/* 滚动条滑块样式 */
+.scroll-bar .thumb {
+    -fx-background-color: rgba(255, 255, 255, 0.4);
+    -fx-background-radius: 6;
+}
+
+/* 滚动条滑块悬停效果 */
+.scroll-bar .thumb:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.5);
+}
+
+/* 滚动条滑块按下效果 */
+.scroll-bar .thumb:pressed {
+    -fx-background-color: rgba(255, 255, 255, 0.6);
+}
+
+/* 隐藏滚动条增减按钮 */
+.scroll-bar .increment-button,
+.scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 0;
+    -fx-padding: 0;
+}
+
+/* 隐藏滚动条增减按钮箭头 */
+.scroll-bar .increment-arrow,
+.scroll-bar .decrement-arrow {
+    -fx-shape: "";
+    -fx-padding: 0;
+}
+
+/* 滚动条角落样式 */
+.scroll-bar:horizontal .corner,
+.scroll-bar:vertical .corner {
+    -fx-background-color: transparent;
+}
+
+/* 设置滚动条交叉区域的背景色 */
+.scroll-bar:horizontal .corner,
+.scroll-bar:vertical .corner {
+    -fx-background-color: #303030; /* 使用与您应用背景相匹配的颜色 */
+}
