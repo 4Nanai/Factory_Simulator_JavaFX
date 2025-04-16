@@ -23,6 +23,9 @@ import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.*;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.*;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.UserRequest;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -33,9 +36,12 @@ import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
 import javafx.stage.PopupWindow;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.io.*;
@@ -62,6 +68,15 @@ public class MainController {
 
     @FXML
     private Button btnFinish;
+
+    @FXML
+    private Button btnAutoPlay;
+
+    @FXML
+    private Circle ledRun;
+
+    @FXML
+    private Circle ledAct;
 
     @FXML
     private Button btnRequest;
@@ -115,11 +130,24 @@ public class MainController {
     private boolean isRoutingMode = false;
     private EventHandler<OnBoardClicked> tileClickHandler;
     private final Map<Long, ControlPairs<? extends BaseTileController>> tileMap = new HashMap<>();
+    private boolean autoPlay = false;
+    private int stepsPerTick = 1;
+    private final Timeline autoPlayTimer;
+    private final Timeline actLedTimer;
 
     public MainController(Stage primaryStage, EventQueue eventQueue, FactorySimulationData data) {
         this.eventQueue = eventQueue;
         this.primaryStage = primaryStage;
         this.data = data;
+        this.autoPlayTimer = new Timeline(new KeyFrame(Duration.seconds(1), this::onAutoPlayTick));
+        this.actLedTimer = new Timeline(
+                new KeyFrame(Duration.seconds(0), event -> {
+                ledAct.setFill(Color.LIGHTGREEN);
+                }),
+                new KeyFrame(Duration.seconds(0.25), event -> {
+                    ledAct.setFill(Color.BLACK);
+                })
+        );
     }
 
     @FXML
@@ -132,12 +160,17 @@ public class MainController {
         btnStep.setOnAction(this::onStepClicked);
         btnStepMultiple.setOnAction(this::onStepMultipleClicked);
         btnFinish.setOnAction(this::onFinishClicked);
+        btnAutoPlay.setOnAction(this::onAutoPlayClicked);
+
         btnRequest.setOnAction(this::onRequestClicked);
         btnBuilding.setOnAction(this::onBuildingClicked);
         btnRouting.setOnAction(this::onRoutingClicked);
         btnLoad.setOnAction(this::onLoadClicked);
         btnSave.setOnAction(this::onSaveClicked);
         btnSettings.setOnAction(this::onSettingsClicked);
+
+        autoPlayTimer.setCycleCount(Timeline.INDEFINITE);
+        actLedTimer.setCycleCount(0);
     }
 
     private void newBoard() throws IOException {
@@ -244,16 +277,12 @@ public class MainController {
 
         // If no more requests, we are done
         if(!data.hasAnyRequests()) {
-            btnStep.setDisable(true);
-            btnStepMultiple.setDisable(true);
-            btnFinish.setDisable(true);
+            setStepButtons(false);
             updateReadyHint();
             return false;
         }
 
-        btnStep.setDisable(false);
-        btnStepMultiple.setDisable(false);
-        btnFinish.setDisable(false);
+        setStepButtons(true);
         updateReadyHint();
         return true;
     }
@@ -280,6 +309,47 @@ public class MainController {
         return new ControlPairs<>(node, controller);
     }
 
+    private void setStepButtons(boolean enabled) {
+        if(autoPlay) {
+            btnStep.setDisable(true);
+            btnStepMultiple.setDisable(true);
+            btnFinish.setDisable(true);
+        }
+        else {
+            btnStep.setDisable(!enabled);
+            btnStepMultiple.setDisable(!enabled);
+            btnFinish.setDisable(!enabled);
+        }
+        btnAutoPlay.setDisable(!enabled);
+    }
+
+    private void disableAllFunctionButtons() {
+        btnBuilding.setDisable(true);
+        btnRouting.setDisable(true);
+        btnLoad.setDisable(true);
+        btnSave.setDisable(true);
+        btnSettings.setDisable(true);
+    }
+
+    private void enableGlobalFunctionButtons() {
+        btnLoad.setDisable(false);
+        btnSave.setDisable(false);
+        btnSettings.setDisable(false);
+    }
+
+    private void setAutoPlay(boolean enabled) {
+        if(!enabled) {
+            ledRun.setFill(Color.BLACK);
+            ledAct.setFill(Color.BLACK);
+            autoPlayTimer.stop();
+            autoPlay = false;
+        }
+        else {
+            ledRun.setFill(Color.RED);
+            autoPlayTimer.playFromStart();
+            autoPlay = true;
+        }
+    }
 
     // ============= Application Logic ==============
 
@@ -300,6 +370,24 @@ public class MainController {
                 continue;
             }
             log(LogPanelController.LogLevel.INFO, event);
+        }
+    }
+
+    private void onAutoPlayTick(ActionEvent event) {
+        actLedTimer.playFromStart();
+        if (data.hasAnyRequests()) {
+            for(int i = 0; i < stepsPerTick; i++) {
+                if(!data.hasAnyRequests()) {
+                    break;
+                }
+                data.getSequenceStepper().step();
+            }
+            syncNewEvents();
+            if(!syncStepsReevaluateAvailability()) {
+                setAutoPlay(false);
+            }
+        } else {
+            setAutoPlay(false);
         }
     }
 
@@ -332,6 +420,11 @@ public class MainController {
             syncNewEvents();
             syncStepsReevaluateAvailability();
         }
+    }
+
+    private void onAutoPlayClicked(ActionEvent event) {
+        setAutoPlay(!autoPlay);
+        setStepButtons(true);   // Refresh enable state
     }
 
     private void onRequestClicked(ActionEvent event) {
@@ -420,6 +513,7 @@ public class MainController {
                 data.getDefaultSourceSelectionPolicy().getPolicyName(),
                 PolicyNameUtils.getRecipePolicyNames(),
                 data.getDefaultRecipeSelectionPolicy().getPolicyName(),
+                this.stepsPerTick,
                 verbosity -> data.setVerbosity(verbosity),
                 sourcePolicyName -> {
                     ISourceSelectionPolicy policy = PolicyNameUtils.getSourcePolicyFromName(sourcePolicyName);
@@ -432,6 +526,9 @@ public class MainController {
                     DefaultRecipeSelectionPolicyAdaptor defaultPolicy = new DefaultRecipeSelectionPolicyAdaptor();
                     defaultPolicy.setActualPolicy(policy);
                     data.setDefaultRecipeSelectionPolicy(defaultPolicy);
+                },
+                stepsPerTick -> {
+                    this.stepsPerTick = stepsPerTick;
                 });
     }
 
@@ -470,7 +567,7 @@ public class MainController {
 
     private void connectSourceToBuildingManually(@NonNull Building sourceBuilding, @NonNull Building targetBuilding) {
         isRoutingMode = true;
-        disableAllButtons();
+        disableAllFunctionButtons();
 
         AtomicReference<Coordinate> startCoord = new AtomicReference<>(sourceBuilding.getCoordinate());
         boardPair.getController().clearHighlights();
@@ -516,27 +613,13 @@ public class MainController {
         boardPair.getController().addOnTileClickedHandler(tileClickHandler);
     }
 
-    private void disableAllButtons() {
-        btnBuilding.setDisable(true);
-        btnRouting.setDisable(true);
-        btnLoad.setDisable(true);
-        btnSave.setDisable(true);
-        btnSettings.setDisable(true);
-    }
-
-    private void enableControlButtons() {
-        btnLoad.setDisable(false);
-        btnSave.setDisable(false);
-        btnSettings.setDisable(false);
-    }
-
     private void exitManualRoutingMode() {
         isRoutingMode = false;
         if (tileClickHandler != null) {
             boardPair.getController().removeOnTileClickedHandler(tileClickHandler);
             tileClickHandler = null;
         }
-        enableControlButtons();
+        enableGlobalFunctionButtons();
         boardPair.getController().clearHighlights();
         updateHint("Ready");
         syncStepsReevaluateAvailability();
