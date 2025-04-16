@@ -3,53 +3,46 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.layout.BorderPane?>
-<?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
-
-
+<?import javafx.geometry.Insets?>
 <?import java.net.URL?>
-<BorderPane blendMode="DARKEN" styleClass="border-pane-style" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ece651.FactorySimulator.GUI.Controllers.TileInsightController">
+
+<BorderPane styleClass="border-pane-style" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ece651.FactorySimulator.GUI.Controllers.TileInsightController">
    <stylesheets>
       <URL value="@infoWindow.css"/>
    </stylesheets>
    <center>
-      <VBox BorderPane.alignment="CENTER" spacing="10" maxWidth="300">
-         <HBox spacing="50" alignment="CENTER_LEFT">
-            <HBox alignment="CENTER_LEFT">
-               <Label text="Pending List"/>
-            </HBox>
-            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
-               <ScrollPane prefHeight="30.0" hbarPolicy="NEVER">
-                  <VBox alignment="CENTER_LEFT" spacing="10" fx:id="pendingList">
-                     <Label text="None"/>
-                  </VBox>
-               </ScrollPane>
-            </HBox>
-         </HBox>
-         <HBox spacing="50" alignment="CENTER_LEFT">
-            <HBox alignment="CENTER_LEFT">
-               <Label text="Waiting List"/>
-            </HBox>
-            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
-               <ScrollPane prefHeight="30.0" hbarPolicy="NEVER">
-                  <VBox alignment="CENTER_LEFT" spacing="10" fx:id="waitingList">
-                     <Label text="None"/>
-                  </VBox>
-               </ScrollPane>
-            </HBox>
-         </HBox>
-         <HBox spacing="50.0" alignment="CENTER_LEFT">
-            <HBox alignment="CENTER_LEFT">
-               <Label text="Working List"/>
-            </HBox>
-            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
-               <ScrollPane prefHeight="30.0" hbarPolicy="NEVER">
-                  <VBox alignment="CENTER_LEFT" spacing="10.0" fx:id="workingList">
-                     <Label text="None"/>
-                  </VBox>
-               </ScrollPane>
-            </HBox>
-         </HBox>
+      <VBox BorderPane.alignment="CENTER" spacing="15" maxWidth="350" styleClass="main-container">
+         <VBox spacing="8" styleClass="list-section">
+            <Label text="Pending List" styleClass="section-header"/>
+            <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="pendingScrollPane">
+               <VBox alignment="CENTER_LEFT" spacing="8" fx:id="pendingList" styleClass="list-container">
+                  <Label text="None" styleClass="empty-list-label"/>
+               </VBox>
+            </ScrollPane>
+         </VBox>
+
+         <VBox spacing="8" styleClass="list-section">
+            <Label text="Waiting List" styleClass="section-header"/>
+            <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="waitingScrollPane">
+               <VBox alignment="CENTER_LEFT" spacing="8" fx:id="waitingList" styleClass="list-container">
+                  <Label text="None" styleClass="empty-list-label"/>
+               </VBox>
+            </ScrollPane>
+         </VBox>
+
+         <VBox spacing="8" styleClass="list-section">
+            <Label text="Working List" styleClass="section-header"/>
+            <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="workingScrollPane">
+               <VBox alignment="CENTER_LEFT" spacing="8" fx:id="workingList" styleClass="list-container">
+                  <Label text="None" styleClass="empty-list-label"/>
+               </VBox>
+            </ScrollPane>
+         </VBox>
+
+         <padding>
+            <Insets top="3" right="3" bottom="3" left="3" />
+         </padding>
       </VBox>
    </center>
 </BorderPane>

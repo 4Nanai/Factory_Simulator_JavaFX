@@ -22,25 +22,69 @@
     -fx-border-radius: 5;
     -fx-padding: 5;
 }
-
-
-.scroll-pane {
-    -fx-background: #303030;
-    -fx-background-color: #303030;
-    -fx-border-radius: 10;
-    -fx-border-width: 2;
-    -fx-border-color: white;
-    -fx-padding: 3;
+/* 主题颜色变量 */
+* {
+    -fx-primary-color: #303030;
+    -fx-secondary-color: #424242;
+    -fx-accent-color: #6495ED;
+    -fx-text-color: #FFFFFF;
+    -fx-border-highlight: #6495ED;
 }
 
-.scroll-pane > .viewport {
-    -fx-background-color: #303030;
+/* 主容器样式 */
+.main-container {
+    -fx-background-color: -fx-primary-color;
+    -fx-background-radius: 10;
 }
 
+/* 列表区域样式 */
+.list-section {
+    -fx-background-color: -fx-secondary-color;
+    -fx-background-radius: 8;
+    -fx-padding: 5;
+}
+
+/* 区域标题样式 */
+.section-header {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -fx-accent-color;
+}
+
+/* 空列表标签样式 */
+.empty-list-label {
+    -fx-text-fill: derive(-fx-text-color, -30%);
+    -fx-font-style: italic;
+}
+
+/* 滚动面板样式 */
+.custom-scroll-pane {
+    -fx-background: transparent;
+    -fx-background-color: transparent;
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+    -fx-border-color: derive(-fx-secondary-color, 20%);
+    -fx-padding: 5;
+    -fx-pref-height: -1; /* 动态高度 */
+    -fx-max-height: 150; /* 设置最大高度限制 */
+}
+
+.custom-scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+/* 列表容器样式 */
+.list-container {
+    -fx-padding: 5;
+    -fx-spacing: 8;
+}
+
+/* 请求项样式 */
 .vbox-request-item {
-    -fx-background-color: #303030;
-    -fx-border-color: white;
+    -fx-background-color: derive(-fx-secondary-color, 10%);
+    -fx-border-color: -fx-border-highlight;
     -fx-border-width: 1;
     -fx-border-radius: 5;
-    -fx-padding: 3;
+    -fx-padding: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 1);
 }
