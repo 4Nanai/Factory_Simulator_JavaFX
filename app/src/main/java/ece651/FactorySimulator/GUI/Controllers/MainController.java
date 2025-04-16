@@ -23,7 +23,6 @@ import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.*;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.*;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.UserRequest;
-import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -35,10 +34,8 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.FileChooser;
-import javafx.stage.Popup;
 import javafx.stage.PopupWindow;
 import javafx.stage.Stage;
-import javafx.util.Duration;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.io.*;
@@ -108,9 +105,6 @@ public class MainController {
     /**
      * The popup that shows the tile insight information.
      */
-    private Popup tileInsightPopup = new Popup();
-    private PauseTransition hoverTimer = new PauseTransition(Duration.seconds(1));
-
     private Stage primaryStage;
     private ControlPairs<BoardController> boardPair;
     private ControlPairs<LogPanelController> logPanelPair;

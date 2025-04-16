@@ -79,12 +79,25 @@
     -fx-spacing: 8;
 }
 
-/* 请求项样式 */
+/* 资源项样式 */
 .vbox-request-item {
     -fx-background-color: derive(-fx-secondary-color, 10%);
     -fx-border-color: -fx-border-highlight;
     -fx-border-width: 1;
     -fx-border-radius: 5;
     -fx-padding: 8;
+    -fx-wrap-text: true;
     -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 1);
+}
+
+/* 资源名称样式 */
+.resource-name {
+    -fx-font-weight: bold;
+    -fx-text-fill: #E0E0E0;
+}
+
+/* 资源数量样式 */
+.resource-amount {
+    -fx-text-fill: #4CAF50;
+    -fx-font-weight: bold;
 }

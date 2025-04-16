@@ -5,12 +5,15 @@ import javafx.collections.ListChangeListener;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Pos;
 import javafx.geometry.Rectangle2D;
 import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
+import javafx.scene.layout.HBox;
+import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
 import javafx.stage.Screen;
@@ -18,6 +21,7 @@ import javafx.stage.Stage;
 
 import java.io.IOException;
 import java.util.List;
+import java.util.Map;
 import java.util.function.Consumer;
 
 public class TileInsightController {
@@ -40,6 +44,12 @@ public class TileInsightController {
     @FXML
     private VBox workingList;
 
+    @FXML
+    private ScrollPane resourcesScrollPane;
+
+    @FXML
+    private VBox resourcesList;
+
     private final double MAX_SCROLL_HEIGHT = 150.0; // Maximum height limit
     private final double MIN_SCROLL_HEIGHT = 30.0;  // Minimum height
     private final double ITEM_HEIGHT = 30.0;        // Estimated height of each item
@@ -53,21 +63,25 @@ public class TileInsightController {
         pendingScrollPane.setFitToWidth(true);
         waitingScrollPane.setFitToWidth(true);
         workingScrollPane.setFitToWidth(true);
+        resourcesScrollPane.setFitToWidth(true);
 
         // Set initial minimum height
         pendingScrollPane.setPrefHeight(MIN_SCROLL_HEIGHT);
         waitingScrollPane.setPrefHeight(MIN_SCROLL_HEIGHT);
         workingScrollPane.setPrefHeight(MIN_SCROLL_HEIGHT);
+        resourcesScrollPane.setPrefHeight(MIN_SCROLL_HEIGHT);
 
         // Disable horizontal scroll bar
         pendingScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         waitingScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
         workingScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
+        resourcesScrollPane.setHbarPolicy(ScrollPane.ScrollBarPolicy.NEVER);
 
         // Bind listeners to dynamically adjust height
         setupDynamicHeight(pendingScrollPane, pendingList);
         setupDynamicHeight(waitingScrollPane, waitingList);
         setupDynamicHeight(workingScrollPane, workingList);
+        setupDynamicHeight(resourcesScrollPane, resourcesList);
     }
 
     private void setupDynamicHeight(ScrollPane scrollPane, VBox contentBox) {
@@ -94,7 +108,7 @@ public class TileInsightController {
             }
         }
 
-        // Calculate content height (each item's height + spacing)
+        // Calculate content height (item height + spacing)
         double spacing = contentBox.getSpacing();
 
         // Calculate the required height
@@ -125,6 +139,13 @@ public class TileInsightController {
                 if (labelWidth > maxLabelWidth) {
                     maxLabelWidth = labelWidth;
                 }
+            } else if (node instanceof HBox hbox) {
+                // For resource items in HBox, calculate its width
+                double hboxWidth = hbox.prefWidth(-1) + 20;
+
+                if (hboxWidth > maxLabelWidth) {
+                    maxLabelWidth = hboxWidth;
+                }
             }
         }
 
@@ -136,12 +157,61 @@ public class TileInsightController {
 
         // For each label, set the maximum width to allow text wrapping
         for (Node node : contentBox.getChildren()) {
-            if (node instanceof Label) {
-                Label label = (Label) node;
+            if (node instanceof Label label) {
                 label.setMaxWidth(maxLabelWidth - 10); // Subtract some margin
                 label.setWrapText(true); // Allow text wrapping
             }
         }
+    }
+
+    /**
+     * Set the resource list
+     * @param resources A map of resource names and quantities
+     */
+    public void setResourcesInfo(Map<String, Integer> resources) {
+        resourcesList.getChildren().clear();
+
+        if (resources == null || resources.isEmpty()) {
+            // If there are no resources, display a "None" label
+            Label noneLabel = new Label("None");
+            noneLabel.getStyleClass().add("empty-list-label");
+            resourcesList.getChildren().add(noneLabel);
+            resourcesList.setPrefWidth(MIN_CONTENT_WIDTH);
+        } else {
+            // Add each resource item
+            resources.forEach((name, amount) -> {
+                // Create an HBox to horizontally arrange resource names and quantities
+                HBox resourceItem = new HBox(10); // 10 is the spacing between elements
+                resourceItem.setAlignment(Pos.CENTER_LEFT);
+                resourceItem.getStyleClass().add("vbox-request-item");
+
+                // Resource name label
+                Label nameLabel = new Label(name + ":");
+                nameLabel.getStyleClass().add("resource-name");
+
+                // Resource quantity label
+                Label amountLabel = new Label(amount.toString());
+                amountLabel.getStyleClass().add("resource-amount");
+
+                // Let the name label occupy the available space
+                HBox.setHgrow(nameLabel, Priority.ALWAYS);
+
+                // Add labels to the HBox
+                resourceItem.getChildren().addAll(nameLabel, amountLabel);
+
+                // Add the HBox to the resource list
+                resourcesList.getChildren().add(resourceItem);
+            });
+
+            // Update content width
+            updateContentWidth(resourcesList);
+        }
+
+        // Update ScrollPane height
+        updateScrollPaneHeight(resourcesScrollPane, resourcesList);
+
+        // Update popup window size
+        updatePopupSize();
     }
 
     public void setBuildingInfo(Building building) {
@@ -203,6 +273,8 @@ public class TileInsightController {
                 workingList.setPrefWidth(MIN_CONTENT_WIDTH);
             }
 
+            setResourcesInfo(building.getResources());
+
             // Update the height of all ScrollPanes
             updateScrollPaneHeight(pendingScrollPane, pendingList);
             updateScrollPaneHeight(waitingScrollPane, waitingList);
@@ -217,10 +289,10 @@ public class TileInsightController {
      * Update the size of the entire popup window to fit the content
      */
     private void updatePopupSize() {
-        // Find the widest of the three lists
+        // Find the widest among all lists
         double maxWidth = Math.max(
                 Math.max(pendingList.getPrefWidth(), waitingList.getPrefWidth()),
-                workingList.getPrefWidth()
+                Math.max(workingList.getPrefWidth(), resourcesList.getPrefWidth())
         );
 
         // Set the appropriate width for the entire content area

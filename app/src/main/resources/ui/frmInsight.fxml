@@ -40,6 +40,14 @@
             </ScrollPane>
          </VBox>
 
+         <VBox spacing="8" styleClass="list-section">
+            <Label text="Resources List" styleClass="section-header"/>
+            <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="resourcesScrollPane">
+               <VBox alignment="CENTER_LEFT" spacing="8" fx:id="resourcesList" styleClass="list-container">
+                  <Label text="None" styleClass="empty-list-label"/>
+               </VBox>
+            </ScrollPane>
+         </VBox>
          <padding>
             <Insets top="3" right="3" bottom="3" left="3" />
          </padding>

@@ -92,7 +92,7 @@ public class Request {
     }
 
     public String showInfo() {
-        return recipe + "(" + sourceFactory + " -> " + targetFactory + ")";
+        return recipe + "(" + targetFactory + " -> " + sourceFactory + ")";
     }
 
     @Override
