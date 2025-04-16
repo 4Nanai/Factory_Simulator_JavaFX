@@ -24,12 +24,31 @@
 }
 
 .toolbar-action-button {
-    -fx-min-width: 50px;
-    -fx-min-height: 30px;
-    -fx-font-size: 13px;
+    -fx-min-height: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-height: 40px;
+    -fx-min-width: 60px;
+    -fx-pref-width: 60px;
+    -fx-max-width: 60px;
     -fx-background-radius: 4;
     -fx-background-color: #d0d0d0;
     -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+.toolbar-action-button-icon {
+    -fx-min-height: 24px;
+    -fx-pref-height: 24px;
+    -fx-max-height: 24px;
+    -fx-min-width: 24px;
+    -fx-pref-width: 24px;
+    -fx-max-width: 24px;
+    -fx-background-color: black;
+    -fx-scale-x: 0.75;
+    -fx-scale-y: 0.75;
+}
+
+.toolbar-action-button > .tooltip {
+    -fx-show-delay: 10ms;
 }
 
 .toolbar-action-button:hover {
