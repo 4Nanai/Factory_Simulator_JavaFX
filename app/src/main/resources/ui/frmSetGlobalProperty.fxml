@@ -52,6 +52,14 @@
                     <ChoiceBox fx:id="recipeSelectionChoiceBox"/>
                 </HBox>
             </HBox>
+            <HBox spacing="50.0" alignment="CENTER_LEFT">
+                <HBox spacing="10.0" alignment="CENTER_LEFT">
+                    <Label text="Steps per Auto Play Tick"/>
+                </HBox>
+                <HBox spacing="10.0" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+                    <Spinner fx:id="stepsPerAutoPlayTickSpinner"/>
+                </HBox>
+            </HBox>
         </VBox>
     </center>
 </BorderPane>

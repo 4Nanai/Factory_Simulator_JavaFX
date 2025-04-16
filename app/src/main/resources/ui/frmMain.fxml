@@ -6,6 +6,7 @@
 
 <?import java.lang.String?>
 <?import javafx.scene.shape.SVGPath?>
+<?import javafx.scene.shape.Circle?>
 <BorderPane xmlns="http://javafx.com/javafx"
             xmlns:fx="http://javafx.com/fxml"
             fx:controller="ece651.FactorySimulator.GUI.Controllers.MainController"
@@ -59,6 +60,39 @@
                         </Tooltip>
                     </tooltip>
                 </Button>
+                <Button fx:id="btnAutoPlay" styleClass="toolbar-action-button" disable="true">
+                    <graphic>
+                        <Region styleClass="toolbar-action-button-icon">
+                            <shape>
+                                <SVGPath content="M15 3H9V1H15V3M13 19C13 20.03 13.26 21 13.71 21.83C13.16 21.94 12.59 22 12 22C7.03 22 3 17.97 3 13S7.03 4 12 4C14.12 4 16.07 4.74 17.62 6L19.04 4.56C19.55 5 20 5.46 20.45 5.97L19.03 7.39C20.26 8.93 21 10.88 21 13C21 13.12 21 13.23 21 13.35C20.36 13.13 19.7 13 19 13C15.69 13 13 15.69 13 19M13 7H11V14H13V7M17 16V22L22 19L17 16Z"/>
+                            </shape>
+                        </Region>
+                    </graphic>
+                    <tooltip>
+                        <Tooltip>
+                            <text>Start/Stop Auto Stepping</text>
+                        </Tooltip>
+                    </tooltip>
+                </Button>
+                <GridPane>
+                    <columnConstraints>
+                        <ColumnConstraints halignment="CENTER" hgrow="NEVER" minWidth="20" />
+                        <ColumnConstraints halignment="LEFT" hgrow="SOMETIMES" minWidth="25" />
+                    </columnConstraints>
+
+                    <rowConstraints>
+                        <RowConstraints valignment="CENTER" vgrow="SOMETIMES" minHeight="15" />
+                        <RowConstraints valignment="CENTER" vgrow="SOMETIMES" minHeight="15" />
+                    </rowConstraints>
+
+                    <!-- Top LED and RUN label -->
+                    <Circle fx:id="ledRun" radius="6" fill="BLACK" GridPane.columnIndex="0" GridPane.rowIndex="0" />
+                    <Label text="RUN" GridPane.columnIndex="1" GridPane.rowIndex="0" />
+
+                    <!-- Bottom LED and ACT label -->
+                    <Circle fx:id="ledAct" radius="6" fill="BLACK" GridPane.columnIndex="0" GridPane.rowIndex="1" />
+                    <Label text="ACT" GridPane.columnIndex="1" GridPane.rowIndex="1" />
+                </GridPane>
                 <Label fx:id="lblCurrentStep" text="Current Step: 0" styleClass="step-label"/>
             </HBox>
             <Region HBox.hgrow="ALWAYS"/>
