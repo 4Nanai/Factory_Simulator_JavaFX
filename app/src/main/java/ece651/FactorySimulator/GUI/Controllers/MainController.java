@@ -23,6 +23,7 @@ import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.*;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.*;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.UserRequest;
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -34,8 +35,10 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.Node;
 import javafx.scene.layout.BorderPane;
 import javafx.stage.FileChooser;
+import javafx.stage.Popup;
 import javafx.stage.PopupWindow;
 import javafx.stage.Stage;
+import javafx.util.Duration;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.io.*;
@@ -102,6 +105,12 @@ public class MainController {
     @FXML
     private HBox bottomStrip;
 
+    /**
+     * The popup that shows the tile insight information.
+     */
+    private Popup tileInsightPopup = new Popup();
+    private PauseTransition hoverTimer = new PauseTransition(Duration.seconds(1));
+
     private Stage primaryStage;
     private ControlPairs<BoardController> boardPair;
     private ControlPairs<LogPanelController> logPanelPair;
@@ -138,6 +147,7 @@ public class MainController {
         btnLoad.setOnAction(this::onLoadClicked);
         btnSave.setOnAction(this::onSaveClicked);
         btnSettings.setOnAction(this::onSettingsClicked);
+
     }
 
     private void newBoard() throws IOException {
@@ -547,7 +557,6 @@ public class MainController {
         boardPair.getController().clearHighlights();
         boardPair.getController().setHighlight(event.getContent().getCoord(), true);
         lblCurrentHighlighted.setText(selectedCoord.toString());
-
         if (!isRoutingMode) {
             enableRequestButton(selectedCoord);
             enableBuildingButton(selectedCoord);
@@ -610,7 +619,16 @@ public class MainController {
         });
         actionItem.setDisable(!(data.getSimulationBoard().getPlaceableAt(coord) instanceof Building));
 
-        contextMenu.getItems().addAll(infoItem, actionItem);
+        MenuItem insightItem = new MenuItem("Working Status");
+        insightItem.setOnAction(e -> {
+            if (data.getSimulationBoard().getPlaceableAt(coord) instanceof Building building) {
+                TileInsightController.show(primaryStage, x, y, controller -> {
+                    controller.setBuildingInfo(building);
+                });
+            }
+        });
+
+        contextMenu.getItems().addAll(infoItem, actionItem, insightItem);
 
         contextMenu.setAutoHide(true);
 
@@ -636,6 +654,10 @@ public class MainController {
         };
     }
 
+    /**
+     * Called Popup window when a tile is right-clicked.
+     * @param event The event triggered by the right-click.
+     */
     private void onTileRightClicked(OnTileRightClicked event) {
         Coordinate coord = event.getContent().getCoord();
         if (coord != null) {

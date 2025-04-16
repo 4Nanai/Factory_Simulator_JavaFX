@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+
+<?import java.net.URL?>
+<BorderPane blendMode="DARKEN" styleClass="border-pane-style" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ece651.FactorySimulator.GUI.Controllers.TileInsightController">
+   <stylesheets>
+      <URL value="@infoWindow.css"/>
+   </stylesheets>
+   <center>
+      <VBox BorderPane.alignment="CENTER" spacing="10" maxWidth="300">
+         <HBox spacing="50" alignment="CENTER_LEFT">
+            <HBox alignment="CENTER_LEFT">
+               <Label text="Pending List"/>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <ScrollPane prefHeight="30.0" hbarPolicy="NEVER">
+                  <VBox alignment="CENTER_LEFT" spacing="10" fx:id="pendingList">
+                     <Label text="None"/>
+                  </VBox>
+               </ScrollPane>
+            </HBox>
+         </HBox>
+         <HBox spacing="50" alignment="CENTER_LEFT">
+            <HBox alignment="CENTER_LEFT">
+               <Label text="Waiting List"/>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <ScrollPane prefHeight="30.0" hbarPolicy="NEVER">
+                  <VBox alignment="CENTER_LEFT" spacing="10" fx:id="waitingList">
+                     <Label text="None"/>
+                  </VBox>
+               </ScrollPane>
+            </HBox>
+         </HBox>
+         <HBox spacing="50.0" alignment="CENTER_LEFT">
+            <HBox alignment="CENTER_LEFT">
+               <Label text="Working List"/>
+            </HBox>
+            <HBox alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
+               <ScrollPane prefHeight="30.0" hbarPolicy="NEVER">
+                  <VBox alignment="CENTER_LEFT" spacing="10.0" fx:id="workingList">
+                     <Label text="None"/>
+                  </VBox>
+               </ScrollPane>
+            </HBox>
+         </HBox>
+      </VBox>
+   </center>
+</BorderPane>

@@ -292,8 +292,18 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     @JsonIgnore
+    public List<Integer> getPendingRequest() {
+        return List.copyOf(pendingRequest);
+    }
+
+    @JsonIgnore
     public List<Integer> getWaitingRequest() {
         return List.copyOf(waitingRequest);
+    }
+
+    @JsonIgnore
+    public List<Integer> getWorkingRequest() {
+        return List.copyOf(workingRequest);
     }
 
     /**

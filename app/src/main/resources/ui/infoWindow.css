@@ -22,3 +22,25 @@
     -fx-border-radius: 5;
     -fx-padding: 5;
 }
+
+
+.scroll-pane {
+    -fx-background: #303030;
+    -fx-background-color: #303030;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-border-color: white;
+    -fx-padding: 3;
+}
+
+.scroll-pane > .viewport {
+    -fx-background-color: #303030;
+}
+
+.vbox-request-item {
+    -fx-background-color: #303030;
+    -fx-border-color: white;
+    -fx-border-width: 1;
+    -fx-border-radius: 5;
+    -fx-padding: 3;
+}
