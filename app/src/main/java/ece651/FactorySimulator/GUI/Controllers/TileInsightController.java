@@ -3,11 +3,13 @@ package ece651.FactorySimulator.GUI.Controllers;
 import ece651.FactorySimulator.Buildings.Building;
 import javafx.event.EventHandler;
 import javafx.fxml.FXMLLoader;
+import javafx.geometry.Rectangle2D;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Popup;
+import javafx.stage.Screen;
 import javafx.stage.Stage;
 
 import java.io.IOException;
@@ -81,6 +83,20 @@ public class TileInsightController {
 
             // Remove the EventFilter when the infoStage is closed
             popup.setOnHidden(event -> owner.getScene().removeEventFilter(MouseEvent.MOUSE_PRESSED, eventHandler));
+
+            // get the screen bounds
+            Rectangle2D screenBounds = Screen.getPrimary().getVisualBounds();
+
+            // check if the popup is out of screen bounds
+            double popupWidth = content.getPrefWidth();
+            double popupHeight = content.getPrefHeight();
+
+            if (x + popupWidth > screenBounds.getMaxX()) {
+                x = screenBounds.getMaxX() - popupWidth; // adjust to the right edge
+            }
+            if (y + popupHeight > screenBounds.getMaxY()) {
+                y = y - popupHeight; // adjust to the top edge
+            }
 
             popup.show(owner, x, y);
         } catch (IOException e) {

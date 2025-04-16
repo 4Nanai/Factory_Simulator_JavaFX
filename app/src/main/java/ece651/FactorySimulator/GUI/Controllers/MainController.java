@@ -601,15 +601,16 @@ public class MainController {
         ContextMenu contextMenu = new ContextMenu();
 
         MenuItem infoItem = new MenuItem("Building Info");
+        IPlaceable placeableAt = data.getSimulationBoard().getPlaceableAt(coord);
         infoItem.setOnAction(e -> {
-            Building building = (Building) data.getSimulationBoard().getPlaceableAt(coord);
+            Building building = (Building) placeableAt;
             if (building != null) {
                 InfoWindowController.show(primaryStage, x, y, controller -> {
                     controller.setBuildingInfo(building);
                 });
             }
         });
-        infoItem.setDisable(!(data.getSimulationBoard().getPlaceableAt(coord) instanceof Building));
+        infoItem.setDisable(!(placeableAt instanceof Building));
 
         // Action item to change building properties
         MenuItem actionItem = new MenuItem("Properties");
@@ -617,16 +618,19 @@ public class MainController {
             setBuildingPolicy(coord);
             log(LogPanelController.LogLevel.INFO, "Change building settings at: " + coord);
         });
-        actionItem.setDisable(!(data.getSimulationBoard().getPlaceableAt(coord) instanceof Building));
+        actionItem.setDisable(!(placeableAt instanceof Building));
 
         MenuItem insightItem = new MenuItem("Working Status");
         insightItem.setOnAction(e -> {
-            if (data.getSimulationBoard().getPlaceableAt(coord) instanceof Building building) {
+            if (placeableAt instanceof Building building) {
                 TileInsightController.show(primaryStage, x, y, controller -> {
                     controller.setBuildingInfo(building);
                 });
+            } else if (placeableAt instanceof IPassable passable) {
+
             }
         });
+        insightItem.setDisable(!(placeableAt instanceof Building || placeableAt instanceof IPassable));
 
         contextMenu.getItems().addAll(infoItem, actionItem, insightItem);
 
