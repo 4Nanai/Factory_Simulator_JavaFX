@@ -429,7 +429,7 @@ public class MainController {
 
     private void onRequestClicked(ActionEvent event) {
         if (data.getSimulationBoard().getPlaceableAt(boardPair.getController().getFirstHighlightedCoord()) instanceof Factory selectedBuilding) {
-            List<String> recipes = data.getExactType(selectedBuilding.getTypeName()).getRecipesName();
+            List<String> recipes = selectedBuilding.getIngredientsProvided();
             RequestController.show(primaryStage, recipes, recipeName -> {
                 Recipe recipe = data.getExactRecipe(recipeName);
                 UserRequest request = new UserRequest(recipeName, selectedBuilding.getName(), recipe.getLatency(), data);
@@ -687,6 +687,21 @@ public class MainController {
         });
         infoItem.setDisable(!(placeableAt instanceof Building));
 
+        MenuItem requestItem = new MenuItem("Request");
+        requestItem.setOnAction(e -> {
+            if (placeableAt instanceof Factory building) {
+                RequestController.show(primaryStage, building.getIngredientsProvided(), recipeName -> {
+                    Recipe recipe = data.getExactRecipe(recipeName);
+                    UserRequest request = new UserRequest(recipeName, building.getName(), recipe.getLatency(), data);
+                    data.addUserRequestToPendingList(request);
+                    log(LogPanelController.LogLevel.INFO, "Request added: " + recipeName + " to " + building.getName());
+                    syncStepsReevaluateAvailability();
+                    syncNewEvents();
+                });
+            }
+        });
+        requestItem.setDisable(!(placeableAt instanceof Factory));
+
         // Action item to change building properties
         MenuItem actionItem = new MenuItem("Properties");
         actionItem.setOnAction(e -> {
@@ -707,7 +722,7 @@ public class MainController {
         });
         insightItem.setDisable(!(placeableAt instanceof Building || placeableAt instanceof IPassable));
 
-        contextMenu.getItems().addAll(infoItem, actionItem, insightItem);
+        contextMenu.getItems().addAll(infoItem, requestItem, actionItem, insightItem);
 
         contextMenu.setAutoHide(true);
 
