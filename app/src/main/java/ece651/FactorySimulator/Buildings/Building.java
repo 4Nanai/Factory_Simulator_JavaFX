@@ -181,7 +181,7 @@ public class Building implements ISteppable, IPlaceable {
      * @return a list of source names that are not connected to the current building
      */
     public List<String> findUnconnectedSource() {
-        List<String> sources = getSourcesName();
+        List<String> sources = new ArrayList<>(getSourcesName());
         sources.addAll(findUndocumentedBuildingsProvidingRecipes());
         return sources.stream().filter(s->!isSourceConnected(s)).toList();
     }
@@ -234,7 +234,7 @@ public class Building implements ISteppable, IPlaceable {
         } catch (Exception e) {
             return false;
         }
-        return true;
+        return sourcesName.contains(sourceName);
     }
 
     /**
@@ -244,12 +244,21 @@ public class Building implements ISteppable, IPlaceable {
      */
     @JsonIgnore
     public boolean isSourceConnected(Building sourceBuilding) {
-        try {
-            PathFinder.findShortestPath(data.getSimulationBoard(), sourceBuilding.getCoordinate(), this.getCoordinate());
-        } catch (Exception e) {
-            return false;
+        return isSourceConnected(sourceBuilding.getName());
+    }
+
+    /**
+     * Remove a source building from the sourcesName list.
+     * @param source the source building to remove
+     */
+    @JsonIgnore
+    public void removeSource(Building source) {
+        for (String sourceName : sourcesName) {
+            if (sourceName.equals(source.getName())) {
+                sourcesName.remove(sourceName);
+                break;
+            }
         }
-        return true;
     }
 
     /**
@@ -1057,5 +1066,4 @@ public class Building implements ISteppable, IPlaceable {
     public int hashCode() {
         return Objects.hash(name, sourcesName, pendingRequest, waitingRequest, workingRequest, resources, isBusy, resourcePipes);
     }
-
 }

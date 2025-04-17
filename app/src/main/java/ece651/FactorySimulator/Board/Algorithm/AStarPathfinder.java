@@ -1,6 +1,6 @@
 package ece651.FactorySimulator.Board.Algorithm;
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Board.Path;
+import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
 
 import java.util.*;

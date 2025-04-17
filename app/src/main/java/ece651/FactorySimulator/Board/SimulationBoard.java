@@ -2,6 +2,8 @@ package ece651.FactorySimulator.Board;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Path.Path;
+import ece651.FactorySimulator.Board.Routes.IPassable;
 
 import java.util.*;
 
@@ -61,6 +63,25 @@ public class SimulationBoard {
 
     public int getHeight() {
         return height;
+    }
+
+    /**
+     * Remove a placeable from the board.
+     * @param coordinate the coordinate to remove the placeable from
+     */
+    public void removePassable(Coordinate coordinate) {
+        if (this.placeableMap.get(coordinate) instanceof IPassable) {
+            this.placeableMap.remove(coordinate);
+        }
+    }
+
+    /**
+     * Update the connection of the paths in the board.
+     */
+    public void updateConnection() {
+        for (Path path : paths) {
+            path.buildInBoard(this);
+        }
     }
 
     @Override

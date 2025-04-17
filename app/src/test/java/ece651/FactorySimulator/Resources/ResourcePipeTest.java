@@ -1,6 +1,6 @@
 package ece651.FactorySimulator.Resources;
 
-import ece651.FactorySimulator.Board.Path;
+import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;

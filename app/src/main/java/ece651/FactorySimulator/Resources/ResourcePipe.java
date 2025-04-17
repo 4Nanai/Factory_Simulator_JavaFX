@@ -3,7 +3,7 @@ package ece651.FactorySimulator.Resources;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Board.Path;
+import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.PathFinder;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.FactorySimulationData;

@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Board;
 
+import ece651.FactorySimulator.Board.Path.Path;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

@@ -1,8 +1,11 @@
-package ece651.FactorySimulator.Board;
+package ece651.FactorySimulator.Board.Path;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.Routes.Route;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.util.Collections;

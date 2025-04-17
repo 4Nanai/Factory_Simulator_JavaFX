@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Board;
 
 import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
+import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Builders.PathBuilder;
 import ece651.FactorySimulator.Buildings.Building;

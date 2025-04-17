@@ -2,7 +2,7 @@ package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Board.Path;
+import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.JsonUtility;
