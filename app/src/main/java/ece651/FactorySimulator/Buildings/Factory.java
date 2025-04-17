@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Buildings;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
@@ -124,6 +125,11 @@ public class Factory extends Building{
                 .noneMatch(ingredient -> getSourceConnectedForIngredient(ingredient).isEmpty());
     }
 
+    @JsonIgnore
+    public List<String> getIngredientsProvided() {
+        return data.getExactType(this.typeName).getRecipesName();
+    }
+
     /**
      * Accept a visitor to visit the placeable.
      * @param visitor the visitor to visit the placeable
@@ -144,10 +150,5 @@ public class Factory extends Building{
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), typeName);
-    }
-
-
-    public List<String> getIngredientsProvided() {
-        return data.getExactType(this.typeName).getRecipesName();
     }
 }

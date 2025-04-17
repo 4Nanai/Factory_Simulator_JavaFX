@@ -1,7 +1,7 @@
 package ece651.FactorySimulator.Board;
 
+import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.Routes.Route;
-import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.Factory;
 import org.junit.jupiter.api.Test;
@@ -49,5 +49,13 @@ class SimulationBoardTest {
         board1.addPath(Path.fromString("(1,1) -> (2,2)"));
         board2.addPath(Path.fromString("(1,1) -> (2,2)"));
         assertEquals(board1.hashCode(), board2.hashCode());
+    }
+
+    @Test
+    void testRemovePassable() {
+        SimulationBoard board = new SimulationBoard(10, 10);
+        Route route = new Route(new Coordinate(1, 1), board);
+        route.addToBoard(board);
+        assertDoesNotThrow(() -> board.removePassable(new Coordinate(1, 1)));
     }
 }

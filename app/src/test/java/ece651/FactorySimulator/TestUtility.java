@@ -17,6 +17,7 @@ public class TestUtility {
     public static final String door_simple_pipe_test_save = "src/test/resources/ResourcePipelineTestFile/door_simple_pipe_test_save.json";
     public static final String storage1 = "src/test/resources/StorageJsonFiles/simpleStorage.json";
     public static final String doors1_with_route = "src/test/resources/doors1_with_route.json";
+    public static final String doors1_with_route_after_delete_connection = "src/test/resources/doors1_with_route_after_delete_connection.json";
 
 
     public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {

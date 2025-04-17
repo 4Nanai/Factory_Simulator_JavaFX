@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Board;
 
+import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.Routes.RouteFlow;
