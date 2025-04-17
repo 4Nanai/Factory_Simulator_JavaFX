@@ -74,6 +74,7 @@ public class Factory extends Building{
         List<String> result = getType().getRecipesName().stream()
                 .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
                 .flatMap(ingredient -> getSourceProvidingIngredient(ingredient).stream().map(Building::getName))
+                .distinct()
                 .toList();
         // Filter out the buildings that are already in the sourcesName list
         return result.stream().filter(buildingName -> !sourcesName.contains(buildingName)).toList();
