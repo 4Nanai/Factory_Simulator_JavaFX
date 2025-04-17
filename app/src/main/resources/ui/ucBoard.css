@@ -26,3 +26,13 @@
 .tile-empty {
     -fx-background-color: #404040;
 }
+
+.highlighted {
+    -fx-background-color:
+            linear-gradient(
+                    rgba(173, 216, 230, 0.4),
+                    rgba(173, 216, 230, 0.4)
+            ),
+            #999999 !important;
+    -fx-border-color: #add8e6 !important;
+}

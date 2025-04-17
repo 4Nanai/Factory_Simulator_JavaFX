@@ -1,20 +1,20 @@
 /* Main Menu Container Style */
 .context-menu {
     -fx-background-color: #303030;
-    -fx-background-radius: 11;
+    -fx-background-radius: 12;
     -fx-background-insets: 1;
     -fx-border-color: white;
     -fx-border-width: 2;
-    -fx-border-radius: 10;
+    -fx-border-radius: 12;
     -fx-border-insets: 1;
-    -fx-padding: 10;
+    -fx-padding: 8;
     -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.3), 10, 0.5, 0, 0);
 }
 
 /* Menu item styles */
 .menu-item {
-    -fx-padding: 8 15;
-    -fx-background-radius: 5;
+    -fx-padding: 5 10;
+    -fx-background-radius: 10;
 }
 
 /* Menu item hover effect */
@@ -31,7 +31,7 @@
 
 /* Menu item icon container */
 .menu-item > .graphic-container {
-    -fx-padding: 0 5 0 0;
+    -fx-padding: 2;
 }
 
 /* menu separator */

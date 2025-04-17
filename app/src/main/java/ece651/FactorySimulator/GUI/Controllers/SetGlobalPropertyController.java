@@ -24,6 +24,9 @@ public class SetGlobalPropertyController {
     private ChoiceBox<String> recipeSelectionChoiceBox;
 
     @FXML
+    private Spinner<Integer> stepsPerAutoPlayTickSpinner;
+
+    @FXML
     private Button okButton;
 
     @FXML
@@ -37,23 +40,27 @@ public class SetGlobalPropertyController {
     private String currentSourceSelectionPolicy;
     private Set<String> recipeSelectionPolicies;
     private String currentRecipeSelectionPolicy;
+    private int currentStepsPerAutoPlayTick;
 
     private Consumer<Integer> onVerbosityChanged;
     private Consumer<String> onDefaultRecipeSelectionPolicyChanged;
     private Consumer<String> onDefaultSourceSelectionPolicyChanged;
+    private Consumer<Integer> onStepsPerAutoPlayTickChanged;
 
     public SetGlobalPropertyController(int maxVerbosity,
                                        int currentVerbosity,
                                        Set<String> sourceSelectionPolicies,
                                        String currentDefaultSourceSelectionPolicy,
                                        Set<String> recipeSelectionPolicies,
-                                       String currentDefaultRecipeSelectionPolicy) {
+                                       String currentDefaultRecipeSelectionPolicy,
+                                       int currentStepsPerAutoPlayTick) {
         this.maxVerbosity = maxVerbosity;
         this.currentVerbosity = currentVerbosity;
         this.sourceSelectionPolicies = sourceSelectionPolicies;
         this.currentSourceSelectionPolicy = currentDefaultSourceSelectionPolicy;
         this.recipeSelectionPolicies = recipeSelectionPolicies;
         this.currentRecipeSelectionPolicy = currentDefaultRecipeSelectionPolicy;
+        this.currentStepsPerAutoPlayTick = currentStepsPerAutoPlayTick;
     }
 
     @FXML
@@ -77,6 +84,8 @@ public class SetGlobalPropertyController {
             this.recipeSelectionChoiceBox.setValue(recipeSelectionPolicies.iterator().next());
         }
 
+        this.stepsPerAutoPlayTickSpinner.setValueFactory(new SpinnerValueFactory.IntegerSpinnerValueFactory(1, 512, currentStepsPerAutoPlayTick));
+
 
         okButton.setOnAction(event -> {
             if(verbositySlider.getValue() != currentVerbosity) {
@@ -89,6 +98,10 @@ public class SetGlobalPropertyController {
 
             if(!recipeSelectionChoiceBox.getValue().equals(currentRecipeSelectionPolicy)) {
                 onDefaultRecipeSelectionPolicyChanged.accept(recipeSelectionChoiceBox.getValue());
+            }
+
+            if(stepsPerAutoPlayTickSpinner.getValue() != currentStepsPerAutoPlayTick) {
+                onStepsPerAutoPlayTickChanged.accept(stepsPerAutoPlayTickSpinner.getValue());
             }
 
             dialogStage.close();
@@ -106,9 +119,11 @@ public class SetGlobalPropertyController {
                             String currentDefaultSourceSelectionPolicy,
                             Set<String> recipeSelectionPolicies,
                             String currentDefaultRecipeSelectionPolicy,
+                            int currentStepsPerAutoPlayTick,
                             Consumer<Integer> onVerbosityChanged,
                             Consumer<String> onDefaultSourceSelectionPolicyChanged,
-                            Consumer<String> onDefaultRecipeSelectionPolicyChanged) {
+                            Consumer<String> onDefaultRecipeSelectionPolicyChanged,
+                            Consumer<Integer> onStepsPerAutoPlayTickChanged) {
         try {
             FXMLLoader loader = new FXMLLoader(
                     SetGlobalPropertyController.class.getResource("/ui/frmSetGlobalProperty.fxml"));
@@ -119,7 +134,8 @@ public class SetGlobalPropertyController {
                             sourceSelectionPolicies,
                             currentDefaultSourceSelectionPolicy,
                             recipeSelectionPolicies,
-                            currentDefaultRecipeSelectionPolicy
+                            currentDefaultRecipeSelectionPolicy,
+                            currentStepsPerAutoPlayTick
                     ));
             Scene scene = new Scene(loader.load());
             scene.getStylesheets().add(
@@ -128,6 +144,7 @@ public class SetGlobalPropertyController {
             controller.onVerbosityChanged = onVerbosityChanged;
             controller.onDefaultSourceSelectionPolicyChanged = onDefaultSourceSelectionPolicyChanged;
             controller.onDefaultRecipeSelectionPolicyChanged = onDefaultRecipeSelectionPolicyChanged;
+            controller.onStepsPerAutoPlayTickChanged = onStepsPerAutoPlayTickChanged;
 
             Stage dialogStage = Utils.createModalDialog(owner, scene, "Set Global Property");
             controller.dialogStage = dialogStage;

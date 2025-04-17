@@ -1,5 +1,5 @@
 .road-block {
-    -fx-background-color: #444444;
+    -fx-background-color: #757575;
     -fx-border-color: #555555;
     -fx-border-width: 1px;
     -fx-min-width: 40px;
@@ -48,5 +48,6 @@
 
 .direction-indicator.active {
     -fx-opacity: 1;
-    -fx-fill: #ff3333;
+    -fx-fill: #ece6e6;
+    -fx-font-size: 10px;
 }

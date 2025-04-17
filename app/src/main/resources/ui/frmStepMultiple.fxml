@@ -7,9 +7,13 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 
+<?import java.net.URL?>
 <BorderPane xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="ece651.FactorySimulator.GUI.Controllers.StepMultipleController"
             styleClass="dialog-pane">
+    <stylesheets>
+        <URL value="@frmSelectionWindow.css"/>
+    </stylesheets>
     <center>
         <HBox alignment="CENTER" spacing="10">
             <padding>

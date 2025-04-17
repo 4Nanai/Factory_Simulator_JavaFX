@@ -9,16 +9,15 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.geometry.Orientation;
 import javafx.geometry.Pos;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.Separator;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
-import javafx.scene.paint.Color;
+import javafx.stage.Popup;
 import javafx.stage.Stage;
-import javafx.stage.StageStyle;
 
 import java.io.IOException;
 import java.util.List;
@@ -166,37 +165,25 @@ public class InfoWindowController {
     public static void show(Stage owner, double x, double y, Consumer<InfoWindowController> contentCallback) {
         try {
             FXMLLoader loader = new FXMLLoader(InfoWindowController.class.getResource("/ui/infoWindow.fxml"));
-            Scene scene = new Scene(loader.load());
-            scene.setFill(Color.TRANSPARENT);
+            BorderPane content = loader.load();
             InfoWindowController controller = loader.getController();
             controller.setContentCallback(contentCallback);
 
-            Stage infoStage = new Stage();
-            infoStage.initStyle(StageStyle.TRANSPARENT);
-            infoStage.initOwner(owner);
-            infoStage.setAlwaysOnTop(true);
-            infoStage.setScene(scene);
-            infoStage.setX(x);
-            infoStage.setY(y);
+            Popup popup = new Popup();
+            popup.getContent().add(content);
+            popup.setAutoHide(true);
 
             // Define the EventFilter
-            EventHandler<MouseEvent> eventFilter = event -> {
-                double mouseX = event.getScreenX();
-                double mouseY = event.getScreenY();
-
-                if (mouseX < infoStage.getX() || mouseX > infoStage.getX() + infoStage.getWidth()
-                        || mouseY < infoStage.getY() || mouseY > infoStage.getY() + infoStage.getHeight()) {
-                    infoStage.close();
-                }
-            };
+            EventHandler<MouseEvent> eventHandler = MainController.getHidePopupEventHandler(popup);
 
             // Add the EventFilter to the owner's scene
-            owner.getScene().addEventFilter(MouseEvent.MOUSE_PRESSED, eventFilter);
+            owner.getScene().removeEventFilter(MouseEvent.MOUSE_PRESSED, eventHandler);
+            owner.getScene().addEventFilter(MouseEvent.MOUSE_PRESSED, eventHandler);
 
             // Remove the EventFilter when the infoStage is closed
-            infoStage.setOnHidden(event -> owner.getScene().removeEventFilter(MouseEvent.MOUSE_PRESSED, eventFilter));
+            popup.setOnHidden(event -> owner.getScene().removeEventFilter(MouseEvent.MOUSE_PRESSED, eventHandler));
 
-            infoStage.show();
+            popup.show(owner, x, y);
         } catch (IOException e) {
             e.printStackTrace();
         }

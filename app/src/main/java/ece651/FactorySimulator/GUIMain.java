@@ -23,12 +23,8 @@ public class GUIMain extends Application {
 
         // Display the main form
         Scene scene = new Scene(root, 1280, 720);
-        scene.getStylesheets().add(getClass().getResource("/ui/frmMain.css").toExternalForm());
-        scene.getStylesheets().add(getClass().getResource("/ui/ucLogPanel.css").toExternalForm());
-        scene.getStylesheets().add(getClass().getResource("/ui/ucBoard.css").toExternalForm());
-        scene.getStylesheets().add(getClass().getResource("/ui/ucBuildingTile.css").toExternalForm());
-        scene.getStylesheets().add(getClass().getResource("/ui/ucRoadTile.css").toExternalForm());
         scene.getStylesheets().add(getClass().getResource("/ui/common.css").toExternalForm());
+        scene.getStylesheets().add(getClass().getResource("/ui/ucLogPanel.css").toExternalForm());  // Popup panel is in the root node, need to be globally applied
         scene.getStylesheets().add(getClass().getResource("/ui/frmPopupMenu.css").toExternalForm());
         primaryStage.setTitle("Factory Simulator - ECE 651 Group 7");
         primaryStage.setScene(scene);

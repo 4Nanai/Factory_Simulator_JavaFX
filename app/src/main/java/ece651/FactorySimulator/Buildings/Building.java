@@ -130,9 +130,16 @@ public class Building implements ISteppable, IPlaceable {
         return new Coordinate(this.row, this.column);
     }
 
-    @JsonIgnore
     public void setName(String name) {
         this.name = name;
+    }
+
+    @JsonIgnore
+    public void updateBuildingName(String name) {
+        // Update the name of the building in the data
+        data.getBuildingMap().remove(this.name);
+        this.setName(name);
+        data.getBuildingMap().put(this.name, this);
     }
 
     @JsonIgnore

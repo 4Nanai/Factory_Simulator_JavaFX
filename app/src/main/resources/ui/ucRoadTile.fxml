@@ -2,11 +2,15 @@
 
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.text.*?>
+<?import java.lang.String?>
 <StackPane fx:id="rootPane" styleClass="road-block"
            xmlns="http://javafx.com/javafx"
            xmlns:fx="http://javafx.com/fxml"
            fx:controller="ece651.FactorySimulator.GUI.Controllers.RoadTileController">
-    <AnchorPane fx:id="anchorPane" styleClass="anchor-container">
+    <stylesheets>
+        <String fx:value="/ui/ucRoadTile.css"/>
+    </stylesheets>
+    <AnchorPane styleClass="anchor-container">
         <!-- Top edge indicators -->
         <VBox spacing="1" alignment="CENTER" styleClass="direction-container, top-container"
               AnchorPane.topAnchor="2.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0">
