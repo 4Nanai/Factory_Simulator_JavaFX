@@ -685,27 +685,29 @@ public class MainController {
     private void showPopupMenu(double x, double y, Coordinate coord) {
         ContextMenu contextMenu = new ContextMenu();
         IPlaceable placeableAt = data.getSimulationBoard().getPlaceableAt(coord);
-        MenuItem infoItem = getBuildingInfoItem(x, y, placeableAt);
-        // Action item to change building properties
-        MenuItem propertyItem = getPropertyItem(coord, placeableAt);
-        MenuItem insightItem = getInsightItem(x, y, placeableAt);
-        MenuItem requestItem = getRequestItem(placeableAt);
-        MenuItem connectItem = getConnectRouteItem(placeableAt);
-        MenuItem removeRouteItem = getRemoveRouteItem(placeableAt);
-        requestItem.setDisable(!(placeableAt instanceof Factory));
+        if(placeableAt != null) {
+            MenuItem infoItem = getBuildingInfoItem(x, y, placeableAt);
+            // Action item to change building properties
+            MenuItem propertyItem = getPropertyItem(coord, placeableAt);
+            MenuItem insightItem = getInsightItem(x, y, placeableAt);
+            MenuItem requestItem = getRequestItem(placeableAt);
+            MenuItem connectItem = getConnectRouteItem(placeableAt);
+            MenuItem removeRouteItem = getRemoveRouteItem(placeableAt);
+            requestItem.setDisable(!(placeableAt instanceof Factory));
 
-        contextMenu.getItems().addAll(infoItem, propertyItem, insightItem, requestItem, connectItem, removeRouteItem);
+            contextMenu.getItems().addAll(infoItem, propertyItem, insightItem, requestItem, connectItem, removeRouteItem);
 
-        contextMenu.setAutoHide(true);
+            contextMenu.setAutoHide(true);
 
-        EventHandler<MouseEvent> mouseEventHandler = getHidePopupEventHandler(contextMenu);
+            EventHandler<MouseEvent> mouseEventHandler = getHidePopupEventHandler(contextMenu);
 
-        boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
-        contextMenu.setOnHidden(event -> {
-            boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
-        });
-        // Show the context menu
-        contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
+            boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+            contextMenu.setOnHidden(event -> {
+                boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+            });
+            // Show the context menu
+            contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
+        }
     }
 
     private MenuItem getBuildingInfoItem(double x, double y, IPlaceable placeableAt) {
