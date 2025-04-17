@@ -69,7 +69,6 @@ public class Factory extends Building{
      * @return a list of building names that can provide recipes
      */
     @Override
-    // TODO: Storage类中可能能够重用此方法
     public List<String> findUndocumentedBuildingsProvidingRecipes() {
         List<String> result = getType().getRecipesName().stream()
                 .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
@@ -145,5 +144,10 @@ public class Factory extends Building{
     @Override
     public int hashCode() {
         return Objects.hash(super.hashCode(), typeName);
+    }
+
+
+    public List<String> getIngredientsProvided() {
+        return data.getExactType(this.typeName).getRecipesName();
     }
 }

@@ -25,7 +25,6 @@ import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.UserRequest;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -381,6 +380,7 @@ public class MainController {
                     break;
                 }
                 data.getSequenceStepper().step();
+                TileInsightController.refreshContent();
             }
             syncNewEvents();
             if(!syncStepsReevaluateAvailability()) {
@@ -428,16 +428,17 @@ public class MainController {
     }
 
     private void onRequestClicked(ActionEvent event) {
-        Factory selectedBuilding = (Factory) data.getSimulationBoard().getPlaceableAt(boardPair.getController().getFirstHighlightedCoord());
-        List<String> recipes = data.getExactType(selectedBuilding.getTypeName()).getRecipesName();
-        RequestController.show(primaryStage, recipes, recipeName -> {
-            Recipe recipe = data.getExactRecipe(recipeName);
-            UserRequest request = new UserRequest(recipeName, selectedBuilding.getName(), recipe.getLatency(), data);
-            data.addUserRequestToPendingList(request);
-            log(LogPanelController.LogLevel.INFO, "Request added: " + recipeName + " to " + selectedBuilding.getName());
-            syncStepsReevaluateAvailability();
-            syncNewEvents();
-        });
+        if (data.getSimulationBoard().getPlaceableAt(boardPair.getController().getFirstHighlightedCoord()) instanceof Factory selectedBuilding) {
+            List<String> recipes = selectedBuilding.getIngredientsProvided();
+            RequestController.show(primaryStage, recipes, recipeName -> {
+                Recipe recipe = data.getExactRecipe(recipeName);
+                UserRequest request = new UserRequest(recipeName, selectedBuilding.getName(), recipe.getLatency(), data);
+                data.addUserRequestToPendingList(request);
+                log(LogPanelController.LogLevel.INFO, "Request added: " + recipeName + " to " + selectedBuilding.getName());
+                syncStepsReevaluateAvailability();
+                syncNewEvents();
+            });
+        }
     }
 
     private void onBuildingClicked(ActionEvent event) {
@@ -675,15 +676,31 @@ public class MainController {
         ContextMenu contextMenu = new ContextMenu();
 
         MenuItem infoItem = new MenuItem("Building Info");
+        IPlaceable placeableAt = data.getSimulationBoard().getPlaceableAt(coord);
         infoItem.setOnAction(e -> {
-            Building building = (Building) data.getSimulationBoard().getPlaceableAt(coord);
+            Building building = (Building) placeableAt;
             if (building != null) {
                 InfoWindowController.show(primaryStage, x, y, controller -> {
                     controller.setBuildingInfo(building);
                 });
             }
         });
-        infoItem.setDisable(!(data.getSimulationBoard().getPlaceableAt(coord) instanceof Building));
+        infoItem.setDisable(!(placeableAt instanceof Building));
+
+        MenuItem requestItem = new MenuItem("Request");
+        requestItem.setOnAction(e -> {
+            if (placeableAt instanceof Factory building) {
+                RequestController.show(primaryStage, building.getIngredientsProvided(), recipeName -> {
+                    Recipe recipe = data.getExactRecipe(recipeName);
+                    UserRequest request = new UserRequest(recipeName, building.getName(), recipe.getLatency(), data);
+                    data.addUserRequestToPendingList(request);
+                    log(LogPanelController.LogLevel.INFO, "Request added: " + recipeName + " to " + building.getName());
+                    syncStepsReevaluateAvailability();
+                    syncNewEvents();
+                });
+            }
+        });
+        requestItem.setDisable(!(placeableAt instanceof Factory));
 
         // Action item to change building properties
         MenuItem actionItem = new MenuItem("Properties");
@@ -691,9 +708,21 @@ public class MainController {
             setBuildingPolicy(coord);
             log(LogPanelController.LogLevel.INFO, "Change building settings at: " + coord);
         });
-        actionItem.setDisable(!(data.getSimulationBoard().getPlaceableAt(coord) instanceof Building));
+        actionItem.setDisable(!(placeableAt instanceof Building));
 
-        contextMenu.getItems().addAll(infoItem, actionItem);
+        MenuItem insightItem = new MenuItem("Working Status");
+        insightItem.setOnAction(e -> {
+            if (placeableAt instanceof Building building) {
+                TileInsightController.show(primaryStage, x, y, controller -> {
+                    controller.setBuildingInfo(building);
+                });
+            } else if (placeableAt instanceof IPassable passable) {
+
+            }
+        });
+        insightItem.setDisable(!(placeableAt instanceof Building || placeableAt instanceof IPassable));
+
+        contextMenu.getItems().addAll(infoItem, requestItem, actionItem, insightItem);
 
         contextMenu.setAutoHide(true);
 
@@ -707,6 +736,11 @@ public class MainController {
         contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
     }
 
+    /**
+     * Get the event handler to hide the popup menu when the mouse is clicked outside of it.
+     * @param contextMenu The context menu to hide.
+     * @return The event handler to hide the popup menu.
+     */
     public static EventHandler<MouseEvent> getHidePopupEventHandler(PopupWindow contextMenu) {
         return event -> {
             double mouseX = event.getScreenX();
@@ -719,6 +753,10 @@ public class MainController {
         };
     }
 
+    /**
+     * Called Popup window when a tile is right-clicked.
+     * @param event The event triggered by the right-click.
+     */
     private void onTileRightClicked(OnTileRightClicked event) {
         Coordinate coord = event.getContent().getCoord();
         if (coord != null) {

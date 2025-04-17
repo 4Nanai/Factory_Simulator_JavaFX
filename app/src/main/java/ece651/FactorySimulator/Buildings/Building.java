@@ -148,7 +148,6 @@ public class Building implements ISteppable, IPlaceable {
         this.column = coordinate.getColumn();
     }
 
-    // TODO: Storage类中可能需要重写此方法
     /**
      * Check if the building can provide the recipe.
      * @param recipeName the name of the recipe
@@ -292,8 +291,18 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     @JsonIgnore
+    public List<Integer> getPendingRequest() {
+        return List.copyOf(pendingRequest);
+    }
+
+    @JsonIgnore
     public List<Integer> getWaitingRequest() {
         return List.copyOf(waitingRequest);
+    }
+
+    @JsonIgnore
+    public List<Integer> getWorkingRequest() {
+        return List.copyOf(workingRequest);
     }
 
     /**

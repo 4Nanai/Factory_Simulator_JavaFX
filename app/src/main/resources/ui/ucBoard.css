@@ -1,12 +1,3 @@
-.board-scroll-pane {
-    -fx-background-color: #303030;
-    -fx-padding: 30;
-}
-
-.board-scroll-pane > .viewport {
-    -fx-background-color: #303030;
-}
-
 .board-grid {
     -fx-background-color: #303030;
     -fx-hgap: 2;

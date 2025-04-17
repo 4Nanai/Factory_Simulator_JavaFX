@@ -25,4 +25,9 @@ public class UserRequest extends Request {
     public String getSourceFactoryName() {
         return null;
     }
+
+    @Override
+    public String showInfo() {
+        return recipe + "(User Request)";
+    }
 }

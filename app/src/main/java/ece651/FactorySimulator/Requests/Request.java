@@ -91,6 +91,10 @@ public class Request {
         }
     }
 
+    public String showInfo() {
+        return recipe + "(" + targetFactory + " -> " + sourceFactory + ")";
+    }
+
     @Override
     public String toString() {
         return "Request " + uid + " : " + status + " (Created at " + createTime + ")";

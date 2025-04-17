@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.geometry.Insets?>
+<?import java.net.URL?>
+
+<BorderPane styleClass="border-pane-style" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="ece651.FactorySimulator.GUI.Controllers.TileInsightController">
+   <stylesheets>
+      <URL value="@infoWindow.css"/>
+   </stylesheets>
+   <center>
+      <VBox BorderPane.alignment="CENTER" spacing="15" maxWidth="350" styleClass="main-container">
+         <VBox spacing="8" styleClass="list-section">
+            <Label text="Pending List" styleClass="section-header"/>
+            <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="pendingScrollPane">
+               <VBox alignment="CENTER_LEFT" spacing="8" fx:id="pendingList" styleClass="list-container">
+               </VBox>
+            </ScrollPane>
+         </VBox>
+
+         <VBox spacing="8" styleClass="list-section">
+            <Label text="Waiting List" styleClass="section-header"/>
+            <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="waitingScrollPane">
+               <VBox alignment="CENTER_LEFT" spacing="8" fx:id="waitingList" styleClass="list-container">
+               </VBox>
+            </ScrollPane>
+         </VBox>
+
+         <VBox spacing="8" styleClass="list-section">
+            <Label text="Working List" styleClass="section-header"/>
+            <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="workingScrollPane">
+               <VBox alignment="CENTER_LEFT" spacing="8" fx:id="workingList" styleClass="list-container">
+               </VBox>
+            </ScrollPane>
+         </VBox>
+
+         <VBox spacing="8" styleClass="list-section">
+            <Label text="Resources List" styleClass="section-header"/>
+            <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="resourcesScrollPane">
+               <VBox alignment="CENTER_LEFT" spacing="8" fx:id="resourcesList" styleClass="list-container">
+               </VBox>
+            </ScrollPane>
+         </VBox>
+         <padding>
+            <Insets top="3" right="3" bottom="3" left="3" />
+         </padding>
+      </VBox>
+   </center>
+</BorderPane>

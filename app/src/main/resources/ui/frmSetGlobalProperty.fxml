@@ -57,7 +57,7 @@
                     <Label text="Steps per Auto Play Tick"/>
                 </HBox>
                 <HBox spacing="10.0" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
-                    <Spinner fx:id="stepsPerAutoPlayTickSpinner"/>
+                    <Spinner fx:id="stepsPerAutoPlayTickSpinner" editable="true"/>
                 </HBox>
             </HBox>
         </VBox>

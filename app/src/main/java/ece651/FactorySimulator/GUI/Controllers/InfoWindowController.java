@@ -32,8 +32,6 @@ public class InfoWindowController {
     @FXML
     private Label buildingType;
 
-    private Consumer<InfoWindowController> contentCallback;
-
     public void setBuildingInfo(Building building) {
         this.buildingName.setText(building.getName());
         this.buildingType.setText(building.getBuildingType());
@@ -155,8 +153,7 @@ public class InfoWindowController {
         return info;
     }
 
-    public void setContentCallback(Consumer<InfoWindowController> callback) {
-        this.contentCallback = callback;
+    private void setContentCallback(Consumer<InfoWindowController> callback) {
         if (callback != null) {
             callback.accept(this);
         }

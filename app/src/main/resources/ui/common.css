@@ -55,6 +55,15 @@
     -fx-border-color: #4a86e8;
 }
 
+.board-scroll-pane {
+    -fx-background-color: #303030;
+    -fx-padding: 30;
+}
+
+.board-scroll-pane > .viewport {
+    -fx-background-color: #303030;
+}
+
 .scroll-bar {
     -fx-background-color: transparent;
     -fx-pref-width: 12;
