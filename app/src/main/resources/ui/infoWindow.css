@@ -8,7 +8,7 @@
     -fx-border-radius: 10;
     -fx-background-insets: 1;
     -fx-border-insets: 1;
-    -fx-effect: dropshadow(gaussian, rgba(255, 255, 255, 0.3), 10, 0.5, 0, 0);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.3), 10, 0.5, 0, 0);
 }
 
 .label {
@@ -86,8 +86,6 @@
     -fx-border-width: 1;
     -fx-border-radius: 5;
     -fx-padding: 8;
-    -fx-wrap-text: true;
-    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 1);
 }
 
 /* 资源名称样式 */
@@ -100,4 +98,47 @@
 .resource-amount {
     -fx-text-fill: #4CAF50;
     -fx-font-weight: bold;
+}
+
+/* 请求状态标签的基本样式 */
+.request-status {
+    -fx-padding: 2px 3px;
+    -fx-background-radius: 10px;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-alignment: center;
+    -fx-min-width: 80px;
+    -fx-max-width: 100px;
+}
+
+/* PENDING状态 - 蓝色 */
+.request-status-pending {
+    -fx-background-color: #2196F3; /* 蓝色 */
+}
+
+/* WAITING状态 - 橙色 */
+.request-status-waiting {
+    -fx-background-color: #FF9800; /* 橙色 */
+}
+
+/* READY状态 - 紫色 */
+.request-status-ready {
+    -fx-background-color: #9C27B0; /* 紫色 */
+}
+
+/* WORKING状态 - 黄色 */
+.request-status-working {
+    -fx-background-color: #FFC107; /* 黄色 */
+    -fx-text-fill: #333; /* 深色文字，增加对比度 */
+}
+
+/* COMPLETED状态 - 绿色 */
+.request-status-completed {
+    -fx-background-color: #4CAF50; /* 绿色 */
+}
+
+/* DELIVERED状态 - 深绿色 */
+.request-status-delivered {
+    -fx-background-color: #00796B; /* 深绿色 */
 }

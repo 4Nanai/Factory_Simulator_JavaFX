@@ -17,7 +17,6 @@
             <Label text="Pending List" styleClass="section-header"/>
             <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="pendingScrollPane">
                <VBox alignment="CENTER_LEFT" spacing="8" fx:id="pendingList" styleClass="list-container">
-                  <Label text="None" styleClass="empty-list-label"/>
                </VBox>
             </ScrollPane>
          </VBox>
@@ -26,7 +25,6 @@
             <Label text="Waiting List" styleClass="section-header"/>
             <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="waitingScrollPane">
                <VBox alignment="CENTER_LEFT" spacing="8" fx:id="waitingList" styleClass="list-container">
-                  <Label text="None" styleClass="empty-list-label"/>
                </VBox>
             </ScrollPane>
          </VBox>
@@ -35,7 +33,6 @@
             <Label text="Working List" styleClass="section-header"/>
             <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="workingScrollPane">
                <VBox alignment="CENTER_LEFT" spacing="8" fx:id="workingList" styleClass="list-container">
-                  <Label text="None" styleClass="empty-list-label"/>
                </VBox>
             </ScrollPane>
          </VBox>
@@ -44,7 +41,6 @@
             <Label text="Resources List" styleClass="section-header"/>
             <ScrollPane fitToWidth="true" styleClass="custom-scroll-pane" fx:id="resourcesScrollPane">
                <VBox alignment="CENTER_LEFT" spacing="8" fx:id="resourcesList" styleClass="list-container">
-                  <Label text="None" styleClass="empty-list-label"/>
                </VBox>
             </ScrollPane>
          </VBox>

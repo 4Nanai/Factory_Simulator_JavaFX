@@ -25,7 +25,6 @@ import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.UserRequest;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
@@ -381,6 +380,7 @@ public class MainController {
                     break;
                 }
                 data.getSequenceStepper().step();
+                TileInsightController.refreshContent();
             }
             syncNewEvents();
             if(!syncStepsReevaluateAvailability()) {
@@ -428,16 +428,17 @@ public class MainController {
     }
 
     private void onRequestClicked(ActionEvent event) {
-        Factory selectedBuilding = (Factory) data.getSimulationBoard().getPlaceableAt(boardPair.getController().getFirstHighlightedCoord());
-        List<String> recipes = data.getExactType(selectedBuilding.getTypeName()).getRecipesName();
-        RequestController.show(primaryStage, recipes, recipeName -> {
-            Recipe recipe = data.getExactRecipe(recipeName);
-            UserRequest request = new UserRequest(recipeName, selectedBuilding.getName(), recipe.getLatency(), data);
-            data.addUserRequestToPendingList(request);
-            log(LogPanelController.LogLevel.INFO, "Request added: " + recipeName + " to " + selectedBuilding.getName());
-            syncStepsReevaluateAvailability();
-            syncNewEvents();
-        });
+        if (data.getSimulationBoard().getPlaceableAt(boardPair.getController().getFirstHighlightedCoord()) instanceof Factory selectedBuilding) {
+            List<String> recipes = data.getExactType(selectedBuilding.getTypeName()).getRecipesName();
+            RequestController.show(primaryStage, recipes, recipeName -> {
+                Recipe recipe = data.getExactRecipe(recipeName);
+                UserRequest request = new UserRequest(recipeName, selectedBuilding.getName(), recipe.getLatency(), data);
+                data.addUserRequestToPendingList(request);
+                log(LogPanelController.LogLevel.INFO, "Request added: " + recipeName + " to " + selectedBuilding.getName());
+                syncStepsReevaluateAvailability();
+                syncNewEvents();
+            });
+        }
     }
 
     private void onBuildingClicked(ActionEvent event) {
@@ -720,6 +721,11 @@ public class MainController {
         contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
     }
 
+    /**
+     * Get the event handler to hide the popup menu when the mouse is clicked outside of it.
+     * @param contextMenu The context menu to hide.
+     * @return The event handler to hide the popup menu.
+     */
     public static EventHandler<MouseEvent> getHidePopupEventHandler(PopupWindow contextMenu) {
         return event -> {
             double mouseX = event.getScreenX();
