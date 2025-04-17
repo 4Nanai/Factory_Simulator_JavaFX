@@ -12,7 +12,7 @@
 <?import java.net.URL?>
 <BorderPane
         xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-        fx:controller="ece651.FactorySimulator.GUI.Controllers.SelectSourceBuildingController"
+        fx:controller="ece651.FactorySimulator.GUI.Controllers.SelectConnectBuildingController"
         styleClass="dialog-pane">
     <stylesheets>
         <URL value="@frmSelectionWindow.css"/>

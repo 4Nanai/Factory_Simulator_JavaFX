@@ -5,35 +5,37 @@ import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.List;
 
-public class PathDeconstructor {
-    public static boolean deleteConnection(SimulationBoard board, Building src, Building dest) {
+public class PathDisconnector {
+    public static List<Path> deleteConnection(SimulationBoard board, Building src, Building dest) {
         if (src == null || dest == null || board == null) {
-            return false;
+            return List.of();
         }
         Coordinate srcCoordinate = src.getCoordinate();
         Coordinate destCoordinate = dest.getCoordinate();
         if (srcCoordinate == null || destCoordinate == null) {
-            return false;
+            return List.of();
         }
         if (srcCoordinate.equals(destCoordinate)) {
-            return false;
+            return List.of();
         }
-        List<Path> toDelete = new ArrayList<>();
-        for (Path path : board.getPaths()) {
+        List<Path> allPaths = board.getPaths();
+        List<Path> deletePaths = new ArrayList<>();
+        Iterator<Path> iterator = allPaths.iterator();
+        while (iterator.hasNext()) {
+            Path path = iterator.next();
             if (path.getStartPoint().equals(srcCoordinate)
-            && path.getEndPoint().equals(destCoordinate)) {
-                toDelete.add(path);
+                    && path.getEndPoint().equals(destCoordinate)) {
+                deleteConnectionInBoard(board, path);
+                deletePaths.add(path);
+                iterator.remove();
             }
-        }
-        for(Path path : toDelete) {
-            deleteConnectionInBoard(board, path);
-            board.getPaths().remove(path);
         }
         board.updateConnection();
         dest.removeSource(src);
-        return true;
+        return deletePaths;
     }
 
     private static void deleteConnectionInBoard(SimulationBoard board, Path path) {

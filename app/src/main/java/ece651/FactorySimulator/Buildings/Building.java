@@ -192,7 +192,7 @@ public class Building implements ISteppable, IPlaceable {
      */
     @JsonIgnore
     public List<String> getSourceConnected() {
-        return getSourcesName().stream().filter(name -> isSourceConnected(name)).toList();
+        return getSourcesName().stream().filter(this::isSourceConnected).toList();
     }
 
     /**
