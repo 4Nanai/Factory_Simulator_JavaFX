@@ -2,8 +2,13 @@ package ece651.FactorySimulator.Board.Algorithm;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
+import ece651.FactorySimulator.Board.PathFinder;
 import ece651.FactorySimulator.Board.Routes.IPassable;
+import ece651.FactorySimulator.Board.Routes.Route;
 import ece651.FactorySimulator.Board.SimulationBoard;
+
+import java.util.List;
+import java.util.Map;
 
 public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvider{
 
@@ -33,6 +38,39 @@ public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvid
         return new Coordinate(board.getHeight() - 1, board.getWidth() - 1);
     }
 
+    private int pathHoppingCostHelper(Coordinate from, IPassable passable_target, Coordinate dir){
+        // Not path hopping if from isn't route
+        if (board.getPlaceableAt(from)==null||!board.getPlaceableAt(from).isPassable()){
+            return 0;
+        }
+        // actual check for path hopping
+        if (passable_target instanceof Route route) {
+            switch (dir.toString()) {
+                case "(0, 1)":
+                    if (!route.getRouteDirection().isWEST_IN()) {
+                        return 1;
+                    }
+                    break;
+                case "(1, 0)":
+                    if (!route.getRouteDirection().isNORTH_IN()) {
+                        return 1;
+                    }
+                    break;
+                case "(0, -1)":
+                    if (!route.getRouteDirection().isEAST_IN()) {
+                        return 1;
+                    }
+                    break;
+                default: //(-1,0) I am making this default to prevent unreachable code
+                    if (!route.getRouteDirection().isSOUTH_IN()) {
+                        return 1;
+                    }
+                    break;
+            }
+        }
+        return 0;
+    }
+
     @Override
     public int getCost(Coordinate from, Coordinate to) {
         Coordinate dir = to.subtract(from);
@@ -56,7 +94,8 @@ public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvid
         // cast to passable
         IPassable passable_target = target.getPassable();
         if (passable_target.canBeConnected(from)){
-            return 0;
+            // Penalize path-hopping with 1 otherwise reward reuse of route
+            return pathHoppingCostHelper(from, passable_target, dir);
         }
         else {
             return Integer.MAX_VALUE;
