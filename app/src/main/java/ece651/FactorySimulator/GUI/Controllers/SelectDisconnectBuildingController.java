@@ -5,7 +5,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
-import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -14,19 +13,15 @@ import java.io.IOException;
 import java.util.List;
 import java.util.function.Consumer;
 
-public class SelectSourceBuildingController {
-
-    @FXML
-    private ChoiceBox<String> sourceNameChoiceBox;
-
-    @FXML
-    private CheckBox autoRoutingCheckBox;
-
+public class SelectDisconnectBuildingController {
     @FXML
     private Button okButton;
 
     @FXML
     private Button cancelButton;
+
+    @FXML
+    private ChoiceBox<String> sourceNameChoiceBox;
 
     @FXML
     private Stage dialogStage;
@@ -35,9 +30,7 @@ public class SelectSourceBuildingController {
 
     private Consumer<String> sourceNameCallback;
 
-    private Consumer<Boolean> autoRoutingCallback;
-
-    public SelectSourceBuildingController(List<String> availableSourceNames) {
+    public SelectDisconnectBuildingController(List<String> availableSourceNames) {
         this.availableSourceNames = availableSourceNames;
     }
 
@@ -52,30 +45,21 @@ public class SelectSourceBuildingController {
             if (sourceNameCallback != null) {
                 sourceNameCallback.accept(sourceNameChoiceBox.getValue());
             }
-            if (autoRoutingCallback != null) {
-                autoRoutingCallback.accept(autoRoutingCheckBox.isSelected());
-            }
             dialogStage.close();
         });
 
         cancelButton.setOnAction(event -> dialogStage.close());
     }
 
-    public static void show(Window owner,
-                            List<String> availableSourceNames,
-                            Consumer<String> sourceNameCallback,
-                            Consumer<Boolean> autoRoutingCallback) {
+    public static void show (Window owner, List<String> sourceBuildingNames, Consumer<String> sourceNameCallBack) {
         try {
-            FXMLLoader loader = new FXMLLoader(SelectSourceBuildingController.class.getResource("/ui/frmSelectSourceBuilding.fxml"));
-            loader.setControllerFactory(param -> new SelectSourceBuildingController(availableSourceNames));
+            FXMLLoader loader = new FXMLLoader(SelectDisconnectBuildingController.class.getResource("/ui/frmSelectDisconnectBuilding.fxml"));
+            loader.setControllerFactory(param -> new SelectDisconnectBuildingController(sourceBuildingNames));
             Scene scene = new Scene(loader.load());
-            scene.getStylesheets().add(
-                    SelectSourceBuildingController.class.getResource("/ui/common.css").toExternalForm());
-            SelectSourceBuildingController controller = loader.getController();
-            controller.sourceNameCallback = sourceNameCallback;
-            controller.autoRoutingCallback = autoRoutingCallback;
+            SelectDisconnectBuildingController controller = loader.getController();
+            controller.sourceNameCallback = sourceNameCallBack;
 
-            Stage dialogStage = Utils.createModalDialog(owner, scene, "Set source building");
+            Stage dialogStage = Utils.createModalDialog(owner, scene, "Set building to disconnect");
             controller.dialogStage = dialogStage;
             dialogStage.showAndWait();
         } catch (IOException ignored) {}

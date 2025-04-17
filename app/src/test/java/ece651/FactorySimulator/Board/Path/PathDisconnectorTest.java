@@ -14,7 +14,7 @@ import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-class PathDeconstructorTest {
+class PathDisconnectorTest {
     private FactorySimulationData data;
     private SimulationBoard board;
     @BeforeEach
@@ -29,7 +29,7 @@ class PathDeconstructorTest {
         Building D = data.getExactBuilding("D");
         Building Hi = data.getExactBuilding("Hi");
         assertTrue(D.isSourceConnected(Hi));
-        assertTrue(PathDeconstructor.deleteConnection(board, Hi, D));
+        assertTrue(PathDisconnector.deleteConnection(board, Hi, D).isEmpty());
         assertFalse(D.isSourceConnected(Hi));
         data.saveJsonToFile(TestUtility.doors1_with_route_after_delete_connection);
         assertThrows(IllegalArgumentException.class, () -> PathFinder.findShortestPath(board, Hi.getCoordinate(), D.getCoordinate()));
@@ -42,11 +42,11 @@ class PathDeconstructorTest {
 
     @Test
     void testReturnFalse() {
-        assertFalse(PathDeconstructor.deleteConnection(null, new Building(), new Building()));
-        assertFalse(PathDeconstructor.deleteConnection(board, null, new Building()));
-        assertFalse(PathDeconstructor.deleteConnection(board, new Building(), null));
-        assertFalse(PathDeconstructor.deleteConnection(board, new Building(), data.getExactBuilding("D")));
-        assertFalse(PathDeconstructor.deleteConnection(board, data.getExactBuilding("D"), new Building()));
-        assertFalse(PathDeconstructor.deleteConnection(board, data.getExactBuilding("D"), data.getExactBuilding("D")));
+        assertFalse(PathDisconnector.deleteConnection(null, new Building(), new Building()).isEmpty());
+        assertFalse(PathDisconnector.deleteConnection(board, null, new Building()).isEmpty());
+        assertFalse(PathDisconnector.deleteConnection(board, new Building(), null).isEmpty());
+        assertFalse(PathDisconnector.deleteConnection(board, new Building(), data.getExactBuilding("D")).isEmpty());
+        assertFalse(PathDisconnector.deleteConnection(board, data.getExactBuilding("D"), new Building()).isEmpty());
+        assertFalse(PathDisconnector.deleteConnection(board, data.getExactBuilding("D"), data.getExactBuilding("D")).isEmpty());
     }
 }

@@ -10,7 +10,6 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.control.ContextMenu;
-import javafx.scene.control.MenuItem;
 import javafx.scene.control.ScrollPane;
 import javafx.scene.input.MouseButton;
 import javafx.scene.input.MouseEvent;
@@ -133,12 +132,7 @@ public class BoardController {
             return false;
         }
 
-        // Remove the existing tile
-        ControlPairs<? extends BaseTileController> existingTile = tileMap.remove(coord);
-        if (existingTile != null) {
-            boardGrid.getChildren().remove(existingTile.getNode());
-            existingTile.getNode().setOnMouseClicked(null);
-        }
+        removeAt(coord);
 
         Node newNode;
         if (controlPair == null) {
@@ -169,6 +163,19 @@ public class BoardController {
         setHighlight(coord, highlightedCoords.contains(coord));
 
         return true;
+    }
+
+    /**
+     * Removes the tile at the specified coordinate from the board.
+     * @param coord The coordinate of the tile to remove.
+     */
+    public void removeAt(Coordinate coord) {
+        // Remove the existing tile
+        ControlPairs<? extends BaseTileController> existingTile = tileMap.remove(coord);
+        if (existingTile != null) {
+            boardGrid.getChildren().remove(existingTile.getNode());
+            existingTile.getNode().setOnMouseClicked(null);
+        }
     }
 
     @SuppressWarnings("unchecked")

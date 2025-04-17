@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.Path.Path;
+import ece651.FactorySimulator.Board.Path.PathDisconnector;
 import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.DataBuilder;
@@ -198,6 +199,8 @@ public class MainController {
             ControlPairs<RoadTileController> roadTile = RoadTileController.createInstance();
             roadTile.getController().setRouteDirection(((IPassable) item).getRouteDirection());
             boardController.putAt(coord, roadTile);
+        } else if (item == null) {
+            boardController.removeAt(coord);
         }
     }
 
@@ -542,12 +545,14 @@ public class MainController {
         AtomicReference<String> sourceBuildingName = new AtomicReference<>();
         AtomicBoolean autoRouting = new AtomicBoolean(true);
         if (selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building) {
-            SelectSourceBuildingController.show(primaryStage,
+            SelectConnectBuildingController.show(primaryStage,
                     building.findUnconnectedSource(),
                     sourceBuildingName::set,
                     autoRouting::set);
             if (sourceBuildingName.get() != null) {
-                Building sourceBuilding = data.getBuildingMap().get(sourceBuildingName.get());
+                Building sourceBuilding = data.getExactBuilding(sourceBuildingName.get());
+                // Add source building to the target building
+                building.addSourceToFactory(sourceBuildingName.get());
                 if (autoRouting.get()) {
                     AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
                     Path path = pathfinder.astar(sourceBuilding.getCoordinate(), building.getCoordinate());
@@ -757,9 +762,18 @@ public class MainController {
         MenuItem removeRouteItem = new MenuItem("Remove Connection");
         AtomicReference<String> sourceBuildingName = new AtomicReference<>();
         removeRouteItem.setOnAction(e -> {
-            if (placeable instanceof Building building) {
-                SelectDisconnectedBuildingController.show(primaryStage, building.getSourceConnected(), sourceBuildingName::set);
+            if (placeable instanceof Building dest) {
+                SelectDisconnectBuildingController.show(primaryStage, dest.getSourceConnected(), sourceBuildingName::set);
                 // TODO: complete this
+                if (sourceBuildingName.get() != null) {
+                    Building src = data.getExactBuilding(sourceBuildingName.get());
+                    List<Path> deletePaths = PathDisconnector.deleteConnection(data.getSimulationBoard(), src, dest);
+                    for (Path path : deletePaths) {
+                        syncPathToUIBoard(path);
+                    }
+                    log(LogPanelController.LogLevel.INFO, "Removed " + deletePaths.size() + " connection(s) from " + src.getName() + " to " + dest.getName());
+                    syncStepsReevaluateAvailability();
+                }
             }
         });
         return removeRouteItem;
