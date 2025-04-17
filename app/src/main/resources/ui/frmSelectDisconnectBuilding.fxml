@@ -11,6 +11,7 @@
         fx:controller="ece651.FactorySimulator.GUI.Controllers.SelectDisconnectBuildingController"
         styleClass="dialog-pane">
     <stylesheets>
+        <URL value="@common.css"/>
         <URL value="@frmSelectionWindow.css"/>
     </stylesheets>
     <bottom>

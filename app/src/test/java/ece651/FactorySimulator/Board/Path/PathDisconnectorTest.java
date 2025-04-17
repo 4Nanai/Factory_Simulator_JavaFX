@@ -29,7 +29,7 @@ class PathDisconnectorTest {
         Building D = data.getExactBuilding("D");
         Building Hi = data.getExactBuilding("Hi");
         assertTrue(D.isSourceConnected(Hi));
-        assertTrue(PathDisconnector.deleteConnection(board, Hi, D).isEmpty());
+        assertFalse(PathDisconnector.deleteConnection(board, Hi, D).isEmpty());
         assertFalse(D.isSourceConnected(Hi));
         data.saveJsonToFile(TestUtility.doors1_with_route_after_delete_connection);
         assertThrows(IllegalArgumentException.class, () -> PathFinder.findShortestPath(board, Hi.getCoordinate(), D.getCoordinate()));
@@ -42,11 +42,11 @@ class PathDisconnectorTest {
 
     @Test
     void testReturnFalse() {
-        assertFalse(PathDisconnector.deleteConnection(null, new Building(), new Building()).isEmpty());
-        assertFalse(PathDisconnector.deleteConnection(board, null, new Building()).isEmpty());
-        assertFalse(PathDisconnector.deleteConnection(board, new Building(), null).isEmpty());
-        assertFalse(PathDisconnector.deleteConnection(board, new Building(), data.getExactBuilding("D")).isEmpty());
-        assertFalse(PathDisconnector.deleteConnection(board, data.getExactBuilding("D"), new Building()).isEmpty());
-        assertFalse(PathDisconnector.deleteConnection(board, data.getExactBuilding("D"), data.getExactBuilding("D")).isEmpty());
+        assertTrue(PathDisconnector.deleteConnection(null, new Building(), new Building()).isEmpty());
+        assertTrue(PathDisconnector.deleteConnection(board, null, new Building()).isEmpty());
+        assertTrue(PathDisconnector.deleteConnection(board, new Building(), null).isEmpty());
+        assertTrue(PathDisconnector.deleteConnection(board, new Building(), data.getExactBuilding("D")).isEmpty());
+        assertTrue(PathDisconnector.deleteConnection(board, data.getExactBuilding("D"), new Building()).isEmpty());
+        assertTrue(PathDisconnector.deleteConnection(board, data.getExactBuilding("D"), data.getExactBuilding("D")).isEmpty());
     }
 }

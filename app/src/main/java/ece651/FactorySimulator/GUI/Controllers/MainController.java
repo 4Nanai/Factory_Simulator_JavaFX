@@ -560,7 +560,7 @@ public class MainController {
                     syncPathToUIBoard(path);
                     log(LogPanelController.LogLevel.INFO, "Auto-routed " + sourceBuildingName.get() + " to " + building.getName());
                     if (!isRoutingMode) {
-                        enableRoutingButton(selectedCoord);
+                        syncRoutingButton(selectedCoord);
                     }
                     updateHint("Ready");
                     syncStepsReevaluateAvailability();
@@ -640,7 +640,7 @@ public class MainController {
         if (!isRoutingMode) {
             enableRequestButton(selectedCoord);
             enableBuildingButton(selectedCoord);
-            enableRoutingButton(selectedCoord);
+            syncRoutingButton(selectedCoord);
         }
     }
 
@@ -658,7 +658,7 @@ public class MainController {
         btnBuilding.setDisable(!(hasBuildableTypes && isEmptyCoord));
     }
 
-    private void enableRoutingButton(Coordinate selectedCoord) {
+    private void syncRoutingButton(Coordinate selectedCoord) {
         // Routing enable: selected coord is a building, and has at least one source to connect
         boolean canRoutingToBuilding = data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building && !building.findUnconnectedSource().isEmpty();
         btnRouting.setDisable(!canRoutingToBuilding);
@@ -773,9 +773,11 @@ public class MainController {
                     }
                     log(LogPanelController.LogLevel.INFO, "Removed " + deletePaths.size() + " connection(s) from " + src.getName() + " to " + dest.getName());
                     syncStepsReevaluateAvailability();
+                    syncRoutingButton(dest.getCoordinate());
                 }
             }
         });
+        removeRouteItem.setDisable(!(placeable instanceof Building building && !building.getSourceConnected().isEmpty()));
         return removeRouteItem;
     }
 
