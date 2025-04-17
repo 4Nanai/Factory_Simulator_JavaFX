@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.Path.Path;
+import ece651.FactorySimulator.Board.Path.PathDeconstructor;
 import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.DataBuilder;
@@ -177,7 +178,7 @@ public class MainController {
         setBoardNode(boardPair.getNode());
         setupPercentageBasedSizing();
 
-        initEntireBoard();
+        syncEntireBoard();
 
         boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
         boardPair.getController().addOnBorderClickedHandler(this::onBoardBorderClicked);
@@ -209,7 +210,7 @@ public class MainController {
         syncModelBoardToUIBoard(path.getEndPoint());
     }
 
-    private void initEntireBoard() {
+    private void syncEntireBoard() {
         boardPair.getController().resetBoard();
         for (Coordinate coord : data.getSimulationBoard().getPlaceableMap().keySet()) {
             syncModelBoardToUIBoard(coord);
@@ -293,7 +294,7 @@ public class MainController {
                 btnStep.setDisable(true);
                 btnStepMultiple.setDisable(true);
                 btnFinish.setDisable(true);
-                updateHint("Building " + b.getName() + " should be connected to a source.");
+                updateHint("Building " + b.getName() + " misses connection(s)");
                 return false;
             }
         }
@@ -544,6 +545,7 @@ public class MainController {
         if (selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building) {
             SelectSourceBuildingController.show(primaryStage,
                     building.findUnconnectedSource(),
+                    true,
                     sourceBuildingName::set,
                     autoRouting::set);
             if (sourceBuildingName.get() != null) {
@@ -758,10 +760,21 @@ public class MainController {
         AtomicReference<String> sourceBuildingName = new AtomicReference<>();
         removeRouteItem.setOnAction(e -> {
             if (placeable instanceof Building building) {
-                SelectDisconnectedBuildingController.show(primaryStage, building.getSourceConnected(), sourceBuildingName::set);
-                // TODO: complete this
+                SelectSourceBuildingController.show(primaryStage,
+                        building.getSourceConnected(),
+                        false,
+                        sourceBuildingName::set,
+                        null
+                );
+                if(sourceBuildingName.get() != null) {
+                    Building sourceBuilding = data.getExactBuilding(sourceBuildingName.get());
+                    PathDeconstructor.deleteConnection(data.getSimulationBoard(), sourceBuilding, building);
+                    syncEntireBoard();
+                    syncStepsReevaluateAvailability();
+                }
             }
         });
+        removeRouteItem.setDisable(!(placeable instanceof Building building && !building.getSourceConnected().isEmpty()));
         return removeRouteItem;
     }
 
