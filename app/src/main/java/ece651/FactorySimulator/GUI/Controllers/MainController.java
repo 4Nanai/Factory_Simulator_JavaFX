@@ -674,9 +674,31 @@ public class MainController {
      */
     private void showPopupMenu(double x, double y, Coordinate coord) {
         ContextMenu contextMenu = new ContextMenu();
-
-        MenuItem infoItem = new MenuItem("Building Info");
         IPlaceable placeableAt = data.getSimulationBoard().getPlaceableAt(coord);
+        MenuItem infoItem = getBuildingInfoItem(x, y, placeableAt);
+        // Action item to change building properties
+        MenuItem propertyItem = getPropertyItem(coord, placeableAt);
+        MenuItem insightItem = getInsightItem(x, y, placeableAt);
+        MenuItem requestItem = getRequestItem(placeableAt);
+        MenuItem removeRouteItem = getRemoveRouteItem(placeableAt);
+        requestItem.setDisable(!(placeableAt instanceof Factory));
+
+        contextMenu.getItems().addAll(infoItem, propertyItem, insightItem, requestItem, removeRouteItem);
+
+        contextMenu.setAutoHide(true);
+
+        EventHandler<MouseEvent> mouseEventHandler = getHidePopupEventHandler(contextMenu);
+
+        boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+        contextMenu.setOnHidden(event -> {
+            boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+        });
+        // Show the context menu
+        contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
+    }
+
+    private MenuItem getBuildingInfoItem(double x, double y, IPlaceable placeableAt) {
+        MenuItem infoItem = new MenuItem("Building Info");
         infoItem.setOnAction(e -> {
             Building building = (Building) placeableAt;
             if (building != null) {
@@ -686,7 +708,20 @@ public class MainController {
             }
         });
         infoItem.setDisable(!(placeableAt instanceof Building));
+        return infoItem;
+    }
 
+    private MenuItem getPropertyItem(Coordinate coord, IPlaceable placeableAt) {
+        MenuItem actionItem = new MenuItem("Properties");
+        actionItem.setOnAction(e -> {
+            setBuildingPolicy(coord);
+            log(LogPanelController.LogLevel.INFO, "Change building settings at: " + coord);
+        });
+        actionItem.setDisable(!(placeableAt instanceof Building));
+        return actionItem;
+    }
+
+    private MenuItem getRequestItem(IPlaceable placeableAt) {
         MenuItem requestItem = new MenuItem("Request");
         requestItem.setOnAction(e -> {
             if (placeableAt instanceof Factory building) {
@@ -700,16 +735,10 @@ public class MainController {
                 });
             }
         });
-        requestItem.setDisable(!(placeableAt instanceof Factory));
+        return requestItem;
+    }
 
-        // Action item to change building properties
-        MenuItem actionItem = new MenuItem("Properties");
-        actionItem.setOnAction(e -> {
-            setBuildingPolicy(coord);
-            log(LogPanelController.LogLevel.INFO, "Change building settings at: " + coord);
-        });
-        actionItem.setDisable(!(placeableAt instanceof Building));
-
+    private MenuItem getInsightItem(double x, double y, IPlaceable placeableAt) {
         MenuItem insightItem = new MenuItem("Working Status");
         insightItem.setOnAction(e -> {
             if (placeableAt instanceof Building building) {
@@ -721,19 +750,19 @@ public class MainController {
             }
         });
         insightItem.setDisable(!(placeableAt instanceof Building || placeableAt instanceof IPassable));
+        return insightItem;
+    }
 
-        contextMenu.getItems().addAll(infoItem, requestItem, actionItem, insightItem);
-
-        contextMenu.setAutoHide(true);
-
-        EventHandler<MouseEvent> mouseEventHandler = getHidePopupEventHandler(contextMenu);
-
-        boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
-        contextMenu.setOnHidden(event -> {
-            boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+    private MenuItem getRemoveRouteItem(IPlaceable placeable) {
+        MenuItem removeRouteItem = new MenuItem("Remove Connection");
+        AtomicReference<String> sourceBuildingName = new AtomicReference<>();
+        removeRouteItem.setOnAction(e -> {
+            if (placeable instanceof Building building) {
+                SelectDisconnectedBuildingController.show(primaryStage, building.getSourceConnected(), sourceBuildingName::set);
+                // TODO: complete this
+            }
         });
-        // Show the context menu
-        contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
+        return removeRouteItem;
     }
 
     /**

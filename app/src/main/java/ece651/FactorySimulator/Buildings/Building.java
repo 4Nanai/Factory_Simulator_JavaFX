@@ -187,6 +187,15 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     /**
+     * Get the list of source building connected to current building
+     * @return list of source building
+     */
+    @JsonIgnore
+    public List<String> getSourceConnected() {
+        return getSourcesName().stream().filter(name -> isSourceConnected(name)).toList();
+    }
+
+    /**
      * Check if the building has already connected to at least one source
      * that can provide the recipe.
      *
