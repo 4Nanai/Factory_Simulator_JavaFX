@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class PathDeconstructor {
@@ -19,13 +20,16 @@ public class PathDeconstructor {
         if (srcCoordinate.equals(destCoordinate)) {
             return false;
         }
-        List<Path> allPaths = board.getPaths();
-        for (Path path : allPaths) {
+        List<Path> toDelete = new ArrayList<>();
+        for (Path path : board.getPaths()) {
             if (path.getStartPoint().equals(srcCoordinate)
             && path.getEndPoint().equals(destCoordinate)) {
-                deleteConnectionInBoard(board, path);
-                allPaths.remove(path);
+                toDelete.add(path);
             }
+        }
+        for(Path path : toDelete) {
+            deleteConnectionInBoard(board, path);
+            board.getPaths().remove(path);
         }
         board.updateConnection();
         dest.removeSource(src);
