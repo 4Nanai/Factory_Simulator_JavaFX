@@ -10,7 +10,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
-    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
@@ -39,7 +38,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
-    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
@@ -68,7 +66,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
-    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 0,
@@ -98,7 +95,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ 1 ],
     "working_request" : [ 0 ],
-    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : true,
     "current_time" : 2,
@@ -129,7 +125,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ 3 ],
     "working_request" : [ 2 ],
-    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : true,
     "current_time" : 2,
@@ -230,6 +225,7 @@
   "uid_generator" : {
     "uid" : 4
   },
+  "resource_pipeline" : [ ],
   "default_recipe_selection_policy" : {
     "type" : "DEFAULT",
     "actual_policy" : {

@@ -10,11 +10,7 @@
     "pending_request" : [ ],
     "waiting_request" : [ 0 ],
     "working_request" : [ ],
-    "resource_pipeline" : [ ],
-    "resources" : {
-      "hinge" : 2,
-      "wood" : 1
-    },
+    "resources" : { },
     "is_busy" : false,
     "current_time" : 5,
     "upstream_factories" : [ "W", "Hw1", "Hw2" ],
@@ -34,21 +30,16 @@
     }
   }, {
     "type" : "Hw",
-    "readyRequests" : {
-      "0" : "hinge"
-    },
+    "readyRequests" : { },
     "name" : "Hw1",
     "row" : 5,
     "column" : 5,
     "sources" : [ "M1", "M2" ],
     "pending_request" : [ ],
-    "waiting_request" : [ 6 ],
-    "working_request" : [ 2 ],
-    "resource_pipeline" : [ ],
-    "resources" : {
-      "metal" : 1
-    },
-    "is_busy" : true,
+    "waiting_request" : [ 2, 6 ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
     "current_time" : 5,
     "upstream_factories" : [ "M1" ],
     "request_selection_policy" : {
@@ -73,12 +64,9 @@
     "column" : 10,
     "sources" : [ "M1", "M2" ],
     "pending_request" : [ ],
-    "waiting_request" : [ ],
+    "waiting_request" : [ 4, 8 ],
     "working_request" : [ ],
-    "resource_pipeline" : [ ],
-    "resources" : {
-      "metal" : 0
-    },
+    "resources" : { },
     "is_busy" : false,
     "current_time" : 5,
     "upstream_factories" : [ "M2" ],
@@ -105,7 +93,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
-    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 1,
@@ -134,7 +121,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
-    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 2,
@@ -163,7 +149,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
-    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 2,
@@ -234,7 +219,15 @@
     "recipe" : "handle",
     "source" : "D",
     "target" : "Hw1",
-    "status" : "WORKING",
+    "status" : "WAITING",
+    "latency" : 5
+  }, {
+    "uid" : 4,
+    "create_time" : 0,
+    "recipe" : "hinge",
+    "source" : "D",
+    "target" : "Hw2",
+    "status" : "WAITING",
     "latency" : 1
   }, {
     "uid" : 6,
@@ -242,6 +235,14 @@
     "recipe" : "hinge",
     "source" : "D",
     "target" : "Hw1",
+    "status" : "WAITING",
+    "latency" : 1
+  }, {
+    "uid" : 8,
+    "create_time" : 0,
+    "recipe" : "hinge",
+    "source" : "D",
+    "target" : "Hw2",
     "status" : "WAITING",
     "latency" : 1
   } ],
@@ -253,6 +254,569 @@
   "uid_generator" : {
     "uid" : 10
   },
+  "resource_pipeline" : [ {
+    "path" : {
+      "start_point" : {
+        "row" : 15,
+        "column" : 15
+      },
+      "end_point" : {
+        "row" : 0,
+        "column" : 0
+      },
+      "path" : [ {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 9,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 9
+      }, {
+        "row" : 8,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 6,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 8
+      }, {
+        "row" : 4,
+        "column" : 8
+      }, {
+        "row" : 3,
+        "column" : 8
+      }, {
+        "row" : 2,
+        "column" : 8
+      }, {
+        "row" : 1,
+        "column" : 8
+      }, {
+        "row" : 0,
+        "column" : 8
+      }, {
+        "row" : 0,
+        "column" : 7
+      }, {
+        "row" : 0,
+        "column" : 6
+      }, {
+        "row" : 0,
+        "column" : 5
+      }, {
+        "row" : 0,
+        "column" : 4
+      }, {
+        "row" : 0,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 2
+      }, {
+        "row" : 0,
+        "column" : 1
+      } ],
+      "path_length" : 29
+    },
+    "length" : 29,
+    "latency" : 25,
+    "position" : {
+      "row" : 13,
+      "column" : 12
+    },
+    "destination" : "D",
+    "resource" : "wood",
+    "status" : "IN_PROGRESS",
+    "current_time" : 5
+  }, {
+    "path" : {
+      "start_point" : {
+        "row" : 20,
+        "column" : 20
+      },
+      "end_point" : {
+        "row" : 5,
+        "column" : 5
+      },
+      "path" : [ {
+        "row" : 19,
+        "column" : 20
+      }, {
+        "row" : 19,
+        "column" : 19
+      }, {
+        "row" : 19,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 17
+      }, {
+        "row" : 18,
+        "column" : 16
+      }, {
+        "row" : 17,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 15
+      }, {
+        "row" : 16,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 9,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 9
+      }, {
+        "row" : 8,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 6,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 7
+      }, {
+        "row" : 5,
+        "column" : 6
+      } ],
+      "path_length" : 29
+    },
+    "length" : 29,
+    "latency" : 25,
+    "position" : {
+      "row" : 18,
+      "column" : 17
+    },
+    "destination" : "Hw1",
+    "resource" : "metal",
+    "status" : "IN_PROGRESS",
+    "current_time" : 5
+  }, {
+    "path" : {
+      "start_point" : {
+        "row" : 25,
+        "column" : 25
+      },
+      "end_point" : {
+        "row" : 10,
+        "column" : 10
+      },
+      "path" : [ {
+        "row" : 25,
+        "column" : 24
+      }, {
+        "row" : 25,
+        "column" : 23
+      }, {
+        "row" : 25,
+        "column" : 22
+      }, {
+        "row" : 24,
+        "column" : 22
+      }, {
+        "row" : 23,
+        "column" : 22
+      }, {
+        "row" : 22,
+        "column" : 22
+      }, {
+        "row" : 21,
+        "column" : 22
+      }, {
+        "row" : 20,
+        "column" : 22
+      }, {
+        "row" : 19,
+        "column" : 22
+      }, {
+        "row" : 19,
+        "column" : 21
+      }, {
+        "row" : 19,
+        "column" : 20
+      }, {
+        "row" : 19,
+        "column" : 19
+      }, {
+        "row" : 19,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 17
+      }, {
+        "row" : 18,
+        "column" : 16
+      }, {
+        "row" : 17,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 15
+      }, {
+        "row" : 16,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 9,
+        "column" : 10
+      } ],
+      "path_length" : 31
+    },
+    "length" : 31,
+    "latency" : 27,
+    "position" : {
+      "row" : 23,
+      "column" : 22
+    },
+    "destination" : "Hw2",
+    "resource" : "metal",
+    "status" : "IN_PROGRESS",
+    "current_time" : 5
+  }, {
+    "path" : {
+      "start_point" : {
+        "row" : 20,
+        "column" : 20
+      },
+      "end_point" : {
+        "row" : 5,
+        "column" : 5
+      },
+      "path" : [ {
+        "row" : 19,
+        "column" : 20
+      }, {
+        "row" : 19,
+        "column" : 19
+      }, {
+        "row" : 19,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 17
+      }, {
+        "row" : 18,
+        "column" : 16
+      }, {
+        "row" : 17,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 15
+      }, {
+        "row" : 16,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 9,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 9
+      }, {
+        "row" : 8,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 6,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 7
+      }, {
+        "row" : 5,
+        "column" : 6
+      } ],
+      "path_length" : 29
+    },
+    "length" : 29,
+    "latency" : 26,
+    "position" : {
+      "row" : 18,
+      "column" : 18
+    },
+    "destination" : "Hw1",
+    "resource" : "metal",
+    "status" : "IN_PROGRESS",
+    "current_time" : 5
+  }, {
+    "path" : {
+      "start_point" : {
+        "row" : 25,
+        "column" : 25
+      },
+      "end_point" : {
+        "row" : 10,
+        "column" : 10
+      },
+      "path" : [ {
+        "row" : 25,
+        "column" : 24
+      }, {
+        "row" : 25,
+        "column" : 23
+      }, {
+        "row" : 25,
+        "column" : 22
+      }, {
+        "row" : 24,
+        "column" : 22
+      }, {
+        "row" : 23,
+        "column" : 22
+      }, {
+        "row" : 22,
+        "column" : 22
+      }, {
+        "row" : 21,
+        "column" : 22
+      }, {
+        "row" : 20,
+        "column" : 22
+      }, {
+        "row" : 19,
+        "column" : 22
+      }, {
+        "row" : 19,
+        "column" : 21
+      }, {
+        "row" : 19,
+        "column" : 20
+      }, {
+        "row" : 19,
+        "column" : 19
+      }, {
+        "row" : 19,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 17
+      }, {
+        "row" : 18,
+        "column" : 16
+      }, {
+        "row" : 17,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 15
+      }, {
+        "row" : 16,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 9,
+        "column" : 10
+      } ],
+      "path_length" : 31
+    },
+    "length" : 31,
+    "latency" : 28,
+    "position" : {
+      "row" : 24,
+      "column" : 22
+    },
+    "destination" : "Hw2",
+    "resource" : "metal",
+    "status" : "IN_PROGRESS",
+    "current_time" : 5
+  } ],
   "default_recipe_selection_policy" : {
     "type" : "DEFAULT",
     "actual_policy" : {
@@ -272,6 +836,436 @@
   "simulation_board" : {
     "width" : 36,
     "height" : 36,
-    "paths" : [ ]
+    "paths" : [ {
+      "start_point" : {
+        "row" : 5,
+        "column" : 5
+      },
+      "end_point" : {
+        "row" : 0,
+        "column" : 0
+      },
+      "path" : [ {
+        "row" : 5,
+        "column" : 4
+      }, {
+        "row" : 5,
+        "column" : 3
+      }, {
+        "row" : 5,
+        "column" : 2
+      }, {
+        "row" : 4,
+        "column" : 2
+      }, {
+        "row" : 3,
+        "column" : 2
+      }, {
+        "row" : 2,
+        "column" : 2
+      }, {
+        "row" : 1,
+        "column" : 2
+      }, {
+        "row" : 0,
+        "column" : 2
+      }, {
+        "row" : 0,
+        "column" : 1
+      } ],
+      "path_length" : 9
+    }, {
+      "start_point" : {
+        "row" : 10,
+        "column" : 10
+      },
+      "end_point" : {
+        "row" : 0,
+        "column" : 0
+      },
+      "path" : [ {
+        "row" : 9,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 9
+      }, {
+        "row" : 8,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 6,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 8
+      }, {
+        "row" : 4,
+        "column" : 8
+      }, {
+        "row" : 3,
+        "column" : 8
+      }, {
+        "row" : 2,
+        "column" : 8
+      }, {
+        "row" : 1,
+        "column" : 8
+      }, {
+        "row" : 0,
+        "column" : 8
+      }, {
+        "row" : 0,
+        "column" : 7
+      }, {
+        "row" : 0,
+        "column" : 6
+      }, {
+        "row" : 0,
+        "column" : 5
+      }, {
+        "row" : 0,
+        "column" : 4
+      }, {
+        "row" : 0,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 2
+      }, {
+        "row" : 0,
+        "column" : 1
+      } ],
+      "path_length" : 19
+    }, {
+      "start_point" : {
+        "row" : 15,
+        "column" : 15
+      },
+      "end_point" : {
+        "row" : 0,
+        "column" : 0
+      },
+      "path" : [ {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 9,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 9
+      }, {
+        "row" : 8,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 6,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 8
+      }, {
+        "row" : 4,
+        "column" : 8
+      }, {
+        "row" : 3,
+        "column" : 8
+      }, {
+        "row" : 2,
+        "column" : 8
+      }, {
+        "row" : 1,
+        "column" : 8
+      }, {
+        "row" : 0,
+        "column" : 8
+      }, {
+        "row" : 0,
+        "column" : 7
+      }, {
+        "row" : 0,
+        "column" : 6
+      }, {
+        "row" : 0,
+        "column" : 5
+      }, {
+        "row" : 0,
+        "column" : 4
+      }, {
+        "row" : 0,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 2
+      }, {
+        "row" : 0,
+        "column" : 1
+      } ],
+      "path_length" : 29
+    }, {
+      "start_point" : {
+        "row" : 20,
+        "column" : 20
+      },
+      "end_point" : {
+        "row" : 5,
+        "column" : 5
+      },
+      "path" : [ {
+        "row" : 20,
+        "column" : 19
+      }, {
+        "row" : 20,
+        "column" : 18
+      }, {
+        "row" : 19,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 17
+      }, {
+        "row" : 18,
+        "column" : 16
+      }, {
+        "row" : 17,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 15
+      }, {
+        "row" : 16,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 9,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 9
+      }, {
+        "row" : 8,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 6,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 7
+      }, {
+        "row" : 5,
+        "column" : 6
+      } ],
+      "path_length" : 29
+    }, {
+      "start_point" : {
+        "row" : 25,
+        "column" : 25
+      },
+      "end_point" : {
+        "row" : 5,
+        "column" : 5
+      },
+      "path" : [ {
+        "row" : 25,
+        "column" : 24
+      }, {
+        "row" : 25,
+        "column" : 23
+      }, {
+        "row" : 25,
+        "column" : 22
+      }, {
+        "row" : 24,
+        "column" : 22
+      }, {
+        "row" : 23,
+        "column" : 22
+      }, {
+        "row" : 22,
+        "column" : 22
+      }, {
+        "row" : 21,
+        "column" : 22
+      }, {
+        "row" : 20,
+        "column" : 22
+      }, {
+        "row" : 19,
+        "column" : 22
+      }, {
+        "row" : 19,
+        "column" : 21
+      }, {
+        "row" : 19,
+        "column" : 20
+      }, {
+        "row" : 19,
+        "column" : 19
+      }, {
+        "row" : 19,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 17
+      }, {
+        "row" : 18,
+        "column" : 16
+      }, {
+        "row" : 17,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 15
+      }, {
+        "row" : 16,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 9,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 9
+      }, {
+        "row" : 8,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 6,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 8
+      }, {
+        "row" : 5,
+        "column" : 7
+      }, {
+        "row" : 5,
+        "column" : 6
+      } ],
+      "path_length" : 39
+    } ]
   }
 }

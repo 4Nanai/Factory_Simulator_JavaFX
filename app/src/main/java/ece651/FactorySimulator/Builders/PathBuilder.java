@@ -23,7 +23,7 @@ public class PathBuilder extends DataBuilder {
             return;
         }
         for (var path : simulationBoard.getPaths()) {
-            path.buildInBoard(simulationBoard);
+            path.build(simulationBoard);
         }
     }
 }

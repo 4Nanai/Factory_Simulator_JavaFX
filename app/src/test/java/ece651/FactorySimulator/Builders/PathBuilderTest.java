@@ -184,11 +184,11 @@ class PathBuilderTest {
 
         SimulationBoard simulationBoard = data.getSimulationBoard();
         List<Path> paths = simulationBoard.getPaths();
-        paths.stream().limit(2).forEach(path -> path.buildInBoard(simulationBoard));
-        paths.get(2).buildInBoard(simulationBoard);
+        paths.stream().limit(2).forEach(path -> path.build(simulationBoard));
+        paths.get(2).build(simulationBoard);
         IPlaceable coord01 = simulationBoard.getPlaceableAt(new Coordinate(0, 1));
-        paths.get(3).buildInBoard(simulationBoard);
+        paths.get(3).build(simulationBoard);
 
-        paths.get(4).buildInBoard(simulationBoard);
+        paths.get(4).build(simulationBoard);
     }
 }

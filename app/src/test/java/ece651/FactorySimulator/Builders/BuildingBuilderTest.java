@@ -33,6 +33,7 @@ class BuildingBuilderTest {
         data.addUserRequestToPendingList(request);
         SequenceStepper stepper = data.getSequenceStepper();
         Building D = data.getExactBuilding("D");
+        data.routeAll();
         stepper.attach(D);
         stepper.step();
         assertTrue(eventQueue.hasAny());

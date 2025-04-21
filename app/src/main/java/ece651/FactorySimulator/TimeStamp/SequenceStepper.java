@@ -2,6 +2,7 @@ package ece651.FactorySimulator.TimeStamp;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import ece651.FactorySimulator.Buildings.Building;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -41,14 +42,14 @@ public class SequenceStepper {
      */
     public void step() {
         ++timestamp;
-        for (ISteppable steppable : steppables) {
-            steppable.workWork(timestamp);
+        for (int i = 0; i < steppables.size(); i++) {
+            steppables.get(i).workWork(timestamp);
         }
-        for (ISteppable steppable : steppables) {
-            steppable.deliverResource(timestamp);
+        for (int i = 0; i < steppables.size(); i++) {
+            steppables.get(i).deliverResource(timestamp);
         }
-        for (ISteppable steppable : steppables) {
-            steppable.resetDeliverable();
+        for (int i = 0; i < steppables.size(); i++) {
+            steppables.get(i).resetDeliverable();
         }
     }
 
@@ -72,7 +73,7 @@ public class SequenceStepper {
      */
     public void attach(ISteppable steppable) {
         if (!steppables.contains(steppable)) {
-            steppablesName.add(steppable.getName());
+            if (steppable instanceof Building) steppablesName.add(steppable.getName());
             steppables.add(steppable);
         }
     }
@@ -110,7 +111,9 @@ public class SequenceStepper {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
         SequenceStepper stepper = (SequenceStepper) o;
-        return timestamp == stepper.timestamp && Objects.equals(steppablesName, stepper.steppablesName) && Objects.equals(steppables, stepper.steppables);
+        if (timestamp != stepper.timestamp) return false;
+        if (!steppablesName.equals(stepper.steppablesName)) return false;
+        return steppables.equals(stepper.steppables);
     }
 
     @Override

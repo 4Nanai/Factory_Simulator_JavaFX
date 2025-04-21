@@ -12,7 +12,7 @@
 <?import java.net.URL?>
 <BorderPane
         xmlns="http://javafx.com/javafx/17" xmlns:fx="http://javafx.com/fxml/1"
-        fx:controller="ece651.FactorySimulator.GUI.Controllers.SelectConnectBuildingController"
+        fx:controller="ece651.FactorySimulator.GUI.Controllers.SelectBuildingController"
         styleClass="dialog-pane">
     <stylesheets>
         <URL value="@frmSelectionWindow.css"/>
@@ -37,14 +37,6 @@
                 </HBox>
                 <HBox spacing="10.0" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
                     <ChoiceBox fx:id="sourceNameChoiceBox"/>
-                </HBox>
-            </HBox>
-            <HBox spacing="50.0" alignment="CENTER_LEFT">
-                <HBox spacing="10.0" alignment="CENTER_LEFT">
-                    <Label text="AutoRouting"/>
-                </HBox>
-                <HBox spacing="10.0" alignment="CENTER_RIGHT" HBox.hgrow="ALWAYS">
-                    <CheckBox fx:id="autoRoutingCheckBox" selected="true"/>
                 </HBox>
             </HBox>
         </VBox>

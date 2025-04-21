@@ -73,6 +73,7 @@ public class BuildingTest {
         UserRequest request = new UserRequest("door", "D", 12, data);
         data.addUserRequestToPendingList(request);
         Building D = data.getExactBuilding("D");
+        data.routeAll();
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
         stepper.stepTo(21);
@@ -183,6 +184,7 @@ public class BuildingTest {
 
         data.addUserRequestToPendingList(request);
         SequenceStepper stepper = data.getSequenceStepper();
+        data.routeAll();
         stepper.attach(D);
 
         assertBuildingQueueStatus(D,0, 1, 0);
@@ -190,7 +192,7 @@ public class BuildingTest {
         stepper.step();
 
         // Verify the result
-        assertEquals(1, D.resources.get("wood"));
+        assertNull(D.resources.get("wood"));
 
         assertBuildingQueueStatus(Hi, 0, 3, 0);
 

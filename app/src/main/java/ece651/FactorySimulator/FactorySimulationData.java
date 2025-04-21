@@ -5,7 +5,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.BuildingFactory;
@@ -21,6 +23,7 @@ import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UidGenerator;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
+import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import ece651.FactorySimulator.Types.Type;
 
@@ -60,6 +63,9 @@ public class FactorySimulationData {
 
     @JsonProperty("uid_generator")
     private UidGenerator uidGenerator;
+
+    @JsonProperty("resource_pipeline")
+    protected List<ResourcePipe> resourcePipes = new ArrayList<>();
 
     @JsonIgnore
     private IEventProducer eventQueue;
@@ -174,6 +180,23 @@ public class FactorySimulationData {
     // Get event queue
     public IEventProducer getEventQueue() {
         return eventQueue;
+    }
+
+    // Add resource pipe
+    public void addResourcePipe(ResourcePipe resourcePipe) {
+        this.resourcePipes.add(resourcePipe);
+        this.sequenceStepper.attach(resourcePipe);
+    }
+
+    // Remove resource pipe
+    public void removeResourcePipe(ResourcePipe resourcePipe) {
+        this.resourcePipes.remove(resourcePipe);
+        this.sequenceStepper.detach(resourcePipe);
+    }
+
+    // Get resource pipes
+    public List<ResourcePipe> getResourcePipes() {
+        return resourcePipes;
     }
 
     // Set event queue
@@ -440,9 +463,20 @@ public class FactorySimulationData {
 
     @Override
     public boolean equals(Object o) {
+        if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         FactorySimulationData data = (FactorySimulationData) o;
-        return Objects.equals(buildings, data.buildings) && Objects.equals(types, data.types) && Objects.equals(recipes, data.recipes) && Objects.equals(requests, data.requests) && Objects.equals(sequenceStepper, data.sequenceStepper) && Objects.equals(uidGenerator, data.uidGenerator) && Objects.equals(buildingMap, data.buildingMap) && Objects.equals(typeMap, data.typeMap) && Objects.equals(recipeMap, data.recipeMap) && Objects.equals(requestMap, data.requestMap);
+
+        if (!this.buildings.equals(data.buildings)) return false;
+        if (!this.types.equals(data.types)) return false;
+        if (!this.recipes.equals(data.recipes)) return false;
+        if (!this.requests.equals(data.requests)) return false;
+        if (!this.sequenceStepper.equals(data.sequenceStepper)) return false;
+        if (!this.uidGenerator.equals(data.uidGenerator)) return false;
+        if (!this.buildingMap.equals(data.buildingMap)) return false;
+        if (!this.typeMap.equals(data.typeMap)) return false;
+        if (!this.recipeMap.equals(data.recipeMap)) return false;
+        return this.requestMap.equals(data.requestMap);
     }
 
     @Override
@@ -467,5 +501,20 @@ public class FactorySimulationData {
             }
         }
         return buildingPlacements;
+    }
+
+    public void routeAll() {
+        AStarPathfinder pathfinder = new AStarPathfinder(this.simulationBoard);
+        for (Building building : buildings) {
+            List<String> unconnectedSource = building.findUnconnectedSource();
+            if (!unconnectedSource.isEmpty()) {
+                for (String source : unconnectedSource) {
+                    Coordinate dest = building.getCoordinate();
+                    Coordinate src = this.getExactBuilding(source).getCoordinate();
+                    Path path = pathfinder.astar(src, dest);
+                    path.addToBoard(this.simulationBoard);
+                }
+            }
+        }
     }
 }

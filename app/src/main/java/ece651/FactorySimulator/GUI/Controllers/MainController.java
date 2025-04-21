@@ -42,14 +42,12 @@ import javafx.stage.FileChooser;
 import javafx.stage.PopupWindow;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.io.*;
 import java.util.List;
 import java.util.Set;
 import java.util.Map;
 import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class MainController {
@@ -325,20 +323,6 @@ public class MainController {
         btnAutoPlay.setDisable(!enabled);
     }
 
-    private void disableAllFunctionButtons() {
-        btnBuilding.setDisable(true);
-        btnRouting.setDisable(true);
-        btnLoad.setDisable(true);
-        btnSave.setDisable(true);
-        btnSettings.setDisable(true);
-    }
-
-    private void enableGlobalFunctionButtons() {
-        btnLoad.setDisable(false);
-        btnSave.setDisable(false);
-        btnSettings.setDisable(false);
-    }
-
     private void setAutoPlay(boolean enabled) {
         if(!enabled) {
             ledRun.setFill(Color.BLACK);
@@ -547,92 +531,26 @@ public class MainController {
 
     private void connectSource(Coordinate selectedCoord) {
         AtomicReference<String> sourceBuildingName = new AtomicReference<>();
-        AtomicBoolean autoRouting = new AtomicBoolean(true);
         if (selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building) {
-            SelectConnectBuildingController.show(primaryStage,
+            SelectBuildingController.show(primaryStage,
                     building.findUnconnectedSource(),
-                    sourceBuildingName::set,
-                    autoRouting::set);
+                    sourceBuildingName::set);
             if (sourceBuildingName.get() != null) {
                 Building sourceBuilding = data.getExactBuilding(sourceBuildingName.get());
                 // Add source building to the target building
                 building.addSourceToFactory(sourceBuildingName.get());
-                if (autoRouting.get()) {
-                    AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
-                    Path path = pathfinder.astar(sourceBuilding.getCoordinate(), building.getCoordinate());
-                    path.addToBoard(data.getSimulationBoard());
-                    syncPathToUIBoard(path);
-                    log(LogPanelController.LogLevel.INFO, "Auto-routed " + sourceBuildingName.get() + " to " + building.getName());
-                    if (!isRoutingMode) {
-                        syncRoutingButton(selectedCoord);
-                    }
-                    updateHint("Ready");
-                    syncStepsReevaluateAvailability();
-                } else {
-                    connectSourceToBuildingManually(sourceBuilding, building);
-                }
-            }
-        }
-    }
-
-    private void connectSourceToBuildingManually(@NonNull Building sourceBuilding, @NonNull Building targetBuilding) {
-        isRoutingMode = true;
-        disableAllFunctionButtons();
-
-        AtomicReference<Coordinate> startCoord = new AtomicReference<>(sourceBuilding.getCoordinate());
-        boardPair.getController().clearHighlights();
-        boardPair.getController().setHighlight(startCoord.get(), true);
-
-        updateHint("Select the ending coordinate for the path.");
-
-        // Define and save the handler
-        tileClickHandler = event -> {
-            if (!isRoutingMode) return;
-
-            Coordinate currentCoord = event.getContent().getCoord();
-            if (currentCoord == null) {
-                updateHint("Invalid coordinate selected.");
-                return;
-            }
-            IPlaceable placeable = data.getSimulationBoard().getPlaceableAt(currentCoord);
-
-            AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
-            if (placeable instanceof Building building && !building.equals(targetBuilding)) {
-                updateHint("Selected coordinate is not a valid destination.");
-                return;
-            }
-            try {
-                Path path = pathfinder.astar(startCoord.get(), currentCoord);
+                AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
+                Path path = pathfinder.astar(sourceBuilding.getCoordinate(), building.getCoordinate());
                 path.addToBoard(data.getSimulationBoard());
                 syncPathToUIBoard(path);
-            } catch (Exception e) {
-                updateHint("Failed to find path: " + e.getMessage());
-                return;
+                log(LogPanelController.LogLevel.INFO, "Auto-routed " + sourceBuildingName.get() + " to " + building.getName());
+                if (!isRoutingMode) {
+                    syncRoutingButton(selectedCoord);
+                }
+                updateHint("Ready");
+                syncStepsReevaluateAvailability();
             }
-
-            if (placeable instanceof Building building && building.equals(targetBuilding)) {
-                updateHint("Target building selected. Exiting routing mode.");
-                log(LogPanelController.LogLevel.INFO, "Manual-routed " + sourceBuilding.getName() + " to " + targetBuilding.getName());
-                exitManualRoutingMode();
-            } else {
-                startCoord.set(currentCoord);
-                updateHint("Intermediate coordinate selected. Continue selecting.");
-            }
-        };
-
-        boardPair.getController().addOnTileClickedHandler(tileClickHandler);
-    }
-
-    private void exitManualRoutingMode() {
-        isRoutingMode = false;
-        if (tileClickHandler != null) {
-            boardPair.getController().removeOnTileClickedHandler(tileClickHandler);
-            tileClickHandler = null;
         }
-        enableGlobalFunctionButtons();
-        boardPair.getController().clearHighlights();
-        updateHint("Ready");
-        syncStepsReevaluateAvailability();
     }
 
     private void onBoardTileClicked(OnBoardClicked event) {
@@ -769,7 +687,7 @@ public class MainController {
         AtomicReference<String> sourceBuildingName = new AtomicReference<>();
         removeRouteItem.setOnAction(e -> {
             if (placeable instanceof Building dest) {
-                SelectDisconnectBuildingController.show(primaryStage, dest.getSourceConnected(), sourceBuildingName::set);
+                SelectBuildingController.show(primaryStage, dest.getSourceConnected(), sourceBuildingName::set);
                 if (sourceBuildingName.get() != null) {
                     Building src = data.getExactBuilding(sourceBuildingName.get());
                     List<Path> deletePaths = PathDisconnector.deleteConnection(data.getSimulationBoard(), src, dest);

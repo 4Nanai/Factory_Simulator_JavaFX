@@ -24,6 +24,7 @@ class FactoryTest {
         data.addUserRequestToPendingList(request);
 
         Building D = data.getExactBuilding("D");
+        data.routeAll();
 
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);

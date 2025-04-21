@@ -5,6 +5,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.CheckBox;
 import javafx.scene.control.ChoiceBox;
 import javafx.stage.Stage;
 import javafx.stage.Window;
@@ -13,15 +14,19 @@ import java.io.IOException;
 import java.util.List;
 import java.util.function.Consumer;
 
-public class SelectDisconnectBuildingController {
+public class SelectBuildingController {
+
+    @FXML
+    private ChoiceBox<String> sourceNameChoiceBox;
+
+    @FXML
+    private CheckBox autoRoutingCheckBox;
+
     @FXML
     private Button okButton;
 
     @FXML
     private Button cancelButton;
-
-    @FXML
-    private ChoiceBox<String> sourceNameChoiceBox;
 
     @FXML
     private Stage dialogStage;
@@ -30,7 +35,7 @@ public class SelectDisconnectBuildingController {
 
     private Consumer<String> sourceNameCallback;
 
-    public SelectDisconnectBuildingController(List<String> availableSourceNames) {
+    public SelectBuildingController(List<String> availableSourceNames) {
         this.availableSourceNames = availableSourceNames;
     }
 
@@ -51,15 +56,19 @@ public class SelectDisconnectBuildingController {
         cancelButton.setOnAction(event -> dialogStage.close());
     }
 
-    public static void show (Window owner, List<String> sourceBuildingNames, Consumer<String> sourceNameCallBack) {
+    public static void show(Window owner,
+                            List<String> availableSourceNames,
+                            Consumer<String> sourceNameCallback) {
         try {
-            FXMLLoader loader = new FXMLLoader(SelectDisconnectBuildingController.class.getResource("/ui/frmSelectDisconnectBuilding.fxml"));
-            loader.setControllerFactory(param -> new SelectDisconnectBuildingController(sourceBuildingNames));
+            FXMLLoader loader = new FXMLLoader(SelectBuildingController.class.getResource("/ui/frmSelectConnectBuilding.fxml"));
+            loader.setControllerFactory(param -> new SelectBuildingController(availableSourceNames));
             Scene scene = new Scene(loader.load());
-            SelectDisconnectBuildingController controller = loader.getController();
-            controller.sourceNameCallback = sourceNameCallBack;
+            scene.getStylesheets().add(
+                    SelectBuildingController.class.getResource("/ui/common.css").toExternalForm());
+            SelectBuildingController controller = loader.getController();
+            controller.sourceNameCallback = sourceNameCallback;
 
-            Stage dialogStage = Utils.createModalDialog(owner, scene, "Set building to disconnect");
+            Stage dialogStage = Utils.createModalDialog(owner, scene, "Set source building");
             controller.dialogStage = dialogStage;
             dialogStage.showAndWait();
         } catch (IOException ignored) {}

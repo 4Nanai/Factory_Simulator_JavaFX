@@ -67,7 +67,7 @@ public class Path {
 
     public void addToBoard(@NonNull SimulationBoard simulationBoard) {
         simulationBoard.addPath(this);
-        buildInBoard(simulationBoard);
+        build(simulationBoard);
     }
 
     /**
@@ -75,7 +75,7 @@ public class Path {
      *
      * @param simulationBoard the simulation board to build the path in
      */
-    public void buildInBoard(@NonNull SimulationBoard simulationBoard) {
+    public void build(@NonNull SimulationBoard simulationBoard) {
         IPassable previousRoute = null;
 
         // Check and connect startPoint

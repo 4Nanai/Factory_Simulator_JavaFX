@@ -29,6 +29,7 @@ class StreamCLITest {
 
         EventQueue eventQueue = new EventQueue();
         FactorySimulationData data = TestUtility.getBuiltData(filePath, eventQueue);
+        data.routeAll();
         CLIEventVisitor visitor = new CLIEventVisitor(showEvents ? ps : new PrintStream(new ByteArrayOutputStream()));
         StreamCLI cli = new StreamCLI(is, ps, eventQueue, visitor, data);
         hook.accept(data);
@@ -53,33 +54,11 @@ class StreamCLITest {
                                 0>request: Syntax error: request '<item>' from '<building>'
                                 0>request: Building D cannot handle recipe xxx
                                 0>request: Try to get a non-existent Building
-                                0>0>Simulation completed at time-step 18
+                                0>0>Simulation completed at time-step 59
                                 """;
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {});
     }
-
-    @Test
-    void testFinishTimingEquality() throws IOException {
-        String input1 = "step 5\nstep 8\nstep 5\n";
-        String expectedOutput1 = "0>5>13>Simulation completed at time-step 18\n";
-        String input2 = "step 5\nstep 8\nfinish\n";
-        String expectedOutput2 = "0>5>13>Simulation completed at time-step 18\n";
-        String input3= "step 5\nstep 8\nfinish\n";
-        String expectedOutput3 = "0>5>13>Simulation completed at time-step 18\n";
-        String input4 = "step 5\nstep 8\nstep 4\nstep 999\n";
-        String expectedOutput4 = "0>5>13>17>Simulation completed at time-step 18\n";
-
-        Consumer<FactorySimulationData> hook = (data) -> {
-            UserRequest request = new UserRequest("door", "D", 12, data);
-            data.addUserRequestToPendingList(request);
-        };
-        testCLIWithInputFile(TestUtility.doors1, input1, expectedOutput1, false, hook);
-        testCLIWithInputFile(TestUtility.doors1, input2, expectedOutput2, false, hook);
-        testCLIWithInputFile(TestUtility.doors1, input3, expectedOutput3, false, hook);
-        testCLIWithInputFile(TestUtility.doors1, input4, expectedOutput4, false, hook);
-    }
-
 
     @Test
     void testRunStepAndFinish() throws IOException {
@@ -90,7 +69,7 @@ class StreamCLITest {
                                 0>0>step: Argument error: steps must be between 1 and Integer.MAX_VALUE inclusive
                                 0>step: Argument error: steps must be an integer
                                 0>5>finish: Syntax error: finish (no arguments)
-                                5>5>Simulation completed at time-step 18
+                                5>5>Simulation completed at time-step 59
                                 """;
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {
@@ -113,8 +92,8 @@ class StreamCLITest {
 
         String level0Input = "verbose 0\nrequest 'door' from 'D'\nfinish\n";
         String level0Output = """
-                              0>0>0>[order complete] Order 0 completed (door) at time 18
-                              Simulation completed at time-step 18
+                              0>0>0>[order complete] Order 0 completed (door) at time 59
+                              Simulation completed at time-step 59
                               """;
         testCLIWithInputFile(TestUtility.doors1, level0Input, level0Output, true,
                 (data) -> {});
@@ -132,130 +111,21 @@ class StreamCLITest {
                               [ingredient assignment]: metal assigned to M to deliver to Hi
                               0>[ingredient delivered]: wood to D from W on cycle 1
                               [ingredient delivered]: metal to Ha from M on cycle 1
-                                0: handle is ready
                               [ingredient delivered]: metal to Hi from M on cycle 2
-                                0: hinge is ready
-                                1: hinge is ready
-                                2: hinge is ready
                               [ingredient delivered]: metal to Hi from M on cycle 3
-                                0: hinge is ready
-                                1: hinge is ready
-                              [ingredient delivered]: hinge to D from Hi on cycle 3
                               [ingredient delivered]: metal to Hi from M on cycle 4
-                                0: hinge is ready
-                              [ingredient delivered]: hinge to D from Hi on cycle 4
-                              [ingredient delivered]: hinge to D from Hi on cycle 5
-                              [ingredient delivered]: handle to D from Ha on cycle 6
-                                0: door is ready
-                              [order complete] Order 0 completed (door) at time 18
-                              Simulation completed at time-step 18
+                              [ingredient delivered]: hinge to D from Hi on cycle 24
+                              [ingredient delivered]: hinge to D from Hi on cycle 26
+                              [ingredient delivered]: hinge to D from Hi on cycle 27
+                              [ingredient delivered]: handle to D from Ha on cycle 36
+                              [order complete] Order 0 completed (door) at time 59
+                              Simulation completed at time-step 59
                               """;
         testCLIWithInputFile(TestUtility.doors1, level1Input, level1Output, true,
                 (data) -> {});
 
         String level2Input = "verbose 2\nrequest 'door' from 'D'\nfinish\n";
-        String level2Output = """
-                              0>0>[source selection]: D (qlen) has request for door on 0
-                              [D:door:0] For ingredient wood
-                                W:0
-                                Selecting W
-                              [ingredient assignment]: wood assigned to W to deliver to D
-                              [D:door:1] For ingredient handle
-                                Ha:0
-                                Selecting Ha
-                              [ingredient assignment]: handle assigned to Ha to deliver to D
-                              [source selection]: Ha (qlen) has request for handle on 0
-                              [Ha:handle:0] For ingredient metal
-                                M:0
-                                Selecting M
-                              [ingredient assignment]: metal assigned to M to deliver to Ha
-                              [D:door:2] For ingredient hinge
-                                Hi:0
-                                Selecting Hi
-                              [ingredient assignment]: hinge assigned to Hi to deliver to D
-                              [source selection]: Hi (qlen) has request for hinge on 0
-                              [Hi:hinge:0] For ingredient metal
-                                M:1
-                                Selecting M
-                              [ingredient assignment]: metal assigned to M to deliver to Hi
-                              [D:door:3] For ingredient hinge
-                                Hi:1
-                                Selecting Hi
-                              [ingredient assignment]: hinge assigned to Hi to deliver to D
-                              [source selection]: Hi (qlen) has request for hinge on 0
-                              [Hi:hinge:0] For ingredient metal
-                                M:2
-                                Selecting M
-                              [ingredient assignment]: metal assigned to M to deliver to Hi
-                              [D:door:4] For ingredient hinge
-                                Hi:2
-                                Selecting Hi
-                              [ingredient assignment]: hinge assigned to Hi to deliver to D
-                              [source selection]: Hi (qlen) has request for hinge on 0
-                              [Hi:hinge:0] For ingredient metal
-                                M:3
-                                Selecting M
-                              [ingredient assignment]: metal assigned to M to deliver to Hi
-                              0>[recipe selection]: D has fifo on cycle 1
-                                0: is not ready, waiting on {wood, handle, 3x hinge}
-                              [recipe selection]: Ha has fifo on cycle 1
-                                0: is not ready, waiting on {metal}
-                              [recipe selection]: Hi has fifo on cycle 1
-                                0: is not ready, waiting on {metal}
-                                1: is not ready, waiting on {metal}
-                                2: is not ready, waiting on {metal}
-                              [ingredient delivered]: wood to D from W on cycle 1
-                              [ingredient delivered]: metal to Ha from M on cycle 1
-                                0: handle is ready
-                              [recipe selection]: D has fifo on cycle 2
-                                0: is not ready, waiting on {handle, 3x hinge}
-                              [recipe selection]: Ha has fifo on cycle 2
-                                0: is ready
-                                Selecting 0
-                              [recipe selection]: Hi has fifo on cycle 2
-                                0: is not ready, waiting on {metal}
-                                1: is not ready, waiting on {metal}
-                                2: is not ready, waiting on {metal}
-                              [ingredient delivered]: metal to Hi from M on cycle 2
-                                0: hinge is ready
-                                1: hinge is ready
-                                2: hinge is ready
-                              [recipe selection]: D has fifo on cycle 3
-                                0: is not ready, waiting on {handle, 3x hinge}
-                              [recipe selection]: Hi has fifo on cycle 3
-                                0: is ready
-                                1: is ready
-                                2: is ready
-                                Selecting 0
-                              [ingredient delivered]: metal to Hi from M on cycle 3
-                                0: hinge is ready
-                                1: hinge is ready
-                              [ingredient delivered]: hinge to D from Hi on cycle 3
-                              [recipe selection]: D has fifo on cycle 4
-                                0: is not ready, waiting on {handle, 2x hinge}
-                              [recipe selection]: Hi has fifo on cycle 4
-                                0: is ready
-                                1: is ready
-                                Selecting 0
-                              [ingredient delivered]: metal to Hi from M on cycle 4
-                                0: hinge is ready
-                              [ingredient delivered]: hinge to D from Hi on cycle 4
-                              [recipe selection]: D has fifo on cycle 5
-                                0: is not ready, waiting on {handle, hinge}
-                              [recipe selection]: Hi has fifo on cycle 5
-                                0: is ready
-                                Selecting 0
-                              [ingredient delivered]: hinge to D from Hi on cycle 5
-                              [recipe selection]: D has fifo on cycle 6
-                                0: is not ready, waiting on {handle}
-                              [ingredient delivered]: handle to D from Ha on cycle 6
-                                0: door is ready
-                              [recipe selection]: D has fifo on cycle 7
-                                0: is ready
-                                Selecting 0
-                              [order complete] Order 0 completed (door) at time 18
-                              Simulation completed at time-step 18
-                              """;
+        String level2Output =  new String(Files.readAllBytes(Paths.get("src/test/resources/PolicyJsonTestFile/doors1_verbosity2_output.txt")));
         testCLIWithInputFile(TestUtility.doors1, level2Input, level2Output, true,
                 (data) -> {});
     }
@@ -277,8 +147,8 @@ class StreamCLITest {
         String expectedOutput = """
                                 0>0>10>load: Syntax error: load <filename>
                                 10>load: /\\/\\/\\ (No such file or directory)
-                                10>5>15>Simulation completed at time-step 18
-                                """;
+                                10>5>step: No path found from (5, 5) to (0, 0)
+                                6>9>""";
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {});
     }

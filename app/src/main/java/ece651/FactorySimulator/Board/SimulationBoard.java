@@ -80,7 +80,7 @@ public class SimulationBoard {
      */
     public void updateConnection() {
         for (Path path : paths) {
-            path.buildInBoard(this);
+            path.build(this);
         }
     }
 
