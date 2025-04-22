@@ -49,6 +49,8 @@ class SimulationBoardTest {
         board1.addPath(Path.fromString("(1,1) -> (2,2)"));
         board2.addPath(Path.fromString("(1,1) -> (2,2)"));
         assertEquals(board1.hashCode(), board2.hashCode());
+        board1.removePlaceable(new Coordinate(1, 1));
+        assertNotEquals(board1.hashCode(), board2.hashCode());
     }
 
     @Test

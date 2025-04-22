@@ -191,4 +191,14 @@ public class FactorySimulationDataTest {
         stepper.stepTo(100);
         assertFalse(data.hasAnyRequests());
     }
+
+    @Test
+    void testRemoveBuildingFromData() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
+        assertEquals(5, data.getBuildings().size());
+        data.removeBuildingFromData(data.getExactBuilding("D"));
+        assertEquals(4, data.getBuildings().size());
+    }
 }

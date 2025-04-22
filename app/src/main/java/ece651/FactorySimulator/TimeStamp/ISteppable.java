@@ -20,4 +20,8 @@ public interface ISteppable {
     default void resetDeliverable() {
         // Default implementation does nothing
     }
+
+    default void pushPipe(int GLOBAL_TIME) {
+        // Default implementation does nothing
+    }
 }

@@ -362,10 +362,24 @@ public class FactorySimulationData {
         this.typeMap.put(type.getName(), type);
     }
 
+    /**
+     * Add a new building to the simulation data
+     * @param building the building to add
+     */
     @JsonIgnore
     public void addBuildingToData(Building building) {
         this.buildings.add(building);
         this.buildingMap.put(building.getName(), building);
+    }
+
+    /**
+     * Remove a building from the simulation data
+     * @param building the building to remove
+     */
+    @JsonIgnore
+    public void removeBuildingFromData(Building building) {
+        this.buildingMap.remove(building.getName(), building);
+        this.buildings.remove(building);
     }
 
     /**

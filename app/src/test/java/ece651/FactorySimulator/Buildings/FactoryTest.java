@@ -9,6 +9,7 @@ import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
+import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -41,5 +42,13 @@ class FactoryTest {
     void testInvalidGetType() {
         Factory factory = new Factory();
         assertThrows(UnsupportedOperationException.class, factory::getType);
+    }
+
+    @Test
+    void testGetIngredients() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        Factory exactBuilding = (Factory) data.getExactBuilding("D");
+        List<String> ingredientsProvided = exactBuilding.getIngredientsProvided();
+        assertNotNull(ingredientsProvided);
     }
 }

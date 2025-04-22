@@ -68,7 +68,7 @@ public class ResourcePipe implements ISteppable {
     }
 
     @Override
-    public void deliverResource(int GLOBAL_TIME) {
+    public void pushPipe(int GLOBAL_TIME) {
         if (this.CURRENT_TIME == GLOBAL_TIME) {
             return;
         }
@@ -96,10 +96,6 @@ public class ResourcePipe implements ISteppable {
 
     public PipeStatus getStatus() {
         return status;
-    }
-
-    public String getDestination() {
-        return destination;
     }
 
     public String getResource() {

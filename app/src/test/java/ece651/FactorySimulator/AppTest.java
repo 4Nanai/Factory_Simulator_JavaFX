@@ -38,8 +38,8 @@ class AppTest {
     void testMain() throws IOException {
         testCLIMain(new String[]{"-nw", TestUtility.doors1_with_route}, "request 'door' from 'D'\nfinish\n",
                 """
-                0>0>[order complete] Order 0 completed (door) at time 57
-                Simulation completed at time-step 57
+                0>0>[order complete] Order 0 completed (door) at time 56
+                Simulation completed at time-step 56
                 """, "");
     }
 }

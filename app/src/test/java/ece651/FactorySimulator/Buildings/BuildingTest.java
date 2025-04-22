@@ -8,6 +8,7 @@ import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Requests.RecipeWrappedRequest;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
@@ -363,5 +364,44 @@ public class BuildingTest {
         Building dummy = new Building();
         dummy.setName("Dummy");
         assertEquals("Dummy", dummy.getName());
+    }
+
+    @Test
+    void testGetSourceConnected() {
+        Building building = new Building();
+        building.addSourceToFactory("SourceA");
+        assertFalse(building.isSourceConnected("SourceA"));
+        assertTrue(building.getSourceConnected().isEmpty());
+    }
+
+    @Test
+    void testUpdateBuildingName() {
+        Building building = new Building();
+        FactorySimulationData data = new FactorySimulationData();
+        data.getBuildings().add(building);
+        data.getBuildingMap().put("OldName", building);
+        building.setData(data);
+        building.setName("OldName");
+        building.updateBuildingName("NewName");
+        assertEquals("NewName", building.getName());
+        assertEquals("NewName", data.getBuildingMap().get("NewName").getName());
+    }
+
+    @Test
+    void testRequestList() {
+        Building building = new Building();
+        assertTrue(building.getPendingRequest().isEmpty());
+        assertTrue(building.getWorkingRequest().isEmpty());
+        FactorySimulationData data = new FactorySimulationData();
+        Request request = new Request("door", "H", "D", 1, data);
+        int uid = request.getUid();
+        data.getRequests().add(request);
+        data.getRequestMap().put(uid, request);
+        building.setData(data);
+        building.workingRequest.add(uid);
+        building.isBusy = true;
+        RecipeWrappedRequest recipeWrappedRequest = new RecipeWrappedRequest(request);
+        assertTrue(building.isWorkingOnIngredient(recipeWrappedRequest));
+        assertTrue(building.hasSomethingToRequest());
     }
 }

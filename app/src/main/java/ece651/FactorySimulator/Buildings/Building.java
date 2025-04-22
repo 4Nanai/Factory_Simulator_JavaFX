@@ -545,6 +545,11 @@ public class Building implements ISteppable, IPlaceable {
         return allRequests;
     }
 
+    @JsonIgnore
+    public boolean hasSomethingToRequest() {
+        return true;
+    }
+
     /**
      * Returns a map of indices and recipe names for requests that have enough resources.
      * The key is the index in the waitingRequest list, and the value is the recipe name.

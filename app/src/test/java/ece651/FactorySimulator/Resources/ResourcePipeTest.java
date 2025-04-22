@@ -58,4 +58,14 @@ class ResourcePipeTest {
         assertNotEquals(pipeline1, new Object());
         assertEquals(pipeline1.hashCode(), pipeline2.hashCode());
     }
+
+    @Test
+    void testDoors2() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        data.routeAll();
+        UserRequest userRequest = new UserRequest("door", "D", 12, data);
+        data.addUserRequestToPendingList(userRequest);
+        SequenceStepper sequenceStepper = data.getSequenceStepper();
+        sequenceStepper.stepTo(100);
+    }
 }

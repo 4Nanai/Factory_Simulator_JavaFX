@@ -42,14 +42,17 @@ public class SequenceStepper {
      */
     public void step() {
         ++timestamp;
-        for (int i = 0; i < steppables.size(); i++) {
-            steppables.get(i).workWork(timestamp);
+        for (ISteppable steppable : new ArrayList<>(steppables)) {
+            steppable.workWork(timestamp);
         }
-        for (int i = 0; i < steppables.size(); i++) {
-            steppables.get(i).deliverResource(timestamp);
+        for (ISteppable iSteppable : new ArrayList<>(steppables)) {
+            iSteppable.deliverResource(timestamp);
         }
-        for (int i = 0; i < steppables.size(); i++) {
-            steppables.get(i).resetDeliverable();
+        for (ISteppable steppable : new ArrayList<>(steppables)) {
+            steppable.resetDeliverable();
+        }
+        for (ISteppable steppable : new ArrayList<>(steppables)) {
+            steppable.pushPipe(timestamp);
         }
     }
 

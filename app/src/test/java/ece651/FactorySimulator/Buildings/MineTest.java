@@ -168,5 +168,6 @@ public class MineTest {
         Building w = data.getExactBuilding("W");
         List<String> unconnectedSource = w.findUnconnectedSource();
         assertTrue(unconnectedSource.isEmpty());
+        assertFalse(w.hasSomethingToRequest());
     }
 }

@@ -22,6 +22,7 @@ public class RecipeTest {
         List<Recipe> allRecipes = data.getRecipes();
         assertEquals(5, allRecipes.size());
         testRecipesUsingDoors1(allRecipes);
+        allRecipes.get(0).getIngredientsMap();
     }
 
     public static void testRecipesUsingDoors1(List<Recipe> allRecipes) {

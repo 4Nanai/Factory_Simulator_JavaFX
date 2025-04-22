@@ -104,6 +104,11 @@ public class Mine extends Building{
     }
 
     @Override
+    public boolean hasSomethingToRequest() {
+        return false;
+    }
+
+    @Override
     public void accept(IPlaceableVisitor visitor) {
         visitor.visit(this);
     }

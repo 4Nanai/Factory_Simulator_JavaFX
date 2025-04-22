@@ -29,14 +29,14 @@
 [ingredient delivered]: metal to Hi from M on cycle 7
 [ingredient delivered]: metal to Hi from M on cycle 8
 [ingredient delivered]: hinge to D from Hi on cycle 22
+[ingredient delivered]: hinge to D from Hi on cycle 23
 [ingredient delivered]: hinge to D from Hi on cycle 24
-[ingredient delivered]: hinge to D from Hi on cycle 25
 [ingredient delivered]: hinge to D from Hi on cycle 26
+[ingredient delivered]: hinge to D from Hi on cycle 27
 [ingredient delivered]: hinge to D from Hi on cycle 28
-[ingredient delivered]: hinge to D from Hi on cycle 29
-[ingredient delivered]: handle to D from Ha on cycle 41
-[ingredient delivered]: handle to D from DD on cycle 56
-[ingredient delivered]: door to DD from D on cycle 64
-[ingredient delivered]: door to DD from D on cycle 77
-[order complete] Order 0 completed (double_doors) at time 87
-Simulation completed at time-step 87
+[ingredient delivered]: handle to D from Ha on cycle 39
+[ingredient delivered]: handle to D from DD on cycle 55
+[ingredient delivered]: door to DD from D on cycle 60
+[ingredient delivered]: door to DD from D on cycle 76
+[order complete] Order 0 completed (double_doors) at time 86
+Simulation completed at time-step 86
