@@ -9,6 +9,7 @@ import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
+import ece651.FactorySimulator.Types.BuildingType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

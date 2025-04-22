@@ -144,24 +144,28 @@
   "types" : [ {
     "name" : "door",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "door" ]
     }
   }, {
     "name" : "handle",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "handle" ]
     }
   }, {
     "name" : "hinge",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "hinge" ]
     }
   }, {
     "name" : "Wood Mine",
     "type" : "mine",
+    "cost" : [ ],
     "info" : {
       "mine" : [ "wood" ]
     }

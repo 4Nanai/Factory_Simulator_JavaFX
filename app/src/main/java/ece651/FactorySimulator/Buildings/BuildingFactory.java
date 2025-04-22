@@ -1,9 +1,10 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Buildings.Info.MineInfo;
-import ece651.FactorySimulator.Buildings.Info.StorageInfo;
+import ece651.FactorySimulator.Types.Info.MineInfo;
+import ece651.FactorySimulator.Types.Info.StorageInfo;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Types.BuildingType;
 
 import java.util.HashMap;
 import java.util.List;

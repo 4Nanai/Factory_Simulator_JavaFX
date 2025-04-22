@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Buildings.Info;
 
+import ece651.FactorySimulator.Types.Info.BuildingInfo;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

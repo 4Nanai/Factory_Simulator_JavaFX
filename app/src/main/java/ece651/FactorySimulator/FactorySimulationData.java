@@ -9,7 +9,7 @@ import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.BuildingFactory;
-import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Types.BuildingType;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;

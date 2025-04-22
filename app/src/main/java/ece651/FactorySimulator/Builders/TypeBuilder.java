@@ -1,6 +1,6 @@
 package ece651.FactorySimulator.Builders;
 
-import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Types.BuildingType;
 import ece651.FactorySimulator.FactorySimulationData;
 
 import java.util.List;

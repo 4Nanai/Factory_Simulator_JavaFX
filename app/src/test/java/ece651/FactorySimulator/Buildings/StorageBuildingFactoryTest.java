@@ -1,11 +1,12 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Buildings.Info.StorageInfo;
+import ece651.FactorySimulator.Types.Info.StorageInfo;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.TestUtility;
+import ece651.FactorySimulator.Types.BuildingType;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 

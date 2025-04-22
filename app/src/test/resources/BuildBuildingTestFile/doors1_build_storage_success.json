@@ -202,24 +202,28 @@
   "types" : [ {
     "name" : "door",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "door" ]
     }
   }, {
     "name" : "handle",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "handle" ]
     }
   }, {
     "name" : "hinge",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "hinge" ]
     }
   }, {
     "name" : "Metal Storage",
     "type" : "storage",
+    "cost" : [ ],
     "info" : {
       "stores" : "metal",
       "capacity" : 50,
@@ -228,6 +232,7 @@
   }, {
     "name" : "Bolt Storage (100)",
     "type" : "storage",
+    "cost" : [ ],
     "info" : {
       "stores" : "bolt",
       "capacity" : 100,

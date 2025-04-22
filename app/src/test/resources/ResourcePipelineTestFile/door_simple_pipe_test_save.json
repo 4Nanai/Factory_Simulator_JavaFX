@@ -60,12 +60,14 @@
   "types" : [ {
     "name" : "door",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "door" ]
     }
   }, {
     "name" : "Hw",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "handle", "hinge" ]
     }

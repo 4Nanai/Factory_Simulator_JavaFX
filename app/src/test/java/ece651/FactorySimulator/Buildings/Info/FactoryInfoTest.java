@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Buildings.Info;
 
+import ece651.FactorySimulator.Types.Info.FactoryInfo;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

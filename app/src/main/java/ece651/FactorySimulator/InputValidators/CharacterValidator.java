@@ -1,7 +1,7 @@
 package ece651.FactorySimulator.InputValidators;
 
 import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Types.BuildingType;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
 

@@ -7,6 +7,7 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Types.BuildingType;
 
 import java.util.List;
 import java.util.Objects;

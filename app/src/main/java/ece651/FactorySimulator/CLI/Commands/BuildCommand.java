@@ -2,7 +2,7 @@ package ece651.FactorySimulator.CLI.Commands;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Types.BuildingType;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Utils;
 
