@@ -171,10 +171,28 @@
   } ],
   "types" : [ {
     "name" : "door",
-    "recipes" : [ "door" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "door" ]
+    }
   }, {
     "name" : "Hw",
-    "recipes" : [ "handle", "hinge" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "handle", "hinge" ]
+    }
+  }, {
+    "name" : "Wood Mine",
+    "type" : "mine",
+    "info" : {
+      "mine" : [ "wood" ]
+    }
+  }, {
+    "name" : "Metal Mine",
+    "type" : "mine",
+    "info" : {
+      "mine" : [ "metal" ]
+    }
   } ],
   "recipes" : [ {
     "output" : "door",
@@ -246,7 +264,6 @@
     "status" : "WAITING",
     "latency" : 1
   } ],
-  "building_types" : [ ],
   "sequence_stepper" : {
     "timestamp" : 5,
     "observers" : [ "D" ]

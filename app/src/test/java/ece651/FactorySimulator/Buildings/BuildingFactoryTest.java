@@ -43,21 +43,21 @@ class BuildingFactoryTest {
         // Initialize data with necessary values
         factorySimulationData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_factory, new EventQueue());
         factoryBuildingFactory = factorySimulationData.getBuildingFactory();
-        Map<String, BuildingType> factoryBuildingType = factorySimulationData.getBuildingTypes();
+        Map<String, BuildingType> factoryBuildingType = factorySimulationData.getTypeMap();
         factoryType = factoryBuildingType.get("Door Factory");
 
         mineSimulationData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_mine, new EventQueue());
         mineBuildingFactory = mineSimulationData.getBuildingFactory();
-        Map<String, BuildingType> mineBuildingType = mineSimulationData.getBuildingTypes();
+        Map<String, BuildingType> mineBuildingType = mineSimulationData.getTypeMap();
         mineType = mineBuildingType.get("Wood Mine");
 
         factoryMineSimulationData = TestUtility.getBuiltData(BuildingTypeTest.doors1_build_factory_and_mine, new EventQueue());
-        factoryMineBuildingFactoryMap = factoryMineSimulationData.getBuildingTypes();
+        factoryMineBuildingFactoryMap = factoryMineSimulationData.getTypeMap();
         
         // Initialize Storage data
         storageSimulationData = TestUtility.getBuiltData(doors1_build_storage, new EventQueue());
         storageBuildingFactory = storageSimulationData.getBuildingFactory();
-        Map<String, BuildingType> storageBuildingType = storageSimulationData.getBuildingTypes();
+        Map<String, BuildingType> storageBuildingType = storageSimulationData.getTypeMap();
         storageType = storageBuildingType.get("Metal Storage");
     }
 

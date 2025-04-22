@@ -13,7 +13,6 @@ import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
-import ece651.FactorySimulator.Types.Type;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
@@ -145,9 +144,9 @@ public class BuildingTest {
         assertThrows(IllegalArgumentException.class, () -> data.getExactRequest(114514));
 
 
-        List<Type> types = data.getTypes();
+        List<BuildingType> types = data.getTypes();
         for (Building building : buildings) {
-            Type type = null;
+            BuildingType type = null;
             try {
                 if (building instanceof Factory factory) type = factory.getType();
             } catch (UnsupportedOperationException ignored) {}

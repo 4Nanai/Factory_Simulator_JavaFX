@@ -128,13 +128,22 @@
   } ],
   "types" : [ {
     "name" : "door",
-    "recipes" : [ "door" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "door" ]
+    }
   }, {
     "name" : "handle",
-    "recipes" : [ "handle" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "handle" ]
+    }
   }, {
     "name" : "hinge",
-    "recipes" : [ "hinge" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "hinge" ]
+    }
   } ],
   "recipes" : [ {
     "output" : "door",
@@ -166,7 +175,6 @@
     "latency" : 1
   } ],
   "requests" : [ ],
-  "building_types" : [ ],
   "sequence_stepper" : {
     "timestamp" : 0,
     "observers" : [ ]
@@ -468,8 +476,8 @@
         "row" : 9,
         "column" : 11
       }, {
-        "row" : 9,
-        "column" : 10
+        "row" : 8,
+        "column" : 11
       }, {
         "row" : 8,
         "column" : 10
@@ -496,6 +504,74 @@
         "column" : 6
       } ],
       "path_length" : 29
+    }, {
+      "start_point" : {
+        "row" : 20,
+        "column" : 20
+      },
+      "end_point" : {
+        "row" : 10,
+        "column" : 10
+      },
+      "path" : [ {
+        "row" : 19,
+        "column" : 20
+      }, {
+        "row" : 19,
+        "column" : 19
+      }, {
+        "row" : 19,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 17
+      }, {
+        "row" : 18,
+        "column" : 16
+      }, {
+        "row" : 17,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 15
+      }, {
+        "row" : 16,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 11
+      } ],
+      "path_length" : 19
     } ]
   }
 }

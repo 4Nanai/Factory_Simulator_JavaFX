@@ -175,13 +175,18 @@
       }
     }
   } ],
-  "types" : [ {
-    "name" : "door",
-    "recipes" : [ "door" ]
-  }, {
-    "name" : "Hw",
-    "recipes" : [ "handle", "hinge" ]
-  } ],
+  "types" : [
+    {
+      "name" : "door",
+      "type" : "factory",
+      "info" : {"recipes" : ["door"]}
+    },
+    {
+      "name" : "Hw",
+      "type" : "factory",
+      "info" : {"recipes" : ["handle", "hinge"]}
+    }
+  ],
   "recipes" : [ {
     "output" : "door",
     "ingredients" : {

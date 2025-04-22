@@ -430,11 +430,19 @@ public class MainController {
 
     private void onBuildingClicked(ActionEvent event) {
         Coordinate selectedCoord = boardPair.getController().getFirstHighlightedCoord();
+        buildNewBuilding(selectedCoord);
+    }
+
+    /**
+     * Build a new building at the selected coordinate.
+     * @param selectedCoord The coordinate where the building will be placed.
+     */
+    private void buildNewBuilding(Coordinate selectedCoord) {
         if (selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) == null) {
             AtomicReference<String> buildingName = new AtomicReference<>();
             AtomicReference<String> buildingType = new AtomicReference<>();
             BuildBuildingController.show(primaryStage,
-                    data.getBuildingTypes().keySet(),
+                    data.getTypeMap().keySet(),
                     name -> {
                         if (data.getBuildingMap().containsKey(name)) {
                             throw new IllegalArgumentException("Already exists");
@@ -444,7 +452,7 @@ public class MainController {
                     buildingType::set);
             if (buildingName.get() != null && buildingType.get() != null) {
                 data.getBuildingFactory().create(buildingName.get(),
-                        data.getBuildingTypes().get(buildingType.get()),
+                        data.getTypeMap().get(buildingType.get()),
                         selectedCoord, data).addToBoard(data.getSimulationBoard());
                 syncModelBoardToUIBoard(selectedCoord);
                 btnBuilding.setDisable(true);
@@ -575,7 +583,7 @@ public class MainController {
 
     private void enableBuildingButton(Coordinate selectedCoord) {
         // Building enable: has buildable types, and no building at selected coord
-        boolean hasBuildableTypes = !data.getBuildingTypes().isEmpty();
+        boolean hasBuildableTypes = !data.getTypes().isEmpty();
         boolean isEmptyCoord = data.getSimulationBoard().getPlaceableAt(selectedCoord) == null;
         btnBuilding.setDisable(!(hasBuildableTypes && isEmptyCoord));
     }
@@ -601,6 +609,8 @@ public class MainController {
      * @param coord Coordinate of the tile that was clicked
      */
     private void showPopupMenu(double x, double y, Coordinate coord) {
+        boardPair.getController().clearHighlights();
+        boardPair.getController().setHighlight(coord, true);
         ContextMenu contextMenu = new ContextMenu();
         IPlaceable placeableAt = data.getSimulationBoard().getPlaceableAt(coord);
         MenuItem infoItem = getBuildingInfoItem(x, y, placeableAt);
@@ -610,6 +620,7 @@ public class MainController {
         MenuItem requestItem = getRequestItem(placeableAt);
         MenuItem connectItem = getConnectRouteItem(placeableAt);
         MenuItem removeRouteItem = getRemoveRouteItem(placeableAt);
+        MenuItem constructBuildingItem = getConstructBuildingItem(coord);
         MenuItem removeBuildingItem = getRemoveBuildingItem(placeableAt);
 
         contextMenu.getItems().addAll(infoItem,
@@ -618,6 +629,7 @@ public class MainController {
                 requestItem,
                 connectItem,
                 removeRouteItem,
+                constructBuildingItem,
                 removeBuildingItem);
 
         contextMenu.setAutoHide(true);
@@ -642,7 +654,7 @@ public class MainController {
                 });
             }
         });
-        infoItem.setDisable(!(placeableAt instanceof Building));
+        infoItem.setVisible(placeableAt instanceof Building);
         return infoItem;
     }
 
@@ -652,7 +664,7 @@ public class MainController {
             setBuildingPolicy(coord);
             log(LogPanelController.LogLevel.INFO, "Change building settings at: " + coord);
         });
-        actionItem.setDisable(!(placeableAt instanceof Building));
+        actionItem.setVisible(placeableAt instanceof Building);
         return actionItem;
     }
 
@@ -670,9 +682,9 @@ public class MainController {
                 });
             }
         });
-        requestItem.setDisable(!(placeableAt instanceof Building building
+        requestItem.setVisible(placeableAt instanceof Building building
                 && building.hasSomethingToRequest()
-                && allBuildingsReadyToProcess()));
+                && allBuildingsReadyToProcess());
         return requestItem;
     }
 
@@ -687,17 +699,22 @@ public class MainController {
 
             }
         });
-        insightItem.setDisable(!(placeableAt instanceof Building || placeableAt instanceof IPassable));
+        insightItem.setVisible(placeableAt instanceof Building || placeableAt instanceof IPassable);
         return insightItem;
     }
 
     private MenuItem getConnectRouteItem(IPlaceable placeable) {
         MenuItem connectItem = new MenuItem("Connect Source");
         connectItem.setOnAction(e -> {
-            connectSource(placeable.getCoordinate());
+            if (placeable instanceof Building building && !building.findUnconnectedSource().isEmpty()) {
+                connectSource(placeable.getCoordinate());
+            }
         });
-        boolean routingStatus = syncRoutingButton(placeable.getCoordinate());
-        connectItem.setDisable(routingStatus);
+        boolean routingStatus = true;
+        if (placeable instanceof Building) {
+            routingStatus = syncRoutingButton(placeable.getCoordinate());
+        }
+        connectItem.setVisible(!routingStatus);
         return connectItem;
     }
 
@@ -719,8 +736,21 @@ public class MainController {
                 }
             }
         });
+        removeRouteItem.setVisible(placeable instanceof Building building);
         removeRouteItem.setDisable(!(placeable instanceof Building building && !building.getSourceConnected().isEmpty() && !data.hasAnyRequests()));
         return removeRouteItem;
+    }
+
+    private MenuItem getConstructBuildingItem(Coordinate coordinate) {
+        MenuItem constructBuildingItem = new MenuItem("Construct Building");
+        IPlaceable placeable = data.getSimulationBoard().getPlaceableAt(coordinate);
+        constructBuildingItem.setOnAction(e -> {
+            if (placeable == null) {
+                buildNewBuilding(coordinate);
+            }
+        });
+        constructBuildingItem.setVisible(placeable == null);
+        return constructBuildingItem;
     }
 
     private MenuItem getRemoveBuildingItem(IPlaceable placeable) {
@@ -750,8 +780,8 @@ public class MainController {
                 syncModelBoardToUIBoard(targetBuilding.getCoordinate());
             }
         });
-        removeBuildingItem.setDisable(!(placeable instanceof Building building
-                && !data.hasAnyRequests()));
+        removeBuildingItem.setVisible(placeable instanceof Building building
+                && !data.hasAnyRequests());
         return removeBuildingItem;
     }
 

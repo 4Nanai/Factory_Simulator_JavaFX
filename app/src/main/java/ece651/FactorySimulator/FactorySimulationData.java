@@ -3,8 +3,6 @@ package ece651.FactorySimulator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
-import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Path.Path;
@@ -12,8 +10,6 @@ import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.BuildingFactory;
 import ece651.FactorySimulator.Buildings.BuildingType;
-import ece651.FactorySimulator.Buildings.Info.BuildingTypeMapDeserializer;
-import ece651.FactorySimulator.Buildings.Info.BuildingTypeMapSerializer;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
@@ -25,7 +21,6 @@ import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
 import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
-import ece651.FactorySimulator.Types.Type;
 
 import java.io.IOException;
 import java.util.*;
@@ -41,20 +36,14 @@ public class FactorySimulationData {
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Building> buildings;
     @JsonProperty("types")
-    @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
-    private final List<Type> types;
+    private final List<BuildingType> types;
     @JsonProperty("recipes")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Recipe> recipes;
     @JsonProperty("requests")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
-    // Building types that user can use to build buildings
-    @JsonProperty("building_types")
-    @JsonDeserialize(using = BuildingTypeMapDeserializer.class)
-    @JsonSerialize(using = BuildingTypeMapSerializer.class)
-    private final Map<String, BuildingType> buildingTypes;
-    // Using BuildingTypes to construct buildings
+
     @JsonIgnore
     private BuildingFactory buildingFactory;
 
@@ -85,7 +74,7 @@ public class FactorySimulationData {
     @JsonIgnore
     private final Map<String, Building> buildingMap;
     @JsonIgnore
-    private final Map<String, Type> typeMap;
+    private final Map<String, BuildingType> typeMap;
     @JsonIgnore
     private final Map<String, Recipe> recipeMap;
     @JsonIgnore
@@ -106,7 +95,6 @@ public class FactorySimulationData {
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
-        this.buildingTypes = new HashMap<>();
         this.buildingFactory = new BuildingFactory();
         this.sequenceStepper = new SequenceStepper();
         this.uidGenerator = new UidGenerator();
@@ -126,7 +114,6 @@ public class FactorySimulationData {
         this.types.clear();
         this.recipes.clear();
         this.requests.clear();
-        this.buildingTypes.clear();
         this.buildingFactory = new BuildingFactory();
         this.sequenceStepper = new SequenceStepper();
         this.uidGenerator = new UidGenerator();
@@ -148,18 +135,13 @@ public class FactorySimulationData {
     }
 
     // Get list of types
-    public List<Type> getTypes() {
+    public List<BuildingType> getTypes() {
         return types;
     }
 
     // Get list of recipes
     public List<Recipe> getRecipes() {
         return recipes;
-    }
-
-    // Get list of building types
-    public Map<String, BuildingType> getBuildingTypes() {
-        return buildingTypes;
     }
 
     // Get list of requests
@@ -210,7 +192,7 @@ public class FactorySimulationData {
         throw new IllegalArgumentException("Try to get a non-existent Building");
     }
     // Get type by name
-    public Type getExactType(String name) {
+    public BuildingType getExactType(String name) {
         if (typeMap.containsKey(name)) return typeMap.get(name);
         throw new IllegalArgumentException("Try to get a non-existent Type");
     }
@@ -260,7 +242,7 @@ public class FactorySimulationData {
     }
     // Get type Map
     @JsonIgnore
-    public Map<String, Type> getTypeMap() {
+    public Map<String, BuildingType> getTypeMap() {
         return typeMap;
     }
     // Get recipe Map
@@ -354,12 +336,6 @@ public class FactorySimulationData {
      */
     public BuildingFactory getBuildingFactory() {
         return buildingFactory;
-    }
-
-    @JsonIgnore
-    public void addTypeToData(Type type) {
-        this.types.add(type);
-        this.typeMap.put(type.getName(), type);
     }
 
     /**

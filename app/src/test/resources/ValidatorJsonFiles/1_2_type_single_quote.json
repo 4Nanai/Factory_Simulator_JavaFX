@@ -1,10 +1,13 @@
 {
   "types" : [
     {
-      "name" : "d'o'o'r'",
-      "recipes" : [
-        "door"
-      ]
+      "name": "d'o'o'r'",
+      "type": "factory",
+      "info": {
+        "recipes": [
+          "door"
+        ]
+      }
     }
   ]
 }

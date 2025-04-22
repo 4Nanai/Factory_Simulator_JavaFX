@@ -1,10 +1,9 @@
 {
   "types": [
     {
-      "name": "door",
-      "recipes": [
-        "door"
-      ]
+      "name" : "door",
+      "type" : "factory",
+      "info" : {"recipes" : ["door"]}
     }
   ],
   "buildings": [

@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Buildings.Info;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
@@ -19,6 +20,12 @@ public class FactoryInfo extends BuildingInfo {
         return recipes;
     }
 
+    @JsonIgnore
+    @Override
+    public List<String> getRecipesName() {
+        return recipes;
+    }
+
     @Override
     public boolean equals(Object object) {
         if (object == null || getClass() != object.getClass()) return false;
@@ -30,4 +37,6 @@ public class FactoryInfo extends BuildingInfo {
     public int hashCode() {
         return Objects.hashCode(recipes);
     }
+
+
 }

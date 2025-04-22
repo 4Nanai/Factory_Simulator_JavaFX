@@ -28,7 +28,7 @@ class StorageBuildingFactoryTest {
         // Initialize data with necessary values
         storageSimulationData = TestUtility.getBuiltData(doors1_build_storage, new EventQueue());
         storageBuildingFactory = storageSimulationData.getBuildingFactory();
-        Map<String, BuildingType> storageBuildingType = storageSimulationData.getBuildingTypes();
+        Map<String, BuildingType> storageBuildingType = storageSimulationData.getTypeMap();
         metalStorageType = storageBuildingType.get("Metal Storage");
         boltStorageType = storageBuildingType.get("Bolt Storage (100)");
     }

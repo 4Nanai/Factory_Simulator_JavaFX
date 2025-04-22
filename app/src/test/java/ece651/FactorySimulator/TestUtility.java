@@ -18,7 +18,7 @@ public class TestUtility {
     public static final String storage1 = "src/test/resources/StorageJsonFiles/simpleStorage.json";
     public static final String doors1_with_route = "src/test/resources/doors1_with_route.json";
     public static final String doors1_with_route_after_delete_connection = "src/test/resources/doors1_with_route_after_delete_connection.json";
-
+    public static final String doors1_new_type = "src/test/resources/NewBuildingTypeTestFile/doors1_new_type.json";
 
     public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(fileName);

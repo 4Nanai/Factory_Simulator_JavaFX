@@ -1,7 +1,9 @@
 package ece651.FactorySimulator.Buildings.Info;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
+import java.util.List;
 import java.util.Objects;
 
 public class StorageInfo extends BuildingInfo {
@@ -36,6 +38,12 @@ public class StorageInfo extends BuildingInfo {
 
     public double getPriority() {
         return priority;
+    }
+
+    @JsonIgnore
+    @Override
+    public List<String> getRecipesName() {
+        return List.of(itemTypeStored);
     }
 
     @Override

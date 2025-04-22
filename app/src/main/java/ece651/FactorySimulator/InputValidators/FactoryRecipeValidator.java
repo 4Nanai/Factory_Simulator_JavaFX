@@ -1,8 +1,8 @@
 package ece651.FactorySimulator.InputValidators;
 
+import ece651.FactorySimulator.Buildings.BuildingType;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
-import ece651.FactorySimulator.Types.Type;
 
 /**
  * Validator that ensures that every recipe used by a factory has at least one input ingredient.
@@ -20,7 +20,7 @@ import ece651.FactorySimulator.Types.Type;
  * @see InputValidator
  * @see FactorySimulationData
  * @see Recipe
- * @see Type
+ * @see BuildingType
  */
 public class FactoryRecipeValidator extends InputValidator {
 
@@ -36,8 +36,8 @@ public class FactoryRecipeValidator extends InputValidator {
     /**
      * Checks that every recipe used by each type in the simulation data has at least one input ingredient.
      * <p>
-     * For each {@link Type} in the simulation data, this method iterates over each recipe name (obtained
-     * via {@link Type#getRecipesName()}). It retrieves the corresponding {@link Recipe} from the recipe map.
+     * For each {@link BuildingType} in the simulation data, this method iterates over each recipe name (obtained
+     * via {@link BuildingType#getRecipesName()}). It retrieves the corresponding {@link Recipe} from the recipe map.
      * If a recipe's ingredients list is empty, an error message is immediately returned indicating that the
      * recipe does not have any input ingredients.
      * </p>
@@ -47,10 +47,12 @@ public class FactoryRecipeValidator extends InputValidator {
      */
     @Override
     protected String checkMyRule(FactorySimulationData data) {
-        for (Type type : data.getTypes()) {
-            for (String recipe : type.getRecipesName()) {
-                if (data.getRecipeMap().get(recipe).getIngredients().isEmpty()) {
-                    return "Error: The Recipe " + recipe + " doesn't have any input ingredient";
+        for (BuildingType type : data.getTypes()) {
+            if (type.getType().equals(BuildingType.TYPE_FACTORY)) {
+                for (String recipe : type.getRecipesName()) {
+                    if (data.getRecipeMap().get(recipe).getIngredients().isEmpty()) {
+                        return "Error: The Recipe " + recipe + " doesn't have any input ingredient";
+                    }
                 }
             }
         }

@@ -54,7 +54,7 @@ class StreamCLITest {
                                 0>request: Syntax error: request '<item>' from '<building>'
                                 0>request: Building D cannot handle recipe xxx
                                 0>request: Try to get a non-existent Building
-                                0>0>Simulation completed at time-step 57
+                                0>0>Simulation completed at time-step 56
                                 """;
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {});
@@ -69,7 +69,7 @@ class StreamCLITest {
                                 0>0>step: Argument error: steps must be between 1 and Integer.MAX_VALUE inclusive
                                 0>step: Argument error: steps must be an integer
                                 0>5>finish: Syntax error: finish (no arguments)
-                                5>5>Simulation completed at time-step 57
+                                5>5>Simulation completed at time-step 56
                                 """;
         testCLIWithInputFile(TestUtility.doors1, input, expectedOutput, false,
                 (data) -> {
@@ -92,8 +92,8 @@ class StreamCLITest {
 
         String level0Input = "verbose 0\nrequest 'door' from 'D'\nfinish\n";
         String level0Output = """
-                              0>0>0>[order complete] Order 0 completed (door) at time 57
-                              Simulation completed at time-step 57
+                              0>0>0>[order complete] Order 0 completed (door) at time 56
+                              Simulation completed at time-step 56
                               """;
         testCLIWithInputFile(TestUtility.doors1, level0Input, level0Output, true,
                 (data) -> {});
@@ -114,12 +114,12 @@ class StreamCLITest {
                               [ingredient delivered]: metal to Hi from M on cycle 2
                               [ingredient delivered]: metal to Hi from M on cycle 3
                               [ingredient delivered]: metal to Hi from M on cycle 4
+                              [ingredient delivered]: hinge to D from Hi on cycle 22
+                              [ingredient delivered]: hinge to D from Hi on cycle 23
                               [ingredient delivered]: hinge to D from Hi on cycle 24
-                              [ingredient delivered]: hinge to D from Hi on cycle 25
-                              [ingredient delivered]: hinge to D from Hi on cycle 26
                               [ingredient delivered]: handle to D from Ha on cycle 35
-                              [order complete] Order 0 completed (door) at time 57
-                              Simulation completed at time-step 57
+                              [order complete] Order 0 completed (door) at time 56
+                              Simulation completed at time-step 56
                               """;
         testCLIWithInputFile(TestUtility.doors1, level1Input, level1Output, true,
                 (data) -> {});

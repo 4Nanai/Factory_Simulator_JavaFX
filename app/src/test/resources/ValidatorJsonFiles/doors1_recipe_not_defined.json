@@ -2,21 +2,18 @@
   "types" : [
     {
       "name" : "door",
-      "recipes" : [
-        "door"
-      ]
+      "type" : "factory",
+      "info" : {"recipes" : ["door"]}
     },
     {
       "name" : "han'dle",
-      "recipes" : [
-        "NoHandle"
-      ]
+      "type" : "factory",
+      "info" : {"recipes" : ["NoHandle"]}
     },
     {
       "name" : "hinge",
-      "recipes" : [
-        "hinge"
-      ]
+      "type" : "factory",
+      "info" : {"recipes" : ["hinge"]}
     }
   ],
   "buildings" : [
