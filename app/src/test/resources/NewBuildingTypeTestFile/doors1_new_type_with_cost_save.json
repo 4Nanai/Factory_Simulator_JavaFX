@@ -216,6 +216,13 @@
     "latency" : 1
   } ],
   "requests" : [ ],
+  "road_cost" : [ {
+    "item" : "metal",
+    "count" : 1
+  }, {
+    "item" : "wood",
+    "count" : 1
+  } ],
   "sequence_stepper" : {
     "timestamp" : 0,
     "observers" : [ ]

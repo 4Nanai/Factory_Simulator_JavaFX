@@ -100,5 +100,9 @@
       "ingredients" : {},
       "latency" : 1
     }
+  ],
+  "road_cost" : [
+    {"item" :  "wood", "count" :  1},
+    {"item" :  "metal", "count" :  1}
   ]
 }

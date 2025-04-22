@@ -6,7 +6,7 @@ import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import ece651.FactorySimulator.Types.Info.BuildingInfo;
 import ece651.FactorySimulator.Types.Deserializer.BuildingTypeClassDeserializer;
-import ece651.FactorySimulator.Types.Serializer.BuildingTypeCostSerializer;
+import ece651.FactorySimulator.Types.Serializer.CostSerializer;
 
 import java.util.HashMap;
 import java.util.List;
@@ -24,7 +24,7 @@ public class BuildingType {
     @JsonProperty("type")
     private String type;
     @JsonProperty("cost")
-    @JsonSerialize(using = BuildingTypeCostSerializer.class)
+    @JsonSerialize(using = CostSerializer.class)
     private final Map<String, Integer> cost = new HashMap<>();
     @JsonProperty("info")
     private BuildingInfo buildingInfo;

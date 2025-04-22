@@ -7,7 +7,7 @@ import com.fasterxml.jackson.databind.SerializerProvider;
 import java.io.IOException;
 import java.util.Map;
 
-public class BuildingTypeCostSerializer extends JsonSerializer<Map<String, Integer>> {
+public class CostSerializer extends JsonSerializer<Map<String, Integer>> {
     @Override
     public void serialize(Map<String, Integer> stringIntegerMap, JsonGenerator jsonGenerator, SerializerProvider serializerProvider) throws IOException {
         jsonGenerator.writeStartArray();

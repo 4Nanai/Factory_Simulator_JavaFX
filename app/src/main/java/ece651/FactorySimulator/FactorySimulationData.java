@@ -3,6 +3,8 @@ package ece651.FactorySimulator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Path.Path;
@@ -21,6 +23,8 @@ import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
 import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
+import ece651.FactorySimulator.Types.Deserializer.CostDeserializer;
+import ece651.FactorySimulator.Types.Serializer.CostSerializer;
 
 import java.io.IOException;
 import java.util.*;
@@ -43,6 +47,10 @@ public class FactorySimulationData {
     @JsonProperty("requests")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
+    @JsonProperty("road_cost")
+    @JsonDeserialize(using = CostDeserializer.class)
+    @JsonSerialize(using = CostSerializer.class)
+    private Map<String, Integer> roadCost;
 
     @JsonIgnore
     private BuildingFactory buildingFactory;
@@ -95,6 +103,7 @@ public class FactorySimulationData {
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
+        this.roadCost = new HashMap<>();
         this.buildingFactory = new BuildingFactory();
         this.sequenceStepper = new SequenceStepper();
         this.uidGenerator = new UidGenerator();
@@ -147,6 +156,14 @@ public class FactorySimulationData {
     // Get list of requests
     public List<Request> getRequests() {
         return requests;
+    }
+
+    public Map<String, Integer> getRoadCost() {
+        return roadCost;
+    }
+
+    public void setRoadCost(Map<String, Integer> roadCost) {
+        this.roadCost = roadCost;
     }
 
     // Get sequence stepper
