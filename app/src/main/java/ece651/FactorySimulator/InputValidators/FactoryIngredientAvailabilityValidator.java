@@ -1,11 +1,11 @@
 package ece651.FactorySimulator.InputValidators;
 
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.BuildingType;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.Mine;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
-import ece651.FactorySimulator.Types.Type;
 
 /**
  * Validator that ensures for every factory, all ingredients required for any recipe it can produce
@@ -25,7 +25,7 @@ import ece651.FactorySimulator.Types.Type;
  * @see FactorySimulationData
  * @see Building
  * @see Recipe
- * @see Type
+ * @see BuildingType
  */
 public class FactoryIngredientAvailabilityValidator extends InputValidator {
 
@@ -75,7 +75,7 @@ public class FactoryIngredientAvailabilityValidator extends InputValidator {
      * @return an error message if an ingredient requirement is not met; {@code null} otherwise.
      */
     private String checkFactoryIngredients(Factory factory, FactorySimulationData data) {
-        Type factoryType = factory.getType();
+        BuildingType factoryType = factory.getType();
         for (String recipeName : factoryType.getRecipesName()) {
             Recipe recipe = data.getRecipeMap().get(recipeName);
             String error = checkRecipeIngredients(factory, recipe, data);

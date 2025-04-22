@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Buildings.Info;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 import java.util.ArrayList;
@@ -18,6 +19,12 @@ public class MineInfo extends BuildingInfo {
     }
 
     public List<String> getMines() {
+        return mines;
+    }
+
+    @JsonIgnore
+    @Override
+    public List<String> getRecipesName() {
         return mines;
     }
 

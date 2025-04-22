@@ -79,13 +79,28 @@
     "current_time" : 2,
     "upstream_factories" : [ ]
   } ],
-  "types" : [ {
-    "name" : "door",
-    "recipes" : [ "door" ]
-  }, {
-    "name" : "Hw",
-    "recipes" : [ "handle", "hinge" ]
-  } ],
+  "types" : [
+    {
+      "name" : "door",
+      "type" : "factory",
+      "info" : {"recipes" : ["door"]}
+    },
+    {
+      "name" : "Hw",
+      "type" : "factory",
+      "info" : {"recipes" : ["handle", "hinge"]}
+    },
+    {
+      "name" : "Wood Mine",
+      "type" : "mine",
+      "info" : {"mine" : ["wood"]}
+    },
+    {
+      "name" : "Metal Mine",
+      "type" : "mine",
+      "info" : {"mine" : ["metal"]}
+    }
+  ],
   "recipes" : [ {
     "output" : "door",
     "ingredients" : {

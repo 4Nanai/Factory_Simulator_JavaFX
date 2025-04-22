@@ -2,16 +2,13 @@
   "types" : [
     {
       "name" : "door",
-      "recipes" : [
-        "door"
-      ]
+      "type" : "factory",
+      "info" : {"recipes" : ["door"]}
     },
     {
       "name" : "Hw",
-      "recipes" : [
-        "handle",
-        "hinge"
-      ]
+      "type" : "factory",
+      "info" : {"recipes" : ["handle", "hinge"]}
     }
   ],
   "buildings" : [

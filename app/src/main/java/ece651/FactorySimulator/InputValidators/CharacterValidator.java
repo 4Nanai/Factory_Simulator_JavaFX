@@ -1,9 +1,9 @@
 package ece651.FactorySimulator.InputValidators;
 
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.BuildingType;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
-import ece651.FactorySimulator.Types.Type;
 
 import java.util.List;
 import java.util.function.Function;
@@ -63,7 +63,7 @@ public class CharacterValidator extends InputValidator {
         if (error != null) return "Error: Invalid character ' found in Building: " + error;
         error = containsSingleQuotationMark(data.getRecipes(), Recipe::getOutput);
         if (error != null) return "Error: Invalid character ' found in Recipe: " + error;
-        error = containsSingleQuotationMark(data.getTypes(), Type::getName);
+        error = containsSingleQuotationMark(data.getTypes(), BuildingType::getName);
         if (error != null) return "Error: Invalid character ' found in Type: " + error;
         return null;
     }

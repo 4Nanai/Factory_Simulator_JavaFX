@@ -1,5 +1,6 @@
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Buildings.BuildingType;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Types.Type;
 import org.junit.jupiter.api.Test;
@@ -24,13 +25,13 @@ public class TypeTest {
     @Test
     void testReconstructType() throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/doors1.json");
-        List<Type> types = data.getTypes();
+        List<BuildingType> types = data.getTypes();
         List<Recipe> recipes = data.getRecipes();
         List<String> recipeName = new ArrayList<>();
         for (Recipe recipe : recipes) {
             recipeName.add(recipe.getOutput());
         }
-        for (Type type : types) {
+        for (BuildingType type : types) {
             for (String recipe : type.getRecipesName()) {
                 assertTrue(recipeName.contains(recipe));
             }

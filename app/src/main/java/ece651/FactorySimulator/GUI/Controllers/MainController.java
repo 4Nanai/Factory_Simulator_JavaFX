@@ -434,7 +434,7 @@ public class MainController {
             AtomicReference<String> buildingName = new AtomicReference<>();
             AtomicReference<String> buildingType = new AtomicReference<>();
             BuildBuildingController.show(primaryStage,
-                    data.getBuildingTypes().keySet(),
+                    data.getTypeMap().keySet(),
                     name -> {
                         if (data.getBuildingMap().containsKey(name)) {
                             throw new IllegalArgumentException("Already exists");
@@ -444,7 +444,7 @@ public class MainController {
                     buildingType::set);
             if (buildingName.get() != null && buildingType.get() != null) {
                 data.getBuildingFactory().create(buildingName.get(),
-                        data.getBuildingTypes().get(buildingType.get()),
+                        data.getTypeMap().get(buildingType.get()),
                         selectedCoord, data).addToBoard(data.getSimulationBoard());
                 syncModelBoardToUIBoard(selectedCoord);
                 btnBuilding.setDisable(true);
@@ -575,7 +575,7 @@ public class MainController {
 
     private void enableBuildingButton(Coordinate selectedCoord) {
         // Building enable: has buildable types, and no building at selected coord
-        boolean hasBuildableTypes = !data.getBuildingTypes().isEmpty();
+        boolean hasBuildableTypes = !data.getTypes().isEmpty();
         boolean isEmptyCoord = data.getSimulationBoard().getPlaceableAt(selectedCoord) == null;
         btnBuilding.setDisable(!(hasBuildableTypes && isEmptyCoord));
     }

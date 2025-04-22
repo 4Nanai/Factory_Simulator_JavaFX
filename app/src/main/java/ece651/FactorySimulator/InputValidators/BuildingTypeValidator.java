@@ -1,9 +1,9 @@
 package ece651.FactorySimulator.InputValidators;
 
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.BuildingType;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Types.Type;
 
 import java.util.Map;
 
@@ -22,7 +22,7 @@ import java.util.Map;
  * @see InputValidator
  * @see FactorySimulationData
  * @see Building
- * @see Type
+ * @see BuildingType
  */
 public class BuildingTypeValidator extends InputValidator {
 
@@ -49,10 +49,10 @@ public class BuildingTypeValidator extends InputValidator {
      */
     @Override
     protected String checkMyRule(FactorySimulationData data) {
-        Map<String, Type> typeMap = data.getTypeMap();
+        Map<String, BuildingType> typeMap = data.getTypeMap();
         for (Building building : data.getBuildings()) {
-            if (building.isFactory() && !typeMap.containsKey(((Factory)building).getTypeName())) {
-                return "Error: The type " + ((Factory)building).getTypeName() +
+            if (building instanceof Factory factory && !typeMap.containsKey(factory.getTypeName())) {
+                return "Error: The type " + factory.getTypeName() +
                         " of building " + building.getName() +
                         " is not defined";
             }

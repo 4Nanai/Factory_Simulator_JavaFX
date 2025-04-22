@@ -1,8 +1,8 @@
 package ece651.FactorySimulator.InputValidators;
 
+import ece651.FactorySimulator.Buildings.BuildingType;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Recipes.Recipe;
-import ece651.FactorySimulator.Types.Type;
 import ece651.FactorySimulator.Buildings.Building;
 
 import java.util.Collection;
@@ -29,7 +29,7 @@ import java.util.function.Function;
  *
  * @see ece651.FactorySimulator.FactorySimulationData
  * @see Recipe
- * @see Type
+ * @see BuildingType
  * @see Building
  */
 public class UniqueNameValidator extends InputValidator {
@@ -66,7 +66,7 @@ public class UniqueNameValidator extends InputValidator {
         error = checkUniqueNames(data.getRecipes(), Recipe::getOutput, "recipe");
         if (error != null) return error;
 
-        error = checkUniqueNames(data.getTypes(), Type::getName, "type");
+        error = checkUniqueNames(data.getTypes(), BuildingType::getName, "type");
         if (error != null) return error;
 
         error = checkUniqueNames(data.getBuildings(), Building::getName, "building");

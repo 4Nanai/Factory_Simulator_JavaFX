@@ -143,13 +143,22 @@
   } ],
   "types" : [ {
     "name" : "door",
-    "recipes" : [ "door" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "door" ]
+    }
   }, {
     "name" : "handle",
-    "recipes" : [ "handle" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "handle" ]
+    }
   }, {
     "name" : "hinge",
-    "recipes" : [ "hinge" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "hinge" ]
+    }
   } ],
   "recipes" : [ {
     "output" : "door",
@@ -197,7 +206,6 @@
     "status" : "PENDING",
     "latency" : 1
   } ],
-  "building_types" : [ ],
   "sequence_stepper" : {
     "timestamp" : 0,
     "observers" : [ ]

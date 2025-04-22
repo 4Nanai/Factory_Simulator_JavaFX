@@ -1,11 +1,9 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Buildings.Info.FactoryInfo;
 import ece651.FactorySimulator.Buildings.Info.MineInfo;
 import ece651.FactorySimulator.Buildings.Info.StorageInfo;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Types.Type;
 
 import java.util.HashMap;
 import java.util.List;
@@ -20,7 +18,7 @@ public class BuildingFactory {
     }
 
     private static void registerBuilding() {
-        buildingMap.put("Factory", args -> {
+        buildingMap.put(BuildingType.TYPE_FACTORY, args -> {
             if (args.length == 4 &&
                     args[0] instanceof String factoryName &&
                     args[1] instanceof String typeName &&
@@ -30,7 +28,7 @@ public class BuildingFactory {
             }
             throw new IllegalArgumentException("Invalid arguments for Factory");
         });
-        buildingMap.put("Mine", args -> {
+        buildingMap.put(BuildingType.TYPE_MINE, args -> {
             if (args.length == 4 &&
                     args[0] instanceof String name &&
                     args[1] instanceof String[] mineName &&
@@ -40,7 +38,7 @@ public class BuildingFactory {
             }
             throw new IllegalArgumentException("Invalid arguments for Mine:\nUsing <String buildingName, String[] mineName, Coordinate coordinate, FactorySimulationData data>");
         });
-        buildingMap.put("Storage", args -> {
+        buildingMap.put(BuildingType.TYPE_STORAGE, args -> {
             if (args.length == 6 &&
                     args[0] instanceof String name &&
                     args[1] instanceof String itemType &&
@@ -70,16 +68,12 @@ public class BuildingFactory {
 
     public Building createFactory(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
         Object[] args;
-        if (buildingType.getType().equalsIgnoreCase(BuildingType.TYPE_FACTORY) &&
-                buildingType.getBuildingInfo() instanceof FactoryInfo factoryInfo) {
-            List<String> recipes = factoryInfo.getRecipes();
-            Type type = new Type(buildingName, recipes);
-            data.addTypeToData(type);
-            args = new Object[] {buildingName, type.getName(), coordinate, data};
+        if (buildingType.getType().equals(BuildingType.TYPE_FACTORY)) {
+            args = new Object[] {buildingName, buildingType.getName(), coordinate, data};
         } else {
             throw new IllegalArgumentException("Build Factory " + buildingName + " failed: buildingType is not Factory or buildingInfo is not FactoryInfo");
         }
-        return createBuilding("Factory", args);
+        return createBuilding(BuildingType.TYPE_FACTORY, args);
     }
 
     public Building createMine(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
@@ -91,7 +85,7 @@ public class BuildingFactory {
         } else {
             throw new IllegalArgumentException("Build Mine " + buildingName + " failed: buildingType is not Mine or buildingInfo is not MineInfo");
         }
-        return createBuilding("Mine", args);
+        return createBuilding(BuildingType.TYPE_MINE, args);
     }
 
     public Building createStorage(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
@@ -105,7 +99,7 @@ public class BuildingFactory {
         } else {
             throw new IllegalArgumentException("Build Storage " + buildingName + " failed: buildingType is not Storage or buildingInfo is not StorageInfo");
         }
-        return createBuilding("Storage", args);
+        return createBuilding(BuildingType.TYPE_STORAGE, args);
     }
 
     public Building create(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {

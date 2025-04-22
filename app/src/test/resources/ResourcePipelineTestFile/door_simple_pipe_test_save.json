@@ -59,10 +59,16 @@
   } ],
   "types" : [ {
     "name" : "door",
-    "recipes" : [ "door" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "door" ]
+    }
   }, {
     "name" : "Hw",
-    "recipes" : [ "handle", "hinge" ]
+    "type" : "factory",
+    "info" : {
+      "recipes" : [ "handle", "hinge" ]
+    }
   } ],
   "recipes" : [ {
     "output" : "door",
@@ -100,7 +106,6 @@
     "status" : "WAITING",
     "latency" : 5
   } ],
-  "building_types" : [ ],
   "sequence_stepper" : {
     "timestamp" : 5,
     "observers" : [ "D" ]

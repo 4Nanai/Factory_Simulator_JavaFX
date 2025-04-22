@@ -7,7 +7,6 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Types.Type;
 
 import java.util.List;
 import java.util.Objects;
@@ -43,7 +42,7 @@ public class Factory extends Building{
         return this.typeName;
     }
 
-    public Type getType() {
+    public BuildingType getType() {
         if (data != null) {
             return data.getExactType(this.typeName);
         } else {
@@ -60,7 +59,7 @@ public class Factory extends Building{
      */
     @Override
     public boolean canProvideIngredient(String recipeName) {
-        Type currentType = this.getType();
+        BuildingType currentType = this.getType();
         // Check if the current Type can provide the recipe
         return currentType.getRecipesName().contains(recipeName);
     }

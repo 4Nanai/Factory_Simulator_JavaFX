@@ -42,7 +42,7 @@ public class BuildCommand implements ICLICommand {
         }
         
         // Check if building type exists
-        if (!data.getBuildingTypes().containsKey(buildingType)) {
+        if (!data.getTypeMap().containsKey(buildingType)) {
             throw new IllegalArgumentException("Building type '" + buildingType + "' does not exist");
         }
 
@@ -65,7 +65,7 @@ public class BuildCommand implements ICLICommand {
         }
 
         // Create building
-        BuildingType type = data.getBuildingTypes().get(buildingType);
+        BuildingType type = data.getTypeMap().get(buildingType);
         Building building = data.getBuildingFactory().create(buildingName, type, coordinate, data);
         building.addToBoard(data.getSimulationBoard());
 
