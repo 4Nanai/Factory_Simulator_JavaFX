@@ -1,0 +1,99 @@
+{
+  "types" : [
+    {
+      "name" : "Door Factory",
+      "type" : "factory",
+      "info" : {"recipes" : ["door"]}
+    },
+    {
+      "name" : "Handle Factory",
+      "type" : "factory",
+      "info" : {"recipes" : ["handle"]}
+    },
+    {
+      "name" : "Hinge Factory",
+      "type" : "factory",
+      "info" : {"recipes" : ["hinge"]}
+    },
+    {
+      "name" : "Wood Mine",
+      "type" : "mine",
+      "info" : {"mine" : ["wood"]}
+    },
+    {
+      "name" : "Metal Mine",
+      "type" : "mine",
+      "info" : {"mine" : ["metal"]}
+    }
+  ],
+  "buildings" : [
+    {
+      "name" : "D",
+      "type" : "Door Factory",
+      "sources" : [
+        "W",
+        "Hi",
+        "Ha"
+      ]
+    },
+    {
+      "name" : "Ha",
+      "type" : "Handle Factory",
+      "sources" : [
+        "M"
+      ]
+    },
+    {
+      "name" : "Hi",
+      "type" : "Hinge Factory",
+      "sources" : [
+        "M"
+      ]
+    },
+    {
+      "name" : "W",
+      "mine" : "wood",
+      "sources" : []
+    },
+    {
+      "name" : "M",
+      "mine" : "metal",
+      "sources" : []
+    }
+  ],
+  "recipes" : [
+    {
+      "output" : "door",
+      "ingredients" : {
+        "wood" : 1,
+        "handle" : 1,
+        "hinge" : 3
+      },
+      "latency" : 12
+    },
+    {
+      "output" : "handle",
+      "ingredients" : {
+        "metal" : 1
+      },
+      "latency" : 5
+    },
+    {
+      "output" : "hinge",
+      "ingredients" : {
+        "metal" : 1
+      },
+      "latency" : 1
+    },
+    {
+      "output" : "wood",
+      "ingredients" : {},
+      "latency" : 1
+    },
+    {
+      "output" : "metal",
+      "ingredients" : {},
+      "latency" : 1
+    }
+  ]
+}
