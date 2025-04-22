@@ -42,14 +42,12 @@ import javafx.stage.FileChooser;
 import javafx.stage.PopupWindow;
 import javafx.stage.Stage;
 import javafx.util.Duration;
-import org.checkerframework.checker.nullness.qual.NonNull;
 
 import java.io.*;
 import java.util.List;
 import java.util.Set;
 import java.util.Map;
 import java.util.HashMap;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
 public class MainController {
@@ -178,7 +176,7 @@ public class MainController {
         setBoardNode(boardPair.getNode());
         setupPercentageBasedSizing();
 
-        syncEntireBoard();
+        initEntireBoard();
 
         boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
         boardPair.getController().addOnBorderClickedHandler(this::onBoardBorderClicked);
@@ -212,7 +210,7 @@ public class MainController {
         syncModelBoardToUIBoard(path.getEndPoint());
     }
 
-    private void syncEntireBoard() {
+    private void initEntireBoard() {
         boardPair.getController().resetBoard();
         for (Coordinate coord : data.getSimulationBoard().getPlaceableMap().keySet()) {
             syncModelBoardToUIBoard(coord);
@@ -296,7 +294,7 @@ public class MainController {
                 btnStep.setDisable(true);
                 btnStepMultiple.setDisable(true);
                 btnFinish.setDisable(true);
-                updateHint("Building " + b.getName() + " misses connection(s)");
+                updateHint("Building " + b.getName() + " should be connected to a source.");
                 return false;
             }
         }
@@ -323,20 +321,6 @@ public class MainController {
             btnFinish.setDisable(!enabled);
         }
         btnAutoPlay.setDisable(!enabled);
-    }
-
-    private void disableAllFunctionButtons() {
-        btnBuilding.setDisable(true);
-        btnRouting.setDisable(true);
-        btnLoad.setDisable(true);
-        btnSave.setDisable(true);
-        btnSettings.setDisable(true);
-    }
-
-    private void enableGlobalFunctionButtons() {
-        btnLoad.setDisable(false);
-        btnSave.setDisable(false);
-        btnSettings.setDisable(false);
     }
 
     private void setAutoPlay(boolean enabled) {
@@ -547,92 +531,26 @@ public class MainController {
 
     private void connectSource(Coordinate selectedCoord) {
         AtomicReference<String> sourceBuildingName = new AtomicReference<>();
-        AtomicBoolean autoRouting = new AtomicBoolean(true);
         if (selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building) {
-            SelectConnectBuildingController.show(primaryStage,
+            SelectBuildingController.show(primaryStage,
                     building.findUnconnectedSource(),
-                    sourceBuildingName::set,
-                    autoRouting::set);
+                    sourceBuildingName::set);
             if (sourceBuildingName.get() != null) {
                 Building sourceBuilding = data.getExactBuilding(sourceBuildingName.get());
                 // Add source building to the target building
                 building.addSourceToFactory(sourceBuildingName.get());
-                if (autoRouting.get()) {
-                    AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
-                    Path path = pathfinder.astar(sourceBuilding.getCoordinate(), building.getCoordinate());
-                    path.addToBoard(data.getSimulationBoard());
-                    syncPathToUIBoard(path);
-                    log(LogPanelController.LogLevel.INFO, "Auto-routed " + sourceBuildingName.get() + " to " + building.getName());
-                    if (!isRoutingMode) {
-                        syncRoutingButton(selectedCoord);
-                    }
-                    updateHint("Ready");
-                    syncStepsReevaluateAvailability();
-                } else {
-                    connectSourceToBuildingManually(sourceBuilding, building);
-                }
-            }
-        }
-    }
-
-    private void connectSourceToBuildingManually(@NonNull Building sourceBuilding, @NonNull Building targetBuilding) {
-        isRoutingMode = true;
-        disableAllFunctionButtons();
-
-        AtomicReference<Coordinate> startCoord = new AtomicReference<>(sourceBuilding.getCoordinate());
-        boardPair.getController().clearHighlights();
-        boardPair.getController().setHighlight(startCoord.get(), true);
-
-        updateHint("Select the ending coordinate for the path.");
-
-        // Define and save the handler
-        tileClickHandler = event -> {
-            if (!isRoutingMode) return;
-
-            Coordinate currentCoord = event.getContent().getCoord();
-            if (currentCoord == null) {
-                updateHint("Invalid coordinate selected.");
-                return;
-            }
-            IPlaceable placeable = data.getSimulationBoard().getPlaceableAt(currentCoord);
-
-            AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
-            if (placeable instanceof Building building && !building.equals(targetBuilding)) {
-                updateHint("Selected coordinate is not a valid destination.");
-                return;
-            }
-            try {
-                Path path = pathfinder.astar(startCoord.get(), currentCoord);
+                AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
+                Path path = pathfinder.astar(sourceBuilding.getCoordinate(), building.getCoordinate());
                 path.addToBoard(data.getSimulationBoard());
                 syncPathToUIBoard(path);
-            } catch (Exception e) {
-                updateHint("Failed to find path: " + e.getMessage());
-                return;
+                log(LogPanelController.LogLevel.INFO, "Auto-routed " + sourceBuildingName.get() + " to " + building.getName());
+                if (!isRoutingMode) {
+                    syncRoutingButton(selectedCoord);
+                }
+                updateHint("Ready");
+                syncStepsReevaluateAvailability();
             }
-
-            if (placeable instanceof Building building && building.equals(targetBuilding)) {
-                updateHint("Target building selected. Exiting routing mode.");
-                log(LogPanelController.LogLevel.INFO, "Manual-routed " + sourceBuilding.getName() + " to " + targetBuilding.getName());
-                exitManualRoutingMode();
-            } else {
-                startCoord.set(currentCoord);
-                updateHint("Intermediate coordinate selected. Continue selecting.");
-            }
-        };
-
-        boardPair.getController().addOnTileClickedHandler(tileClickHandler);
-    }
-
-    private void exitManualRoutingMode() {
-        isRoutingMode = false;
-        if (tileClickHandler != null) {
-            boardPair.getController().removeOnTileClickedHandler(tileClickHandler);
-            tileClickHandler = null;
         }
-        enableGlobalFunctionButtons();
-        boardPair.getController().clearHighlights();
-        updateHint("Ready");
-        syncStepsReevaluateAvailability();
     }
 
     private void onBoardTileClicked(OnBoardClicked event) {
@@ -685,29 +603,33 @@ public class MainController {
     private void showPopupMenu(double x, double y, Coordinate coord) {
         ContextMenu contextMenu = new ContextMenu();
         IPlaceable placeableAt = data.getSimulationBoard().getPlaceableAt(coord);
-        if(placeableAt != null) {
-            MenuItem infoItem = getBuildingInfoItem(x, y, placeableAt);
-            // Action item to change building properties
-            MenuItem propertyItem = getPropertyItem(coord, placeableAt);
-            MenuItem insightItem = getInsightItem(x, y, placeableAt);
-            MenuItem requestItem = getRequestItem(placeableAt);
-            MenuItem connectItem = getConnectRouteItem(placeableAt);
-            MenuItem removeRouteItem = getRemoveRouteItem(placeableAt);
-            requestItem.setDisable(!(placeableAt instanceof Factory));
+        MenuItem infoItem = getBuildingInfoItem(x, y, placeableAt);
+        // Action item to change building properties
+        MenuItem propertyItem = getPropertyItem(coord, placeableAt);
+        MenuItem insightItem = getInsightItem(x, y, placeableAt);
+        MenuItem requestItem = getRequestItem(placeableAt);
+        MenuItem connectItem = getConnectRouteItem(placeableAt);
+        MenuItem removeRouteItem = getRemoveRouteItem(placeableAt);
+        MenuItem removeBuildingItem = getRemoveBuildingItem(placeableAt);
 
-            contextMenu.getItems().addAll(infoItem, propertyItem, insightItem, requestItem, connectItem, removeRouteItem);
+        contextMenu.getItems().addAll(infoItem,
+                propertyItem,
+                insightItem,
+                requestItem,
+                connectItem,
+                removeRouteItem,
+                removeBuildingItem);
 
-            contextMenu.setAutoHide(true);
+        contextMenu.setAutoHide(true);
 
-            EventHandler<MouseEvent> mouseEventHandler = getHidePopupEventHandler(contextMenu);
+        EventHandler<MouseEvent> mouseEventHandler = getHidePopupEventHandler(contextMenu);
 
-            boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
-            contextMenu.setOnHidden(event -> {
-                boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
-            });
-            // Show the context menu
-            contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
-        }
+        boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+        contextMenu.setOnHidden(event -> {
+            boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+        });
+        // Show the context menu
+        contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
     }
 
     private MenuItem getBuildingInfoItem(double x, double y, IPlaceable placeableAt) {
@@ -748,6 +670,9 @@ public class MainController {
                 });
             }
         });
+        requestItem.setDisable(!(placeableAt instanceof Building building
+                && building.hasSomethingToRequest()
+                && allBuildingsReadyToProcess()));
         return requestItem;
     }
 
@@ -766,12 +691,22 @@ public class MainController {
         return insightItem;
     }
 
+    private MenuItem getConnectRouteItem(IPlaceable placeable) {
+        MenuItem connectItem = new MenuItem("Connect Source");
+        connectItem.setOnAction(e -> {
+            connectSource(placeable.getCoordinate());
+        });
+        boolean routingStatus = syncRoutingButton(placeable.getCoordinate());
+        connectItem.setDisable(routingStatus);
+        return connectItem;
+    }
+
     private MenuItem getRemoveRouteItem(IPlaceable placeable) {
         MenuItem removeRouteItem = new MenuItem("Remove Connection");
         AtomicReference<String> sourceBuildingName = new AtomicReference<>();
         removeRouteItem.setOnAction(e -> {
             if (placeable instanceof Building dest) {
-                SelectDisconnectBuildingController.show(primaryStage, dest.getSourceConnected(), sourceBuildingName::set);
+                SelectBuildingController.show(primaryStage, dest.getSourceConnected(), sourceBuildingName::set);
                 if (sourceBuildingName.get() != null) {
                     Building src = data.getExactBuilding(sourceBuildingName.get());
                     List<Path> deletePaths = PathDisconnector.deleteConnection(data.getSimulationBoard(), src, dest);
@@ -784,18 +719,40 @@ public class MainController {
                 }
             }
         });
-        removeRouteItem.setDisable(!(placeable instanceof Building building && !building.getSourceConnected().isEmpty()));
+        removeRouteItem.setDisable(!(placeable instanceof Building building && !building.getSourceConnected().isEmpty() && !data.hasAnyRequests()));
         return removeRouteItem;
     }
 
-    private MenuItem getConnectRouteItem(IPlaceable placeable) {
-        MenuItem connectItem = new MenuItem("Connect Source");
-        connectItem.setOnAction(e -> {
-            connectSource(placeable.getCoordinate());
+    private MenuItem getRemoveBuildingItem(IPlaceable placeable) {
+        MenuItem removeBuildingItem = new MenuItem("Remove Building");
+        SimulationBoard board = data.getSimulationBoard();
+        removeBuildingItem.setOnAction(e -> {
+            if (placeable instanceof Building targetBuilding) {
+                for (Building building : data.getBuildings()) {
+                    if (building.equals(targetBuilding)) continue;
+                    if (building.getSourceConnected().contains(targetBuilding.getName())) {
+                        log(LogPanelController.LogLevel.WARNING, "Remove connection from " + targetBuilding.getName() + " to " + building.getName() + " before removing " + targetBuilding.getName());
+                        return;
+                    }
+                }
+                List<String> sourceConnected = targetBuilding.getSourceConnected();
+                for (String source : sourceConnected) {
+                    Building sourceBuilding = data.getExactBuilding(source);
+                    List<Path> deletePaths = PathDisconnector.deleteConnection(board, sourceBuilding, targetBuilding);
+                    for (Path path : deletePaths) {
+                        syncPathToUIBoard(path);
+                    }
+                    sourceBuilding.removeSource(targetBuilding);
+                    log(LogPanelController.LogLevel.INFO, "Removed connection from " + sourceBuilding.getName() + " to " + targetBuilding.getName());
+                }
+                data.removeBuildingFromData(targetBuilding);
+                board.removePlaceable(targetBuilding.getCoordinate());
+                syncModelBoardToUIBoard(targetBuilding.getCoordinate());
+            }
         });
-        boolean routingStatus = syncRoutingButton(placeable.getCoordinate());
-        connectItem.setDisable(routingStatus);
-        return connectItem;
+        removeBuildingItem.setDisable(!(placeable instanceof Building building
+                && !data.hasAnyRequests()));
+        return removeBuildingItem;
     }
 
     /**

@@ -2,7 +2,6 @@ package ece651.FactorySimulator.Resources;
 
 import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
-import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.JsonUtility;
@@ -12,7 +11,6 @@ import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
 
 import java.io.IOException;
-import java.lang.reflect.Field;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -29,21 +27,13 @@ class ResourcePipeTest {
         SequenceStepper sequenceStepper = data.getSequenceStepper();
         sequenceStepper.stepTo(5);
 
-        Building W = data.getExactBuilding("W");
-        // Use reflection to validate the private fields
-        try {
-            Field resourcePipelinesField = Building.class.getDeclaredField("resourcePipes");
-            resourcePipelinesField.setAccessible(true);
-            List<ResourcePipe> resourcePipes = (List<ResourcePipe>) resourcePipelinesField.get(W);
-            if (resourcePipes != null && !resourcePipes.isEmpty()) {
-                ResourcePipe firstPipeline = resourcePipes.get(0);
-                assertEquals("Pipe for wood to: D At: (2, 3)", firstPipeline.getName());
-                assertEquals("Pipe for wood to: D At: (2, 3)", firstPipeline.toString());
-            } else {
-                System.out.println("No ResourcePipelines found in Building W.");
-            }
-        } catch (NoSuchFieldException | IllegalAccessException e) {
-            e.printStackTrace();
+        List<ResourcePipe> resourcePipes = data.getResourcePipes();
+        if (resourcePipes != null && !resourcePipes.isEmpty()) {
+            ResourcePipe firstPipeline = resourcePipes.get(0);
+            assertEquals("Pipe for wood to: D At: (2, 3)", firstPipeline.getName());
+            assertEquals("Pipe for wood to: D At: (2, 3)", firstPipeline.toString());
+        } else {
+            System.out.println("No ResourcePipelines found in Building W.");
         }
 
         JsonUtility.serializeToFile(TestUtility.door_simple_pipe_test_save, data);
@@ -67,5 +57,15 @@ class ResourcePipeTest {
         assertNotEquals(pipeline1, null);
         assertNotEquals(pipeline1, new Object());
         assertEquals(pipeline1.hashCode(), pipeline2.hashCode());
+    }
+
+    @Test
+    void testDoors2() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors2, new EventQueue());
+        data.routeAll();
+        UserRequest userRequest = new UserRequest("door", "D", 12, data);
+        data.addUserRequestToPendingList(userRequest);
+        SequenceStepper sequenceStepper = data.getSequenceStepper();
+        sequenceStepper.stepTo(100);
     }
 }

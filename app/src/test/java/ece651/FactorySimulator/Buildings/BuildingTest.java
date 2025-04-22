@@ -8,6 +8,7 @@ import ece651.FactorySimulator.Builders.BuildingBuilder;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Requests.RecipeWrappedRequest;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.TestUtility;
@@ -73,6 +74,7 @@ public class BuildingTest {
         UserRequest request = new UserRequest("door", "D", 12, data);
         data.addUserRequestToPendingList(request);
         Building D = data.getExactBuilding("D");
+        data.routeAll();
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
         stepper.stepTo(21);
@@ -183,6 +185,7 @@ public class BuildingTest {
 
         data.addUserRequestToPendingList(request);
         SequenceStepper stepper = data.getSequenceStepper();
+        data.routeAll();
         stepper.attach(D);
 
         assertBuildingQueueStatus(D,0, 1, 0);
@@ -190,7 +193,7 @@ public class BuildingTest {
         stepper.step();
 
         // Verify the result
-        assertEquals(1, D.resources.get("wood"));
+        assertNull(D.resources.get("wood"));
 
         assertBuildingQueueStatus(Hi, 0, 3, 0);
 
@@ -361,5 +364,44 @@ public class BuildingTest {
         Building dummy = new Building();
         dummy.setName("Dummy");
         assertEquals("Dummy", dummy.getName());
+    }
+
+    @Test
+    void testGetSourceConnected() {
+        Building building = new Building();
+        building.addSourceToFactory("SourceA");
+        assertFalse(building.isSourceConnected("SourceA"));
+        assertTrue(building.getSourceConnected().isEmpty());
+    }
+
+    @Test
+    void testUpdateBuildingName() {
+        Building building = new Building();
+        FactorySimulationData data = new FactorySimulationData();
+        data.getBuildings().add(building);
+        data.getBuildingMap().put("OldName", building);
+        building.setData(data);
+        building.setName("OldName");
+        building.updateBuildingName("NewName");
+        assertEquals("NewName", building.getName());
+        assertEquals("NewName", data.getBuildingMap().get("NewName").getName());
+    }
+
+    @Test
+    void testRequestList() {
+        Building building = new Building();
+        assertTrue(building.getPendingRequest().isEmpty());
+        assertTrue(building.getWorkingRequest().isEmpty());
+        FactorySimulationData data = new FactorySimulationData();
+        Request request = new Request("door", "H", "D", 1, data);
+        int uid = request.getUid();
+        data.getRequests().add(request);
+        data.getRequestMap().put(uid, request);
+        building.setData(data);
+        building.workingRequest.add(uid);
+        building.isBusy = true;
+        RecipeWrappedRequest recipeWrappedRequest = new RecipeWrappedRequest(request);
+        assertTrue(building.isWorkingOnIngredient(recipeWrappedRequest));
+        assertTrue(building.hasSomethingToRequest());
     }
 }

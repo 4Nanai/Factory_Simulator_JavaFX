@@ -181,13 +181,24 @@ public class FactorySimulationDataTest {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(TestUtility.doors1);
         EventQueue eventQueue = new EventQueue();
         TestUtility.buildData(data, eventQueue);
+        data.routeAll();
         assertFalse(data.hasAnyRequests());
         data.addUserRequestToPendingList(new UserRequest("door", "D", 12, data));
         Building D = data.getExactBuilding("D");
         assertTrue(data.hasAnyRequests());
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(D);
-        stepper.stepTo(18);
+        stepper.stepTo(100);
         assertFalse(data.hasAnyRequests());
+    }
+
+    @Test
+    void testRemoveBuildingFromData() throws IOException {
+        FactorySimulationData data = TestUtility.getBuiltData(TestUtility.doors1, new EventQueue());
+        DataBuilder builder = new DataBuilder(data);
+        builder.build();
+        assertEquals(5, data.getBuildings().size());
+        data.removeBuildingFromData(data.getExactBuilding("D"));
+        assertEquals(4, data.getBuildings().size());
     }
 }

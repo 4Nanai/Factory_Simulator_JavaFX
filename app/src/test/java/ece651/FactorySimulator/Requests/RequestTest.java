@@ -75,6 +75,7 @@ public class RequestTest {
         assertEquals(RequestStatus.PENDING, request.getStatus());
         assertNull(request.getSourceFactoryName());
         assertNotEquals(request1, request);
+        request.showInfo();
     }
 
     @Test
@@ -87,5 +88,6 @@ public class RequestTest {
         assertNotEquals(request1, request);
         expected = "Request " + request1.getUid() + " : " + request1.getStatus() + " (Created at " + request1.getCreateTime() + ")";
         assertEquals(expected, request1.toString());
+        request.showInfo();
     }
 }

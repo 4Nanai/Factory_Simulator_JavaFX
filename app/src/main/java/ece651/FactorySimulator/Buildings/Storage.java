@@ -229,9 +229,7 @@ public class Storage extends Building {
                 Building source = data.getExactBuilding(request.getSourceFactoryName());
                 // source.addResource(itemTypeStored);
                 // Use resource pipe to deliver the resource
-                this.resourcePipes.add(new ResourcePipe(request, this.getCoordinate(), source.getCoordinate(), data));
-                stepPipes(GLOBAL_TIME);
-
+                this.data.addResourcePipe(new ResourcePipe(request, this.getCoordinate(), source.getCoordinate(), data));
                 postIngredientDeliveredEvent(itemTypeStored, GLOBAL_TIME, source);
             }
         }

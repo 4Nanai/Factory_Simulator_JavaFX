@@ -5,7 +5,6 @@ import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Requests.Request;
-import ece651.FactorySimulator.Requests.RequestStatus;
 import ece651.FactorySimulator.TestUtility;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 import org.junit.jupiter.api.Test;
@@ -25,6 +24,8 @@ class FIFORecipeSelectionPolicyTest {
         DataBuilder dataBuilder = new DataBuilder(data);
         dataBuilder.setEventProducer(eventQueue);
         dataBuilder.build();
+
+        data.routeAll();
 
         // Create a mock Building object
         Building building = data.getExactBuilding("Hw1");

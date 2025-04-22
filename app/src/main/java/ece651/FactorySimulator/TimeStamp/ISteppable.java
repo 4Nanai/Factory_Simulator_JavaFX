@@ -13,9 +13,15 @@ public interface ISteppable {
         // Default implementation does nothing
     }
 
-    void deliverResource(int GLOBAL_TIME);
+    default void deliverResource(int GLOBAL_TIME) {
+        // Default implementation does nothing
+    }
 
     default void resetDeliverable() {
+        // Default implementation does nothing
+    }
+
+    default void pushPipe(int GLOBAL_TIME) {
         // Default implementation does nothing
     }
 }

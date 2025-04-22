@@ -10,7 +10,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ 0 ],
     "working_request" : [ ],
-    "resource_pipeline" : [ ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 5,
@@ -38,57 +37,6 @@
     "pending_request" : [ ],
     "waiting_request" : [ ],
     "working_request" : [ ],
-    "resource_pipeline" : [ {
-      "path" : {
-        "start_point" : {
-          "row" : 5,
-          "column" : 5
-        },
-        "end_point" : {
-          "row" : 0,
-          "column" : 0
-        },
-        "path" : [ {
-          "row" : 4,
-          "column" : 5
-        }, {
-          "row" : 4,
-          "column" : 4
-        }, {
-          "row" : 3,
-          "column" : 4
-        }, {
-          "row" : 3,
-          "column" : 3
-        }, {
-          "row" : 2,
-          "column" : 3
-        }, {
-          "row" : 2,
-          "column" : 2
-        }, {
-          "row" : 1,
-          "column" : 2
-        }, {
-          "row" : 1,
-          "column" : 1
-        }, {
-          "row" : 0,
-          "column" : 1
-        } ],
-        "path_length" : 9
-      },
-      "length" : 9,
-      "latency" : 5,
-      "position" : {
-        "row" : 2,
-        "column" : 3
-      },
-      "destination" : "D",
-      "resource" : "wood",
-      "status" : "IN_PROGRESS",
-      "current_time" : 5
-    } ],
     "resources" : { },
     "is_busy" : false,
     "current_time" : 1,
@@ -160,6 +108,57 @@
   "uid_generator" : {
     "uid" : 2
   },
+  "resource_pipeline" : [ {
+    "path" : {
+      "start_point" : {
+        "row" : 5,
+        "column" : 5
+      },
+      "end_point" : {
+        "row" : 0,
+        "column" : 0
+      },
+      "path" : [ {
+        "row" : 4,
+        "column" : 5
+      }, {
+        "row" : 4,
+        "column" : 4
+      }, {
+        "row" : 3,
+        "column" : 4
+      }, {
+        "row" : 3,
+        "column" : 3
+      }, {
+        "row" : 2,
+        "column" : 3
+      }, {
+        "row" : 2,
+        "column" : 2
+      }, {
+        "row" : 1,
+        "column" : 2
+      }, {
+        "row" : 1,
+        "column" : 1
+      }, {
+        "row" : 0,
+        "column" : 1
+      } ],
+      "path_length" : 9
+    },
+    "length" : 9,
+    "latency" : 5,
+    "position" : {
+      "row" : 2,
+      "column" : 3
+    },
+    "destination" : "D",
+    "resource" : "wood",
+    "status" : "IN_PROGRESS",
+    "current_time" : 5
+  } ],
   "default_recipe_selection_policy" : {
     "type" : "DEFAULT",
     "actual_policy" : {

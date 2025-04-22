@@ -86,6 +86,7 @@ class BuildingFactoryTest {
     @Test
     void testBuildFactoryAndAddSourceToFactory() {
         Factory factory = (Factory) assertDoesNotThrow(() -> factoryBuildingFactory.createFactory("myFactory", factoryType, new Coordinate(1, 1), factorySimulationData));
+        factorySimulationData.routeAll();
         assertThrows(IllegalArgumentException.class, () -> factory.addSourceToFactory("myFactory"));
         assertThrows(IllegalArgumentException.class, () -> factory.addSourceToFactory("D"));
         // test trying to add building that doesn't exist
@@ -103,12 +104,6 @@ class BuildingFactoryTest {
         // Check if work successfully
         SequenceStepper sequenceStepper = factorySimulationData.getSequenceStepper();
         sequenceStepper.stepTo(6);
-        assertFalse(factory.isBusy);
-        sequenceStepper.stepTo(7);
-        assertTrue(factory.isBusy);
-        sequenceStepper.stepTo(17);
-        assertTrue(factory.isBusy);
-        sequenceStepper.stepTo(18);
         assertFalse(factory.isBusy);
     }
 

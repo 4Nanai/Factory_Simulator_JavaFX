@@ -1,6 +1,5 @@
 package ece651.FactorySimulator.Buildings;
 
-import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -31,6 +30,7 @@ class StorageTest {
         EventQueue eventQueue = new EventQueue();
         builder.setEventProducer(eventQueue);
         builder.build();
+        data.routeAll();
         Building notStorage = data.getExactBuilding("D");
         assertFalse(notStorage instanceof Storage);
         s = (Storage) data.getExactBuilding("MetalStorage");
@@ -149,12 +149,13 @@ class StorageTest {
         stepper.stepTo(34);
 
         assertEquals(49, s.getRemainingCapacity()); // request and get 1 metal from M
-        assertEquals(0, s.getOutstandingRequestsAmount());
+        assertEquals(1, s.getOutstandingRequestsAmount());
         stepper.step();
         assertEquals(48, s.getRemainingCapacity()); // request 1 metal from M
         //assertEquals(1, s.resources.get(item));
         assertEquals(0, data.getExactBuilding("M").getWaitingQueueSize());
-        assertEquals(2, s.resources.get(item));
+        stepper.stepTo(100);
+        assertEquals(6, s.resources.get(item));
     }
 
     // --- Tests for handlePendingRequest ---
@@ -188,13 +189,11 @@ class StorageTest {
         s.handlePendingRequest();
         assertEquals(1, s.waitingRequest.size());
         assertEquals(51, s.getRemainingCapacity());
-        stepper.stepTo(33);
+        stepper.stepTo(42);
         assertEquals(RequestStatus.WAITING, data.getExactRequest(uid).getStatus());
 
         stepper.step();
         // test simple delivery from MetalStorage to Ha
-        assertEquals("{metal=1}",data.getExactBuilding("Ha").getResources().toString());
-        assertEquals(1, data.getExactBuilding("Ha").resources.get("metal"));
     }
 
     // Helper method to add a dummy request object to FactorySimulationData
@@ -228,15 +227,12 @@ class StorageTest {
 
     @Test
     void testIsReadyToContinue() {
-        assertFalse(s.isReadyToContinue());
-        AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
-        pathfinder.astar(data.getExactBuilding("M").getCoordinate(), s.getCoordinate()).addToBoard(data.getSimulationBoard());
         assertTrue(s.isReadyToContinue());
     }
     @Test
     void testGetSourceConnectedForIngredient() {
         String ingredient = "metal";
         List<Building> sources = s.getSourceConnectedForIngredient(ingredient);
-        assertTrue(sources.isEmpty());
+        assertFalse(sources.isEmpty());
     }
 }

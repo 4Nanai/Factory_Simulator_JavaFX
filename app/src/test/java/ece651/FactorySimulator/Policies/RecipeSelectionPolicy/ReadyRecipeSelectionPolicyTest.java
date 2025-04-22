@@ -53,7 +53,7 @@ class ReadyRecipeSelectionPolicyTest {
         // Get stepper
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(building);
-
+        data.routeAll();
         stepper.stepTo(1);
         building.addTargetResource("metal", 5);
         assertEquals(readyRequest1, policy.applyRecipeSelectionPolicy(building));

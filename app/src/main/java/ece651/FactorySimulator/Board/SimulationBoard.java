@@ -76,11 +76,19 @@ public class SimulationBoard {
     }
 
     /**
+     * Remove a placeable from the board.
+     * @param coordinate the coordinate to remove the placeable from
+     */
+    public void removePlaceable(Coordinate coordinate) {
+        this.placeableMap.remove(coordinate);
+    }
+
+    /**
      * Update the connection of the paths in the board.
      */
     public void updateConnection() {
         for (Path path : paths) {
-            path.buildInBoard(this);
+            path.build(this);
         }
     }
 

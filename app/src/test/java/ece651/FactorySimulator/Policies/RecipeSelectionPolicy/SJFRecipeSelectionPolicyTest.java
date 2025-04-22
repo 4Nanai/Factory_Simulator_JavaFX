@@ -50,6 +50,7 @@ class SJFRecipeSelectionPolicyTest {
 
         assertEquals(readyRequest1, policy.applyRecipeSelectionPolicy(building));
 
+        data.routeAll();
         // Get stepper
         SequenceStepper stepper = data.getSequenceStepper();
         stepper.attach(building);

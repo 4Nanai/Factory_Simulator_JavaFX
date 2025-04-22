@@ -37,23 +37,29 @@ public class ResourcePipe implements ISteppable {
     @JsonProperty("current_time")
     private int CURRENT_TIME = 0;
 
+    @JsonIgnore
+    private FactorySimulationData data;
+
     public ResourcePipe() {}
 
     public ResourcePipe(Request request, Coordinate startPoint, Coordinate endPoint, FactorySimulationData data) {
         SimulationBoard simulationBoard = data.getSimulationBoard();
-        try {
-            this.path = PathFinder.findShortestPath(simulationBoard, startPoint, endPoint);
-            this.pipeLength = path.getPathLength();
-            this.pipeLatency = pipeLength + 1;
-            this.currentPosition = path.getStartPoint();
-        } catch (IllegalArgumentException ignored) {
-            // Temporarily ignore the exception
-            // TODO: Exception will be thrown after completion of autowire logic
-        }
+        this.path = PathFinder.findShortestPath(simulationBoard, startPoint, endPoint);
+        this.pipeLength = path.getPathLength();
+        this.pipeLatency = pipeLength + 1;
+        this.currentPosition = path.getStartPoint();
         this.destination = request.getSourceFactoryName();
         this.resource = request.getRecipeName();
+        this.data = data;
     }
 
+    /**
+     * Set the data when rebuilding the ResourcePipe.
+     * @param data the FactorySimulationData object to set
+     */
+    public void setData(FactorySimulationData data) {
+        this.data = data;
+    }
 
     @Override
     @JsonIgnore
@@ -62,28 +68,34 @@ public class ResourcePipe implements ISteppable {
     }
 
     @Override
-    public void deliverResource(int GLOBAL_TIME) {
+    public void pushPipe(int GLOBAL_TIME) {
         if (this.CURRENT_TIME == GLOBAL_TIME) {
             return;
         }
         this.status = PipeStatus.IN_PROGRESS;
         if (this.pipeLatency > 0) {
             this.pipeLatency--;
-            if (this.path != null && this.pipeLatency > 0) this.currentPosition = this.path.getPath().get(this.pipeLength - this.pipeLatency);
+            if (this.path != null && this.pipeLatency > 0) {
+                this.currentPosition = this.path.getPath().get(this.pipeLength - this.pipeLatency);
+            }
         }
         if (this.pipeLatency == 0) {
-            if (this.path != null) this.currentPosition = this.path.getEndPoint();
+            if (this.path != null) {
+                this.currentPosition = this.path.getEndPoint();
+            }
             this.status = PipeStatus.ARRIVED;
+
+            // 获取目标 Building 并将资源添加到其中
+            data.getExactBuilding(this.destination).addResource(this.resource);
+
+            // 从 FactorySimulationData 的 ResourcePipe 列表中移除
+            data.removeResourcePipe(this);
         }
         this.CURRENT_TIME = GLOBAL_TIME;
     }
 
     public PipeStatus getStatus() {
         return status;
-    }
-
-    public String getDestination() {
-        return destination;
     }
 
     public String getResource() {

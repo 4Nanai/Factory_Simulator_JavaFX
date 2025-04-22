@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Builders;
 
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
 
@@ -22,9 +23,14 @@ public class StepperBuilder extends DataBuilder {
         List<String> steppablesName = stepper.getSteppablesName();
         List<ISteppable> steppables = new ArrayList<>();
         for (String name : steppablesName) {
-            ISteppable steppable = data.getExactBuilding(name);
-            steppables.add(steppable);
+            if (data.getBuildingMap().containsKey(name)) {
+                ISteppable steppable = data.getExactBuilding(name);
+                steppables.add(steppable);
+            }
         }
+        List<ResourcePipe> pipes = data.getResourcePipes();
+        pipes.forEach(pipe -> pipe.setData(data));
+        steppables.addAll(pipes);
         stepper.restoreSteppables(steppables);
     }
 }
