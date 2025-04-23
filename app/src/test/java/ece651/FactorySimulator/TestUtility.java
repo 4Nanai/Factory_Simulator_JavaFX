@@ -22,6 +22,7 @@ public class TestUtility {
     public static final String doors1_new_type_with_cost = "src/test/resources/NewBuildingTypeTestFile/doors1_new_type_with_cost.json";
     public static final String doors1_cost_load_under_construction = "src/test/resources/NewBuildingTypeTestFile/doors1_cost_load_under_construction.json";
 
+
     public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(fileName);
         DataBuilder db = new DataBuilder(data);
