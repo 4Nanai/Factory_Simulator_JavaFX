@@ -11,6 +11,7 @@ import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.BuildingFactory;
+import ece651.FactorySimulator.Buildings.PhantomBuilding;
 import ece651.FactorySimulator.Types.BuildingType;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
@@ -47,6 +48,8 @@ public class FactorySimulationData {
     @JsonProperty("requests")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
+    @JsonProperty("user_resource")
+    private final Map<String, Integer> userResource;
     @JsonProperty("road_cost")
     @JsonDeserialize(using = CostDeserializer.class)
     @JsonSerialize(using = CostSerializer.class)
@@ -103,6 +106,7 @@ public class FactorySimulationData {
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
+        this.userResource = new HashMap<>();
         this.roadCost = new HashMap<>();
         this.buildingFactory = new BuildingFactory();
         this.sequenceStepper = new SequenceStepper();
@@ -158,12 +162,22 @@ public class FactorySimulationData {
         return requests;
     }
 
-    public Map<String, Integer> getRoadCost() {
-        return roadCost;
+    // Get user resource
+    public Map<String, Integer> getUserResource() {
+        return userResource;
     }
 
-    public void setRoadCost(Map<String, Integer> roadCost) {
-        this.roadCost = roadCost;
+    // Add user resource
+    public void addUserResource(String resource) {
+        addUserResource(resource, 1);
+    }
+    public void addUserResource(String resource, int amount) {
+        this.userResource.put(resource, this.userResource.getOrDefault(resource, 0) + amount);
+    }
+
+    // Get road cost
+    public Map<String, Integer> getRoadCost() {
+        return roadCost;
     }
 
     // Get sequence stepper
@@ -330,6 +344,11 @@ public class FactorySimulationData {
         Building targetFactory = this.getExactBuilding(request.getTargetFactoryName());
         sequenceStepper.attach(targetFactory);
         targetFactory.handlePendingRequest();
+    }
+
+    @JsonIgnore
+    public void addPhantomBuildingToData(PhantomBuilding building) {
+        // TODO: 这里需要添加building到list，map(?)以及attach到Stepper
     }
 
     // Remove request by uid
