@@ -28,7 +28,6 @@ import java.util.*;
         @JsonSubTypes.Type(value = Storage.class),
         @JsonSubTypes.Type(value = PhantomBuilding.class),
 })
-
 public class Building implements ISteppable, IPlaceable {
     @JsonProperty("name")
     // The name of the building

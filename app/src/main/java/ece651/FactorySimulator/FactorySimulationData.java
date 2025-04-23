@@ -146,6 +146,14 @@ public class FactorySimulationData {
     public List<Building> getBuildings() {
         return buildings;
     }
+    @JsonIgnore
+    public List<Building> getBuildingExcept(Building self) {
+        return buildings.stream().filter(building -> !building.equals(self)).toList();
+    }
+    @JsonIgnore
+    public boolean hasPhantomBuilding() {
+        return buildings.stream().anyMatch(building -> building instanceof PhantomBuilding);
+    }
 
     // Get list of types
     public List<BuildingType> getTypes() {

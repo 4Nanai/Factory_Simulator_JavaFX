@@ -6,28 +6,3 @@
 # Ignore Gradle build output directory
 build
 app/bin
-
-# Ignore Android Studio project-specific files
-app/src/test/resources/BuildBuildingTestFile/*_test_*.json
-app/src/test/resources/BuildBuildingTestFile/*save*.json
-app/src/test/resources/BuildBuildingTestFile/*success*.json
-
-app/src/test/resources/NewBuildingTypeTestFile/*_test_*.json
-app/src/test/resources/NewBuildingTypeTestFile/*save*.json
-app/src/test/resources/NewBuildingTypeTestFile/*success*.json
-
-app/src/test/resources/PolicyJsonTestFile/*_test_*.json
-app/src/test/resources/PolicyJsonTestFile/*save*.json
-app/src/test/resources/PolicyJsonTestFile/*success*.json
-
-app/src/test/resources/ResourcePipelineTestFile/*_test_*.json
-app/src/test/resources/ResourcePipelineTestFile/*save*.json
-app/src/test/resources/ResourcePipelineTestFile/*success*.json
-
-app/src/test/resources/*_test_*.json
-app/src/test/resources/*_save*.json
-app/src/test/resources/doors1_single_request_simulation_save.json
-app/src/test/resources/doors1_with_route.json
-app/src/test/resources/doors1_with_route_after_delete_connection.json
-app/src/test/resources/save_load_test.json
-app/src/test/resources/save_test.json

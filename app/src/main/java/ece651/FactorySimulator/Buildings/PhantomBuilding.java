@@ -11,6 +11,7 @@ import ece651.FactorySimulator.Requests.BuildingConstructionRequest;
 import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Types.BuildingType;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -20,7 +21,14 @@ public class PhantomBuilding extends Building {
      * BuildingType restored for the real building
      */
     @JsonProperty("buildingType")
-    protected final BuildingType buildingType;
+    protected BuildingType buildingType;
+
+    @JsonIgnore
+    private List<BuildingConstructionCompleteListener> listeners = new ArrayList<>();
+
+    public PhantomBuilding() {
+        super();
+    }
 
     public PhantomBuilding(String name, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
         super();
@@ -29,6 +37,7 @@ public class PhantomBuilding extends Building {
         this.row = coordinate.getRow();
         this.column = coordinate.getColumn();
         this.data = data;
+        this.eventQueue = data.getEventQueue();
     }
 
     /**
@@ -97,6 +106,21 @@ public class PhantomBuilding extends Building {
         }
     }
 
+    /**
+     * Gets the corresponding sources for the given ingredient.
+     * It checks if the ingredient is a processed recipe or a raw recipe and returns the corresponding sources.
+     *
+     * @param ingredient the name of the ingredient
+     * @return a list of source buildings for the ingredient
+     */
+    @Override
+    public List<Building> getCorrespondingSources(String ingredient) {
+        return data.getBuildingExcept(this)
+                .stream()
+                .filter(building -> building.canProvideIngredient(ingredient))
+                .toList();
+    }
+
     // *********** END OF RESOURCE ACQUISITION***********//
 
 
@@ -128,7 +152,9 @@ public class PhantomBuilding extends Building {
             // Remove the phantom building from the list of observer
             data.getSequenceStepper().detach(this);
             // Add the real building to the list of buildings
-            data.getBuildingFactory().createRealBuilding(this);
+            Building realBuilding = data.getBuildingFactory().createRealBuilding(this);
+            realBuilding.addToBoard(data.getSimulationBoard());
+            notifyListeners();
         }
     }
 
@@ -155,8 +181,21 @@ public class PhantomBuilding extends Building {
 
     // **************** END OF CORE LOGIC ****************//
 
+    @JsonIgnore
     public Map<String, Integer> getCost() {
         return buildingType.getCost();
     }
 
+    @JsonIgnore
+    public void addListener(BuildingConstructionCompleteListener listener) {
+        listeners.add(listener);
+    }
+
+    @JsonIgnore
+    public void notifyListeners() {
+        for (BuildingConstructionCompleteListener listener : listeners) {
+            listener.syncModelBoardToUIBoard(new Coordinate(row, column));
+            listener.syncStepsReevaluateAvailability();
+        }
+    }
 }

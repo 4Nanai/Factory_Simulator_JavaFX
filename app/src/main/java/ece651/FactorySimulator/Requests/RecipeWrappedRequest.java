@@ -1,6 +1,13 @@
 package ece651.FactorySimulator.Requests;
 
+import com.fasterxml.jackson.annotation.JsonProperty;
+
 public class RecipeWrappedRequest extends Request{
+
+    @JsonProperty("recipe_wrapped")
+    private boolean isRecipeWrapped = true;
+
+    public RecipeWrappedRequest() {}
 
     public RecipeWrappedRequest(Request request) {
         super();

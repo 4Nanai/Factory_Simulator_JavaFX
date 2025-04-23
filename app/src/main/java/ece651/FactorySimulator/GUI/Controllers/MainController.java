@@ -9,7 +9,9 @@ import ece651.FactorySimulator.Board.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Buildings.BuildingConstructionCompleteListener;
 import ece651.FactorySimulator.Buildings.Factory;
+import ece651.FactorySimulator.Buildings.PhantomBuilding;
 import ece651.FactorySimulator.Events.CLIEventVisitor;
 import ece651.FactorySimulator.Events.Core.EventBase;
 import ece651.FactorySimulator.Events.EventQueue;
@@ -50,7 +52,7 @@ import java.util.Map;
 import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicReference;
 
-public class MainController {
+public class MainController implements BuildingConstructionCompleteListener {
 
     @FXML
     private BorderPane mainContent;
@@ -186,12 +188,17 @@ public class MainController {
         syncStepsReevaluateAvailability();
     }
 
-    private void syncModelBoardToUIBoard(Coordinate coord) {
+    @Override
+    public void syncModelBoardToUIBoard(Coordinate coord) {
         SimulationBoard simulationBoard = data.getSimulationBoard();
         BoardController boardController = boardPair.getController();
         IPlaceable item = simulationBoard.getPlaceableAt(coord);
-        if (item instanceof Building) {
-            ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance(((Building) item).getName());
+        if (item instanceof PhantomBuilding building) {
+            ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance("U" + building.getName());
+            boardController.putAt(coord, buildingTile);
+        }
+        else if (item instanceof Building building) {
+            ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance(building.getName());
             boardController.putAt(coord, buildingTile);
         } else if (item instanceof IPassable) {
             ControlPairs<RoadTileController> roadTile = RoadTileController.createInstance();
@@ -269,9 +276,12 @@ public class MainController {
         }
     }
 
-    private boolean syncStepsReevaluateAvailability() {
+    @Override
+    public boolean syncStepsReevaluateAvailability() {
         updateStep(data.getSequenceStepper().getTimestamp(),
                 data.getSequenceStepper().getTimestamp() != 0 && !data.hasAnyRequests());
+
+
 
         if (!allBuildingsReadyToProcess()) return false;
 
@@ -282,6 +292,12 @@ public class MainController {
             return false;
         }
 
+        if (data.hasPhantomBuilding()) {
+            setStepButtons(true);
+            updateHint("Under construction");
+            return true;
+        }
+
         setStepButtons(true);
         updateReadyHint();
         return true;
@@ -290,6 +306,7 @@ public class MainController {
     private boolean allBuildingsReadyToProcess() {
         // Prioritize the check of building disconnections
         for(Building b : data.getBuildings()) {
+            if (b instanceof PhantomBuilding) continue;
             if(!b.isReadyToContinue()) {
                 btnStep.setDisable(true);
                 btnStepMultiple.setDisable(true);
@@ -451,10 +468,13 @@ public class MainController {
                     },
                     buildingType::set);
             if (buildingName.get() != null && buildingType.get() != null) {
-                data.getBuildingFactory().create(buildingName.get(),
+                Building building = data.getBuildingFactory().create(buildingName.get(),
                         data.getTypeMap().get(buildingType.get()),
-                        selectedCoord, data).addToBoard(data.getSimulationBoard());
+                        selectedCoord, data);
+                building.addToBoard(data.getSimulationBoard());
                 syncModelBoardToUIBoard(selectedCoord);
+                if (building instanceof PhantomBuilding phantomBuilding) phantomBuilding.addListener(this);
+                syncStepsReevaluateAvailability();
                 btnBuilding.setDisable(true);
             }
         }
@@ -478,10 +498,22 @@ public class MainController {
                 DataBuilder dataBuilder = new DataBuilder(data);
                 dataBuilder.setEventProducer(eventQueue);
                 dataBuilder.build();
-
+                addListener();
                 newBoard();
             } catch (Exception e) {
                 new Alert(Alert.AlertType.ERROR, "Failed to load simulation: " + e.getMessage()).showAndWait();
+            }
+        }
+    }
+
+    /**
+     * Add this controller as a listener to all phantom buildings.
+     */
+    private void addListener() {
+        List<Building> buildings = data.getBuildings();
+        for (Building building : buildings) {
+            if (building instanceof PhantomBuilding phantomBuilding) {
+                phantomBuilding.addListener(this);
             }
         }
     }
@@ -714,7 +746,8 @@ public class MainController {
         if (placeable instanceof Building) {
             routingStatus = syncRoutingButton(placeable.getCoordinate());
         }
-        connectItem.setVisible(!routingStatus);
+        connectItem.setDisable(routingStatus);
+        connectItem.setVisible(placeable instanceof Building);
         return connectItem;
     }
 
