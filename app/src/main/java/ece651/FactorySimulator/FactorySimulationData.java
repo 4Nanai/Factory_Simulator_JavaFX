@@ -349,6 +349,8 @@ public class FactorySimulationData {
     @JsonIgnore
     public void addPhantomBuildingToData(PhantomBuilding building) {
         // TODO: 这里需要添加building到list，map(?)以及attach到Stepper
+        addBuildingToData(building);
+        sequenceStepper.attach(building);
     }
 
     // Remove request by uid

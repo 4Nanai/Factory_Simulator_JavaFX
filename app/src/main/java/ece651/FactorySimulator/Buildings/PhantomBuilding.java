@@ -20,10 +20,7 @@ public class PhantomBuilding extends Building {
      * BuildingType restored for the real building
      */
     @JsonProperty("buildingType")
-    private final BuildingType buildingType;
-
-    @JsonIgnore
-    private final Map<String, Integer> costMap;
+    protected final BuildingType buildingType;
 
     public PhantomBuilding(String name, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
         super();
@@ -32,7 +29,6 @@ public class PhantomBuilding extends Building {
         this.row = coordinate.getRow();
         this.column = coordinate.getColumn();
         this.data = data;
-        this.costMap = buildingType.getCost();
     }
 
     /**
@@ -82,7 +78,7 @@ public class PhantomBuilding extends Building {
     public void handlePendingRequest() {
         postEvent(new SourceSelectionHeaderEvent(this.getName(), QlenSourceSelectionPolicy.NAME, "Building Costs", data.getSequenceStepper().getTimestamp()));
         int eventSequence = 0;
-        for (Map.Entry<String, Integer> ingredientNumEntry : costMap.entrySet()) {
+        for (Map.Entry<String, Integer> ingredientNumEntry : buildingType.getCost().entrySet()) {
             String ingredient = ingredientNumEntry.getKey();
             int latency = getRecipe(ingredient).getLatency();
             List<Building> sources = getCorrespondingSources(ingredient);
@@ -126,11 +122,41 @@ public class PhantomBuilding extends Building {
     @Override
     public void stopObserving() {
         // 幻影建筑需要在构建成功后移除自己
+        if (checkAndClearResourcesIfSufficient()) {
+            // Remove the phantom building from the list of buildings
+            data.removeBuildingFromData(this);
+            // Remove the phantom building from the list of observer
+            data.getSequenceStepper().detach(this);
+            // Add the real building to the list of buildings
+            data.getBuildingFactory().createRealBuilding(this);
+        }
+    }
+
+    /**
+     * Check if the resources are sufficient for the building.
+     *
+     * @return true if the resources are sufficient, false otherwise
+     */
+    public boolean checkAndClearResourcesIfSufficient() {
+        for (Map.Entry<String, Integer> entry : buildingType.getCost().entrySet()) {
+            String resource = entry.getKey();
+            int requiredAmount = entry.getValue();
+            int availableAmount = resources.getOrDefault(resource, 0);
+            if (availableAmount < requiredAmount) {
+                return false;
+            }
+        }
+        // if sufficient, consume the resources
+        resources.clear();
+        return true;
     }
 
     // *********** END OF BUILDING LOGIC ***********//
 
     // **************** END OF CORE LOGIC ****************//
 
+    public Map<String, Integer> getCost() {
+        return buildingType.getCost();
+    }
 
 }
