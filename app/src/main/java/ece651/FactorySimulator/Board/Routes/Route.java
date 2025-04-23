@@ -49,13 +49,13 @@ public class Route implements IPassable {
         }
 
         // Check if the source coordinate conflicts with the current route flow
-        if (isWEST_IN && routeFlow.isWEST_OUT()) {
+        if (isWEST_IN && routeFlow.isWEST_OUT() && !routeFlow.isWEST_IN()) {
             return false;
-        } else if (isEAST_IN && routeFlow.isEAST_OUT()) {
+        } else if (isEAST_IN && routeFlow.isEAST_OUT() && !routeFlow.isEAST_IN()) {
             return false;
-        } else if (isNORTH_IN && routeFlow.isNORTH_OUT()) {
+        } else if (isNORTH_IN && routeFlow.isNORTH_OUT() && !routeFlow.isNORTH_IN()) {
             return false;
-        } else if (isSOUTH_IN && routeFlow.isSOUTH_OUT()) {
+        } else if (isSOUTH_IN && routeFlow.isSOUTH_OUT() && !routeFlow.isSOUTH_IN()) {
             return false;
         }
         return true;
