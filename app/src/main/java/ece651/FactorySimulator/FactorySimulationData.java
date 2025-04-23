@@ -3,13 +3,16 @@ package ece651.FactorySimulator;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
 import ece651.FactorySimulator.Board.Algorithm.AStarPathfinder;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.BuildingFactory;
-import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Buildings.PhantomBuilding;
+import ece651.FactorySimulator.Types.BuildingType;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
@@ -21,6 +24,8 @@ import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
 import ece651.FactorySimulator.Resources.ResourcePipe;
 import ece651.FactorySimulator.TimeStamp.SequenceStepper;
+import ece651.FactorySimulator.Types.Deserializer.CostDeserializer;
+import ece651.FactorySimulator.Types.Serializer.CostSerializer;
 
 import java.io.IOException;
 import java.util.*;
@@ -43,6 +48,12 @@ public class FactorySimulationData {
     @JsonProperty("requests")
     @JsonFormat(with = JsonFormat.Feature.ACCEPT_SINGLE_VALUE_AS_ARRAY)
     private final List<Request> requests;
+    @JsonProperty("user_resource")
+    private final Map<String, Integer> userResource;
+    @JsonProperty("road_cost")
+    @JsonDeserialize(using = CostDeserializer.class)
+    @JsonSerialize(using = CostSerializer.class)
+    private Map<String, Integer> roadCost;
 
     @JsonIgnore
     private BuildingFactory buildingFactory;
@@ -95,6 +106,8 @@ public class FactorySimulationData {
         this.types = new ArrayList<>();
         this.recipes = new ArrayList<>();
         this.requests = new ArrayList<>();
+        this.userResource = new HashMap<>();
+        this.roadCost = new HashMap<>();
         this.buildingFactory = new BuildingFactory();
         this.sequenceStepper = new SequenceStepper();
         this.uidGenerator = new UidGenerator();
@@ -133,6 +146,14 @@ public class FactorySimulationData {
     public List<Building> getBuildings() {
         return buildings;
     }
+    @JsonIgnore
+    public List<Building> getBuildingExcept(Building self) {
+        return buildings.stream().filter(building -> !building.equals(self)).toList();
+    }
+    @JsonIgnore
+    public boolean hasPhantomBuilding() {
+        return buildings.stream().anyMatch(building -> building instanceof PhantomBuilding);
+    }
 
     // Get list of types
     public List<BuildingType> getTypes() {
@@ -147,6 +168,24 @@ public class FactorySimulationData {
     // Get list of requests
     public List<Request> getRequests() {
         return requests;
+    }
+
+    // Get user resource
+    public Map<String, Integer> getUserResource() {
+        return userResource;
+    }
+
+    // Add user resource
+    public void addUserResource(String resource) {
+        addUserResource(resource, 1);
+    }
+    public void addUserResource(String resource, int amount) {
+        this.userResource.put(resource, this.userResource.getOrDefault(resource, 0) + amount);
+    }
+
+    // Get road cost
+    public Map<String, Integer> getRoadCost() {
+        return roadCost;
     }
 
     // Get sequence stepper
@@ -173,7 +212,6 @@ public class FactorySimulationData {
     // Remove resource pipe
     public void removeResourcePipe(ResourcePipe resourcePipe) {
         this.resourcePipes.remove(resourcePipe);
-        this.sequenceStepper.detach(resourcePipe);
     }
 
     // Get resource pipes
@@ -314,6 +352,13 @@ public class FactorySimulationData {
         Building targetFactory = this.getExactBuilding(request.getTargetFactoryName());
         sequenceStepper.attach(targetFactory);
         targetFactory.handlePendingRequest();
+    }
+
+    @JsonIgnore
+    public void addPhantomBuildingToData(PhantomBuilding building) {
+        // TODO: 这里需要添加building到list，map(?)以及attach到Stepper
+        addBuildingToData(building);
+        sequenceStepper.attach(building);
     }
 
     // Remove request by uid

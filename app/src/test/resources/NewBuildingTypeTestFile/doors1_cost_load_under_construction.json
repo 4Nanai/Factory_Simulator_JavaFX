@@ -1,0 +1,796 @@
+{
+  "verbosity" : 0,
+  "buildings" : [ {
+    "type" : "Door Factory",
+    "readyRequests" : { },
+    "name" : "D",
+    "row" : 0,
+    "column" : 0,
+    "sources" : [ "W", "Hi", "Ha" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : {
+      "hinge" : 0,
+      "wood" : 0,
+      "handle" : 0
+    },
+    "is_busy" : false,
+    "current_time" : 90,
+    "upstream_factories" : [ "W", "Ha", "Hi" ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : "Handle Factory",
+    "readyRequests" : {
+      "0" : "handle",
+      "1" : "handle",
+      "2" : "handle",
+      "3" : "handle",
+      "4" : "handle",
+      "5" : "handle",
+      "6" : "handle",
+      "7" : "handle",
+      "8" : "handle",
+      "9" : "handle",
+      "10" : "handle",
+      "11" : "handle"
+    },
+    "name" : "Ha",
+    "row" : 5,
+    "column" : 5,
+    "sources" : [ "M" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ 56, 58, 60, 62, 64, 66, 68, 70, 72, 74, 76, 78 ],
+    "working_request" : [ ],
+    "resources" : {
+      "metal" : 12
+    },
+    "is_busy" : false,
+    "current_time" : 90,
+    "upstream_factories" : [ "M" ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : "Hinge Factory",
+    "readyRequests" : { },
+    "name" : "Hi",
+    "row" : 10,
+    "column" : 10,
+    "sources" : [ "M" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : {
+      "metal" : 0
+    },
+    "is_busy" : false,
+    "current_time" : 90,
+    "upstream_factories" : [ "M" ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "readyRequests" : { },
+    "name" : "W",
+    "row" : 15,
+    "column" : 15,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 2,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
+    "mine" : [ "wood" ]
+  }, {
+    "readyRequests" : { },
+    "name" : "M",
+    "row" : 20,
+    "column" : 20,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 38,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
+    "mine" : [ "metal" ]
+  }, {
+    "cost" : {
+      "hinge" : 10,
+      "door" : 2,
+      "handle" : 20
+    },
+    "readyRequests" : { },
+    "name" : "D1",
+    "row" : 3,
+    "column" : 12,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : {
+      "hinge" : 10,
+      "door" : 2,
+      "handle" : 8
+    },
+    "is_busy" : false,
+    "current_time" : 90,
+    "upstream_factories" : [ "Hi", "D", "Ha" ],
+    "request_selection_policy" : null,
+    "source_selection_policy" : null,
+    "buildingType" : {
+      "name" : "Door Factory",
+      "type" : "factory",
+      "cost" : [ {
+        "item" : "hinge",
+        "count" : 10
+      }, {
+        "item" : "door",
+        "count" : 2
+      }, {
+        "item" : "handle",
+        "count" : 20
+      } ],
+      "info" : {
+        "recipes" : [ "door" ]
+      }
+    }
+  } ],
+  "types" : [ {
+    "name" : "Door Factory",
+    "type" : "factory",
+    "cost" : [ {
+      "item" : "hinge",
+      "count" : 10
+    }, {
+      "item" : "door",
+      "count" : 2
+    }, {
+      "item" : "handle",
+      "count" : 20
+    } ],
+    "info" : {
+      "recipes" : [ "door" ]
+    }
+  }, {
+    "name" : "Handle Factory",
+    "type" : "factory",
+    "cost" : [ ],
+    "info" : {
+      "recipes" : [ "handle" ]
+    }
+  }, {
+    "name" : "Hinge Factory",
+    "type" : "factory",
+    "cost" : [ ],
+    "info" : {
+      "recipes" : [ "hinge" ]
+    }
+  }, {
+    "name" : "Wood Mine",
+    "type" : "mine",
+    "cost" : [ ],
+    "info" : {
+      "mine" : [ "wood" ]
+    }
+  }, {
+    "name" : "Metal Mine",
+    "type" : "mine",
+    "cost" : [ ],
+    "info" : {
+      "mine" : [ "metal" ]
+    }
+  } ],
+  "recipes" : [ {
+    "output" : "door",
+    "ingredients" : {
+      "wood" : 1,
+      "handle" : 1,
+      "hinge" : 3
+    },
+    "latency" : 12
+  }, {
+    "output" : "handle",
+    "ingredients" : {
+      "metal" : 1
+    },
+    "latency" : 5
+  }, {
+    "output" : "hinge",
+    "ingredients" : {
+      "metal" : 1
+    },
+    "latency" : 1
+  }, {
+    "output" : "wood",
+    "ingredients" : { },
+    "latency" : 1
+  }, {
+    "output" : "metal",
+    "ingredients" : { },
+    "latency" : 1
+  } ],
+  "requests" : [ {
+    "uid" : 56,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 58,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 60,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 62,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 64,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 66,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 68,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 70,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 72,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 74,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 76,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  }, {
+    "uid" : 78,
+    "create_time" : 0,
+    "recipe" : "handle",
+    "source" : "D1",
+    "target" : "Ha",
+    "status" : "WAITING",
+    "latency" : 5,
+    "construction" : true
+  } ],
+  "user_resource" : { },
+  "road_cost" : [ {
+    "item" : "metal",
+    "count" : 1
+  }, {
+    "item" : "wood",
+    "count" : 1
+  } ],
+  "sequence_stepper" : {
+    "timestamp" : 90,
+    "observers" : [ "D1" ]
+  },
+  "uid_generator" : {
+    "uid" : 80
+  },
+  "resource_pipeline" : [ ],
+  "default_recipe_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "FIFO",
+      "policy_name" : "fifo"
+    }
+  },
+  "default_source_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "QLEN",
+      "policy_name" : "qlen"
+    }
+  },
+  "board_width" : 31,
+  "board_height" : 31,
+  "simulation_board" : {
+    "width" : 31,
+    "height" : 31,
+    "paths" : [ {
+      "start_point" : {
+        "row" : 15,
+        "column" : 15
+      },
+      "end_point" : {
+        "row" : 0,
+        "column" : 0
+      },
+      "path" : [ {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 8,
+        "column" : 11
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 7,
+        "column" : 10
+      }, {
+        "row" : 7,
+        "column" : 9
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 7
+      }, {
+        "row" : 6,
+        "column" : 7
+      }, {
+        "row" : 5,
+        "column" : 7
+      }, {
+        "row" : 4,
+        "column" : 7
+      }, {
+        "row" : 4,
+        "column" : 6
+      }, {
+        "row" : 3,
+        "column" : 6
+      }, {
+        "row" : 2,
+        "column" : 6
+      }, {
+        "row" : 1,
+        "column" : 6
+      }, {
+        "row" : 1,
+        "column" : 5
+      }, {
+        "row" : 1,
+        "column" : 4
+      }, {
+        "row" : 1,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 2
+      }, {
+        "row" : 0,
+        "column" : 1
+      } ],
+      "path_length" : 29
+    }, {
+      "start_point" : {
+        "row" : 10,
+        "column" : 10
+      },
+      "end_point" : {
+        "row" : 0,
+        "column" : 0
+      },
+      "path" : [ {
+        "row" : 9,
+        "column" : 10
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 7,
+        "column" : 10
+      }, {
+        "row" : 7,
+        "column" : 9
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 7
+      }, {
+        "row" : 6,
+        "column" : 7
+      }, {
+        "row" : 5,
+        "column" : 7
+      }, {
+        "row" : 4,
+        "column" : 7
+      }, {
+        "row" : 4,
+        "column" : 6
+      }, {
+        "row" : 3,
+        "column" : 6
+      }, {
+        "row" : 2,
+        "column" : 6
+      }, {
+        "row" : 1,
+        "column" : 6
+      }, {
+        "row" : 1,
+        "column" : 5
+      }, {
+        "row" : 1,
+        "column" : 4
+      }, {
+        "row" : 1,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 2
+      }, {
+        "row" : 0,
+        "column" : 1
+      } ],
+      "path_length" : 19
+    }, {
+      "start_point" : {
+        "row" : 5,
+        "column" : 5
+      },
+      "end_point" : {
+        "row" : 0,
+        "column" : 0
+      },
+      "path" : [ {
+        "row" : 4,
+        "column" : 5
+      }, {
+        "row" : 3,
+        "column" : 5
+      }, {
+        "row" : 3,
+        "column" : 4
+      }, {
+        "row" : 2,
+        "column" : 4
+      }, {
+        "row" : 1,
+        "column" : 4
+      }, {
+        "row" : 1,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 2
+      }, {
+        "row" : 0,
+        "column" : 1
+      } ],
+      "path_length" : 9
+    }, {
+      "start_point" : {
+        "row" : 20,
+        "column" : 20
+      },
+      "end_point" : {
+        "row" : 5,
+        "column" : 5
+      },
+      "path" : [ {
+        "row" : 20,
+        "column" : 19
+      }, {
+        "row" : 20,
+        "column" : 18
+      }, {
+        "row" : 19,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 17
+      }, {
+        "row" : 18,
+        "column" : 16
+      }, {
+        "row" : 17,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 15
+      }, {
+        "row" : 16,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 8,
+        "column" : 11
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 7,
+        "column" : 10
+      }, {
+        "row" : 7,
+        "column" : 9
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 7
+      }, {
+        "row" : 6,
+        "column" : 7
+      }, {
+        "row" : 5,
+        "column" : 7
+      }, {
+        "row" : 5,
+        "column" : 6
+      } ],
+      "path_length" : 29
+    }, {
+      "start_point" : {
+        "row" : 20,
+        "column" : 20
+      },
+      "end_point" : {
+        "row" : 10,
+        "column" : 10
+      },
+      "path" : [ {
+        "row" : 19,
+        "column" : 20
+      }, {
+        "row" : 19,
+        "column" : 19
+      }, {
+        "row" : 19,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 18
+      }, {
+        "row" : 18,
+        "column" : 17
+      }, {
+        "row" : 18,
+        "column" : 16
+      }, {
+        "row" : 17,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 16
+      }, {
+        "row" : 16,
+        "column" : 15
+      }, {
+        "row" : 16,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 11
+      } ],
+      "path_length" : 19
+    } ]
+  }
+}

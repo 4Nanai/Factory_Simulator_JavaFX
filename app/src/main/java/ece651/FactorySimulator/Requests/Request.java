@@ -2,10 +2,21 @@ package ece651.FactorySimulator.Requests;
 
 import com.fasterxml.jackson.annotation.JsonGetter;
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import ece651.FactorySimulator.FactorySimulationData;
 
 import java.util.Objects;
 
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.DEDUCTION,
+        defaultImpl = Request.class
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = UserRequest.class),
+        @JsonSubTypes.Type(value = RecipeWrappedRequest.class),
+        @JsonSubTypes.Type(value = BuildingConstructionRequest.class),
+})
 public class Request {
     @JsonProperty("uid")
     protected int uid; // Unique Request id
@@ -13,8 +24,14 @@ public class Request {
     protected int createTime;
     @JsonProperty("recipe")
     protected String recipe; // Aka Recipe's output
+    /**
+     * sourceFactory is the name of the factory that send the request
+     */
     @JsonProperty("source")
     protected String sourceFactory;
+    /**
+     * targetFactory is the name of the factory that will receive the request
+     */
     @JsonProperty("target")
     protected String targetFactory;
     @JsonProperty("status")

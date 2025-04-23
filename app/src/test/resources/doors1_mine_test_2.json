@@ -148,18 +148,21 @@
   "types" : [ {
     "name" : "door",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "door" ]
     }
   }, {
     "name" : "handle",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "handle" ]
     }
   }, {
     "name" : "hinge",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "hinge" ]
     }
@@ -200,7 +203,8 @@
     "source" : null,
     "target" : "W",
     "status" : "WORKING",
-    "latency" : 1
+    "latency" : 1,
+    "user_request" : true
   }, {
     "uid" : 1,
     "create_time" : 0,
@@ -208,7 +212,8 @@
     "source" : null,
     "target" : "W",
     "status" : "READY",
-    "latency" : 3
+    "latency" : 3,
+    "user_request" : true
   }, {
     "uid" : 2,
     "create_time" : 0,
@@ -216,7 +221,8 @@
     "source" : null,
     "target" : "M",
     "status" : "WORKING",
-    "latency" : 1
+    "latency" : 1,
+    "user_request" : true
   }, {
     "uid" : 3,
     "create_time" : 0,
@@ -224,8 +230,11 @@
     "source" : null,
     "target" : "M",
     "status" : "READY",
-    "latency" : 2
+    "latency" : 2,
+    "user_request" : true
   } ],
+  "user_resource" : { },
+  "road_cost" : [ ],
   "sequence_stepper" : {
     "timestamp" : 2,
     "observers" : [ "W", "M" ]

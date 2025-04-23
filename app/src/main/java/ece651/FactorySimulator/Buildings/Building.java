@@ -23,13 +23,11 @@ import java.util.*;
         defaultImpl = Building.class
 )
 @JsonSubTypes({
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Factory.class),
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class),
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Storage.class),
         @JsonSubTypes.Type(value = Factory.class),
-        @JsonSubTypes.Type(value = Mine.class)
+        @JsonSubTypes.Type(value = Mine.class),
+        @JsonSubTypes.Type(value = Storage.class),
+        @JsonSubTypes.Type(value = PhantomBuilding.class),
 })
-
 public class Building implements ISteppable, IPlaceable {
     @JsonProperty("name")
     // The name of the building
@@ -142,6 +140,15 @@ public class Building implements ISteppable, IPlaceable {
     public void setCoordinate(Coordinate coordinate) {
         this.row = coordinate.getRow();
         this.column = coordinate.getColumn();
+    }
+
+    /**
+     * Get the list of recipes that the building can provide.
+     * @return a list of recipe names
+     */
+    @JsonIgnore
+    public List<String> getRecipesName() {
+        return List.of();
     }
 
     /**
@@ -319,6 +326,11 @@ public class Building implements ISteppable, IPlaceable {
         return List.copyOf(workingRequest);
     }
 
+    @JsonIgnore
+    public boolean isRequestListEmpty() {
+        return pendingRequest.isEmpty() && waitingRequest.isEmpty() && workingRequest.isEmpty();
+    }
+
     /**
      * Get the exact request from the data.
      * @param uid the uid of the request to get
@@ -367,7 +379,10 @@ public class Building implements ISteppable, IPlaceable {
      * @param resourceName the name of the resource to add
      */
     public void addResource(String resourceName) {
-        resources.put(resourceName, resources.getOrDefault(resourceName, 0) + 1);
+        addResource(resourceName, 1);
+    }
+    public void addResource(String resourceName, int amount) {
+        resources.put(resourceName, this.resources.getOrDefault(resourceName, 0) + amount);
     }
 
     /**
@@ -628,7 +643,6 @@ public class Building implements ISteppable, IPlaceable {
     /**
      * Distributes requests to the target building based on the recipe of the request.
      * It finds the source building for each ingredient and creates new requests for them.
-     * Currently, it has verbosity level 1.
      *
      * @param request the request to distribute
      */
@@ -712,6 +726,8 @@ public class Building implements ISteppable, IPlaceable {
      * If the building is not busy, it checks if there are any requests in the waiting list.
      * If there are, it selects a request.
      * If the request is ready, it processes it.
+     *
+     * @param GLOBAL_TIME Global Stepper time
      */
     @Override
     public void workWork(int GLOBAL_TIME) {
@@ -810,12 +826,12 @@ public class Building implements ISteppable, IPlaceable {
      * If not, it will process the request and set the current time.
      *
      * @param request the request to process
-     * @param globalTime the global time of the simulation
+     * @param GLOBAL_TIME the global time of the simulation
      */
-    protected void processRequest(Request request, int globalTime) {
+    protected void processRequest(Request request, int GLOBAL_TIME) {
         // Check if the factory has already worked in this cycle
-        if (currentTime < globalTime) {
-            currentTime = globalTime;
+        if (currentTime < GLOBAL_TIME) {
+            currentTime = GLOBAL_TIME;
             // Checking latency: if 0, remove request and deliver to source factory
             request.processRequest();
         }
@@ -874,10 +890,14 @@ public class Building implements ISteppable, IPlaceable {
             // Get the recipe name from the request
             String recipeName = request.getRecipeName();
 
+
             // check if is UserRequest
             if (request instanceof UserRequest) {
-                // System.out.println("[ingredient delivered]: " + recipeName + " to User from " + this.name + " on cycle " + GLOBAL_TIME);
+                data.addUserResource(recipeName, 1);
                 postUserOrderCompleteEvent(requestUid, recipeName, GLOBAL_TIME);
+                return;
+            } else if (request instanceof BuildingConstructionRequest) {
+                data.getExactBuilding(request.getSourceFactoryName()).addResource(recipeName);
                 return;
             }
 
@@ -923,6 +943,19 @@ public class Building implements ISteppable, IPlaceable {
 
     // ********** End of Resource Delivery Logic ********* //
 
+    // ********** Start of Self Declaration Logic ********* //
+
+    @Override
+    public void stopObserving() {
+        // Remove the building from the SequenceStepper
+        if (isRequestListEmpty()) {
+            data.getSequenceStepper().detach(this);
+        }
+    }
+
+
+    // ********** End of Self Declaration Logic ********* //
+
     // ********** End of core logic ********* //
 
 
@@ -941,7 +974,7 @@ public class Building implements ISteppable, IPlaceable {
         this.eventQueue.post(event);
     }
 
-    private void postIngredientAssignmentEvent(String ingredient, String sourceName) {
+    protected void postIngredientAssignmentEvent(String ingredient, String sourceName) {
         postEvent(new IngredientAssignmentEvent(ingredient, sourceName, this.name));
     }
 
@@ -978,7 +1011,7 @@ public class Building implements ISteppable, IPlaceable {
      *
      * @param request the request that triggered the event
      */
-    private void postSourceSelectionHeaderEvent(Request request) {
+    protected void postSourceSelectionHeaderEvent(Request request) {
         // Trigger source selection event
         EventBase sourceSelectionEvent = new SourceSelectionHeaderEvent(this.name, this.getSourceSelectionPolicy().getPolicyName(), request.getRecipeName(), data.getSequenceStepper().getTimestamp());
         postEvent(sourceSelectionEvent);
@@ -992,7 +1025,7 @@ public class Building implements ISteppable, IPlaceable {
      */
     public void postSourceSelectionResultEvent(SourceSelectionResultEvent sourceSelectionResultEvent, Building target) {
         // Set source select event selected factory name
-        sourceSelectionResultEvent.setSelectedFactoryName(target.getName());
+        sourceSelectionResultEvent.setSelectedFactoryName(target.name);
         // Post the source selection event
         postEvent(sourceSelectionResultEvent);
     }

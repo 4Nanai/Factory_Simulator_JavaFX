@@ -141,18 +141,21 @@
   "types" : [ {
     "name" : "door",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "door" ]
     }
   }, {
     "name" : "handle",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "handle" ]
     }
   }, {
     "name" : "hinge",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "hinge" ]
     }
@@ -187,6 +190,8 @@
     "latency" : 1
   } ],
   "requests" : [ ],
+  "user_resource" : { },
+  "road_cost" : [ ],
   "sequence_stepper" : {
     "timestamp" : 0,
     "observers" : [ ]

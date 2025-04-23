@@ -172,24 +172,28 @@
   "types" : [ {
     "name" : "door",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "door" ]
     }
   }, {
     "name" : "Hw",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "handle", "hinge" ]
     }
   }, {
     "name" : "Wood Mine",
     "type" : "mine",
+    "cost" : [ ],
     "info" : {
       "mine" : [ "wood" ]
     }
   }, {
     "name" : "Metal Mine",
     "type" : "mine",
+    "cost" : [ ],
     "info" : {
       "mine" : [ "metal" ]
     }
@@ -230,7 +234,8 @@
     "source" : null,
     "target" : "D",
     "status" : "WAITING",
-    "latency" : 12
+    "latency" : 12,
+    "user_request" : true
   }, {
     "uid" : 2,
     "create_time" : 0,
@@ -264,6 +269,8 @@
     "status" : "WAITING",
     "latency" : 1
   } ],
+  "user_resource" : { },
+  "road_cost" : [ ],
   "sequence_stepper" : {
     "timestamp" : 5,
     "observers" : [ "D" ]

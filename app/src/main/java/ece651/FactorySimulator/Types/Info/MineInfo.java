@@ -1,4 +1,4 @@
-package ece651.FactorySimulator.Buildings.Info;
+package ece651.FactorySimulator.Types.Info;
 
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.fasterxml.jackson.annotation.JsonIgnore;

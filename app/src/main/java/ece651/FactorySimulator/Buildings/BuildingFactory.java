@@ -1,9 +1,10 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Buildings.Info.MineInfo;
-import ece651.FactorySimulator.Buildings.Info.StorageInfo;
+import ece651.FactorySimulator.Types.Info.MineInfo;
+import ece651.FactorySimulator.Types.Info.StorageInfo;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Types.BuildingType;
 
 import java.util.HashMap;
 import java.util.List;
@@ -102,12 +103,48 @@ public class BuildingFactory {
         return createBuilding(BuildingType.TYPE_STORAGE, args);
     }
 
+    /**
+     * Creates a PhantomBuilding instance.
+     * @param buildingName building name
+     * @param buildingType building type
+     * @param coordinate coordinate
+     * @param data FactorySimulationData
+     * @return a PhantomBuilding instance
+     */
     public Building create(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
+        if (buildingType.getCost().isEmpty()) {
+            return createRealBuilding(buildingName, buildingType, coordinate, data);
+        }
+        PhantomBuilding phantomBuilding = new PhantomBuilding(buildingName, buildingType, coordinate, data);
+        phantomBuilding.handlePendingRequest();
+        // Add the building to the data
+        data.addPhantomBuildingToData(phantomBuilding);
+        return phantomBuilding;
+    }
+
+    /**
+     * Creates a real building instance based on the building type.
+     * @param buildingName building name
+     * @param buildingType building type
+     * @param coordinate coordinate
+     * @param data FactorySimulationData
+     * @return a real building instance
+     */
+    public Building createRealBuilding(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
         return switch (buildingType.getType()) {
             case BuildingType.TYPE_FACTORY -> createFactory(buildingName, buildingType, coordinate, data);
             case BuildingType.TYPE_MINE -> createMine(buildingName, buildingType, coordinate, data);
             case BuildingType.TYPE_STORAGE -> createStorage(buildingName, buildingType, coordinate, data);
             default -> throw new IllegalArgumentException("Invalid building type: " + buildingType.getType());
         };
+    }
+
+    /**
+     * Creates a real building instance based on the PhantomBuilding.
+     * @param building the PhantomBuilding instance
+     * @return a real building instance
+     */
+    public Building createRealBuilding(PhantomBuilding building) {
+        return createRealBuilding(building.name, building.buildingType, building.getCoordinate(), building.data);
     }
 }

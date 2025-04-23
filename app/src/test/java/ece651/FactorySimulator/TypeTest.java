@@ -1,6 +1,6 @@
 package ece651.FactorySimulator;
 
-import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Types.BuildingType;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Types.Type;
 import org.junit.jupiter.api.Test;

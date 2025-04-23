@@ -1,12 +1,16 @@
-package ece651.FactorySimulator.Buildings;
+package ece651.FactorySimulator.Types;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
-import ece651.FactorySimulator.Buildings.Info.BuildingInfo;
-import ece651.FactorySimulator.Buildings.Info.BuildingTypeClassDeserializer;
+import com.fasterxml.jackson.databind.annotation.JsonSerialize;
+import ece651.FactorySimulator.Types.Info.BuildingInfo;
+import ece651.FactorySimulator.Types.Deserializer.BuildingTypeClassDeserializer;
+import ece651.FactorySimulator.Types.Serializer.CostSerializer;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 
 @JsonDeserialize(using = BuildingTypeClassDeserializer.class)
@@ -19,6 +23,9 @@ public class BuildingType {
     private String name;
     @JsonProperty("type")
     private String type;
+    @JsonProperty("cost")
+    @JsonSerialize(using = CostSerializer.class)
+    private final Map<String, Integer> cost = new HashMap<>();
     @JsonProperty("info")
     private BuildingInfo buildingInfo;
 
@@ -52,6 +59,10 @@ public class BuildingType {
         return type;
     }
 
+    public Map<String, Integer> getCost() {
+        return cost;
+    }
+
     public BuildingInfo getBuildingInfo() {
         return buildingInfo;
     }
@@ -82,6 +93,4 @@ public class BuildingType {
     public int hashCode() {
         return Objects.hash(name, type, buildingInfo);
     }
-
-
 }

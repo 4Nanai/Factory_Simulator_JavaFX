@@ -144,18 +144,21 @@
   "types" : [ {
     "name" : "door",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "door" ]
     }
   }, {
     "name" : "handle",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "handle" ]
     }
   }, {
     "name" : "hinge",
     "type" : "factory",
+    "cost" : [ ],
     "info" : {
       "recipes" : [ "hinge" ]
     }
@@ -196,7 +199,8 @@
     "source" : null,
     "target" : "D",
     "status" : "PENDING",
-    "latency" : 1
+    "latency" : 1,
+    "user_request" : true
   }, {
     "uid" : 1,
     "create_time" : 0,
@@ -206,6 +210,8 @@
     "status" : "PENDING",
     "latency" : 1
   } ],
+  "user_resource" : { },
+  "road_cost" : [ ],
   "sequence_stepper" : {
     "timestamp" : 0,
     "observers" : [ ]

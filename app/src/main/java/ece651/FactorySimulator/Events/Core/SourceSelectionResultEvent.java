@@ -74,6 +74,13 @@ public class SourceSelectionResultEvent extends EventBase implements IVerbosityL
     public SourceSelectionResultEvent() {
     }
 
+    public SourceSelectionResultEvent(String buildingName, String recipeName, int ingredientIndex, String ingredientName) {
+        this.buildingName = buildingName;
+        this.recipeName = recipeName;
+        this.ingredientIndex = ingredientIndex;
+        this.ingredientName = ingredientName;
+    }
+
     @Override
     public int getVerbosity() {
         return 2;

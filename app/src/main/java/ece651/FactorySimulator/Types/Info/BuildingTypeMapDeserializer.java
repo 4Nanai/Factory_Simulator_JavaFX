@@ -1,18 +1,18 @@
-package ece651.FactorySimulator.Buildings.Info;
+package ece651.FactorySimulator.Types.Info;
 
 import com.fasterxml.jackson.core.JsonParser;
-import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import ece651.FactorySimulator.Buildings.BuildingType;
+import ece651.FactorySimulator.Types.BuildingType;
 
 import java.io.IOException;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Collectors;
 
+@Deprecated
 public class BuildingTypeMapDeserializer extends JsonDeserializer<Map<String, BuildingType>> {
     @Override
     public Map<String, BuildingType> deserialize(JsonParser p, DeserializationContext deserializationContext) throws IOException {

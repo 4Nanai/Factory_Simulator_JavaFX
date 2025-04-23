@@ -45,6 +45,12 @@ public class Mine extends Building{
         return this.mineName;
     }
 
+    @JsonIgnore
+    @Override
+    public List<String> getRecipesName() {
+        return this.mineName;
+    }
+
     /**
      * Check if the current building can provide the recipe.
      * @param recipeName the name of the recipe

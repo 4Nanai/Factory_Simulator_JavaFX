@@ -19,6 +19,8 @@ public class TestUtility {
     public static final String doors1_with_route = "src/test/resources/doors1_with_route.json";
     public static final String doors1_with_route_after_delete_connection = "src/test/resources/doors1_with_route_after_delete_connection.json";
     public static final String doors1_new_type = "src/test/resources/NewBuildingTypeTestFile/doors1_new_type.json";
+    public static final String doors1_new_type_with_cost = "src/test/resources/NewBuildingTypeTestFile/doors1_new_type_with_cost.json";
+    public static final String doors1_cost_load_under_construction = "src/test/resources/NewBuildingTypeTestFile/doors1_cost_load_under_construction.json";
 
     public static FactorySimulationData getBuiltData(String fileName, IEventProducer eventProducer) throws IOException {
         FactorySimulationData data = FactorySimulationData.loadJsonToData(fileName);
