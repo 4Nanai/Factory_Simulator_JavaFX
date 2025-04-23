@@ -193,9 +193,10 @@
     "latency" : 1
   } ],
   "requests" : [ ],
+  "road_cost" : [ ],
   "sequence_stepper" : {
     "timestamp" : 1,
-    "observers" : [ "W" ]
+    "observers" : [ ]
   },
   "uid_generator" : {
     "uid" : 1

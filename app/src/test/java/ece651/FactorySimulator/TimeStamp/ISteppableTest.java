@@ -23,6 +23,11 @@ class ISteppableTest {
             public void resetDeliverable() {
                 // Custom implementation for testing
             }
+
+            @Override
+            public void stopObserving() {
+                // Custom implementation for testing
+            }
         };
         assertDoesNotThrow(() -> steppable.workWork(1));
     }
@@ -37,6 +42,11 @@ class ISteppableTest {
 
                 @Override
                 public void deliverResource(int GLOBAL_TIME) {
+                    // Custom implementation for testing
+                }
+
+                @Override
+                public void stopObserving() {
                     // Custom implementation for testing
                 }
             };
@@ -59,6 +69,11 @@ class ISteppableTest {
                 @Override
                 public void resetDeliverable() {
                     throw new IllegalStateException("Reset not allowed");
+                }
+
+                @Override
+                public void stopObserving() {
+                    // Custom implementation for testing
                 }
             };
             assertThrows(IllegalStateException.class, steppable::resetDeliverable);

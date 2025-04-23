@@ -53,6 +53,12 @@ public class Factory extends Building{
         }
     }
 
+    @Override
+    @JsonIgnore
+    public List<String> getRecipesName() {
+        return this.getType().getRecipesName();
+    }
+
     /**
      * Check if the current building can provide the recipe.
      * @param recipeName the name of the recipe
@@ -71,7 +77,7 @@ public class Factory extends Building{
      */
     @Override
     public List<String> findUndocumentedBuildingsProvidingRecipes() {
-        List<String> result = getType().getRecipesName().stream()
+        List<String> result = getRecipesName().stream()
                 .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
                 .flatMap(ingredient -> getSourceProvidingIngredient(ingredient).stream().map(Building::getName))
                 .distinct()
@@ -121,7 +127,7 @@ public class Factory extends Building{
      */
     @Override
     public boolean isReadyToContinue() {
-        return getType().getRecipesName().stream()
+        return getRecipesName().stream()
                 .flatMap(recipeName -> getRecipe(recipeName).getIngredients().stream())
                 .noneMatch(ingredient -> getSourceConnectedForIngredient(ingredient).isEmpty());
     }

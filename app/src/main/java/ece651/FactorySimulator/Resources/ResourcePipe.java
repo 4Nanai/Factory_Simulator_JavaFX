@@ -87,11 +87,16 @@ public class ResourcePipe implements ISteppable {
 
             // 获取目标 Building 并将资源添加到其中
             data.getExactBuilding(this.destination).addResource(this.resource);
-
-            // 从 FactorySimulationData 的 ResourcePipe 列表中移除
             data.removeResourcePipe(this);
         }
         this.CURRENT_TIME = GLOBAL_TIME;
+    }
+
+    @Override
+    public void stopObserving() {
+        if (this.pipeLatency == 0) {
+            data.getSequenceStepper().detach(this);
+        }
     }
 
     public PipeStatus getStatus() {

@@ -55,6 +55,12 @@ public class Storage extends Building {
         BuildingBuilder.setDefaultPolicies(data, this);
     }
 
+    @Override
+    @JsonIgnore
+    public List<String> getRecipesName() {
+        return List.of(itemTypeStored);
+    }
+
     public double getPriority() {
         return priority;
     }
@@ -235,6 +241,11 @@ public class Storage extends Building {
         }
 
 
+    }
+
+    @Override
+    public void stopObserving() {
+        // Storage need to observe all the time
     }
 
     /**

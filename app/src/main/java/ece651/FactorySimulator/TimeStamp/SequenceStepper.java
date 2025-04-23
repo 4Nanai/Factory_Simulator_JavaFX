@@ -54,6 +54,9 @@ public class SequenceStepper {
         for (ISteppable steppable : new ArrayList<>(steppables)) {
             steppable.pushPipe(timestamp);
         }
+        for (ISteppable steppable : new ArrayList<>(steppables)) {
+            steppable.stopObserving();
+        }
     }
 
     /**

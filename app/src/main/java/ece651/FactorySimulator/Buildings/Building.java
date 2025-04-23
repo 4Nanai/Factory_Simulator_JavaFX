@@ -23,11 +23,10 @@ import java.util.*;
         defaultImpl = Building.class
 )
 @JsonSubTypes({
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Factory.class),
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Mine.class),
-        @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Storage.class),
         @JsonSubTypes.Type(value = Factory.class),
-        @JsonSubTypes.Type(value = Mine.class)
+        @JsonSubTypes.Type(value = Mine.class),
+        @JsonSubTypes.Type(value = Storage.class),
+        @JsonSubTypes.Type(value = PhantomBuilding.class),
 })
 
 public class Building implements ISteppable, IPlaceable {
@@ -142,6 +141,15 @@ public class Building implements ISteppable, IPlaceable {
     public void setCoordinate(Coordinate coordinate) {
         this.row = coordinate.getRow();
         this.column = coordinate.getColumn();
+    }
+
+    /**
+     * Get the list of recipes that the building can provide.
+     * @return a list of recipe names
+     */
+    @JsonIgnore
+    public List<String> getRecipesName() {
+        return List.of();
     }
 
     /**
@@ -317,6 +325,11 @@ public class Building implements ISteppable, IPlaceable {
     @JsonIgnore
     public List<Integer> getWorkingRequest() {
         return List.copyOf(workingRequest);
+    }
+
+    @JsonIgnore
+    public boolean isRequestListEmpty() {
+        return pendingRequest.isEmpty() && waitingRequest.isEmpty() && workingRequest.isEmpty();
     }
 
     /**
@@ -922,6 +935,19 @@ public class Building implements ISteppable, IPlaceable {
     }
 
     // ********** End of Resource Delivery Logic ********* //
+
+    // ********** Start of Self Declaration Logic ********* //
+
+    @Override
+    public void stopObserving() {
+        // Remove the building from the SequenceStepper
+        if (isRequestListEmpty()) {
+            data.getSequenceStepper().detach(this);
+        }
+    }
+
+
+    // ********** End of Self Declaration Logic ********* //
 
     // ********** End of core logic ********* //
 

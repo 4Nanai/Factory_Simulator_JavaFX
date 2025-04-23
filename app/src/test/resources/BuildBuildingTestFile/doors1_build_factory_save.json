@@ -200,6 +200,7 @@
     "latency" : 1
   } ],
   "requests" : [ ],
+  "road_cost" : [ ],
   "sequence_stepper" : {
     "timestamp" : 0,
     "observers" : [ ]

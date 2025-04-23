@@ -13,8 +13,14 @@ public class Request {
     protected int createTime;
     @JsonProperty("recipe")
     protected String recipe; // Aka Recipe's output
+    /**
+     * sourceFactory is the name of the factory that send the request
+     */
     @JsonProperty("source")
     protected String sourceFactory;
+    /**
+     * targetFactory is the name of the factory that will receive the request
+     */
     @JsonProperty("target")
     protected String targetFactory;
     @JsonProperty("status")

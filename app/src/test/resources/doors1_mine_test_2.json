@@ -229,6 +229,7 @@
     "status" : "READY",
     "latency" : 2
   } ],
+  "road_cost" : [ ],
   "sequence_stepper" : {
     "timestamp" : 2,
     "observers" : [ "W", "M" ]

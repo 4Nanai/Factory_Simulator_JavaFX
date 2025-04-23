@@ -190,7 +190,6 @@ public class FactorySimulationData {
     // Remove resource pipe
     public void removeResourcePipe(ResourcePipe resourcePipe) {
         this.resourcePipes.remove(resourcePipe);
-        this.sequenceStepper.detach(resourcePipe);
     }
 
     // Get resource pipes

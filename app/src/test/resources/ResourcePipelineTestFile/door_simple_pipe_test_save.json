@@ -108,6 +108,7 @@
     "status" : "WAITING",
     "latency" : 5
   } ],
+  "road_cost" : [ ],
   "sequence_stepper" : {
     "timestamp" : 5,
     "observers" : [ "D" ]

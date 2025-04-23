@@ -201,6 +201,7 @@
     "status" : "PENDING",
     "latency" : 1
   } ],
+  "road_cost" : [ ],
   "sequence_stepper" : {
     "timestamp" : 0,
     "observers" : [ ]
