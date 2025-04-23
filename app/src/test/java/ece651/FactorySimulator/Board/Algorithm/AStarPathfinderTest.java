@@ -3,8 +3,13 @@ package ece651.FactorySimulator.Board.Algorithm;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.SimulationBoard;
+import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Events.EventQueue;
+import ece651.FactorySimulator.FactorySimulationData;
 import org.junit.jupiter.api.Test;
+
+import java.io.IOException;
 
 import static org.junit.jupiter.api.Assertions.*;
 
@@ -45,6 +50,19 @@ class AStarPathfinderTest {
         Path actual = pathfinder.astar(start, goal);
 
         assertEquals(expected, actual);
+    }
+
+    @Test
+    public void testReusePath3() throws IOException {
+        FactorySimulationData data = FactorySimulationData.loadJsonToData("src/test/resources/ErrorCases/error_cannot_construct_route_from_W_to_D2.json");
+        EventQueue eventQueue = new EventQueue();
+        DataBuilder dataBuilder = new DataBuilder(data);
+        dataBuilder.setEventProducer(eventQueue);
+        dataBuilder.build();
+        SimulationBoard board = data.getSimulationBoard();
+        AStarPathfinder pathfinder = new AStarPathfinder(board);
+        Path res = pathfinder.astar(new Coordinate(15,15),new Coordinate(5,18));
+        assertNotNull(res);
     }
 
     @Test
