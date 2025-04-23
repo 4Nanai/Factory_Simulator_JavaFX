@@ -37,7 +37,7 @@ class PathDisconnectorTest {
         assertTrue(D.findUnconnectedSource().contains(Hi.getName()));
         AStarPathfinder pathfinder = new AStarPathfinder(board);
         Path actualPath = assertDoesNotThrow(() -> pathfinder.astar(Hi.getCoordinate(), D.getCoordinate()));
-        assertEquals(Path.fromString("(10, 10) -> (9, 10) -> (8, 10) -> (7, 10) -> (7, 9) -> (7, 8) -> (7, 7) -> (6, 7) -> (5, 7) -> (4, 7) -> (4, 6) -> (3, 6) -> (2, 6) -> (1, 6) -> (1, 5) -> (1, 4) -> (1, 3) -> (0, 3) -> (0, 2) -> (0, 1) -> (0, 0)"), actualPath);
+        assertEquals(Path.fromString("(10, 10) -> (10, 9) -> (10, 8) -> (9, 8) -> (9, 7) -> (9, 6) -> (8, 6) -> (7, 6) -> (6, 6) -> (5, 6) -> (4, 6) -> (3, 6) -> (2, 6) -> (1, 6) -> (1, 5) -> (1, 4) -> (1, 3) -> (0, 3) -> (0, 2) -> (0, 1) -> (0, 0)"), actualPath);
     }
 
     @Test
