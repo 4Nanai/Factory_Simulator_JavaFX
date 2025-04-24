@@ -6,6 +6,7 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Events.Core.SourceSelectionHeaderEvent;
 import ece651.FactorySimulator.Events.Core.SourceSelectionResultEvent;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Interfaces.IPhantom;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.QlenSourceSelectionPolicy;
 import ece651.FactorySimulator.Requests.BuildingConstructionRequest;
 import ece651.FactorySimulator.Requests.Request;
@@ -15,7 +16,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class PhantomBuilding extends Building {
+public class PhantomBuilding extends Building implements IPhantom {
 
     /**
      * BuildingType restored for the real building
@@ -24,7 +25,7 @@ public class PhantomBuilding extends Building {
     protected BuildingType buildingType;
 
     @JsonIgnore
-    private List<BuildingConstructionCompleteListener> listeners = new ArrayList<>();
+    private List<TileUIRefreshListener> listeners = new ArrayList<>();
 
     public PhantomBuilding() {
         super();
@@ -75,6 +76,14 @@ public class PhantomBuilding extends Building {
         return false;
     }
 
+    /**
+     * Handles pending requests by setting their status and adding them to the waiting request list.
+     */
+    @Override
+    public void handlePendingRequest() {
+        // Phantom building does not handle pending requests
+    }
+
     //**************** START OF CORE LOGIC ****************//
 
     // *********** START OF RESOURCE ACQUISITION ***********//
@@ -84,7 +93,7 @@ public class PhantomBuilding extends Building {
      * This method is called when the Phantom Building is being constructed.
      */
     @Override
-    public void handlePendingRequest() {
+    public void sendConstructionRequest() {
         postEvent(new SourceSelectionHeaderEvent(this.getName(), QlenSourceSelectionPolicy.NAME, "Building Costs", data.getSequenceStepper().getTimestamp()));
         int eventSequence = 0;
         for (Map.Entry<String, Integer> ingredientNumEntry : buildingType.getCost().entrySet()) {
@@ -187,13 +196,13 @@ public class PhantomBuilding extends Building {
     }
 
     @JsonIgnore
-    public void addListener(BuildingConstructionCompleteListener listener) {
+    public void addListener(TileUIRefreshListener listener) {
         listeners.add(listener);
     }
 
     @JsonIgnore
     public void notifyListeners() {
-        for (BuildingConstructionCompleteListener listener : listeners) {
+        for (TileUIRefreshListener listener : listeners) {
             listener.syncModelBoardToUIBoard(new Coordinate(row, column));
             listener.syncStepsReevaluateAvailability();
         }

@@ -2,7 +2,7 @@ package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Coordinate;
 
-public interface BuildingConstructionCompleteListener {
+public interface TileUIRefreshListener {
     void syncModelBoardToUIBoard(Coordinate coord);
     boolean syncStepsReevaluateAvailability();
 }

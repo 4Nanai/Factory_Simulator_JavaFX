@@ -116,7 +116,7 @@ public class BuildingFactory {
             return createRealBuilding(buildingName, buildingType, coordinate, data);
         }
         PhantomBuilding phantomBuilding = new PhantomBuilding(buildingName, buildingType, coordinate, data);
-        phantomBuilding.handlePendingRequest();
+        phantomBuilding.sendConstructionRequest();
         // Add the building to the data
         data.addPhantomBuildingToData(phantomBuilding);
         return phantomBuilding;

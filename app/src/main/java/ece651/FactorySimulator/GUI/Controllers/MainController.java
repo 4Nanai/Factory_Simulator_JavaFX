@@ -9,7 +9,7 @@ import ece651.FactorySimulator.Board.Path.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Buildings.BuildingConstructionCompleteListener;
+import ece651.FactorySimulator.Buildings.TileUIRefreshListener;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.PhantomBuilding;
 import ece651.FactorySimulator.Events.CLIEventVisitor;
@@ -25,6 +25,8 @@ import ece651.FactorySimulator.Policies.PolicyNameUtils;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.*;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.*;
 import ece651.FactorySimulator.Recipes.Recipe;
+import ece651.FactorySimulator.Requests.Request;
+import ece651.FactorySimulator.Requests.RouteConstructionRequest;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.Types.BuildingType;
 import javafx.animation.KeyFrame;
@@ -54,7 +56,7 @@ import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
-public class MainController implements BuildingConstructionCompleteListener {
+public class MainController implements TileUIRefreshListener {
 
     @FXML
     private BorderPane mainContent;
@@ -523,6 +525,12 @@ public class MainController implements BuildingConstructionCompleteListener {
         for (Building building : buildings) {
             if (building instanceof PhantomBuilding phantomBuilding) {
                 phantomBuilding.addListener(this);
+            }
+        }
+        List<Request> requests = data.getRequests();
+        for (Request request : requests) {
+            if (request instanceof RouteConstructionRequest routeRequest) {
+                routeRequest.setUiRefreshListener(this);
             }
         }
     }
