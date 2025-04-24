@@ -219,10 +219,10 @@
   "user_resource" : { },
   "road_cost" : [ {
     "item" : "metal",
-    "count" : 1
+    "count" : 2
   }, {
     "item" : "wood",
-    "count" : 1
+    "count" : 3
   } ],
   "sequence_stepper" : {
     "timestamp" : 0,

@@ -102,7 +102,7 @@
     }
   ],
   "road_cost" : [
-    {"item" :  "wood", "count" :  1},
-    {"item" :  "metal", "count" :  1}
+    {"item" :  "wood", "count" :  3},
+    {"item" :  "metal", "count" :  2}
   ]
 }

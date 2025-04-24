@@ -3,6 +3,8 @@ package ece651.FactorySimulator.Board.Path;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Board.Path.Routes.IPassable;
+import ece651.FactorySimulator.Board.Path.Routes.Route;
 import ece651.FactorySimulator.Board.Path.Routes.RouteConstructionRequestCompletedListener;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
@@ -14,7 +16,6 @@ import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
 import ece651.FactorySimulator.Interfaces.IPhantom;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.QlenSourceSelectionPolicy;
-import ece651.FactorySimulator.Requests.Request;
 import ece651.FactorySimulator.Requests.RouteConstructionRequest;
 import ece651.FactorySimulator.TimeStamp.ISteppable;
 
@@ -23,8 +24,12 @@ import java.util.*;
 public class PhantomPath extends Path implements IPhantom, ISteppable, RouteConstructionRequestCompletedListener {
     @JsonProperty("construction_spot")
     protected int constructionIndex;
+    @JsonProperty("previous_spot")
+    protected int previousIndex;
     @JsonProperty("remain_length")
     protected int remainLength;
+    @JsonProperty("current_time")
+    protected int currentTime;
     @JsonIgnore
     protected IEventProducer eventQueue;
     @JsonIgnore
@@ -45,7 +50,9 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
         this.startPoint = path.startPoint;
         this.endPoint = path.endPoint;
         this.path = path.path;
+        this.pathLength = this.path.size();
         this.constructionIndex = 0;
+        this.previousIndex = -1;
         this.eventQueue = data.getEventQueue();
         this.upstream = new HashSet<>();
         this.resource = new HashMap<>();
@@ -71,6 +78,7 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
      */
     @Override
     public void onRouteConstructionRequestCompleted(RouteConstructionRequest request) {
+        resource.put(request.getRecipeName(), resource.getOrDefault(request.getRecipeName(), 0) + 1);
         Map<String, Integer> roadCost = data.getRoadCost();
         for (Map.Entry<String, Integer> entry : roadCost.entrySet()) {
             String resourceName = entry.getKey();
@@ -92,13 +100,69 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
 
         // Update the path with the new construction spot
         pushConstructionSpot();
-        // Notify the UI to refresh
-        notifyUIRefreshListener(this.path.get(constructionIndex));
     }
 
     protected void pushConstructionSpot() {
-        // TODO: 根据map上的信息重新build已有的route，然后向前推进到下一个construction spot，记得更新construction spot
+        if (constructionIndex >= path.size()) {
+            return; // 如果constructionIndex超出path范围，直接返回
+        }
+
+        SimulationBoard board = data.getSimulationBoard();
+        boolean hasCreatedRoute = false; // 标记是否已经创建了一个新Route
+        int i = constructionIndex;
+
+        while (i < pathLength) {
+            Coordinate currentCoordinate = path.get(i);
+            IPassable currentRoute = null;
+
+            // 检查当前位置是否已有IPassable
+            if (board.getPlaceableAt(currentCoordinate) instanceof IPassable existingPassable) {
+                currentRoute = existingPassable;
+            }
+
+            // 如果当前位置为null，需要创建新Route
+            if (currentRoute == null) {
+                // 如果已经创建过一个Route，此时遇到第二个null位置，停止遍历
+                if (hasCreatedRoute) {
+                    constructionIndex = i; // 更新constructionIndex为当前位置，下次从这里开始
+                    return;
+                }
+
+                // 创建新Route
+                Route newRoute = new Route(currentCoordinate, board);
+                newRoute.addToBoard(board);
+
+                // 如果有前一个位置，连接前一个Route
+                if (previousIndex != -1) {
+                    IPassable previousRoute = board.getPassableAt(path.get(previousIndex));
+                    newRoute.connectPrevious(previousRoute);
+                    notifyUIRefreshListener(path.get(previousIndex)); // 刷新前一个位置的UI
+                }
+
+                notifyUIRefreshListener(currentCoordinate); // 刷新当前位置的UI
+                previousIndex = i;
+                hasCreatedRoute = true; // 标记已创建一个新Route
+                currentRoute = newRoute; // 更新currentRoute为新创建的Route
+            }
+
+            // 如果当前不是第一个位置，连接到前一个Route
+            else if (previousIndex != -1 && previousIndex != i) { // 避免自己连接自己
+                IPassable previousRoute = board.getPassableAt(path.get(previousIndex));
+                currentRoute.connectPrevious(previousRoute);
+                notifyUIRefreshListener(path.get(previousIndex)); // 刷新前一个位置的UI
+                notifyUIRefreshListener(currentCoordinate); // 刷新当前位置的UI
+            }
+
+            previousIndex = i; // 更新previousIndex为当前索引
+            i++; // 继续遍历下一个位置
+        }
+
+        // 如果遍历完成，更新constructionIndex到path末尾
+        constructionIndex = pathLength;
+        uiRefreshListener.setStepButtons(false);
+        stopObserving();
     }
+
 
     /**
      * This method is called when the path is constructed.
@@ -118,12 +182,51 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
                     upstream.add(target.getName());
                     event.setSelectedFactoryName(target.getName());
 
-                    Request request = new RouteConstructionRequest(ingredient, this.getName(), target.getName(), latency, data);
+                    RouteConstructionRequest request = new RouteConstructionRequest(ingredient, this.getName(), target.getName(), latency, data);
+                    request.setRouteRequestListener(this);
                     data.addRequestToPendingList(request);
                     eventQueue.post(new IngredientAssignmentEvent(ingredient, target.getName(), "Road Under Construction"));
                     target.handlePendingRequest();
                 }
             }
+        }
+    }
+
+    @Override
+    public void workWork(int GLOBAL_TIME) {
+        if (currentTime == GLOBAL_TIME) {
+            return;
+        }
+        for (String buildingName : upstream) {
+            data.getExactBuilding(buildingName).workWork(GLOBAL_TIME);
+        }
+        currentTime = GLOBAL_TIME;
+    }
+
+    @Override
+    public void deliverResource(int GLOBAL_TIME) {
+        if (upstream.isEmpty()) {
+            return;
+        }
+        // Recursively call deliverResource until one step is done
+        for (String name : upstream) {
+            Building building = data.getExactBuilding(name);
+            // Check if the building hasDelivered
+            if (!building.isDeliverable()) {
+                continue;
+            }
+            building.deliverResource(GLOBAL_TIME);
+        }
+    }
+
+    @Override
+    public void resetDeliverable() {
+        for (String name : upstream) {
+            Building building = data.getExactBuilding(name);
+            if (building.isDeliverable()) {
+                continue;
+            }
+            building.resetDeliverable();
         }
     }
 
@@ -135,7 +238,9 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
 
     @Override
     public void stopObserving() {
-
+        if (this.constructionIndex == pathLength) {
+            data.getSequenceStepper().detach(this);
+        }
     }
 
     public void setData(FactorySimulationData data) {

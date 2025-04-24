@@ -899,6 +899,9 @@ public class Building implements ISteppable, IPlaceable {
             } else if (request instanceof BuildingConstructionRequest) {
                 data.getExactBuilding(request.getSourceFactoryName()).addResource(recipeName);
                 return;
+            } else if (request instanceof RouteConstructionRequest routeRequest) {
+                routeRequest.notifyRouteRequestListener();
+                return;
             }
 
             // attach new ResourcePipeline and step forward all pipelines

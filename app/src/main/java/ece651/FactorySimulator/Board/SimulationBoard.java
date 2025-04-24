@@ -51,6 +51,13 @@ public class SimulationBoard {
         return placeableMap.get(coordinate);
     }
 
+    public IPassable getPassableAt(Coordinate coordinate) {
+        if (placeableMap.get(coordinate) instanceof IPassable passable) {
+            return passable;
+        }
+        return null;
+    }
+
     public List<Path> getPaths() {
         return paths;
     }

@@ -285,6 +285,11 @@ public class MainController implements TileUIRefreshListener {
         updateStep(data.getSequenceStepper().getTimestamp(),
                 data.getSequenceStepper().getTimestamp() != 0 && !data.hasAnyRequests());
 
+        if (data.hasAnyRequests()) {
+            updateHint("Processing requests...");
+            return true;
+        }
+
         if (!allBuildingsReadyToProcess()) {
             setStepButtons(false);
             updateHint("Newly constructed building should be connected to a source.");
@@ -332,7 +337,8 @@ public class MainController implements TileUIRefreshListener {
         return new ControlPairs<>(node, controller);
     }
 
-    private void setStepButtons(boolean enabled) {
+    @Override
+    public void setStepButtons(boolean enabled) {
         if(autoPlay) {
             btnStep.setDisable(true);
             btnStepMultiple.setDisable(true);
@@ -598,12 +604,21 @@ public class MainController implements TileUIRefreshListener {
                 building.addSourceToFactory(sourceBuildingName.get());
                 AStarPathfinder pathfinder = new AStarPathfinder(data.getSimulationBoard());
                 Path path = pathfinder.astar(sourceBuilding.getCoordinate(), building.getCoordinate());
-                path.addToBoard(data.getSimulationBoard());
-                syncPathToUIBoard(path);
+                if (path.getPathLength() == 0) {
+                    path.addToBoard(data.getSimulationBoard());
+                } else {
+                    PhantomPath phantomPath = new PhantomPath(path, data);
+                    data.getSimulationBoard().addPath(phantomPath);
+                    phantomPath.sendConstructionRequest();
+                    phantomPath.setUiRefreshListener(this);
+                    data.getSequenceStepper().attach(phantomPath);
+                    setStepButtons(true);
+                }
+//                syncPathToUIBoard(path);
                 log(LogPanelController.LogLevel.INFO, "Auto-routed " + sourceBuildingName.get() + " to " + building.getName());
                 syncRoutingButton(selectedCoord);
-                updateHint("Ready");
-                syncStepsReevaluateAvailability();
+//                updateHint("Ready");
+//                syncStepsReevaluateAvailability();
             }
         }
     }
