@@ -647,6 +647,7 @@ public class MainController implements BuildingConstructionCompleteListener {
         IPlaceable placeableAt = data.getSimulationBoard().getPlaceableAt(coord);
         MenuItem infoItem = getBuildingInfoItem(x, y, placeableAt);
         // Action item to change building properties
+        MenuItem renameItem = getRenameItem(coord, placeableAt);
         MenuItem propertyItem = getPropertyItem(coord, placeableAt);
         MenuItem insightItem = getInsightItem(x, y, placeableAt);
         MenuItem requestItem = getRequestItem(placeableAt);
@@ -656,6 +657,7 @@ public class MainController implements BuildingConstructionCompleteListener {
         MenuItem removeBuildingItem = getRemoveBuildingItem(placeableAt);
 
         contextMenu.getItems().addAll(infoItem,
+                renameItem,
                 propertyItem,
                 insightItem,
                 requestItem,
@@ -688,6 +690,18 @@ public class MainController implements BuildingConstructionCompleteListener {
         });
         infoItem.setVisible(placeableAt instanceof Building);
         return infoItem;
+    }
+
+    private MenuItem getRenameItem(Coordinate coord, IPlaceable placeableAt) {
+        MenuItem renameItem = new MenuItem("Rename");
+        renameItem.setOnAction(e -> {
+            if (placeableAt instanceof Building building) {
+                String oldName = renameBuilding(coord);
+                log(LogPanelController.LogLevel.INFO, "Renamed building from " + oldName + " to " + building.getName());
+            }
+        });
+        renameItem.setVisible(placeableAt instanceof Building);
+        return renameItem;
     }
 
     private MenuItem getPropertyItem(Coordinate coord, IPlaceable placeableAt) {
@@ -867,18 +881,10 @@ public class MainController implements BuildingConstructionCompleteListener {
                 building.getRecipeSelectionPolicy().getPolicyName();
 
         SetBuildingPropertyController.show(primaryStage,
-                building.getName(),
                 sourcePolicies,
                 currentSourcePolicy,
                 recipePolicies,
                 currentRecipePolicy,
-                newName -> {
-                    if (data.getBuildingMap().containsKey(newName)) {
-                        throw new IllegalArgumentException("Building name already exists");
-                    }
-                    building.updateBuildingName(newName);
-                    syncModelBoardToUIBoard(buildingCoordinate);
-                },
                 sourcePolicyName -> {
                     if (!sourcePolicyName.equals(SetBuildingPropertyController.DEFAULT_SELECTION_POLICY)) {
                         building.setSourceSelectionPolicy(PolicyNameUtils.getSourcePolicyFromName(sourcePolicyName));
@@ -897,5 +903,18 @@ public class MainController implements BuildingConstructionCompleteListener {
                         log(LogPanelController.LogLevel.INFO, "Building " + building.getName() + "'s recipe policy set to default");
                     }
                 });
+    }
+
+    private String renameBuilding(Coordinate buildingCoordinate) {
+        Building building = (Building) data.getSimulationBoard().getPlaceableAt(buildingCoordinate);
+        String oldName = building.getName();
+        RenameBuildingController.show(primaryStage, oldName, newName -> {
+            if (data.getBuildingMap().containsKey(newName)) {
+                throw new IllegalArgumentException("Building name already exists");
+            }
+            building.updateBuildingName(newName);
+            syncModelBoardToUIBoard(buildingCoordinate);
+        });
+        return oldName;
     }
 }
