@@ -79,7 +79,7 @@ class AStarPathfinderTest {
         for (Coordinate c : neighbors) {
             board.addPlaceable(c, new Building());
         }
-        Path path = Path.fromString("(3,2) -> (3,3) -> (3,4)");
+        Path path = Path.fromString("(3,2) -> (3,3) -> (3,4) -> (3,5)");
         path.addToBoard(board);
         Coordinate start = new Coordinate(0, 0);
         AStarPathfinder pathfinder = new AStarPathfinder(board);

@@ -592,6 +592,7 @@
         "column" : 1
       } ],
       "path_length" : 9
-    } ]
+    } ],
+    "constructing_paths" : [ ]
   }
 }

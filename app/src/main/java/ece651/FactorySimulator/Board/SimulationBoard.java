@@ -3,7 +3,7 @@ package ece651.FactorySimulator.Board;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Path.Path;
-import ece651.FactorySimulator.Board.Routes.IPassable;
+import ece651.FactorySimulator.Board.Path.Routes.IPassable;
 
 import java.util.*;
 
@@ -16,6 +16,8 @@ public class SimulationBoard {
     private int height;
     @JsonProperty("paths")
     private List<Path> paths = new ArrayList<>();
+    @JsonProperty("constructing_paths")
+    private List<Path> constructingPaths = new ArrayList<>();
 
     public SimulationBoard() {}
 
@@ -81,6 +83,14 @@ public class SimulationBoard {
      */
     public void removePlaceable(Coordinate coordinate) {
         this.placeableMap.remove(coordinate);
+    }
+
+    /**
+     * Add a path to the under construction list.
+     * @param path the path to add
+     */
+    public void addConstructingPath(Path path) {
+        this.constructingPaths.add(path);
     }
 
     /**

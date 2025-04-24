@@ -1,4 +1,4 @@
-package ece651.FactorySimulator.Board.Routes;
+package ece651.FactorySimulator.Board.Path.Routes;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.SimulationBoard;
@@ -121,6 +121,10 @@ public class Route implements IPassable {
 
     public RouteFlow getRouteDirection() {
         return routeFlow;
+    }
+
+    public void setRouteDirection(RouteFlow routeFlow) {
+        this.routeFlow = routeFlow;
     }
 
     public int getInDegree() {

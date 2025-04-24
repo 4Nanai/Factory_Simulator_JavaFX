@@ -1,6 +1,6 @@
 package ece651.FactorySimulator.Board.Routes;
 
-import ece651.FactorySimulator.Board.Routes.RouteFlow;
+import ece651.FactorySimulator.Board.Path.Routes.RouteFlow;
 import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.*;

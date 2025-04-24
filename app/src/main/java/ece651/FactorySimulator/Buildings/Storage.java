@@ -51,6 +51,7 @@ public class Storage extends Building {
         this.priority = priority;
         this.setCoordinate(coordinate);
         this.setData(data);
+        this.eventQueue = data.getEventQueue();
         this.outstandingRequestsAmount = 0;
         BuildingBuilder.setDefaultPolicies(data, this);
     }

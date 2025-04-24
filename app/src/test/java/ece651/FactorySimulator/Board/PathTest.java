@@ -145,8 +145,8 @@ class PathTest {
         assertEquals(new Coordinate(1, 2), path.getEndPoint());
         assertEquals(0, path.getPathLength());
         path.addToBoard(board);
-        assertNotNull(board.getPlaceableAt(new Coordinate(1, 1)));
-        assertNotNull(board.getPlaceableAt(new Coordinate(1, 2)));
+        assertNull(board.getPlaceableAt(new Coordinate(1, 1)));
+        assertNull(board.getPlaceableAt(new Coordinate(1, 2)));
 
         SimulationBoard board1 = new SimulationBoard(6, 6);
         Path path1 = new Path();

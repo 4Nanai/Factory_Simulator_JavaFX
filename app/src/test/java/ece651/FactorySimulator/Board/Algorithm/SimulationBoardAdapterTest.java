@@ -1,7 +1,7 @@
 package ece651.FactorySimulator.Board.Algorithm;
 
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Board.Routes.Route;
+import ece651.FactorySimulator.Board.Path.Routes.Route;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import org.junit.jupiter.api.Test;

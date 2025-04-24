@@ -1,6 +1,6 @@
 package ece651.FactorySimulator.GUI.Controllers;
 
-import ece651.FactorySimulator.Board.Routes.RouteFlow;
+import ece651.FactorySimulator.Board.Path.Routes.RouteFlow;
 import ece651.FactorySimulator.GUI.ControlPairs;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;

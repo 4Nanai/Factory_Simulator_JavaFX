@@ -1,4 +1,4 @@
-package ece651.FactorySimulator.Board.Routes;
+package ece651.FactorySimulator.Board.Path.Routes;
 
 import java.util.Objects;
 

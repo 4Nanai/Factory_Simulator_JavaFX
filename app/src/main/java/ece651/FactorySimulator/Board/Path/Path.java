@@ -1,10 +1,11 @@
 package ece651.FactorySimulator.Board.Path;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Board.IPlaceable;
-import ece651.FactorySimulator.Board.Routes.IPassable;
-import ece651.FactorySimulator.Board.Routes.Route;
+import ece651.FactorySimulator.Board.Path.Routes.IPassable;
+import ece651.FactorySimulator.Board.Path.Routes.Route;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import org.checkerframework.checker.nullness.qual.NonNull;
 
@@ -13,11 +14,18 @@ import java.util.List;
 import java.util.Objects;
 import java.util.stream.Collectors;
 
+@JsonTypeInfo(
+        use = JsonTypeInfo.Id.DEDUCTION,
+        defaultImpl = Path.class
+)
+@JsonSubTypes({
+        @JsonSubTypes.Type(value = PhantomPath.class),
+})
 public class Path {
     @JsonProperty("start_point")
-    private Coordinate startPoint;
+    protected Coordinate startPoint;
     @JsonProperty("end_point")
-    private Coordinate endPoint;
+    protected Coordinate endPoint;
     @JsonProperty("path")
     List<Coordinate> path;
     @JsonProperty("path_length")
@@ -61,11 +69,11 @@ public class Path {
         this.endPoint = endPoint;
     }
 
-    public void recordInBoard(@NonNull SimulationBoard simulationBoard) {
+    public void recordInBoard(SimulationBoard simulationBoard) {
         simulationBoard.addPath(this);
     }
 
-    public void addToBoard(@NonNull SimulationBoard simulationBoard) {
+    public void addToBoard(SimulationBoard simulationBoard) {
         simulationBoard.addPath(this);
         build(simulationBoard);
     }
@@ -75,22 +83,17 @@ public class Path {
      *
      * @param simulationBoard the simulation board to build the path in
      */
-    public void build(@NonNull SimulationBoard simulationBoard) {
-        IPassable previousRoute = null;
-
-        // Check and connect startPoint
-        if (startPoint != null) {
-            IPlaceable placeableAt = simulationBoard.getPlaceableAt(startPoint);
-            if (placeableAt instanceof IPassable startPassable) {
-                previousRoute = startPassable;
-            }
-            else if (placeableAt == null) {
-                previousRoute = new Route(startPoint, simulationBoard);
-            }
+    public void build(SimulationBoard simulationBoard) {
+        if (path == null || path.isEmpty()) {
+            return;
         }
 
+        IPassable previousRoute = null;
+
         for (Coordinate coordinate : path) {
-            IPassable currentRoute =  simulationBoard.getPlaceableAt(coordinate) instanceof IPassable originalPassable ? originalPassable : new Route(coordinate, simulationBoard);
+            IPassable currentRoute = simulationBoard.getPlaceableAt(coordinate) instanceof IPassable originalPassable
+                    ? originalPassable
+                    : new Route(coordinate, simulationBoard);
 
             if (previousRoute != null) {
                 currentRoute.connectPrevious(previousRoute);
@@ -98,18 +101,6 @@ public class Path {
             }
 
             previousRoute = currentRoute;
-        }
-
-        // Check and connect endPoint
-        if (endPoint != null) {
-            IPlaceable placeableAt = simulationBoard.getPlaceableAt(endPoint);
-            if (placeableAt instanceof IPassable endPassable) {
-                endPassable.connectPrevious(previousRoute);
-            } else if (placeableAt == null) {
-                IPassable endRoute = new Route(endPoint, simulationBoard);
-                endRoute.connectPrevious(previousRoute);
-                endRoute.addToBoard(simulationBoard);
-            }
         }
 
         previousRoute.addToBoard(simulationBoard);

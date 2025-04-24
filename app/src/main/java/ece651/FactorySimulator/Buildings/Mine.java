@@ -32,6 +32,7 @@ public class Mine extends Building{
         this.row = coordinate.getRow();
         this.column = coordinate.getColumn();
         this.data = data;
+        this.eventQueue = data.getEventQueue();
         BuildingBuilder.setDefaultPolicies(data, this);
     }
 

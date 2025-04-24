@@ -5,7 +5,7 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.Path.PathDisconnector;
-import ece651.FactorySimulator.Board.Routes.IPassable;
+import ece651.FactorySimulator.Board.Path.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
@@ -26,6 +26,7 @@ import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.*;
 import ece651.FactorySimulator.Policies.SourceSelectionPolicy.*;
 import ece651.FactorySimulator.Recipes.Recipe;
 import ece651.FactorySimulator.Requests.UserRequest;
+import ece651.FactorySimulator.Types.BuildingType;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
@@ -51,6 +52,7 @@ import java.util.Set;
 import java.util.Map;
 import java.util.HashMap;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.Collectors;
 
 public class MainController implements BuildingConstructionCompleteListener {
 
@@ -127,7 +129,6 @@ public class MainController implements BuildingConstructionCompleteListener {
     private final ByteArrayOutputStream eventMemoryStream = new ByteArrayOutputStream();
     private final PrintStream eventPrintStream = new PrintStream(eventMemoryStream);
     private final CLIEventVisitor eventVisitor = new CLIEventVisitor(eventPrintStream);
-    private boolean isRoutingMode = false;
     private EventHandler<OnBoardClicked> tileClickHandler;
     private final Map<Long, ControlPairs<? extends BaseTileController>> tileMap = new HashMap<>();
     private boolean autoPlay = false;
@@ -460,8 +461,14 @@ public class MainController implements BuildingConstructionCompleteListener {
         if (selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) == null) {
             AtomicReference<String> buildingName = new AtomicReference<>();
             AtomicReference<String> buildingType = new AtomicReference<>();
+            Set<String> availableBuildingTypes = allBuildingsReadyToProcess()?
+                    data.getTypeMap().keySet()
+                    : data.getTypes().stream()
+                    .filter(type -> type.getType().equals(BuildingType.TYPE_MINE))
+                    .map(BuildingType::getName)
+                    .collect(Collectors.toSet());
             BuildBuildingController.show(primaryStage,
-                    data.getTypeMap().keySet(),
+                    availableBuildingTypes,
                     name -> {
                         if (data.getBuildingMap().containsKey(name)) {
                             throw new IllegalArgumentException("Already exists");
@@ -586,9 +593,7 @@ public class MainController implements BuildingConstructionCompleteListener {
                 path.addToBoard(data.getSimulationBoard());
                 syncPathToUIBoard(path);
                 log(LogPanelController.LogLevel.INFO, "Auto-routed " + sourceBuildingName.get() + " to " + building.getName());
-                if (!isRoutingMode) {
-                    syncRoutingButton(selectedCoord);
-                }
+                syncRoutingButton(selectedCoord);
                 updateHint("Ready");
                 syncStepsReevaluateAvailability();
             }
@@ -600,12 +605,9 @@ public class MainController implements BuildingConstructionCompleteListener {
         boardPair.getController().clearHighlights();
         boardPair.getController().setHighlight(event.getContent().getCoord(), true);
         lblCurrentHighlighted.setText(selectedCoord.toString());
-
-        if (!isRoutingMode) {
-            enableRequestButton(selectedCoord);
-            enableBuildingButton(selectedCoord);
-            syncRoutingButton(selectedCoord);
-        }
+        enableRequestButton(selectedCoord);
+        enableBuildingButton(selectedCoord);
+        syncRoutingButton(selectedCoord);
     }
 
     private void enableRequestButton(Coordinate selectedCoord) {
@@ -780,12 +782,9 @@ public class MainController implements BuildingConstructionCompleteListener {
         MenuItem constructBuildingItem = new MenuItem("Construct Building");
         IPlaceable placeable = data.getSimulationBoard().getPlaceableAt(coordinate);
         constructBuildingItem.setOnAction(e -> {
-            if (placeable == null) {
-                buildNewBuilding(coordinate);
-            }
+            buildNewBuilding(coordinate);
         });
         constructBuildingItem.setVisible(placeable == null);
-        constructBuildingItem.setDisable(placeable == null && !allBuildingsReadyToProcess());
         return constructBuildingItem;
     }
 
@@ -798,6 +797,7 @@ public class MainController implements BuildingConstructionCompleteListener {
                     if (building.equals(targetBuilding)) continue;
                     if (building.getSourceConnected().contains(targetBuilding.getName())) {
                         log(LogPanelController.LogLevel.WARNING, "Remove connection from " + targetBuilding.getName() + " to " + building.getName() + " before removing " + targetBuilding.getName());
+                        updateHint("Remove connection from " + targetBuilding.getName() + " to " + building.getName() + " before removing " + targetBuilding.getName());
                         return;
                     }
                 }

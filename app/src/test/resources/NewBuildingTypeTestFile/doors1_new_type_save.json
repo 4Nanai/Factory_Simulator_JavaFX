@@ -236,6 +236,7 @@
   "simulation_board" : {
     "width" : 31,
     "height" : 31,
-    "paths" : [ ]
+    "paths" : [ ],
+    "constructing_paths" : [ ]
   }
 }

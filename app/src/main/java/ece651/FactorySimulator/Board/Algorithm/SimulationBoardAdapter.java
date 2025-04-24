@@ -2,13 +2,9 @@ package ece651.FactorySimulator.Board.Algorithm;
 
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
-import ece651.FactorySimulator.Board.PathFinder;
-import ece651.FactorySimulator.Board.Routes.IPassable;
-import ece651.FactorySimulator.Board.Routes.Route;
+import ece651.FactorySimulator.Board.Path.Routes.IPassable;
+import ece651.FactorySimulator.Board.Path.Routes.Route;
 import ece651.FactorySimulator.Board.SimulationBoard;
-
-import java.util.List;
-import java.util.Map;
 
 public class SimulationBoardAdapter implements DimensionProvider, EdgeCostProvider{
 

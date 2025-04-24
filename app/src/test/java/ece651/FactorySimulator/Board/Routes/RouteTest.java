@@ -1,9 +1,9 @@
 package ece651.FactorySimulator.Board.Routes;
 
 import ece651.FactorySimulator.Board.Coordinate;
-import ece651.FactorySimulator.Board.Routes.IPassable;
-import ece651.FactorySimulator.Board.Routes.Route;
-import ece651.FactorySimulator.Board.Routes.RouteFlow;
+import ece651.FactorySimulator.Board.Path.Routes.IPassable;
+import ece651.FactorySimulator.Board.Path.Routes.Route;
+import ece651.FactorySimulator.Board.Path.Routes.RouteFlow;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -237,7 +237,7 @@ class RouteTest {
         outFlow.setSOUTH_OUT(true);
         outFlow.setWEST_OUT(true);
         outFlow.setNORTH_OUT(true);
-        route33.routeFlow = outFlow;
+        route33.setRouteDirection(outFlow);
         assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route23));
         assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route43));
         assertThrows(IllegalArgumentException.class, () -> route33.connectPrevious(route32));
