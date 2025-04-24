@@ -281,9 +281,11 @@ public class MainController implements BuildingConstructionCompleteListener {
         updateStep(data.getSequenceStepper().getTimestamp(),
                 data.getSequenceStepper().getTimestamp() != 0 && !data.hasAnyRequests());
 
-
-
-        if (!allBuildingsReadyToProcess()) return false;
+        if (!allBuildingsReadyToProcess()) {
+            setStepButtons(false);
+            updateHint("Newly constructed building should be connected to a source.");
+            return false;
+        }
 
         // If no more requests, we are done
         if(!data.hasAnyRequests()) {
@@ -783,6 +785,7 @@ public class MainController implements BuildingConstructionCompleteListener {
             }
         });
         constructBuildingItem.setVisible(placeable == null);
+        constructBuildingItem.setDisable(placeable == null && !allBuildingsReadyToProcess());
         return constructBuildingItem;
     }
 
