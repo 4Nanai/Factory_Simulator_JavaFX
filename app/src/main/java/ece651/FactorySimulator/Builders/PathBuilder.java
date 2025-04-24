@@ -1,5 +1,6 @@
 package ece651.FactorySimulator.Builders;
 
+import ece651.FactorySimulator.Board.Path.PhantomPath;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.FactorySimulationData;
 
@@ -23,6 +24,9 @@ public class PathBuilder extends DataBuilder {
             return;
         }
         for (var path : simulationBoard.getPaths()) {
+            if (path instanceof PhantomPath phantomPath) {
+                phantomPath.setData(data);
+            }
             path.build(simulationBoard);
         }
     }

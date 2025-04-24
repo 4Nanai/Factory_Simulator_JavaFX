@@ -150,6 +150,12 @@ public class FactorySimulationData {
     public List<Building> getBuildingExcept(Building self) {
         return buildings.stream().filter(building -> !building.equals(self)).toList();
     }
+
+    @JsonIgnore
+    public List<Building> getBuildingProducing(String resource) {
+        return buildings.stream().filter(building -> building.canProvideIngredient(resource)).toList();
+    }
+
     @JsonIgnore
     public boolean hasPhantomBuilding() {
         return buildings.stream().anyMatch(building -> building instanceof PhantomBuilding);

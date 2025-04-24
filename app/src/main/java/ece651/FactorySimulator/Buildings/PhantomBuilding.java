@@ -102,7 +102,7 @@ public class PhantomBuilding extends Building implements IPhantom {
             List<Building> sources = getCorrespondingSources(ingredient);
             int num = ingredientNumEntry.getValue();
             for (int i = 0; i < num; i++) {
-                SourceSelectionResultEvent event = new SourceSelectionResultEvent(this.getName(), "Building Costs", eventSequence, ingredient);
+                SourceSelectionResultEvent event = new SourceSelectionResultEvent(this.getName(), "Building Costs", eventSequence++, ingredient);
                 Building target = new QlenSourceSelectionPolicy().applySourcePolicy(this, sources, event);
                 upstream.add(target.getName());
                 event.setSelectedFactoryName(target.name);

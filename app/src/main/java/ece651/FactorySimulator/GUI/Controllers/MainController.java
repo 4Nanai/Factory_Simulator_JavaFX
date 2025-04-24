@@ -5,13 +5,14 @@ import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
 import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.Path.PathDisconnector;
+import ece651.FactorySimulator.Board.Path.PhantomPath;
 import ece651.FactorySimulator.Board.Path.Routes.IPassable;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.Buildings.TileUIRefreshListener;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.PhantomBuilding;
+import ece651.FactorySimulator.Buildings.TileUIRefreshListener;
 import ece651.FactorySimulator.Events.CLIEventVisitor;
 import ece651.FactorySimulator.Events.Core.EventBase;
 import ece651.FactorySimulator.Events.EventQueue;
@@ -22,11 +23,11 @@ import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
 import ece651.FactorySimulator.GUI.Events.OnTileRightClicked;
 import ece651.FactorySimulator.JsonUtility;
 import ece651.FactorySimulator.Policies.PolicyNameUtils;
-import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.*;
-import ece651.FactorySimulator.Policies.SourceSelectionPolicy.*;
+import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
+import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
+import ece651.FactorySimulator.Policies.SourceSelectionPolicy.DefaultSourceSelectionPolicyAdaptor;
+import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
 import ece651.FactorySimulator.Recipes.Recipe;
-import ece651.FactorySimulator.Requests.Request;
-import ece651.FactorySimulator.Requests.RouteConstructionRequest;
 import ece651.FactorySimulator.Requests.UserRequest;
 import ece651.FactorySimulator.Types.BuildingType;
 import javafx.animation.KeyFrame;
@@ -35,12 +36,12 @@ import javafx.event.ActionEvent;
 import javafx.event.EventHandler;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.control.*;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.BorderPane;
 import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
-import javafx.scene.Node;
-import javafx.scene.layout.BorderPane;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 import javafx.stage.FileChooser;
@@ -49,10 +50,10 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.*;
-import java.util.List;
-import java.util.Set;
-import java.util.Map;
 import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
@@ -527,10 +528,9 @@ public class MainController implements TileUIRefreshListener {
                 phantomBuilding.addListener(this);
             }
         }
-        List<Request> requests = data.getRequests();
-        for (Request request : requests) {
-            if (request instanceof RouteConstructionRequest routeRequest) {
-                routeRequest.setUiRefreshListener(this);
+        for (Path path : data.getSimulationBoard().getPaths()) {
+            if (path instanceof PhantomPath phantomPath) {
+                phantomPath.setUiRefreshListener(this);
             }
         }
     }

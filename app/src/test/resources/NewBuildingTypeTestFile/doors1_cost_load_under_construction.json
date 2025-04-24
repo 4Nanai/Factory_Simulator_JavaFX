@@ -285,7 +285,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 58,
     "create_time" : 0,
@@ -294,7 +294,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 60,
     "create_time" : 0,
@@ -303,7 +303,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 62,
     "create_time" : 0,
@@ -312,7 +312,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 64,
     "create_time" : 0,
@@ -321,7 +321,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 66,
     "create_time" : 0,
@@ -330,7 +330,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 68,
     "create_time" : 0,
@@ -339,7 +339,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 70,
     "create_time" : 0,
@@ -348,7 +348,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 72,
     "create_time" : 0,
@@ -357,7 +357,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 74,
     "create_time" : 0,
@@ -366,7 +366,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 76,
     "create_time" : 0,
@@ -375,7 +375,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   }, {
     "uid" : 78,
     "create_time" : 0,
@@ -384,7 +384,7 @@
     "target" : "Ha",
     "status" : "WAITING",
     "latency" : 5,
-    "construction" : true
+    "building_construction" : true
   } ],
   "user_resource" : { },
   "road_cost" : [ {

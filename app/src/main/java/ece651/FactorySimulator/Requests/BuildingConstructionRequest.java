@@ -4,8 +4,8 @@ import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.FactorySimulationData;
 
 public class BuildingConstructionRequest extends Request {
-    @JsonProperty("construction")
-    private boolean isConstruction = true;
+    @JsonProperty("building_construction")
+    private boolean isBuildingConstruction = true;
 
     public BuildingConstructionRequest() {}
 
