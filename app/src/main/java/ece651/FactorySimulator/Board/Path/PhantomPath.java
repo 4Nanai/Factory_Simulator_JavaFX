@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.Path.Routes.RouteConstructionRequestCompletedListener;
+import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.TileUIRefreshListener;
 import ece651.FactorySimulator.Events.Core.IngredientAssignmentEvent;
@@ -21,19 +22,17 @@ import java.util.*;
 
 public class PhantomPath extends Path implements IPhantom, ISteppable, RouteConstructionRequestCompletedListener {
     @JsonProperty("construction_spot")
-    private Coordinate constructionSpot;
+    protected int constructionIndex;
     @JsonProperty("remain_length")
-    private int remainLength;
-    @JsonProperty("path_uuid")
-    private String uuid;
+    protected int remainLength;
     @JsonIgnore
-    private IEventProducer eventQueue;
+    protected IEventProducer eventQueue;
     @JsonIgnore
-    private Set<String> upstream;
+    protected Set<String> upstream;
     @JsonIgnore
-    private TileUIRefreshListener uiRefreshListener;
+    protected TileUIRefreshListener uiRefreshListener;
     @JsonIgnore
-    private Map<String, Integer> resource;
+    protected Map<String, Integer> resource;
     @JsonIgnore
     FactorySimulationData data;
 
@@ -46,12 +45,23 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
         this.startPoint = path.startPoint;
         this.endPoint = path.endPoint;
         this.path = path.path;
-        this.constructionSpot = this.path.get(0);
-        this.uuid = UUID.randomUUID().toString();
+        this.constructionIndex = 0;
         this.eventQueue = data.getEventQueue();
         this.upstream = new HashSet<>();
         this.resource = new HashMap<>();
         this.data = data;
+        this.remainLength = calculateRemainLength();
+    }
+
+    protected int calculateRemainLength() {
+        // 获取SimulationBoard
+        SimulationBoard board = data.getSimulationBoard();
+        // 统计path路径上已经有IPlaceable的坐标的个数
+        long occupiedCount = path.stream()
+                .filter(coordinate -> board.getPlaceableAt(coordinate) != null)
+                .count();
+        // 返回path的总长度减去已占用的坐标数
+        return path.size() - (int) occupiedCount - constructionIndex;
     }
 
     /**
@@ -83,32 +93,36 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
         // Update the path with the new construction spot
         pushConstructionSpot();
         // Notify the UI to refresh
-        notifyUIRefreshListener(constructionSpot);
+        notifyUIRefreshListener(this.path.get(constructionIndex));
     }
 
-    private void pushConstructionSpot() {
+    protected void pushConstructionSpot() {
         // TODO: 根据map上的信息重新build已有的route，然后向前推进到下一个construction spot，记得更新construction spot
     }
 
+    /**
+     * This method is called when the path is constructed.
+     */
     @Override
     public void sendConstructionRequest() {
         eventQueue.post(new SourceSelectionHeaderEvent(this.getName(), QlenSourceSelectionPolicy.NAME, "Routing Costs", data.getSequenceStepper().getTimestamp()));
         int eventSequence = 0;
-        for (Map.Entry<String, Integer> ingredientNumEntry : data.getRoadCost().entrySet()) {
-            String ingredient = ingredientNumEntry.getKey();
-            int latency = data.getRecipeMap().get(ingredient).getLatency();
-            List<Building> sources = data.getBuildingProducing(ingredient);
-            int num = ingredientNumEntry.getValue();
-            for (int i = 0; i < num; i++) {
-                SourceSelectionResultEvent event = new SourceSelectionResultEvent(this.getName(), "Routing Costs", eventSequence, ingredient);
-                Building target = new QlenSourceSelectionPolicy().applySourcePolicy(null, sources, event);
-                upstream.add(target.getName());
-                event.setSelectedFactoryName(target.getName());
+        for (int i = 0; i < remainLength; i++) {
+            for (Map.Entry<String, Integer> ingredientNumEntry : data.getRoadCost().entrySet()) {
+                String ingredient = ingredientNumEntry.getKey();
+                int latency = data.getRecipeMap().get(ingredient).getLatency();
+                List<Building> sources = data.getBuildingProducing(ingredient);
+                for (int num = 0; num < ingredientNumEntry.getValue(); num++) {
+                    SourceSelectionResultEvent event = new SourceSelectionResultEvent(this.getName(), "Routing Costs", eventSequence++, ingredient);
+                    Building target = new QlenSourceSelectionPolicy().applySourcePolicy(null, sources, event);
+                    upstream.add(target.getName());
+                    event.setSelectedFactoryName(target.getName());
 
-                Request request = new RouteConstructionRequest(ingredient, this.getName(), uuid, latency, data);
-                data.addRequestToPendingList(request);
-                eventQueue.post(new IngredientAssignmentEvent(ingredient, target.getName(), "Road Under Construction"));
-                target.handlePendingRequest();
+                    Request request = new RouteConstructionRequest(ingredient, this.getName(), target.getName(), latency, data);
+                    data.addRequestToPendingList(request);
+                    eventQueue.post(new IngredientAssignmentEvent(ingredient, target.getName(), "Road Under Construction"));
+                    target.handlePendingRequest();
+                }
             }
         }
     }
@@ -116,7 +130,7 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
     @Override
     @JsonIgnore
     public String getName() {
-        return "PhantomPath" + uuid.substring(0, 6);
+        return "Path Under Construction";
     }
 
     @Override
@@ -126,10 +140,6 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
 
     public void setData(FactorySimulationData data) {
         this.data = data;
-    }
-
-    public String getUUID() {
-        return uuid;
     }
 
     @JsonIgnore

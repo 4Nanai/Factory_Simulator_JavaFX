@@ -26,6 +26,7 @@ public class PathBuilder extends DataBuilder {
         for (var path : simulationBoard.getPaths()) {
             if (path instanceof PhantomPath phantomPath) {
                 phantomPath.setData(data);
+                data.getSequenceStepper().attach(phantomPath);
             }
             path.build(simulationBoard);
         }
