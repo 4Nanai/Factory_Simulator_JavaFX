@@ -7,6 +7,7 @@ import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.Path.PathDisconnector;
 import ece651.FactorySimulator.Board.Path.PhantomPath;
 import ece651.FactorySimulator.Board.Path.Routes.IPassable;
+import ece651.FactorySimulator.Board.Path.Routes.Route;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.Builders.DataBuilder;
 import ece651.FactorySimulator.Buildings.Building;
@@ -183,6 +184,7 @@ public class MainController implements TileUIRefreshListener {
         setupPercentageBasedSizing();
 
         initEntireBoard();
+        initListeners();
 
         boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
         boardPair.getController().addOnBorderClickedHandler(this::onBoardBorderClicked);
@@ -204,7 +206,7 @@ public class MainController implements TileUIRefreshListener {
         else if (item instanceof Building building) {
             ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance(building.getName());
             boardController.putAt(coord, buildingTile);
-        } else if (item instanceof IPassable) {
+        } else if (item instanceof Route) {
             ControlPairs<RoadTileController> roadTile = RoadTileController.createInstance();
             roadTile.getController().setRouteDirection(((IPassable) item).getRouteDirection());
             boardController.putAt(coord, roadTile);
@@ -225,6 +227,14 @@ public class MainController implements TileUIRefreshListener {
         boardPair.getController().resetBoard();
         for (Coordinate coord : data.getSimulationBoard().getPlaceableMap().keySet()) {
             syncModelBoardToUIBoard(coord);
+        }
+    }
+
+    private void initListeners() {
+        for (Path path : data.getSimulationBoard().getPaths()) {
+            if (path instanceof PhantomPath phantomPath) {
+                phantomPath.setUiRefreshListener(this);
+            }
         }
     }
 
@@ -286,6 +296,7 @@ public class MainController implements TileUIRefreshListener {
                 data.getSequenceStepper().getTimestamp() != 0 && !data.hasAnyRequests());
 
         if (data.hasAnyRequests()) {
+            setStepButtons(true);
             updateHint("Processing requests...");
             return true;
         }
@@ -319,9 +330,9 @@ public class MainController implements TileUIRefreshListener {
         for(Building b : data.getBuildings()) {
             if (b instanceof PhantomBuilding) continue;
             if(!b.isReadyToContinue()) {
-                btnStep.setDisable(true);
-                btnStepMultiple.setDisable(true);
-                btnFinish.setDisable(true);
+//                btnStep.setDisable(true);
+//                btnStepMultiple.setDisable(true);
+//                btnFinish.setDisable(true);
                 updateHint("Building " + b.getName() + " should be connected to a source.");
                 return false;
             }
@@ -649,7 +660,9 @@ public class MainController implements TileUIRefreshListener {
 
     private boolean syncRoutingButton(Coordinate selectedCoord) {
         // Routing enable: selected coord is a building, and has at least one source to connect
-        boolean canRoutingToBuilding = data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building && !building.findUnconnectedSource().isEmpty();
+        boolean canRoutingToBuilding = !data.getSequenceStepper().hasUncompletedPhantom()
+                && data.getSimulationBoard().getPlaceableAt(selectedCoord) instanceof Building building
+                && !building.findUnconnectedSource().isEmpty();
         btnRouting.setDisable(!canRoutingToBuilding);
         return !canRoutingToBuilding;
     }

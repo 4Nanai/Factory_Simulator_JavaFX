@@ -1,11 +1,13 @@
 package ece651.FactorySimulator.Buildings;
 
-import com.fasterxml.jackson.annotation.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonProperty;
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
 import ece651.FactorySimulator.Board.Coordinate;
 import ece651.FactorySimulator.Board.IPlaceable;
-import ece651.FactorySimulator.Board.PathFinder;
-import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Board.SimulationBoard;
+import ece651.FactorySimulator.Board.Visitors.IPlaceableVisitor;
 import ece651.FactorySimulator.Events.Core.*;
 import ece651.FactorySimulator.Events.IEventProducer;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -241,12 +243,17 @@ public class Building implements ISteppable, IPlaceable {
      */
     @JsonIgnore
     public boolean isSourceConnected(String sourceName) {
-        try {
-            PathFinder.findShortestPath(data.getSimulationBoard(), data.getExactBuilding(sourceName).getCoordinate(), this.getCoordinate());
-        } catch (Exception e) {
-            return false;
+        if (data == null) {
+            return this.sourcesName.contains(sourceName);
         }
-        return sourcesName.contains(sourceName);
+        // 重构，直接遍历path
+        boolean anyMatch = data.getSimulationBoard()
+                .getPaths()
+                .stream()
+                .anyMatch(path ->
+                        path.getStartPoint().equals(data.getExactBuilding(sourceName).getCoordinate())
+                        && path.getEndPoint().equals(this.getCoordinate()));
+        return anyMatch && this.sourcesName.contains(sourceName);
     }
 
     /**
@@ -569,6 +576,7 @@ public class Building implements ISteppable, IPlaceable {
      * Returns a map of indices and recipe names for requests that have enough resources.
      * The key is the index in the waitingRequest list, and the value is the recipe name.
      */
+    @JsonIgnore
     public Map<Integer, String> getReadyRequests() {
         Map<Integer, String> readyRequests = new HashMap<>();
         // Traverse the waitingRequest list

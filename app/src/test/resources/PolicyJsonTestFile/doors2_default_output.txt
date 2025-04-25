@@ -295,26 +295,20 @@
   1: is ready
   Selecting 0
 [recipe selection]: Hw2 has fifo on cycle 31
-  0: is not ready, waiting on {metal}
-  1: is not ready, waiting on {metal}
-[recipe selection]: D has fifo on cycle 32
-  0: is not ready, waiting on {handle, 3x hinge}
-[recipe selection]: Hw2 has fifo on cycle 32
-  0: is not ready, waiting on {metal}
-  1: is not ready, waiting on {metal}
-[recipe selection]: D has fifo on cycle 33
-  0: is not ready, waiting on {handle, 3x hinge}
-[recipe selection]: Hw2 has fifo on cycle 33
   0: is ready
   1: is ready
   Selecting 0
-[ingredient delivered]: hinge to D from Hw2 on cycle 33
-[recipe selection]: D has fifo on cycle 34
+[ingredient delivered]: hinge to D from Hw2 on cycle 31
+[recipe selection]: D has fifo on cycle 32
   0: is not ready, waiting on {handle, 3x hinge}
-[recipe selection]: Hw2 has fifo on cycle 34
+[recipe selection]: Hw2 has fifo on cycle 32
   0: is ready
   Selecting 0
-[ingredient delivered]: hinge to D from Hw2 on cycle 34
+[ingredient delivered]: hinge to D from Hw2 on cycle 32
+[recipe selection]: D has fifo on cycle 33
+  0: is not ready, waiting on {handle, 3x hinge}
+[recipe selection]: D has fifo on cycle 34
+  0: is not ready, waiting on {handle, 3x hinge}
 [recipe selection]: D has fifo on cycle 35
   0: is not ready, waiting on {handle, 3x hinge}
 [ingredient delivered]: handle to D from Hw1 on cycle 35
@@ -353,13 +347,9 @@
 [recipe selection]: D has fifo on cycle 50
   0: is not ready, waiting on {2x hinge}
 [recipe selection]: D has fifo on cycle 51
-  0: is not ready, waiting on {2x hinge}
-[recipe selection]: D has fifo on cycle 52
-  0: is not ready, waiting on {2x hinge}
-[recipe selection]: D has fifo on cycle 53
   0: is not ready, waiting on {hinge}
-[recipe selection]: D has fifo on cycle 54
+[recipe selection]: D has fifo on cycle 52
   0: is ready
   Selecting 0
-[order complete] Order 0 completed (door) at time 65
-Simulation completed at time-step 65
+[order complete] Order 0 completed (door) at time 63
+Simulation completed at time-step 63

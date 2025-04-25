@@ -2,7 +2,6 @@
   "verbosity" : 0,
   "buildings" : [ {
     "type" : "door",
-    "readyRequests" : { },
     "name" : "D",
     "row" : 0,
     "column" : 0,
@@ -29,7 +28,6 @@
       }
     }
   }, {
-    "readyRequests" : { },
     "name" : "W",
     "row" : 5,
     "column" : 5,

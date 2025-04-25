@@ -2,7 +2,6 @@
   "verbosity" : 0,
   "buildings" : [ {
     "type" : "door",
-    "readyRequests" : { },
     "name" : "D",
     "row" : 0,
     "column" : 0,
@@ -30,7 +29,6 @@
     }
   }, {
     "type" : "Hw",
-    "readyRequests" : { },
     "name" : "Hw1",
     "row" : 5,
     "column" : 5,
@@ -58,7 +56,6 @@
     }
   }, {
     "type" : "Hw",
-    "readyRequests" : { },
     "name" : "Hw2",
     "row" : 10,
     "column" : 10,
@@ -85,7 +82,6 @@
       }
     }
   }, {
-    "readyRequests" : { },
     "name" : "W",
     "row" : 15,
     "column" : 15,
@@ -113,7 +109,6 @@
     },
     "mine" : [ "wood" ]
   }, {
-    "readyRequests" : { },
     "name" : "M1",
     "row" : 20,
     "column" : 20,
@@ -141,7 +136,6 @@
     },
     "mine" : [ "metal" ]
   }, {
-    "readyRequests" : { },
     "name" : "M2",
     "row" : 25,
     "column" : 25,

@@ -2,7 +2,6 @@
   "verbosity" : 0,
   "buildings" : [ {
     "type" : "Door Factory",
-    "readyRequests" : { },
     "name" : "D",
     "row" : 0,
     "column" : 0,
@@ -30,7 +29,6 @@
     }
   }, {
     "type" : "Handle Factory",
-    "readyRequests" : { },
     "name" : "Ha",
     "row" : 5,
     "column" : 5,
@@ -58,7 +56,6 @@
     }
   }, {
     "type" : "Hinge Factory",
-    "readyRequests" : { },
     "name" : "Hi",
     "row" : 10,
     "column" : 10,
@@ -85,7 +82,6 @@
       }
     }
   }, {
-    "readyRequests" : { },
     "name" : "W",
     "row" : 15,
     "column" : 15,
@@ -113,7 +109,6 @@
     },
     "mine" : [ "wood" ]
   }, {
-    "readyRequests" : { },
     "name" : "M",
     "row" : 20,
     "column" : 20,
