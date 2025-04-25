@@ -1,6 +1,7 @@
 package ece651.FactorySimulator.Buildings;
 
 import ece651.FactorySimulator.Board.Coordinate;
+import ece651.FactorySimulator.Types.Info.DronePortInfo;
 import ece651.FactorySimulator.Types.Info.MineInfo;
 import ece651.FactorySimulator.Types.Info.StorageInfo;
 import ece651.FactorySimulator.FactorySimulationData;
@@ -50,6 +51,15 @@ public class BuildingFactory {
                 return new Storage(name, itemType, capacity, priority, coordinate, data);
             }
             throw new IllegalArgumentException("Invalid arguments for Storage:\nUsing <String name, String itemType, Integer capacity, Double priority, Coordinate coordinate, FactorySimulationData data>");
+        });
+        buildingMap.put(BuildingType.TYPE_DRONE_PORT, args -> {
+            if (args.length == 3 &&
+                    args[0] instanceof String name &&
+                    args[1] instanceof Coordinate coordinate &&
+                    args[2] instanceof FactorySimulationData data) {
+                return new DronePort(name, coordinate, data);
+            }
+            throw new IllegalArgumentException("Invalid arguments for DronePort:\nUsing <String name, Coordinate coordinate, FactorySimulationData data>");
         });
     }
 
@@ -103,6 +113,16 @@ public class BuildingFactory {
         return createBuilding(BuildingType.TYPE_STORAGE, args);
     }
 
+    public Building createDronePort(String buildingName, BuildingType buildingType, Coordinate coordinate, FactorySimulationData data) {
+        Object[] args;
+        if (buildingType.getType().equalsIgnoreCase(BuildingType.TYPE_DRONE_PORT)) {
+            args = new Object[] {buildingName, coordinate, data};
+        } else {
+            throw new IllegalArgumentException("Build DronePort " + buildingName + " failed: buildingType is not DronePort");
+        }
+        return createBuilding(BuildingType.TYPE_DRONE_PORT, args);
+    }
+
     /**
      * Creates a PhantomBuilding instance.
      * @param buildingName building name
@@ -135,6 +155,7 @@ public class BuildingFactory {
             case BuildingType.TYPE_FACTORY -> createFactory(buildingName, buildingType, coordinate, data);
             case BuildingType.TYPE_MINE -> createMine(buildingName, buildingType, coordinate, data);
             case BuildingType.TYPE_STORAGE -> createStorage(buildingName, buildingType, coordinate, data);
+            case BuildingType.TYPE_DRONE_PORT -> createDronePort(buildingName, buildingType, coordinate, data);
             default -> throw new IllegalArgumentException("Invalid building type: " + buildingType.getType());
         };
     }

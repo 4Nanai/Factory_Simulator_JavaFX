@@ -1,0 +1,27 @@
+.drone-port-block {
+    -fx-background-color: #222855;
+    -fx-border-color: #7777aa;
+    -fx-border-width: 1px;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+}
+
+.drone-port-name {
+    -fx-text-fill: white;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+}
+
+.drone-port-indicator {
+    -fx-fill: #77ccff;
+    -fx-stroke: #aaddff;
+    -fx-effect: dropshadow(gaussian, #aaddff, 2, 0.5, 0, 0);
+}
+
+.drone-capacity-label {
+    -fx-text-fill: #aaddff;
+    -fx-font-size: 10px;
+    -fx-padding: 0 0 2 0;
+} 

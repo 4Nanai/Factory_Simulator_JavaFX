@@ -5,10 +5,7 @@ import com.fasterxml.jackson.databind.DeserializationContext;
 import com.fasterxml.jackson.databind.JsonDeserializer;
 import com.fasterxml.jackson.databind.JsonNode;
 import ece651.FactorySimulator.Types.BuildingType;
-import ece651.FactorySimulator.Types.Info.BuildingInfo;
-import ece651.FactorySimulator.Types.Info.FactoryInfo;
-import ece651.FactorySimulator.Types.Info.MineInfo;
-import ece651.FactorySimulator.Types.Info.StorageInfo;
+import ece651.FactorySimulator.Types.Info.*;
 
 import java.io.IOException;
 import java.util.HashMap;
@@ -43,6 +40,8 @@ public class BuildingTypeClassDeserializer extends JsonDeserializer<BuildingType
                 buildingInfo = parser.getCodec().treeToValue(infoNode, MineInfo.class);
             } else if ("storage".equals(type)) {
                 buildingInfo = parser.getCodec().treeToValue(infoNode, StorageInfo.class);
+            } else if ("drone_port".equals(type)) {
+                buildingInfo = parser.getCodec().treeToValue(infoNode, DronePortInfo.class);
             }
         }
 

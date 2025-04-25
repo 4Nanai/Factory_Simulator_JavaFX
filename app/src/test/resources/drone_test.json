@@ -1,0 +1,161 @@
+{
+  "verbosity": 2,
+  "buildings": [
+    {
+      "type": "door",
+      "name": "D",
+      "row": 10,
+      "column": 10,
+      "sources": ["M"],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    },
+    {
+      "name": "M",
+      "row": 30,
+      "column": 10,
+      "sources": [],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      },
+      "mine": ["metal"]
+    },
+    {
+      "type": "droneport",
+      "name": "DP1",
+      "row": 20,
+      "column": 10,
+      "sources": ["M"],
+      "pending_request": [],
+      "waiting_request": [],
+      "working_request": [],
+      "resources": {},
+      "is_busy": false,
+      "current_time": 0,
+      "upstream_factories": [],
+      "request_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "FIFO",
+          "policy_name": "fifo"
+        }
+      },
+      "source_selection_policy": {
+        "type": "DEFAULT",
+        "actual_policy": {
+          "type": "QLEN",
+          "policy_name": "qlen"
+        }
+      }
+    }
+  ],
+  "types": [
+    {
+      "name": "door",
+      "type": "factory",
+      "cost": [],
+      "info": {
+        "recipes": ["door"]
+      }
+    },
+    {
+      "name": "droneport",
+      "type": "factory",
+      "cost": [],
+      "info": {
+        "recipes": ["drone"]
+      }
+    }
+  ],
+  "recipes": [
+    {
+      "output": "door",
+      "ingredients": {
+        "metal": 1
+      },
+      "latency": 5
+    },
+    {
+      "output": "metal",
+      "ingredients": {},
+      "latency": 1
+    },
+    {
+      "output": "drone",
+      "ingredients": {
+        "metal": 2
+      },
+      "latency": 8
+    }
+  ],
+  "requests": [],
+  "user_resource": {},
+  "road_cost": [],
+  "sequence_stepper": {
+    "timestamp": 0,
+    "observers": []
+  },
+  "uid_generator": {
+    "uid": 0
+  },
+  "resource_pipeline": [],
+  "default_recipe_selection_policy": {
+    "type": "DEFAULT",
+    "actual_policy": {
+      "type": "FIFO",
+      "policy_name": "fifo"
+    }
+  },
+  "default_source_selection_policy": {
+    "type": "DEFAULT",
+    "actual_policy": {
+      "type": "QLEN",
+      "policy_name": "qlen"
+    }
+  },
+  "board_width": 40,
+  "board_height": 40,
+  "simulation_board": {
+    "width": 40,
+    "height": 40,
+    "paths": [],
+    "constructing_paths": []
+  }
+} 

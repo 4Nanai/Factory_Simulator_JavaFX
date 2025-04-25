@@ -4,6 +4,7 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Board.Path.Path;
 import ece651.FactorySimulator.Board.Path.Routes.IPassable;
+import ece651.FactorySimulator.Board.PathFinder;
 
 import java.util.*;
 
@@ -107,6 +108,18 @@ public class SimulationBoard {
         for (Path path : paths) {
             path.build(this);
         }
+    }
+    
+    /**
+     * Finds the shortest path between two coordinates on the board using existing road routes.
+     * 
+     * @param start The starting coordinate
+     * @param end The ending coordinate
+     * @return The Path object representing the shortest route, or null if no path exists
+     */
+    public Path findPath(Coordinate start, Coordinate end) {
+        // Use the PathFinder utility to find the shortest path
+        return PathFinder.findShortestPath(this, start, end);
     }
 
     @Override

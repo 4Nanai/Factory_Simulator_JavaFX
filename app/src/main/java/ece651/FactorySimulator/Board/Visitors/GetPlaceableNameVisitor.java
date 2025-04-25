@@ -4,6 +4,7 @@ import ece651.FactorySimulator.Board.Path.Routes.Route;
 import ece651.FactorySimulator.Buildings.Building;
 import ece651.FactorySimulator.Buildings.Factory;
 import ece651.FactorySimulator.Buildings.Mine;
+import ece651.FactorySimulator.Buildings.DronePort;
 
 /**
  * The visitor that gets the name of the placeable (As an example for testing).
@@ -25,6 +26,11 @@ public class GetPlaceableNameVisitor implements IPlaceableVisitor {
     @Override
     public void visit(Mine mine) {
         name = mine.getName();
+    }
+
+    @Override
+    public void visit(DronePort dronePort) {
+        name = dronePort.getName();
     }
 
     @Override

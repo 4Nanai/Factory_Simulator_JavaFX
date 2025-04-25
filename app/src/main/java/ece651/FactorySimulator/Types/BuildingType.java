@@ -18,6 +18,7 @@ public class BuildingType {
     public static final String TYPE_FACTORY = "factory";
     public static final String TYPE_MINE = "mine";
     public static final String TYPE_STORAGE = "storage";
+    public static final String TYPE_DRONE_PORT = "drone_port";
 
     @JsonProperty("name")
     private String name;

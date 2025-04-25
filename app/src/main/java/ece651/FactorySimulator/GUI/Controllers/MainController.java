@@ -52,11 +52,17 @@ import javafx.util.Duration;
 
 import java.io.*;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
+
+import ece651.FactorySimulator.Buildings.DronePort;
+import ece651.FactorySimulator.Resources.Drone;
+import ece651.FactorySimulator.Resources.DroneResourcePipe;
+import ece651.FactorySimulator.Resources.ResourcePipe;
 
 public class MainController implements TileUIRefreshListener {
 
@@ -140,6 +146,12 @@ public class MainController implements TileUIRefreshListener {
     private final Timeline autoPlayTimer;
     private final Timeline actLedTimer;
 
+    // Map to track active drone visualizations
+    private final Map<Integer, ControlPairs<DroneTileController>> activeDrones = new HashMap<>();
+    
+    // Current active context menu
+    private ContextMenu activeContextMenu = null;
+
     public MainController(Stage primaryStage, EventQueue eventQueue, FactorySimulationData data) {
         this.eventQueue = eventQueue;
         this.primaryStage = primaryStage;
@@ -198,20 +210,29 @@ public class MainController implements TileUIRefreshListener {
     public void syncModelBoardToUIBoard(Coordinate coord) {
         SimulationBoard simulationBoard = data.getSimulationBoard();
         BoardController boardController = boardPair.getController();
-        IPlaceable item = simulationBoard.getPlaceableAt(coord);
-        if (item instanceof PhantomBuilding building) {
-            ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance("U" + building.getName());
-            boardController.putAt(coord, buildingTile);
+        IPlaceable placeable = simulationBoard.getPlaceableAt(coord);
+
+        if (placeable == null) {
+            boardController.putAt(coord, null);
+            return;
         }
-        else if (item instanceof Building building) {
+
+        // Handle drone port building rendering
+        if (placeable instanceof DronePort dronePort) {
+            ControlPairs<DronePortTileController> dronePortTilePair = DronePortTileController.createInstance(dronePort);
+            boardController.putAt(coord, dronePortTilePair);
+            // Store with a key that includes the building type for faster lookups
+            tileMap.put(Long.valueOf(coord.hashCode()), dronePortTilePair);
+            return;
+        }
+        
+        if (placeable instanceof Building building) {
             ControlPairs<BuildingTileController> buildingTile = BuildingTileController.createInstance(building.getName());
             boardController.putAt(coord, buildingTile);
-        } else if (item instanceof Route) {
+        } else if (placeable instanceof Route) {
             ControlPairs<RoadTileController> roadTile = RoadTileController.createInstance();
-            roadTile.getController().setRouteDirection(((IPassable) item).getRouteDirection());
+            roadTile.getController().setRouteDirection(((IPassable) placeable).getRouteDirection());
             boardController.putAt(coord, roadTile);
-        } else if (item == null) {
-            boardController.removeAt(coord);
         }
     }
 
@@ -366,7 +387,7 @@ public class MainController implements TileUIRefreshListener {
     private void setAutoPlay(boolean enabled) {
         if(!enabled) {
             ledRun.setFill(Color.BLACK);
-            ledAct.setFill(Color.BLACK);
+            ledAct.setDisable(true);
             autoPlayTimer.stop();
             autoPlay = false;
         }
@@ -416,6 +437,7 @@ public class MainController implements TileUIRefreshListener {
         } else {
             setAutoPlay(false);
         }
+        updateDroneVisualizations();
     }
 
     private void onStepClicked(ActionEvent event) {
@@ -424,6 +446,7 @@ public class MainController implements TileUIRefreshListener {
             syncNewEvents();
             syncStepsReevaluateAvailability();
         }
+        updateDroneVisualizations();
     }
 
     private void onStepMultipleClicked(ActionEvent event) {
@@ -481,12 +504,21 @@ public class MainController implements TileUIRefreshListener {
         if (selectedCoord != null && data.getSimulationBoard().getPlaceableAt(selectedCoord) == null) {
             AtomicReference<String> buildingName = new AtomicReference<>();
             AtomicReference<String> buildingType = new AtomicReference<>();
-            Set<String> availableBuildingTypes = allBuildingsReadyToProcess()?
-                    data.getTypeMap().keySet()
-                    : data.getTypes().stream()
-                    .filter(type -> type.getType().equals(BuildingType.TYPE_MINE))
+            
+            // Get available building types based on the game state
+            Set<String> availableBuildingTypes;
+            if (allBuildingsReadyToProcess()) {
+                // All building types are available
+                availableBuildingTypes = data.getTypeMap().keySet();
+            } else {
+                // Only mines and drone ports are available
+                availableBuildingTypes = data.getTypes().stream()
+                    .filter(type -> type.getType().equals(BuildingType.TYPE_MINE) || 
+                                   type.getType().equals(BuildingType.TYPE_DRONE_PORT))
                     .map(BuildingType::getName)
                     .collect(Collectors.toSet());
+            }
+            
             BuildBuildingController.show(primaryStage,
                     availableBuildingTypes,
                     name -> {
@@ -681,41 +713,98 @@ public class MainController implements TileUIRefreshListener {
      * @param coord Coordinate of the tile that was clicked
      */
     private void showPopupMenu(double x, double y, Coordinate coord) {
-        boardPair.getController().clearHighlights();
-        boardPair.getController().setHighlight(coord, true);
-        ContextMenu contextMenu = new ContextMenu();
         IPlaceable placeableAt = data.getSimulationBoard().getPlaceableAt(coord);
-        MenuItem infoItem = getBuildingInfoItem(x, y, placeableAt);
-        // Action item to change building properties
-        MenuItem renameItem = getRenameItem(coord, placeableAt);
-        MenuItem propertyItem = getPropertyItem(coord, placeableAt);
-        MenuItem insightItem = getInsightItem(x, y, placeableAt);
-        MenuItem requestItem = getRequestItem(placeableAt);
-        MenuItem connectItem = getConnectRouteItem(placeableAt);
-        MenuItem removeRouteItem = getRemoveRouteItem(placeableAt);
-        MenuItem constructBuildingItem = getConstructBuildingItem(coord);
-        MenuItem removeBuildingItem = getRemoveBuildingItem(placeableAt);
+        if (placeableAt == null) {
+            return;
+        }
 
-        contextMenu.getItems().addAll(infoItem,
-                renameItem,
-                propertyItem,
-                insightItem,
-                requestItem,
-                connectItem,
-                removeRouteItem,
-                constructBuildingItem,
-                removeBuildingItem);
+        ContextMenu contextMenu = new ContextMenu();
 
+        // Building info: All buildings
+        if (placeableAt instanceof Building) {
+            MenuItem infoItem = getBuildingInfoItem(x, y, placeableAt);
+            contextMenu.getItems().add(infoItem);
+        }
+
+        // Rename building
+        if (placeableAt instanceof Building) {
+            MenuItem renameItem = getRenameItem(coord, placeableAt);
+            contextMenu.getItems().add(renameItem);
+        }
+
+        // Set properties
+        if (placeableAt instanceof Building) {
+            MenuItem propertyItem = getPropertyItem(coord, placeableAt);
+            contextMenu.getItems().add(propertyItem);
+        }
+
+        // Add request
+        if (placeableAt instanceof Building
+                && ((Building) placeableAt).isFactory()) {
+            MenuItem requestItem = getRequestItem(placeableAt);
+            contextMenu.getItems().add(requestItem);
+        }
+
+        // Tile insight
+        if (placeableAt instanceof Building) {
+            MenuItem insightItem = getInsightItem(x, y, placeableAt);
+            contextMenu.getItems().add(insightItem);
+        }
+
+        // Construct Drone (for DronePort)
+        if (placeableAt instanceof DronePort dronePort) {
+            MenuItem constructDroneItem = getConstructDroneItem(dronePort);
+            contextMenu.getItems().add(constructDroneItem);
+        }
+
+        // Connect source
+        if (placeableAt instanceof Building building
+                && building.isFactory()) {  // Factories can accept ingredients
+            MenuItem connectItem = getConnectRouteItem(placeableAt);
+            contextMenu.getItems().add(connectItem);
+        }
+
+        // Remove route
+        if (placeableAt instanceof IPassable) {
+            MenuItem removeRouteItem = getRemoveRouteItem(placeableAt);
+            contextMenu.getItems().add(removeRouteItem);
+        }
+
+        // Construct building
+        if (placeableAt instanceof PhantomBuilding) {
+            MenuItem constructBuildingItem = getConstructBuildingItem(coord);
+            contextMenu.getItems().add(constructBuildingItem);
+        }
+
+        // Remove building
+        if (placeableAt instanceof Building) {
+            MenuItem removeBuildingItem = getRemoveBuildingItem(placeableAt);
+            contextMenu.getItems().add(removeBuildingItem);
+        }
+
+        contextMenu.show(boardPair.getNode(), x, y);
         contextMenu.setAutoHide(true);
-
-        EventHandler<MouseEvent> mouseEventHandler = getHidePopupEventHandler(contextMenu);
-
-        boardPair.getController().getBoardGrid().addEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
-        contextMenu.setOnHidden(event -> {
-            boardPair.getController().getBoardGrid().removeEventHandler(MouseEvent.MOUSE_PRESSED, mouseEventHandler);
+        contextMenu.setHideOnEscape(true);
+        contextMenu.addEventHandler(MouseEvent.MOUSE_CLICKED, getHidePopupEventHandler(contextMenu));
+        activeContextMenu = contextMenu;
+    }
+    
+    /**
+     * Creates a menu item for constructing a drone at a drone port.
+     * @param dronePort The drone port where the drone will be constructed.
+     * @return A menu item for constructing a drone.
+     */
+    private MenuItem getConstructDroneItem(DronePort dronePort) {
+        MenuItem constructDroneItem = new MenuItem("Construct Drone");
+        constructDroneItem.setDisable(dronePort.isConstructingDrone() || dronePort.getDroneCount() >= dronePort.getDroneCapacity());
+        constructDroneItem.setOnAction(event -> {
+            dronePort.constructNewDrone();
+            log(LogPanelController.LogLevel.INFO, "Started drone construction at " + dronePort.getName());
+            
+            // Refresh the drone port visualization
+            syncModelBoardToUIBoard(dronePort.getCoordinate());
         });
-        // Show the context menu
-        contextMenu.show(boardPair.getController().getBoardGrid(), x, y);
+        return constructDroneItem;
     }
 
     private MenuItem getBuildingInfoItem(double x, double y, IPlaceable placeableAt) {
@@ -955,5 +1044,54 @@ public class MainController implements TileUIRefreshListener {
             syncModelBoardToUIBoard(buildingCoordinate);
         });
         return oldName;
+    }
+
+    /**
+     * Updates drone visualizations on the board based on active drones.
+     * This should be called periodically to update drone positions.
+     */
+    private void updateDroneVisualizations() {
+        // First, get all drone resource pipes which contain active drones
+        List<ResourcePipe> resourcePipes = data.getResourcePipes();
+        
+        // Clear drones that are no longer active
+        Set<Integer> activeDroneIds = new HashSet<>();
+        
+        // Update existing drones and add new ones
+        for (ResourcePipe pipe : resourcePipes) {
+            if (pipe instanceof DroneResourcePipe dronePipe) {
+                Drone drone = dronePipe.getAssignedDrone();
+                if (drone != null) {
+                    int droneId = drone.getId();
+                    activeDroneIds.add(droneId);
+                    
+                    Coordinate currentPos = drone.getCurrentPosition();
+                    if (currentPos != null) {
+                        // Update or create drone visualization
+                        if (activeDrones.containsKey(droneId)) {
+                            // Update existing drone
+                            ControlPairs<DroneTileController> dronePair = activeDrones.get(droneId);
+                            dronePair.getController().updateDrone(drone);
+                            boardPair.getController().putAt(currentPos, dronePair);
+                        } else {
+                            // Create new drone visualization
+                            ControlPairs<DroneTileController> dronePair = DroneTileController.createInstance(drone);
+                            activeDrones.put(droneId, dronePair);
+                            boardPair.getController().putAt(currentPos, dronePair);
+                        }
+                    }
+                }
+            }
+        }
+        
+        // Remove visualizations for drones that are no longer active
+        activeDrones.keySet().removeIf(droneId -> {
+            if (!activeDroneIds.contains(droneId)) {
+                ControlPairs<DroneTileController> dronePair = activeDrones.get(droneId);
+                dronePair.getController().cleanup();
+                return true;
+            }
+            return false;
+        });
     }
 }
