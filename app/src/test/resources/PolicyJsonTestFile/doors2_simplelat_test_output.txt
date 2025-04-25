@@ -363,10 +363,12 @@
   2: is not ready, waiting on {metal}
   3: is not ready, waiting on {metal}
 [recipe selection]: Hw2 has fifo on cycle 22
-  0: is not ready, waiting on {metal}
-  1: is not ready, waiting on {metal}
-  2: is not ready, waiting on {metal}
-  3: is not ready, waiting on {metal}
+  0: is ready
+  1: is ready
+  2: is ready
+  3: is ready
+  Selecting 0
+[ingredient delivered]: hinge to D from Hw2 on cycle 22
 [recipe selection]: D has fifo on cycle 23
   0: is not ready, waiting on {wood, handle, 3x hinge}
   1: is not ready, waiting on {wood, handle, 3x hinge}
@@ -379,7 +381,6 @@
   0: is not ready, waiting on {metal}
   1: is not ready, waiting on {metal}
   2: is not ready, waiting on {metal}
-  3: is not ready, waiting on {metal}
 [recipe selection]: D has fifo on cycle 24
   0: is not ready, waiting on {wood, handle, 3x hinge}
   1: is not ready, waiting on {wood, handle, 3x hinge}
@@ -389,12 +390,9 @@
   2: is not ready, waiting on {metal}
   3: is not ready, waiting on {metal}
 [recipe selection]: Hw2 has fifo on cycle 24
-  0: is ready
-  1: is ready
-  2: is ready
-  3: is ready
-  Selecting 0
-[ingredient delivered]: hinge to D from Hw2 on cycle 24
+  0: is not ready, waiting on {metal}
+  1: is not ready, waiting on {metal}
+  2: is not ready, waiting on {metal}
 [recipe selection]: D has fifo on cycle 25
   0: is not ready, waiting on {wood, handle, 3x hinge}
   1: is not ready, waiting on {wood, handle, 3x hinge}
@@ -416,9 +414,11 @@
   2: is not ready, waiting on {metal}
   3: is not ready, waiting on {metal}
 [recipe selection]: Hw2 has fifo on cycle 26
-  0: is not ready, waiting on {metal}
-  1: is not ready, waiting on {metal}
-  2: is not ready, waiting on {metal}
+  0: is ready
+  1: is ready
+  2: is ready
+  Selecting 0
+[ingredient delivered]: hinge to D from Hw2 on cycle 26
 [recipe selection]: D has fifo on cycle 27
   0: is not ready, waiting on {wood, handle, 3x hinge}
   1: is not ready, waiting on {wood, handle, 3x hinge}
@@ -430,7 +430,6 @@
 [recipe selection]: Hw2 has fifo on cycle 27
   0: is not ready, waiting on {metal}
   1: is not ready, waiting on {metal}
-  2: is not ready, waiting on {metal}
 [recipe selection]: D has fifo on cycle 28
   0: is not ready, waiting on {wood, handle, 3x hinge}
   1: is not ready, waiting on {wood, handle, 3x hinge}
@@ -440,11 +439,8 @@
   2: is not ready, waiting on {metal}
   3: is not ready, waiting on {metal}
 [recipe selection]: Hw2 has fifo on cycle 28
-  0: is ready
-  1: is ready
-  2: is ready
-  Selecting 0
-[ingredient delivered]: hinge to D from Hw2 on cycle 28
+  0: is not ready, waiting on {metal}
+  1: is not ready, waiting on {metal}
 [recipe selection]: D has fifo on cycle 29
   0: is not ready, waiting on {wood, handle, 3x hinge}
   1: is not ready, waiting on {wood, handle, 3x hinge}
@@ -477,28 +473,22 @@
   3: is ready
   Selecting 0
 [recipe selection]: Hw2 has fifo on cycle 31
-  0: is not ready, waiting on {metal}
-  1: is not ready, waiting on {metal}
+  0: is ready
+  1: is ready
+  Selecting 0
+[ingredient delivered]: hinge to D from Hw2 on cycle 31
 [recipe selection]: D has fifo on cycle 32
   0: is not ready, waiting on {handle, 3x hinge}
   1: is not ready, waiting on {handle, 3x hinge}
 [recipe selection]: Hw2 has fifo on cycle 32
-  0: is not ready, waiting on {metal}
-  1: is not ready, waiting on {metal}
+  0: is ready
+  Selecting 0
 [recipe selection]: D has fifo on cycle 33
   0: is not ready, waiting on {handle, 3x hinge}
   1: is not ready, waiting on {handle, 3x hinge}
-[recipe selection]: Hw2 has fifo on cycle 33
-  0: is ready
-  1: is ready
-  Selecting 0
-[ingredient delivered]: hinge to D from Hw2 on cycle 33
 [recipe selection]: D has fifo on cycle 34
   0: is not ready, waiting on {handle, 3x hinge}
   1: is not ready, waiting on {handle, 3x hinge}
-[recipe selection]: Hw2 has fifo on cycle 34
-  0: is ready
-  Selecting 0
 [recipe selection]: D has fifo on cycle 35
   0: is not ready, waiting on {handle, 3x hinge}
   1: is not ready, waiting on {handle, 3x hinge}
@@ -510,6 +500,7 @@
   0: is not ready, waiting on {metal}
   1: is not ready, waiting on {metal}
   2: is not ready, waiting on {metal}
+[ingredient delivered]: handle to D from Hw2 on cycle 36
 [recipe selection]: D has fifo on cycle 37
   0: is not ready, waiting on {handle, 3x hinge}
   1: is not ready, waiting on {handle, 3x hinge}
@@ -525,7 +516,6 @@
 [recipe selection]: Hw1 has fifo on cycle 38
   0: is not ready, waiting on {metal}
   1: is not ready, waiting on {metal}
-[ingredient delivered]: handle to D from Hw2 on cycle 38
 [recipe selection]: D has fifo on cycle 39
   0: is not ready, waiting on {handle, 3x hinge}
   1: is not ready, waiting on {handle, 3x hinge}
@@ -545,14 +535,14 @@
   0: is not ready, waiting on {metal}
   1: is not ready, waiting on {metal}
 [recipe selection]: D has fifo on cycle 42
-  0: is not ready, waiting on {handle, 3x hinge}
-  1: is not ready, waiting on {handle, 3x hinge}
+  0: is not ready, waiting on {handle, 2x hinge}
+  1: is not ready, waiting on {handle, 2x hinge}
 [recipe selection]: Hw1 has fifo on cycle 42
   0: is not ready, waiting on {metal}
   1: is not ready, waiting on {metal}
 [recipe selection]: D has fifo on cycle 43
-  0: is not ready, waiting on {handle, 3x hinge}
-  1: is not ready, waiting on {handle, 3x hinge}
+  0: is not ready, waiting on {handle, 2x hinge}
+  1: is not ready, waiting on {handle, 2x hinge}
 [recipe selection]: Hw1 has fifo on cycle 43
   0: is not ready, waiting on {metal}
   1: is not ready, waiting on {metal}
@@ -569,27 +559,24 @@
   0: is not ready, waiting on {metal}
   1: is not ready, waiting on {metal}
 [recipe selection]: D has fifo on cycle 46
-  0: is not ready, waiting on {2x hinge}
-  1: is not ready, waiting on {2x hinge}
+  0: is not ready, waiting on {hinge}
+  1: is not ready, waiting on {hinge}
 [recipe selection]: Hw1 has fifo on cycle 46
   0: is ready
   1: is ready
   Selecting 0
 [ingredient delivered]: hinge to D from Hw1 on cycle 46
 [recipe selection]: D has fifo on cycle 47
-  0: is not ready, waiting on {hinge}
-  1: is not ready, waiting on {hinge}
+  0: is ready
+  1: is ready
+  Selecting 0
 [recipe selection]: Hw1 has fifo on cycle 47
   0: is ready
   Selecting 0
 [ingredient delivered]: hinge to D from Hw1 on cycle 47
-[recipe selection]: D has fifo on cycle 48
-  0: is ready
-  1: is ready
-  Selecting 0
-[order complete] Order 0 completed (door) at time 59
-[recipe selection]: D has fifo on cycle 60
+[order complete] Order 0 completed (door) at time 58
+[recipe selection]: D has fifo on cycle 59
   0: is ready
   Selecting 0
-[order complete] Order 10 completed (door) at time 71
-Simulation completed at time-step 71
+[order complete] Order 10 completed (door) at time 70
+Simulation completed at time-step 70
