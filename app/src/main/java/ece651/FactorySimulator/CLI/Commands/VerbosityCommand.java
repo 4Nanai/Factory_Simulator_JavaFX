@@ -1,10 +1,11 @@
 package ece651.FactorySimulator.CLI.Commands;
 
 import ece651.FactorySimulator.Events.IVerbosityLimited;
-import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Networking.DTOs.GlobalConfigDTO;
+import ece651.FactorySimulator.Networking.NetworkClient;
+import ece651.FactorySimulator.Networking.SimulationResponseCallback;
 
-public class VerbosityCommand implements ICLICommand {
-
+public class VerbosityCommand implements ISimulationCLICommand {
 
     @Override
     public String getKeyword() {
@@ -12,7 +13,7 @@ public class VerbosityCommand implements ICLICommand {
     }
 
     @Override
-    public boolean execute(String[] args, FactorySimulationData data) {
+    public void execute(String[] args, NetworkClient client, long progressID, SimulationResponseCallback callback) {
         if(args.length != 1) {
             throw new IllegalArgumentException("Syntax error: verbose <verbosity>");
         }
@@ -29,8 +30,6 @@ public class VerbosityCommand implements ICLICommand {
             throw new IllegalArgumentException("Argument error: steps must be between 0 and " + IVerbosityLimited.MAX_VERBOSITY + " inclusive");
         }
 
-        data.setVerbosity(verbosity);
-
-        return false;
+        client.setGlobalConfig(progressID, new GlobalConfigDTO(verbosity, null, null), callback);
     }
 }

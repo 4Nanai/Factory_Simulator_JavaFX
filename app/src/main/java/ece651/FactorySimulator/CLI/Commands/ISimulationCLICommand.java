@@ -1,19 +1,20 @@
 package ece651.FactorySimulator.CLI.Commands;
 
-import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Networking.NetworkClient;
+import ece651.FactorySimulator.Networking.SimulationResponseCallback;
 
-public interface ICLICommand {
+public interface ISimulationCLICommand {
     /**
      * Get the keyword of the command
+     *
      * @return the keyword of the command
      */
     String getKeyword();
 
     /**
      * Execute the command
+     *
      * @param args is the user input arguments of the command, split by one or more spaces
-     * @param data is the FactorySimulationData object
-     * @return true if the CLI should check for simulation finish (and exit if so) after this command
      */
-    boolean execute(String[] args, FactorySimulationData data);
+    void execute(String[] args, NetworkClient client, long progressID, SimulationResponseCallback callback);
 }

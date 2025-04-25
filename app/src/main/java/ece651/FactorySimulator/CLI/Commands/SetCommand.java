@@ -1,98 +1,62 @@
 package ece651.FactorySimulator.CLI.Commands;
 
-import ece651.FactorySimulator.Buildings.Building;
-import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
-import ece651.FactorySimulator.Policies.SourceSelectionPolicy.ISourceSelectionPolicy;
+import ece651.FactorySimulator.Networking.DTOs.BuildingPolicyDTO;
+import ece651.FactorySimulator.Networking.DTOs.GlobalConfigDTO;
+import ece651.FactorySimulator.Networking.NetworkClient;
+import ece651.FactorySimulator.Networking.SimulationResponseCallback;
 import ece651.FactorySimulator.Utils;
 
-import java.util.Set;
-
-public class SetCommand implements ICLICommand {
-    private final Set<String> requestPolicyNames;
-    private final Set<String> sourcePolicyNames;
-
-    private void executePolicyRequest(String[] args, FactorySimulationData data) {
+public class SetCommand implements ISimulationCLICommand {
+    private void executePolicyRecipe(String[] args, NetworkClient client, long progressID, SimulationResponseCallback callback) {
         if(args.length != 5
                 || !Utils.isAt(args, 3, "on")
                 || !(args[2].equals("default") || Utils.isStringLiteral(args[2]))
                 || !(args[4].equals("default") || args[4].equals("*") || Utils.isStringLiteral(args[4]))
         ) {
-            throw new IllegalArgumentException("Syntax error: set policy request <policy> on <target> (policy=" + String.join("|", requestPolicyNames) + ")");
+            throw new IllegalArgumentException("Syntax error: set policy request <policy> on <target>");
         }
 
         String policyName = args[2];
         String targetName = args[4];
 
-        IRecipeSelectionPolicy policy;
-        if(policyName.equals("default")) {
-            policy = data.getDefaultRecipeSelectionPolicy();
+        if (targetName.equals("*")) {
+            client.setGlobalConfig(progressID, new GlobalConfigDTO(null, policyName, null), callback);
         }
         else {
-            policy = data.getExactRecipeSelectionPolicy(Utils.removeStringLiteral(policyName));
-        }
-
-        if(targetName.equals("default")) {
-            data.setDefaultRecipeSelectionActualPolicy(policy);
-        }
-        else if(targetName.equals("*")) {
-            for(Building building : data.getBuildings()) {
-                building.setRecipeSelectionPolicy(policy);
-            }
-        }
-        else {
-            data.getExactBuilding(Utils.removeStringLiteral(targetName)).setRecipeSelectionPolicy(policy);
+            client.setBuildingPolicy(progressID, new BuildingPolicyDTO(targetName, null, policyName), callback);
         }
     }
 
-    private void executePolicySource(String[] args, FactorySimulationData data) {
+    private void executePolicySource(String[] args, NetworkClient client, long progressID, SimulationResponseCallback callback) {
         if(args.length != 5
                 || !Utils.isAt(args, 3, "on")
                 || !(args[2].equals("default") || Utils.isStringLiteral(args[2]))
                 || !(args[4].equals("default") || args[4].equals("*") || Utils.isStringLiteral(args[4]))
         ) {
-            throw new IllegalArgumentException("Syntax error: set policy request <policy> on <target> (policy=" + String.join("|", sourcePolicyNames) + ")");
+            throw new IllegalArgumentException("Syntax error: set policy request <policy> on <target>");
         }
 
         String policyName = args[2];
         String targetName = args[4];
 
-        ISourceSelectionPolicy policy;
-        if(policyName.equals("default")) {
-            policy = data.getDefaultSourceSelectionPolicy();
+        if (targetName.equals("*")) {
+            client.setGlobalConfig(progressID, new GlobalConfigDTO(null, null, policyName), callback);
         }
         else {
-            policy = data.getExactSourceSelectionPolicy(Utils.removeStringLiteral(policyName));
-        }
-
-        if(targetName.equals("default")) {
-            data.setDefaultSourceSelectionActualPolicy(policy);
-        }
-        else if(targetName.equals("*")) {
-            for(Building building : data.getBuildings()) {
-                building.setSourceSelectionPolicy(policy);
-            }
-        }
-        else {
-            data.getExactBuilding(Utils.removeStringLiteral(targetName)).setSourceSelectionPolicy(policy);
+            client.setBuildingPolicy(progressID, new BuildingPolicyDTO(targetName, policyName, null), callback);
         }
     }
 
-    private void executePolicy(String[] args, FactorySimulationData data) {
+    private void executePolicy(String[] args, NetworkClient client, long progressID, SimulationResponseCallback callback) {
         if(Utils.isAt(args, 1, "request")) {
-            executePolicyRequest(args, data);
+            executePolicyRecipe(args, client, progressID, callback);
         }
         else if(Utils.isAt(args, 1, "source")) {
-            executePolicySource(args, data);
+            executePolicySource(args, client, progressID, callback);
         }
         else {
-            throw new IllegalArgumentException("Syntax error: set policy <type> (type=source|request)");
+            throw new IllegalArgumentException("Syntax error: set policy <type>");
         }
-    }
-
-    public SetCommand(Set<String> requestPolicyNames, Set<String> sourcePolicyNames) {
-        this.requestPolicyNames = requestPolicyNames;
-        this.sourcePolicyNames = sourcePolicyNames;
     }
 
     @Override
@@ -101,13 +65,12 @@ public class SetCommand implements ICLICommand {
     }
 
     @Override
-    public boolean execute(String[] args, FactorySimulationData data) {
+    public void execute(String[] args, NetworkClient client, long progressID, SimulationResponseCallback callback) {
         if(Utils.isAt(args, 0, "policy")) {
-            executePolicy(args, data);
-            return false;
+            executePolicy(args, client, progressID, callback);
         }
         else {
-            throw new IllegalArgumentException("Syntax error: set <type> <type-specific-args> (type=policy)");
+            throw new IllegalArgumentException("Syntax error: set <type> <type-specific-args>");
         }
     }
 }
