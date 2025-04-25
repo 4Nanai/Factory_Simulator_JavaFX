@@ -576,6 +576,7 @@ public class Building implements ISteppable, IPlaceable {
      * Returns a map of indices and recipe names for requests that have enough resources.
      * The key is the index in the waitingRequest list, and the value is the recipe name.
      */
+    @JsonIgnore
     public Map<Integer, String> getReadyRequests() {
         Map<Integer, String> readyRequests = new HashMap<>();
         // Traverse the waitingRequest list

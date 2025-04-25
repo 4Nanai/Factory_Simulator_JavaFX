@@ -16,6 +16,7 @@ import java.util.Objects;
         @JsonSubTypes.Type(value = UserRequest.class),
         @JsonSubTypes.Type(value = RecipeWrappedRequest.class),
         @JsonSubTypes.Type(value = BuildingConstructionRequest.class),
+        @JsonSubTypes.Type(value = RouteConstructionRequest.class),
 })
 public class Request {
     @JsonProperty("uid")

@@ -1,0 +1,712 @@
+{
+  "verbosity" : 0,
+  "buildings" : [ {
+    "type" : "Door Factory",
+    "name" : "D",
+    "row" : 0,
+    "column" : 0,
+    "sources" : [ "W", "Hi", "Ha" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : "Handle Factory",
+    "name" : "Ha",
+    "row" : 5,
+    "column" : 5,
+    "sources" : [ "M" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "type" : "Hinge Factory",
+    "name" : "Hi",
+    "row" : 10,
+    "column" : 10,
+    "sources" : [ "M" ],
+    "pending_request" : [ ],
+    "waiting_request" : [ ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 0,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    }
+  }, {
+    "name" : "W",
+    "row" : 15,
+    "column" : 15,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ 89, 92, 93, 94, 97, 98, 99, 102, 103, 104, 107, 108, 109, 112, 113, 114, 117, 118, 119, 122, 123, 124, 127, 128, 129, 132, 133, 134, 137, 138, 139, 142, 143, 144 ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 53,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
+    "mine" : [ "wood" ]
+  }, {
+    "name" : "M",
+    "row" : 20,
+    "column" : 20,
+    "sources" : [ ],
+    "pending_request" : [ ],
+    "waiting_request" : [ 131, 135, 136, 140, 141 ],
+    "working_request" : [ ],
+    "resources" : { },
+    "is_busy" : false,
+    "current_time" : 53,
+    "upstream_factories" : [ ],
+    "request_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "FIFO",
+        "policy_name" : "fifo"
+      }
+    },
+    "source_selection_policy" : {
+      "type" : "DEFAULT",
+      "actual_policy" : {
+        "type" : "QLEN",
+        "policy_name" : "qlen"
+      }
+    },
+    "mine" : [ "metal" ]
+  } ],
+  "types" : [ {
+    "name" : "Door Factory",
+    "type" : "factory",
+    "cost" : [ {
+      "item" : "hinge",
+      "count" : 10
+    }, {
+      "item" : "door",
+      "count" : 2
+    }, {
+      "item" : "handle",
+      "count" : 20
+    } ],
+    "info" : {
+      "recipes" : [ "door" ]
+    }
+  }, {
+    "name" : "Handle Factory",
+    "type" : "factory",
+    "cost" : [ ],
+    "info" : {
+      "recipes" : [ "handle" ]
+    }
+  }, {
+    "name" : "Hinge Factory",
+    "type" : "factory",
+    "cost" : [ ],
+    "info" : {
+      "recipes" : [ "hinge" ]
+    }
+  }, {
+    "name" : "Wood Mine",
+    "type" : "mine",
+    "cost" : [ ],
+    "info" : {
+      "mine" : [ "wood" ]
+    }
+  }, {
+    "name" : "Metal Mine",
+    "type" : "mine",
+    "cost" : [ ],
+    "info" : {
+      "mine" : [ "metal" ]
+    }
+  } ],
+  "recipes" : [ {
+    "output" : "door",
+    "ingredients" : {
+      "wood" : 1,
+      "handle" : 1,
+      "hinge" : 3
+    },
+    "latency" : 12
+  }, {
+    "output" : "handle",
+    "ingredients" : {
+      "metal" : 1
+    },
+    "latency" : 5
+  }, {
+    "output" : "hinge",
+    "ingredients" : {
+      "metal" : 1
+    },
+    "latency" : 1
+  }, {
+    "output" : "wood",
+    "ingredients" : { },
+    "latency" : 1
+  }, {
+    "output" : "metal",
+    "ingredients" : { },
+    "latency" : 1
+  } ],
+  "requests" : [ {
+    "uid" : 89,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 92,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 93,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 94,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 97,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 98,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 99,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 102,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 103,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 104,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 107,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 108,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 109,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 112,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 113,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 114,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 117,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 118,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 119,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 122,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 123,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 124,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 127,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 128,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 129,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 131,
+    "create_time" : 0,
+    "recipe" : "metal",
+    "source" : "Path Under Construction",
+    "target" : "M",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 132,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 133,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 134,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 135,
+    "create_time" : 0,
+    "recipe" : "metal",
+    "source" : "Path Under Construction",
+    "target" : "M",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 136,
+    "create_time" : 0,
+    "recipe" : "metal",
+    "source" : "Path Under Construction",
+    "target" : "M",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 137,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 138,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 139,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 140,
+    "create_time" : 0,
+    "recipe" : "metal",
+    "source" : "Path Under Construction",
+    "target" : "M",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 141,
+    "create_time" : 0,
+    "recipe" : "metal",
+    "source" : "Path Under Construction",
+    "target" : "M",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 142,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 143,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  }, {
+    "uid" : 144,
+    "create_time" : 0,
+    "recipe" : "wood",
+    "source" : "Path Under Construction",
+    "target" : "W",
+    "status" : "READY",
+    "latency" : 1,
+    "route_construction" : true
+  } ],
+  "user_resource" : { },
+  "road_cost" : [ {
+    "item" : "metal",
+    "count" : 2
+  }, {
+    "item" : "wood",
+    "count" : 3
+  } ],
+  "sequence_stepper" : {
+    "timestamp" : 53,
+    "observers" : [ ]
+  },
+  "uid_generator" : {
+    "uid" : 145
+  },
+  "resource_pipeline" : [ ],
+  "default_recipe_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "FIFO",
+      "policy_name" : "fifo"
+    }
+  },
+  "default_source_selection_policy" : {
+    "type" : "DEFAULT",
+    "actual_policy" : {
+      "type" : "QLEN",
+      "policy_name" : "qlen"
+    }
+  },
+  "board_width" : 31,
+  "board_height" : 31,
+  "simulation_board" : {
+    "width" : 31,
+    "height" : 31,
+    "paths" : [ {
+      "resource" : {
+        "metal" : 19,
+        "wood" : 2
+      },
+      "start_point" : {
+        "row" : 15,
+        "column" : 15
+      },
+      "end_point" : {
+        "row" : 0,
+        "column" : 0
+      },
+      "path" : [ {
+        "row" : 15,
+        "column" : 14
+      }, {
+        "row" : 15,
+        "column" : 13
+      }, {
+        "row" : 15,
+        "column" : 12
+      }, {
+        "row" : 14,
+        "column" : 12
+      }, {
+        "row" : 13,
+        "column" : 12
+      }, {
+        "row" : 12,
+        "column" : 12
+      }, {
+        "row" : 11,
+        "column" : 12
+      }, {
+        "row" : 10,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 12
+      }, {
+        "row" : 9,
+        "column" : 11
+      }, {
+        "row" : 8,
+        "column" : 11
+      }, {
+        "row" : 8,
+        "column" : 10
+      }, {
+        "row" : 7,
+        "column" : 10
+      }, {
+        "row" : 7,
+        "column" : 9
+      }, {
+        "row" : 7,
+        "column" : 8
+      }, {
+        "row" : 7,
+        "column" : 7
+      }, {
+        "row" : 6,
+        "column" : 7
+      }, {
+        "row" : 5,
+        "column" : 7
+      }, {
+        "row" : 4,
+        "column" : 7
+      }, {
+        "row" : 4,
+        "column" : 6
+      }, {
+        "row" : 3,
+        "column" : 6
+      }, {
+        "row" : 2,
+        "column" : 6
+      }, {
+        "row" : 1,
+        "column" : 6
+      }, {
+        "row" : 1,
+        "column" : 5
+      }, {
+        "row" : 1,
+        "column" : 4
+      }, {
+        "row" : 1,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 3
+      }, {
+        "row" : 0,
+        "column" : 2
+      }, {
+        "row" : 0,
+        "column" : 1
+      } ],
+      "path_length" : 29,
+      "construction_spot" : 17,
+      "previous_spot" : 16,
+      "remain_length" : 29,
+      "current_time" : 53,
+      "under_construction" : true,
+      "request_list" : [ 89, 92, 93, 94, 97, 98, 99, 102, 103, 104, 107, 108, 109, 112, 113, 114, 117, 118, 119, 122, 123, 124, 127, 128, 129, 131, 132, 133, 134, 135, 136, 137, 138, 139, 140, 141, 142, 143, 144 ],
+      "upstream" : [ "W", "M" ]
+    } ],
+    "constructing_paths" : [ ]
+  }
+}

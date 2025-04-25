@@ -30,14 +30,18 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
     protected int remainLength;
     @JsonProperty("current_time")
     protected int currentTime;
+    @JsonProperty("under_construction")
+    protected boolean underConstruction;
+    @JsonProperty("request_list")
+    protected List<Integer> requestList = new ArrayList<>();
+    @JsonProperty("upstream")
+    protected Set<String> upstream = new HashSet<>();
+    @JsonProperty
+    protected Map<String, Integer> resource = new HashMap<>();
     @JsonIgnore
     protected IEventProducer eventQueue;
     @JsonIgnore
-    protected Set<String> upstream;
-    @JsonIgnore
     protected TileUIRefreshListener uiRefreshListener;
-    @JsonIgnore
-    protected Map<String, Integer> resource;
     @JsonIgnore
     FactorySimulationData data;
 
@@ -53,9 +57,8 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
         this.pathLength = this.path.size();
         this.constructionIndex = 0;
         this.previousIndex = -1;
+        this.underConstruction = true;
         this.eventQueue = data.getEventQueue();
-        this.upstream = new HashSet<>();
-        this.resource = new HashMap<>();
         this.data = data;
         this.remainLength = calculateRemainLength();
     }
@@ -79,6 +82,7 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
     @Override
     public void onRouteConstructionRequestCompleted(RouteConstructionRequest request) {
         resource.put(request.getRecipeName(), resource.getOrDefault(request.getRecipeName(), 0) + 1);
+        requestList.remove(((Integer)request.getUid()));
         Map<String, Integer> roadCost = data.getRoadCost();
         for (Map.Entry<String, Integer> entry : roadCost.entrySet()) {
             String resourceName = entry.getKey();
@@ -183,6 +187,7 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
                     event.setSelectedFactoryName(target.getName());
 
                     RouteConstructionRequest request = new RouteConstructionRequest(ingredient, this.getName(), target.getName(), latency, data);
+                    requestList.add(request.getUid());
                     request.setRouteRequestListener(this);
                     data.addRequestToPendingList(request);
                     eventQueue.post(new IngredientAssignmentEvent(ingredient, target.getName(), "Road Under Construction"));
@@ -191,6 +196,40 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
             }
         }
     }
+
+    /**
+     * Build the path in the simulation board.
+     *
+     * @param simulationBoard the simulation board to build the path in
+     */
+    @Override
+    public void build(SimulationBoard simulationBoard) {
+        if (path == null || path.isEmpty() || constructionIndex <= 0) {
+            return;
+        }
+
+        IPassable previousRoute = null;
+
+        // 只构建到 constructionIndex 之前的路径
+        for (int i = 0; i < Math.min(constructionIndex, path.size()); i++) {
+            Coordinate coordinate = path.get(i);
+
+            IPassable currentRoute = simulationBoard.getPlaceableAt(coordinate) instanceof IPassable originalPassable
+                    ? originalPassable
+                    : new Route(coordinate, simulationBoard);
+
+            if (previousRoute != null) {
+                currentRoute.connectPrevious(previousRoute);
+                previousRoute.addToBoard(simulationBoard);
+            }
+
+            previousRoute = currentRoute;
+        }
+
+        // 添加最后一个路段（如果有的话）
+        previousRoute.addToBoard(simulationBoard);
+    }
+
 
     @Override
     public void workWork(int GLOBAL_TIME) {
@@ -240,11 +279,20 @@ public class PhantomPath extends Path implements IPhantom, ISteppable, RouteCons
     public void stopObserving() {
         if (this.constructionIndex == pathLength) {
             data.getSequenceStepper().detach(this);
+            this.underConstruction = false;
         }
     }
 
     public void setData(FactorySimulationData data) {
         this.data = data;
+    }
+
+    public void setEventQueue(IEventProducer eventQueue) {
+        this.eventQueue = eventQueue;
+    }
+
+    public List<Integer> getRequestList() {
+        return requestList;
     }
 
     @JsonIgnore

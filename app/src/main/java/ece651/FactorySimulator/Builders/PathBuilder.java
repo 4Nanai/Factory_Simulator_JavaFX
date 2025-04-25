@@ -3,6 +3,7 @@ package ece651.FactorySimulator.Builders;
 import ece651.FactorySimulator.Board.Path.PhantomPath;
 import ece651.FactorySimulator.Board.SimulationBoard;
 import ece651.FactorySimulator.FactorySimulationData;
+import ece651.FactorySimulator.Requests.RouteConstructionRequest;
 
 public class PathBuilder extends DataBuilder {
     /**
@@ -25,7 +26,13 @@ public class PathBuilder extends DataBuilder {
         }
         for (var path : simulationBoard.getPaths()) {
             if (path instanceof PhantomPath phantomPath) {
+                phantomPath.getRequestList().forEach(uid -> {
+                    if (data.getExactRequest(uid) instanceof RouteConstructionRequest request) {
+                        request.setRouteRequestListener(phantomPath);
+                    }
+                });
                 phantomPath.setData(data);
+                phantomPath.setEventQueue(data.getEventQueue());
                 data.getSequenceStepper().attach(phantomPath);
             }
             path.build(simulationBoard);

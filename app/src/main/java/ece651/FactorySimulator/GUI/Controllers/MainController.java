@@ -184,6 +184,7 @@ public class MainController implements TileUIRefreshListener {
         setupPercentageBasedSizing();
 
         initEntireBoard();
+        initListeners();
 
         boardPair.getController().addOnTileClickedHandler(this::onBoardTileClicked);
         boardPair.getController().addOnBorderClickedHandler(this::onBoardBorderClicked);
@@ -226,6 +227,14 @@ public class MainController implements TileUIRefreshListener {
         boardPair.getController().resetBoard();
         for (Coordinate coord : data.getSimulationBoard().getPlaceableMap().keySet()) {
             syncModelBoardToUIBoard(coord);
+        }
+    }
+
+    private void initListeners() {
+        for (Path path : data.getSimulationBoard().getPaths()) {
+            if (path instanceof PhantomPath phantomPath) {
+                phantomPath.setUiRefreshListener(this);
+            }
         }
     }
 
