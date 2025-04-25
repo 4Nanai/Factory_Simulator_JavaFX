@@ -247,7 +247,12 @@ public class Building implements ISteppable, IPlaceable {
             return this.sourcesName.contains(sourceName);
         }
         // 重构，直接遍历path
-        boolean anyMatch = data.getSimulationBoard().getPaths().stream().anyMatch(path -> path.getStartPoint().equals(data.getExactBuilding(sourceName).getCoordinate()) && path.getEndPoint().equals(this.getCoordinate()));
+        boolean anyMatch = data.getSimulationBoard()
+                .getPaths()
+                .stream()
+                .anyMatch(path ->
+                        path.getStartPoint().equals(data.getExactBuilding(sourceName).getCoordinate())
+                        && path.getEndPoint().equals(this.getCoordinate()));
         return anyMatch && this.sourcesName.contains(sourceName);
     }
 

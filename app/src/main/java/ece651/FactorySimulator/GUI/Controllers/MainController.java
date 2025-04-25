@@ -286,6 +286,7 @@ public class MainController implements TileUIRefreshListener {
                 data.getSequenceStepper().getTimestamp() != 0 && !data.hasAnyRequests());
 
         if (data.hasAnyRequests()) {
+            setStepButtons(true);
             updateHint("Processing requests...");
             return true;
         }
