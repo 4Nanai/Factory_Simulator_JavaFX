@@ -3,6 +3,7 @@ package ece651.FactorySimulator.TimeStamp;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import ece651.FactorySimulator.Buildings.Building;
+import ece651.FactorySimulator.Interfaces.IPhantom;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -111,6 +112,15 @@ public class SequenceStepper {
         for (ISteppable s : stepable) {
             detach(s);
         }
+    }
+
+    public boolean hasUncompletedPhantom() {
+        for (ISteppable steppable : steppables) {
+            if (steppable instanceof IPhantom) {
+                return true;
+            }
+        }
+        return false;
     }
 
     @Override
