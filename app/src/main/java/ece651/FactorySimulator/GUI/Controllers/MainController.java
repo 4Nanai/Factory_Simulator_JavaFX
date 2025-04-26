@@ -23,6 +23,7 @@ import ece651.FactorySimulator.GUI.ControlPairs;
 import ece651.FactorySimulator.GUI.Events.OnBoardClicked;
 import ece651.FactorySimulator.GUI.Events.OnTileRightClicked;
 import ece651.FactorySimulator.JsonUtility;
+import ece651.FactorySimulator.Networking.NetworkClient;
 import ece651.FactorySimulator.Policies.PolicyNameUtils;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.DefaultRecipeSelectionPolicyAdaptor;
 import ece651.FactorySimulator.Policies.RecipeSelectionPolicy.IRecipeSelectionPolicy;
@@ -51,6 +52,7 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.*;
+import java.net.URL;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -59,6 +61,10 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 
 public class MainController implements TileUIRefreshListener {
+
+    private NetworkClient networkClient;
+
+    private long setProgressId;
 
     @FXML
     private BorderPane mainContent;
@@ -341,7 +347,9 @@ public class MainController implements TileUIRefreshListener {
     }
 
     public static ControlPairs<MainController> createInstance(Stage primaryStage, EventQueue eventProducer, FactorySimulationData data) throws IOException {
-        FXMLLoader loader = new FXMLLoader(MainController.class.getResource("/ui/frmMain.fxml"));
+        URL resource = MainController.class.getResource("/ui/frmMain.fxml");
+        System.out.println(resource);
+        FXMLLoader loader = new FXMLLoader(resource);
         loader.setControllerFactory(param -> new MainController(primaryStage, eventProducer, data));
         Node node = loader.load();
         MainController controller = loader.getController();
@@ -955,5 +963,14 @@ public class MainController implements TileUIRefreshListener {
             syncModelBoardToUIBoard(buildingCoordinate);
         });
         return oldName;
+    }
+
+    /* ----------------- NetWork ----------------- */
+    public void setNetworkClient(NetworkClient networkClient) {
+        this.networkClient = networkClient;
+    }
+
+    public void setProgressId(long setProgressId) {
+        this.setProgressId = setProgressId;
     }
 }

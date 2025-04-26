@@ -1,0 +1,81 @@
+/* frmGameProgress.css */
+.progress-form {
+    -fx-background-color: #303030;
+}
+
+.title-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 0 0 10 0;
+}
+
+.status-label {
+    -fx-text-fill: #ff9966;
+    -fx-min-height: 20px;
+}
+
+.list-view {
+    -fx-background-color: #656565;
+    -fx-background-radius: 11;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-padding: 5px;
+}
+
+.list-view .list-cell {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-padding: 8px;
+}
+
+.list-view .list-cell:filled:selected {
+    -fx-background-color: #4a86e8;
+}
+
+.list-view .list-cell:filled:hover {
+    -fx-background-color: #555555;
+}
+
+.list-view .scroll-bar {
+    -fx-background-color: transparent;
+    -fx-pref-width: 12;
+    -fx-pref-height: 12;
+}
+
+.list-view .scroll-bar .track {
+    -fx-background-color: rgba(0, 0, 0, 0.1);
+    -fx-background-radius: 6;
+}
+
+.list-view .scroll-bar .thumb {
+    -fx-background-color: rgba(255, 255, 255, 0.4);
+    -fx-background-radius: 6;
+}
+
+.secondary-button {
+    -fx-background-color: #656565;
+    -fx-text-fill: white;
+}
+
+.secondary-button:hover {
+    -fx-background-color: #555555;
+}
+
+.secondary-button:pressed {
+    -fx-background-color: #454545;
+}
+
+.danger-button {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+}
+
+.danger-button:hover {
+    -fx-background-color: #d73c2c;
+}
+
+.danger-button:pressed {
+    -fx-background-color: #c73c2c;
+}

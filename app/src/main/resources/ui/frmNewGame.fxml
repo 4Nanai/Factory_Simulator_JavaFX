@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ece651.FactorySimulator.GUI.Controllers.NewGameController"
+      spacing="15" alignment="CENTER" styleClass="new-game-form">
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="Create New Game" styleClass="title-label"/>
+
+    <Label text="Game Name"/>
+    <TextField fx:id="txtGameName" promptText="Enter game name"/>
+
+    <Label text="Initial Configuration"/>
+    <ComboBox fx:id="cboInitJson" promptText="Select initial configuration" maxWidth="Infinity"/>
+
+    <Label fx:id="lblStatus" styleClass="status-label"/>
+
+    <HBox spacing="10" alignment="CENTER">
+        <Button fx:id="btnCreate" text="Create Game" styleClass="primary-button"/>
+        <Button fx:id="btnBack" text="Back" styleClass="secondary-button"/>
+    </HBox>
+</VBox>

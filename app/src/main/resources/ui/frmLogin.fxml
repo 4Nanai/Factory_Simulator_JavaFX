@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.text.Font?>
+
+<VBox xmlns="http://javafx.com/javafx"
+      xmlns:fx="http://javafx.com/fxml"
+      fx:controller="ece651.FactorySimulator.GUI.Controllers.LoginController"
+      spacing="15" alignment="CENTER"
+      styleClass="dialog-pane">
+    <padding>
+        <Insets top="30" right="30" bottom="30" left="30"/>
+    </padding>
+
+    <Label text="Factory Simulator" styleClass="title-label">
+        <font>
+            <Font name="System Bold" size="24"/>
+        </font>
+    </Label>
+
+    <Label text="User Login" styleClass="subtitle-label">
+        <font>
+            <Font name="System" size="16"/>
+        </font>
+    </Label>
+
+    <VBox spacing="5">
+        <Label text="Username" />
+        <TextField fx:id="txtUsername" promptText="Enter your username" />
+    </VBox>
+
+    <VBox spacing="5">
+        <Label text="Password" />
+        <PasswordField fx:id="txtPassword" promptText="Enter your password" />
+    </VBox>
+
+    <Label fx:id="lblStatus" styleClass="status-label" />
+
+    <HBox spacing="15" alignment="CENTER">
+        <Button fx:id="btnLogin" text="Login" styleClass="primary-button" defaultButton="true" />
+        <Button fx:id="btnRegister" text="Register" />
+    </HBox>
+</VBox>

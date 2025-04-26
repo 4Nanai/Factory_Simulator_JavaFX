@@ -3,6 +3,7 @@
  */
 package ece651.FactorySimulator;
 
+import ece651.FactorySimulator.Events.EventQueue;
 import ece651.FactorySimulator.Networking.NetworkClient;
 
 import java.io.IOException;
@@ -32,7 +33,7 @@ public class App {
             cli.run();
         }
         else {
-            //GUIMain.run(eventQueue, data);
+            GUIMain.run(client, new EventQueue());
         }
     }
 }

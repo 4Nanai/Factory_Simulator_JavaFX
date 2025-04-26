@@ -1,0 +1,65 @@
+/* frmNewGame.css */
+.new-game-form {
+    -fx-background-color: #303030;
+}
+
+.title-label {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 0 0 10 0;
+}
+
+.status-label {
+    -fx-text-fill: #ff9966;
+    -fx-min-height: 20px;
+}
+
+.combo-box {
+    -fx-background-color: #656565;
+    -fx-background-radius: 11;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-padding: 5px;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #656565;
+    -fx-border-color: white;
+    -fx-border-width: 2;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: transparent;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #555555;
+}
+
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #4a86e8;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box .arrow {
+    -fx-background-color: white;
+}
+
+.combo-box:focused {
+    -fx-border-color: #4a86e8;
+}
+
+.label {
+    -fx-text-fill: white;
+}
