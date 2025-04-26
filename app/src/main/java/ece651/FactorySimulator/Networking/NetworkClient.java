@@ -272,7 +272,7 @@ public class NetworkClient {
     }
 
     public void build(long progressId, BuildDTO buildDTO, SimulationResponseCallback callback) {
-        String url = baseURL + "/api/ses/" + progressId;
+        String url = baseURL + "/api/ses/" + progressId + "/build";
         gameRequest(url, "POST", buildDTO, callback);
     }
 
