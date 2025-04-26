@@ -1,16 +1,17 @@
 package ece651.FactorySimulator.CLI.Commands;
 
-import ece651.FactorySimulator.FactorySimulationData;
-import ece651.FactorySimulator.TimeStamp.SequenceStepper;
+import ece651.FactorySimulator.Networking.DTOs.StepDTO;
+import ece651.FactorySimulator.Networking.NetworkClient;
+import ece651.FactorySimulator.Networking.SimulationResponseCallback;
 
-public class StepCommand implements ICLICommand {
+public class StepCommand implements ISimulationCLICommand {
     @Override
     public String getKeyword() {
         return "step";
     }
 
     @Override
-    public boolean execute(String[] args, FactorySimulationData data) {
+    public void execute(String[] args, NetworkClient client, long progressID, SimulationResponseCallback callback) {
         if(args.length != 1) {
             throw new IllegalArgumentException("Syntax error: step <steps>");
         }
@@ -27,14 +28,6 @@ public class StepCommand implements ICLICommand {
             throw new IllegalArgumentException("Argument error: steps must be between 1 and Integer.MAX_VALUE inclusive");
         }
 
-        SequenceStepper sequenceStepper = data.getSequenceStepper();
-        for (int i = 0; i < steps; i++) {
-            if(!data.hasAnyRequests()) {
-                break;
-            }
-            sequenceStepper.step();
-        }
-
-        return true;
+        client.step(progressID, new StepDTO((int) steps), callback);
     }
 }

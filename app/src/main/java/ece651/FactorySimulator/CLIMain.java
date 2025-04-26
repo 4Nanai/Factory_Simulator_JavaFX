@@ -1,19 +1,16 @@
 package ece651.FactorySimulator;
 
 import ece651.FactorySimulator.CLI.StreamCLI;
-import ece651.FactorySimulator.Events.CLIEventVisitor;
-import ece651.FactorySimulator.Events.EventQueue;
+import ece651.FactorySimulator.Networking.NetworkClient;
 
 import java.io.InputStream;
 import java.io.PrintStream;
 
 public class CLIMain {
-    private CLIEventVisitor visitor;
-    private StreamCLI cli;
+    private final StreamCLI cli;
 
-    public CLIMain(InputStream in, PrintStream out, EventQueue eventQueue, FactorySimulationData data) {
-        visitor = new CLIEventVisitor(out);
-        cli = new StreamCLI(in, out, eventQueue, visitor, data);
+    public CLIMain(InputStream in, PrintStream out, NetworkClient client) {
+        this.cli = new StreamCLI(in, out, client);
     }
 
     public void run() {

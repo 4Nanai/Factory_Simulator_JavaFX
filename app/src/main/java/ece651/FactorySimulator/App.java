@@ -3,62 +3,36 @@
  */
 package ece651.FactorySimulator;
 
-import ece651.FactorySimulator.Builders.DataBuilder;
-import ece651.FactorySimulator.CLI.StreamCLI;
-import ece651.FactorySimulator.Events.CLIEventVisitor;
-import ece651.FactorySimulator.Events.EventQueue;
-import ece651.FactorySimulator.InputValidators.InputValidator;
+import ece651.FactorySimulator.Networking.NetworkClient;
 
 import java.io.IOException;
 
 public class App {
     public static void main(String[] args) throws IOException {
-        String filePath;
+        String serverBaseURL;
         boolean noWindow;
 
         // Parse arguments
         if (args.length == 1 && !args[0].equals("-nw")) {
-            filePath = args[0];
+            serverBaseURL = args[0];
             noWindow = false;
         } else if (args.length == 2 && args[0].equals("-nw")) {
-            filePath = args[1];
+            serverBaseURL = args[1];
             noWindow = true;
         } else {
-            System.err.println("Usage: app [-nw] <input_file>");
+            System.err.println("Usage: app [-nw] <server_base_url>");
             return;
         }
 
-        // Load the JSON file
-        FactorySimulationData data;
-        try {
-             data = FactorySimulationData.loadJsonToData(filePath);
-        }
-        catch (IOException e) {
-            System.err.println("Error loading file: " + e.getMessage());
-            return;
-        }
-
-        // Build data
-        EventQueue eventQueue = new EventQueue();
-        DataBuilder dataBuilder = new DataBuilder(data);
-        dataBuilder.setEventProducer(eventQueue);
-        dataBuilder.build();
-
-        // Validate the input data using the chain of validators
-        InputValidator chain = InputValidator.buildChain();
-        String msg = chain.validateInput(data);
-        if (msg != null) {
-            System.err.println(msg);
-            return;
-        }
+        NetworkClient client = new NetworkClient(serverBaseURL);
 
         // Start running
         if(noWindow) {
-            CLIMain cli = new CLIMain(System.in, System.out, eventQueue, data);
+            CLIMain cli = new CLIMain(System.in, System.out, client);
             cli.run();
         }
         else {
-            GUIMain.run(eventQueue, data);
+            //GUIMain.run(eventQueue, data);
         }
     }
 }
