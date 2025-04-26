@@ -163,6 +163,8 @@ public class StreamCLI {
         simulationCommands.put(step.getKeyword(), step);
         VerbosityCommand verbosity = new VerbosityCommand();
         simulationCommands.put(verbosity.getKeyword(), verbosity);
+        ExitCommand exit = new ExitCommand();
+        simulationCommands.put(exit.getKeyword(), exit);
     }
 
     private <T> T getCommandFromPage(String command, Map<String, T> commandMap) {
@@ -389,7 +391,7 @@ public class StreamCLI {
                             if (sCMD != null) {
                                 commandExecuted = true;
                                 if (sCMD instanceof StepCommand) {
-                                    sCMD.execute(parts, client, currentProgressID, wrapSimulationCallback(new SimulationResponseCallback() {
+                                    sCMD.execute(args, client, currentProgressID, wrapSimulationCallback(new SimulationResponseCallback() {
                                         @Override
                                         public void onInvalidSession() {
                                             printInvalidSession();
@@ -408,8 +410,32 @@ public class StreamCLI {
                                             printFailed(errorMessage);
                                         }
                                     }));
+                                } else if (sCMD instanceof ExitCommand) {
+                                    sCMD.execute(args, client, currentProgressID, wrapSimulationCallback(new SimulationResponseCallback() {
+                                        private void cleanSessionGoBackToProgress() {
+                                            out.println("Session closed. Going back to progress management.");
+                                            data = null;
+                                            currentPage = CLICommandPage.PROGRESS_MANAGEMENT;
+                                            currentProgressID = null;
+                                        }
+
+                                        @Override
+                                        public void onInvalidSession() {
+                                            cleanSessionGoBackToProgress();
+                                        }
+
+                                        @Override
+                                        public void onSuccess(SimulationResponseDTO data) {
+                                            cleanSessionGoBackToProgress();
+                                        }
+
+                                        @Override
+                                        public void onError(String errorMessage) {
+                                            cleanSessionGoBackToProgress();
+                                        }
+                                    }));
                                 } else {
-                                    sCMD.execute(parts, client, currentProgressID, wrapSimulationCallback(baseSimulationCallback));
+                                    sCMD.execute(args, client, currentProgressID, wrapSimulationCallback(baseSimulationCallback));
                                 }
                             }
                             break;

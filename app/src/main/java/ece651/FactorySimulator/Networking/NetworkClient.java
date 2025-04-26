@@ -310,4 +310,9 @@ public class NetworkClient {
         String url = baseURL + "/api/ses/" + progressId + "/finish";
         gameRequest(url, "POST", null, callback);
     }
+
+    public void exit(long progressId, SimulationResponseCallback callback) {
+        String url = baseURL + "/api/ses/" + progressId + "/exit";
+        gameRequest(url, "POST", null, callback);
+    }
 }
