@@ -52,7 +52,6 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 
 import java.io.*;
-import java.net.URL;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -347,9 +346,7 @@ public class MainController implements TileUIRefreshListener {
     }
 
     public static ControlPairs<MainController> createInstance(Stage primaryStage, EventQueue eventProducer, FactorySimulationData data) throws IOException {
-        URL resource = MainController.class.getResource("/ui/frmMain.fxml");
-        System.out.println(resource);
-        FXMLLoader loader = new FXMLLoader(resource);
+        FXMLLoader loader = new FXMLLoader(MainController.class.getResource("/ui/frmMain.fxml"));
         loader.setControllerFactory(param -> new MainController(primaryStage, eventProducer, data));
         Node node = loader.load();
         MainController controller = loader.getController();

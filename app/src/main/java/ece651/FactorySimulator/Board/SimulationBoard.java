@@ -16,8 +16,6 @@ public class SimulationBoard {
     private int height;
     @JsonProperty("paths")
     private List<Path> paths = new ArrayList<>();
-    @JsonProperty("constructing_paths")
-    private List<Path> constructingPaths = new ArrayList<>();
 
     public SimulationBoard() {}
 
@@ -90,14 +88,6 @@ public class SimulationBoard {
      */
     public void removePlaceable(Coordinate coordinate) {
         this.placeableMap.remove(coordinate);
-    }
-
-    /**
-     * Add a path to the under construction list.
-     * @param path the path to add
-     */
-    public void addConstructingPath(Path path) {
-        this.constructingPaths.add(path);
     }
 
     /**
