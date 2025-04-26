@@ -29,14 +29,15 @@ public class BuildCommand implements ISimulationCLICommand {
     public void execute(String[] args, NetworkClient client, long progressID, SimulationResponseCallback callback) {
         if (args.length != 4 
                 || !Utils.isStringLiteral(args[0])
-                || !Utils.isStringLiteral(args[1]) 
-                || !Utils.isAt(args, 2, "at")) {
-            throw new IllegalArgumentException("Syntax error: build '<name>' '<type>' at <coordinate>");
+                || !Utils.isStringLiteral(args[1])
+                || !Utils.isAt(args, 2, "at")
+                || !Utils.isStringLiteral(args[3])) {
+            throw new IllegalArgumentException("Syntax error: build '<name>' '<type>' at '<coordinate>'");
         }
 
         String buildingName = Utils.removeStringLiteral(args[0]);
         String buildingType = Utils.removeStringLiteral(args[1]);
-        String coordinateString = args[3];
+        String coordinateString = Utils.removeStringLiteral(args[3]);
         Coordinate coordinate = Coordinate.fromString(coordinateString);
         CoordinateDTO coordinateDTO = new CoordinateDTO(coordinate);
 

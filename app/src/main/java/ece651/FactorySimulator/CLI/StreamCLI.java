@@ -11,6 +11,7 @@ import ece651.FactorySimulator.Networking.NetworkClient;
 import ece651.FactorySimulator.Networking.ResponseCallback;
 import ece651.FactorySimulator.Networking.SessionedResponseCallback;
 import ece651.FactorySimulator.Networking.SimulationResponseCallback;
+import javafx.util.Pair;
 
 import java.io.InputStream;
 import java.io.PrintStream;
@@ -176,10 +177,48 @@ public class StreamCLI {
         }
     }
 
+    public static Pair<String, String[]> parseCommandLine(String line) {
+        List<String> tokenList = new ArrayList<>();
+        StringBuilder currentToken = new StringBuilder();
+        boolean insideQuotes = false;
+
+        for (char c : line.toCharArray()) {
+            if (c == '\'') {
+                currentToken.append(c);
+                insideQuotes = !insideQuotes;
+            } else if (c == ' ' && !insideQuotes) {
+                if (!currentToken.isEmpty()) {
+                    tokenList.add(currentToken.toString());
+                    currentToken = new StringBuilder();
+                }
+            } else {
+                currentToken.append(c);
+            }
+        }
+
+        if (insideQuotes) {
+            throw new IllegalArgumentException("quotes not closed");
+        }
+
+        if (!currentToken.isEmpty()) {
+            tokenList.add(currentToken.toString());
+        }
+
+        String[] parts = tokenList.toArray(new String[0]);
+
+        if (parts.length == 0) {
+            return new Pair<>("", new String[0]);
+        }
+
+        String commandName = parts[0];
+        String[] args = new String[parts.length - 1];
+        System.arraycopy(parts, 1, args, 0, parts.length - 1);
+        return new Pair<>(commandName, args);
+    }
+
     private void printSuccess(String message) {
         out.println("Success: " + message);
     }
-
 
     private void printFailed(String message) {
         out.println("Failed: " + message);
@@ -214,17 +253,18 @@ public class StreamCLI {
             } else if (line.trim().equals("help")) {
                 showPageCommands(currentPage);
             } else {
-                String[] parts = line.split(" +");
-                String commandName = parts[0];
-                String[] args = new String[parts.length - 1];
-                System.arraycopy(parts, 1, args, 0, parts.length - 1);
-
-                // Initialize the latch to wait for response
-                responseLatch = new CountDownLatch(1);
                 boolean commandExecuted = false;
 
-                // Get and execute commands according to current page
                 try {
+                    Pair<String, String[]> parsedCommand = parseCommandLine(line);
+                    String commandName = parsedCommand.getKey();
+                    String[] args = parsedCommand.getValue();
+
+                    // Initialize the latch to wait for response
+                    responseLatch = new CountDownLatch(1);
+
+                    // Get and execute commands according to current page
+
                     switch (currentPage) {
                         case USER_MANAGEMENT:
                             IUserManagementCLICommand uCMD = getCommandFromPage(commandName, userManagementCommands);

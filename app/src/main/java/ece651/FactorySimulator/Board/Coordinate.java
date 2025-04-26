@@ -26,7 +26,7 @@ public class Coordinate {
     }
 
     public static Coordinate fromString(String key) {
-        String[] parts = key.replace("(", "").replace(")", "").split(", ");
+        String[] parts = key.replace("(", "").replace(")", "").replace(" ", "").split(",");
         if (parts.length != 2) {
             throw new IllegalArgumentException("Invalid coordinate format: " + key);
         }
